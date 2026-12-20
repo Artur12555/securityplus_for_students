@@ -1,0 +1,707 @@
+<p class="lead">Firewall, DMZ, VPN, IPsec, zero trust, SASE. Na egzaminie Security+ te skróty padają w co drugim scenariuszu, a pytania brzmią zwykle tak: „gdzie postawić to urządzenie” albo „które rozwiązanie najlepiej pasuje do tej firmy”. Ten tekst pokazuje, jak zbudować bezpieczną sieć na przykładzie fikcyjnej <strong>Firmy SA</strong>, która ma centralę w Warszawie, oddział w Gdańsku, sklep internetowy i pracowników zdalnych. To materiał do modułów 5 i 9, z odwołaniami do modułu 6. Podstawy (adres IP, port, router, warstwy OSI) są w artykule <a href="/artykuly/siec-od-podstaw">„Sieć od podstaw”</a>. Warto go przeczytać najpierw.</p>
+
+<div class="tldr">
+<p><strong>W skrócie, zanim zaczniesz</strong></p>
+<ul>
+<li>Sieć firmy dzieli się na <em>strefy</em> o różnym poziomie zaufania. Między strefami stoi firewall, który przepuszcza tylko to, na co pozwalają reguły.</li>
+<li>Serwery dostępne z internetu stoją w <em>DMZ</em>, czyli w <em>screened subnet</em>, a nie w sieci wewnętrznej.</li>
+<li>Firewall stanowy pamięta połączenia, NGFW rozumie aplikacje, WAF chroni aplikacje WWW. IDS tylko alarmuje, IPS blokuje.</li>
+<li>Proxy do przodu chroni pracowników wychodzących do internetu. Reverse proxy chroni serwery przed ruchem z zewnątrz.</li>
+<li><em>IPsec</em>: AH podpisuje, ESP szyfruje. Tryb transportowy łączy dwa komputery, tryb tunelowy dwie sieci.</li>
+<li><em>Zero trust</em> sprawdza każde żądanie osobno, niezależnie od tego, skąd przychodzi.</li>
+<li><em>SASE</em> to SD-WAN i usługi bezpieczeństwa dostarczane z chmury, blisko użytkownika.</li>
+</ul>
+</div>
+
+<h2>1. Od zamku z fosą do obrony w głąb</h2>
+
+<p>Przez lata sieci firmowe budowano jak średniowieczny zamek. Gruby mur (firewall na granicy z internetem), fosa i jedna brama. Kto przeszedł bramę, mógł chodzić po całym zamku. Ten model ma dwie wady, które Security+ wymienia wprost. Po pierwsze, jeden przejęty laptop wewnątrz daje napastnikowi dostęp do wszystkiego. Po drugie, „wnętrze zamku” przestało istnieć: pracownicy siedzą w domu, a aplikacje w chmurze.</p>
+
+<p>Dzisiejsza odpowiedź to <strong>obrona w głąb (defense in depth)</strong>. Zabezpieczeń jest wiele, na kilku warstwach, a każde z nich zatrzymuje część ataków, których nie zatrzymało poprzednie. Wewnątrz zamku są kolejne drzwi z zamkami, strażnik przy skarbcu i kamery na korytarzach. W materiałach kursu obowiązuje prosta reguła rozmieszczenia: <strong>kontrole zapobiegawcze</strong> (firewall, ACL) stoją zwykle na granicach stref, <strong>kontrole wykrywające</strong> (IDS, monitoring) wewnątrz stref, a stacje robocze mają własne zabezpieczenia wszystkich rodzajów.</p>
+
+<p>Moduł 5 wymienia też typowe błędy projektu sieci: <strong>pojedynczy punkt awarii (single point of failure)</strong>, skomplikowane zależności, przedkładanie dostępności nad poufność i integralność, brak dokumentacji i kontroli zmian, a przede wszystkim <strong>nadmierne poleganie na zabezpieczeniach brzegowych</strong>, czyli właśnie model zamku.</p>
+
+<h2>2. Strefy, segmentacja, DMZ i VLAN</h2>
+
+<h3>Strefy</h3>
+
+<p><strong>Strefa bezpieczeństwa (security zone)</strong> to część sieci, w której urządzenia mają podobne wymagania bezpieczeństwa i podobne prawa dostępu. Firma SA podzieliła sieć tak:</p>
+
+<figure>
+<svg viewBox="0 0 900 450" role="img" aria-labelledby="a1t" xmlns="http://www.w3.org/2000/svg">
+<title id="a1t">Strefy sieci Firmy SA wokół centralnego firewalla: internet, DMZ, goście, pracownicy, serwery i zarządzanie</title>
+<g stroke="#475569" stroke-width="2.2">
+<line x1="450" y1="82" x2="450" y2="188"/>
+<line x1="370" y1="210" x2="272" y2="160"/><line x1="370" y1="232" x2="272" y2="295"/>
+<line x1="530" y1="205" x2="628" y2="145"/><line x1="530" y1="220" x2="628" y2="258"/><line x1="530" y1="238" x2="628" y2="372"/>
+</g>
+<g text-anchor="middle">
+<rect x="350" y="20" width="200" height="62" rx="12" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+<text x="450" y="46" font-size="14" font-weight="800" fill="#7f1d1d">Internet</text>
+<text x="450" y="66" font-size="12" fill="#7f1d1d">zaufanie: żadne</text>
+<rect x="370" y="188" width="160" height="62" rx="12" fill="#1e3a8a"/>
+<text x="450" y="215" font-size="14" font-weight="800" fill="#ffffff">firewall</text>
+<text x="450" y="234" font-size="11.5" fill="#dbeafe">reguły między strefami</text>
+</g>
+<g font-size="12.5">
+<rect x="20" y="110" width="250" height="100" rx="12" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+<text x="36" y="134" font-size="14" font-weight="800" fill="#9a3412">DMZ (screened subnet)</text>
+<text x="36" y="156" fill="#0f172a">172.16.50.0/24</text>
+<text x="36" y="176" fill="#0f172a">sklep www.firma.pl, bramka poczty</text>
+<text x="36" y="196" fill="#9a3412">widoczna z internetu</text>
+<rect x="20" y="250" width="250" height="90" rx="12" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="36" y="274" font-size="14" font-weight="800" fill="#334155">Goście, VLAN 99</text>
+<text x="36" y="296" fill="#0f172a">192.168.99.0/24, Wi-Fi gości</text>
+<text x="36" y="318" fill="#334155">tylko internet, nic wewnątrz</text>
+<rect x="630" y="100" width="250" height="90" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="646" y="124" font-size="14" font-weight="800" fill="#14532d">Pracownicy, VLAN 10</text>
+<text x="646" y="146" fill="#0f172a">192.168.10.0/24</text>
+<text x="646" y="168" fill="#0f172a">laptopy, drukarki</text>
+<rect x="630" y="210" width="250" height="100" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+<text x="646" y="234" font-size="14" font-weight="800" fill="#1e3a8a">Serwery, VLAN 20</text>
+<text x="646" y="256" fill="#0f172a">192.168.20.0/24</text>
+<text x="646" y="278" fill="#0f172a">DC01, FS01, baza danych</text>
+<text x="646" y="298" fill="#1e3a8a">najcenniejsze dane</text>
+<rect x="630" y="330" width="250" height="90" rx="12" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+<text x="646" y="354" font-size="14" font-weight="800" fill="#5b21b6">Zarządzanie, VLAN 30</text>
+<text x="646" y="376" fill="#0f172a">192.168.30.0/24</text>
+<text x="646" y="398" fill="#0f172a">stacje adminów, jump server</text>
+</g>
+<rect x="20" y="362" width="590" height="76" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="38" y="386" font-size="12.5" fill="#0f172a"><tspan font-weight="700">Każda linia przechodzi przez firewall.</tspan> Ruch między strefami</text>
+<text x="38" y="406" font-size="12.5" fill="#0f172a">jest dozwolony tylko wtedy, gdy pozwala na to konkretna reguła.</text>
+<text x="38" y="426" font-size="12.5" fill="#475569">Gość z Wi-Fi nie dotrze do serwerów, nawet jeśli zna ich adresy.</text>
+</svg>
+<figcaption>Rys. 1. Strefy sieci Firmy SA. Każda strefa ma inny poziom zaufania i inne zasady. Firewall w środku decyduje, kto z kim może rozmawiać.</figcaption>
+</figure>
+
+<p>Podział na strefy to <strong>segmentacja (segmentation)</strong>. Gdy napastnik przejmie laptop w strefie pracowników, nie dostaje automatycznie dostępu do bazy danych, bo między strefami stoi firewall. Segmentacja ogranicza też zasięg ransomware i ruchu bocznego (<em>lateral movement</em>). Jej najdalej posuniętą formą jest <strong>mikrosegmentacja (microsegmentation)</strong>, w której reguły obejmują pojedyncze serwery albo nawet pojedyncze aplikacje.</p>
+
+<h3>VLAN, czyli strefy na wspólnym sprzęcie</h3>
+
+<p>Strefy nie wymagają osobnych przełączników. <strong>VLAN (Virtual LAN)</strong> dzieli jeden fizyczny przełącznik na kilka logicznych sieci. Każdy VLAN to osobna podsieć IP, a ruch między VLAN-ami musi przejść przez router albo firewall, gdzie działają reguły. Moduł 5 ujmuje to tak: VLAN uniezależnia logiczny podział sieci od tego, do którego gniazdka ktoś się podłączył. Księgowa z trzeciego piętra i księgowa z parteru mogą być w tym samym VLAN-ie.</p>
+
+<h3>DMZ, czyli screened subnet</h3>
+
+<p>Sklep <code>www.firma.pl</code> musi być dostępny z internetu. Gdyby stał w strefie serwerów, każdy błąd w aplikacji sklepu otwierałby napastnikowi drogę do kontrolera domeny. Dlatego serwery publiczne stawia się w osobnej strefie buforowej. Tradycyjnie nazywa się ją <strong>DMZ (demilitarized zone)</strong>, a w nowszych materiałach CompTIA <strong>screened subnet</strong>, czyli „podsieć za filtrem”. Zasada jest prosta: ruch z internetu kończy się w DMZ i nigdy nie wchodzi bezpośrednio do sieci wewnętrznej.</p>
+
+<figure>
+<svg viewBox="0 0 900 400" role="img" aria-labelledby="a2t" xmlns="http://www.w3.org/2000/svg">
+<title id="a2t">Dwa sposoby budowy screened subnet: dwa firewalle jeden za drugim albo jeden firewall z trzema interfejsami</title>
+<g stroke="#475569" stroke-width="2.2"><line x1="225" y1="66" x2="225" y2="86"/><line x1="225" y1="128" x2="225" y2="148"/><line x1="225" y1="212" x2="225" y2="232"/><line x1="225" y1="274" x2="225" y2="294"/>
+<line x1="660" y1="76" x2="660" y2="130"/><line x1="620" y1="182" x2="560" y2="240"/><line x1="700" y1="182" x2="760" y2="240"/></g>
+<text x="225" y="30" font-size="14" font-weight="800" text-anchor="middle" fill="#1e3a8a">Dwa firewalle (jeden za drugim)</text>
+<text x="660" y="30" font-size="14" font-weight="800" text-anchor="middle" fill="#1e3a8a">Jeden firewall z trzema nogami</text>
+<line x1="450" y1="15" x2="450" y2="335" stroke="#cbd5e1" stroke-width="2"/>
+<g text-anchor="middle" font-size="12.5">
+<rect x="115" y="40" width="220" height="26" rx="8" fill="#fee2e2" stroke="#dc2626"/><text x="225" y="58" font-weight="700" fill="#7f1d1d">Internet</text>
+<rect x="115" y="88" width="220" height="40" rx="8" fill="#1e3a8a"/><text x="225" y="107" font-weight="700" fill="#ffffff">firewall zewnętrzny</text><text x="225" y="122" font-size="11" fill="#dbeafe">przepuszcza tylko 443 do sklepu</text>
+<rect x="115" y="150" width="220" height="62" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/><text x="225" y="175" font-weight="800" fill="#9a3412">DMZ</text><text x="225" y="196" fill="#0f172a">www.firma.pl</text>
+<rect x="115" y="234" width="220" height="40" rx="8" fill="#1e3a8a"/><text x="225" y="253" font-weight="700" fill="#ffffff">firewall wewnętrzny</text><text x="225" y="268" font-size="11" fill="#dbeafe">często innego producenta</text>
+<rect x="115" y="296" width="220" height="36" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="225" y="319" font-weight="700" fill="#14532d">sieć wewnętrzna</text>
+<rect x="560" y="50" width="200" height="26" rx="8" fill="#fee2e2" stroke="#dc2626"/><text x="660" y="68" font-weight="700" fill="#7f1d1d">Internet</text>
+<rect x="570" y="130" width="180" height="52" rx="10" fill="#1e3a8a"/><text x="660" y="153" font-weight="700" fill="#ffffff">firewall</text><text x="660" y="171" font-size="11" fill="#dbeafe">trzy interfejsy, osobne reguły</text>
+<rect x="470" y="240" width="180" height="62" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/><text x="560" y="265" font-weight="800" fill="#9a3412">DMZ</text><text x="560" y="286" fill="#0f172a">www.firma.pl</text>
+<rect x="680" y="240" width="180" height="62" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="770" y="265" font-weight="800" fill="#14532d">sieć wewnętrzna</text><text x="770" y="286" fill="#0f172a">pracownicy, serwery</text>
+</g>
+<rect x="20" y="346" width="860" height="46" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="450" y="365" font-size="12.5" text-anchor="middle" fill="#0f172a"><tspan font-weight="700">Internet → DMZ:</tspan> tylko to, co publiczne. <tspan font-weight="700">DMZ → wnętrze:</tspan> tylko to, co konieczne (np. sklep do bazy).</text>
+<text x="450" y="384" font-size="12.5" text-anchor="middle" fill="#0f172a"><tspan font-weight="700">Internet → wnętrze:</tspan> nic. Przejęty serwer w DMZ nie daje dostępu do reszty sieci.</text>
+</svg>
+<figcaption>Rys. 2. Screened subnet w dwóch wariantach. Dwa firewalle różnych producentów są droższe, ale błąd w jednym nie otwiera całej sieci. Jeden firewall z trzema interfejsami jest tańszy i prostszy.</figcaption>
+</figure>
+
+<p>Skrajna forma separacji to <strong>izolacja fizyczna (air gap)</strong>: komputer albo cała sieć bez żadnego połączenia z innymi sieciami. Stosuje się ją w systemach przemysłowych i przy najtajniejszych danych. Ceną jest trudne zarządzanie, bo aktualizacje trzeba przenosić na nośnikach, a te same bywają drogą ataku.</p>
+
+<h3>Kto w ogóle może podłączyć się do sieci: NAC i 802.1X</h3>
+
+<p>Strefy nic nie dadzą, jeśli każdy może wpiąć laptop do gniazdka w sali konferencyjnej. <strong>Kontrola dostępu do sieci (Network Access Control, NAC)</strong> sprawdza urządzenie, zanim wpuści je do sieci. Podstawą jest standard <strong>IEEE 802.1X</strong>. Biorą w nim udział trzy strony: <strong>suplikant (supplicant)</strong>, czyli komputer, który chce wejść, <strong>uwierzytelniający (authenticator)</strong>, czyli przełącznik albo punkt dostępowy Wi-Fi, oraz <strong>serwer uwierzytelniania</strong>, zwykle <strong>RADIUS</strong>, który sprawdza dane w katalogu kont. Dopóki serwer nie powie „tak”, gniazdo przepuszcza tylko ruch logowania (EAP). Moduł 9 dodaje, że NAC może po zalogowaniu przypisać urządzenie do właściwego VLAN-u (<em>dynamic VLAN assignment</em>), a nieznane albo niezałatane urządzenie wysłać do sieci kwarantanny. Prostsze zabezpieczenia gniazd to wyłączenie nieużywanych portów i limit adresów MAC (<em>port security</em>).</p>
+
+<div class="tldr">
+<p><strong>W skrócie:</strong> strefy grupują urządzenia o podobnych wymaganiach, firewall pilnuje ruchu między nimi. VLAN robi strefy na wspólnym przełączniku. Serwery publiczne stoją w DMZ (screened subnet). 802.1X z RADIUS wpuszcza do sieci tylko sprawdzone urządzenia.</p>
+</div>
+
+<h2>3. Firewall: od filtra pakietów do NGFW i WAF</h2>
+
+<h3>Reguły i domyślna odmowa</h3>
+
+<p>Firewall egzekwuje <strong>listę kontroli dostępu (Access Control List, ACL)</strong>, czyli uporządkowaną listę reguł. Każda reguła mówi: ruch z tego źródła, do tego celu, na tym porcie i protokole, ma zostać przepuszczony albo odrzucony (i ewentualnie zapisany w logu). Dwie zasady działania trzeba znać na pamięć.</p>
+<ul>
+<li>Reguły czyta się <strong>od góry do dołu</strong>. Decyduje <strong>pierwsza pasująca</strong>, a dalszych firewall już nie sprawdza.</li>
+<li>Na końcu listy stoi <strong>domyślna odmowa (implicit deny)</strong>: wszystko, czego nie przepuściła żadna reguła, jest odrzucane.</li>
+</ul>
+
+<figure>
+<svg viewBox="0 0 900 380" role="img" aria-labelledby="a3t" xmlns="http://www.w3.org/2000/svg">
+<title id="a3t">Przykładowa lista reguł firewalla Firmy SA czytana od góry, z domyślną odmową na końcu i pakietem gościa, który trafia na ostatnią regułę</title>
+<defs><marker id="a3a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker></defs>
+<rect x="20" y="20" width="860" height="32" rx="8" fill="#1e3a8a"/>
+<g font-size="12.5" font-weight="700" fill="#ffffff"><text x="34" y="41">#</text><text x="62" y="41">Źródło</text><text x="298" y="41">Cel</text><text x="548" y="41">Port</text><text x="690" y="41">Akcja</text></g>
+<g font-size="12.5" fill="#0f172a">
+<rect x="20" y="56" width="860" height="38" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="34" y="80" font-weight="700">1</text><text x="62" y="80">Internet</text><text x="298" y="80">172.16.50.10 (sklep, DMZ)</text><text x="548" y="80">TCP 443</text><text x="690" y="80" font-weight="700" fill="#15803d">przepuść</text>
+<rect x="20" y="98" width="860" height="38" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="34" y="122" font-weight="700">2</text><text x="62" y="122">192.168.10.0/24 (pracownicy)</text><text x="298" y="122">Internet</text><text x="548" y="122">TCP 80, 443</text><text x="690" y="122" font-weight="700" fill="#15803d">przepuść</text>
+<rect x="20" y="140" width="860" height="38" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="34" y="164" font-weight="700">3</text><text x="62" y="164">192.168.30.5 (jump server)</text><text x="298" y="164">192.168.20.0/24 (serwery)</text><text x="548" y="164">TCP 22, 3389</text><text x="690" y="164" font-weight="700" fill="#15803d">przepuść</text>
+<rect x="20" y="182" width="860" height="38" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="34" y="206" font-weight="700">4</text><text x="62" y="206">172.16.50.10 (sklep)</text><text x="298" y="206">192.168.20.15 (baza)</text><text x="548" y="206">TCP 5432</text><text x="690" y="206" font-weight="700" fill="#15803d">przepuść</text>
+<rect x="20" y="224" width="860" height="38" rx="6" fill="#fee2e2" stroke="#fca5a5" stroke-width="1.5"/>
+<text x="34" y="248" font-weight="700">5</text><text x="62" y="248">dowolne <tspan font-size="11.5" fill="#7f1d1d">(implicit deny, zawsze ostatnia)</tspan></text><text x="298" y="248">dowolny</text><text x="548" y="248">dowolny</text><text x="690" y="248" font-weight="700" fill="#b91c1c">odrzuć i zaloguj</text>
+</g>
+<rect x="20" y="282" width="560" height="88" rx="12" fill="#fff7ed" stroke="#fb923c" stroke-width="1.5"/>
+<text x="38" y="306" font-size="12.5" font-weight="700" fill="#9a3412">Pakiet: gość 192.168.99.20 → 192.168.20.6 (FS01), TCP 445</text>
+<text x="38" y="328" font-size="12.5" fill="#0f172a">Reguły 1–4 nie pasują (inne źródło albo inny cel).</text>
+<text x="38" y="350" font-size="12.5" fill="#0f172a">Pasuje dopiero reguła 5, więc pakiet zostaje odrzucony.</text>
+<path d="M580,300 C640,300 660,280 660,266" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#a3a)"/>
+<text x="610" y="330" font-size="12" fill="#475569">czytaj od góry,</text>
+<text x="610" y="348" font-size="12" fill="#475569">pierwsza pasująca wygrywa</text>
+</svg>
+<figcaption>Rys. 3. Lista reguł firewalla. Reguła ogólna postawiona za wysoko przesłoniłaby te pod nią, dlatego reguły szczegółowe stawia się wyżej, a „odrzuć wszystko” zawsze na końcu.</figcaption>
+</figure>
+
+<h3>Co firewall widzi: cztery rodzaje</h3>
+
+<p>Firewalle różnią się tym, jak głęboko zaglądają w ruch.</p>
+<ul>
+<li><strong>Filtr pakietów (packet filter)</strong>, bezstanowy, czyta tylko nagłówki: adresy IP, protokół i porty. Każdy pakiet ocenia osobno i nie pamięta, co było wcześniej.</li>
+<li><strong>Firewall stanowy (stateful inspection)</strong> prowadzi <strong>tablicę stanów (state table)</strong> z otwartymi połączeniami. Wie, że pakiet z internetu to odpowiedź na zapytanie Anny, i przepuszcza go, a obcy pakiet udający odpowiedź odrzuca. Działa na warstwie 4.</li>
+<li><strong>Firewall warstwy 7</strong>, a w pełnej wersji <strong>firewall nowej generacji (next-generation firewall, NGFW)</strong>, rozpoznaje aplikację niezależnie od portu, wie, który użytkownik wysyła ruch (integracja z katalogiem kont), ma wbudowany IPS i filtrowanie treści. <strong>UTM (Unified Threat Management)</strong> to pudełko „wszystko w jednym” dla mniejszych firm: firewall, antywirus, IPS, filtr spamu, filtr treści, DLP i VPN razem.</li>
+<li><strong>Firewall aplikacji WWW (Web Application Firewall, WAF)</strong> chroni jedną rzecz: aplikację WWW. Czyta treść żądań HTTP i blokuje wstrzyknięcia SQL, XSS i podobne ataki, często według bazy znanych podatności.</li>
+</ul>
+
+<figure>
+<svg viewBox="0 0 900 400" role="img" aria-labelledby="a4t" xmlns="http://www.w3.org/2000/svg">
+<title id="a4t">Ten sam pakiet oczami czterech rodzajów firewalla: filtr pakietów i firewall stanowy widzą nagłówki, NGFW i WAF widzą także treść</title>
+<g font-size="12.5">
+<text x="20" y="52" font-size="13.5" font-weight="800" fill="#0f172a">Filtr pakietów</text><text x="20" y="70" fill="#475569">bezstanowy, w. 3–4</text>
+<text x="20" y="142" font-size="13.5" font-weight="800" fill="#0f172a">Firewall stanowy</text><text x="20" y="160" fill="#475569">stateful, w. 4</text>
+<text x="20" y="232" font-size="13.5" font-weight="800" fill="#0f172a">NGFW</text><text x="20" y="250" fill="#475569">warstwa 7, aplikacje</text>
+<text x="20" y="322" font-size="13.5" font-weight="800" fill="#0f172a">WAF</text><text x="20" y="340" fill="#475569">tylko aplikacje WWW</text>
+</g>
+<g font-size="12" text-anchor="middle">
+<rect x="230" y="34" width="150" height="34" rx="6" fill="#dbeafe" stroke="#1d4ed8"/><text x="305" y="56" fill="#1e3a8a">IP: źródło, cel</text>
+<rect x="384" y="34" width="130" height="34" rx="6" fill="#dcfce7" stroke="#16a34a"/><text x="449" y="56" fill="#14532d">TCP: port 443</text>
+<rect x="518" y="34" width="362" height="34" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/><text x="699" y="56" fill="#94a3b8">treść: niewidoczna</text>
+
+<rect x="230" y="124" width="150" height="34" rx="6" fill="#dbeafe" stroke="#1d4ed8"/><text x="305" y="146" fill="#1e3a8a">IP: źródło, cel</text>
+<rect x="384" y="124" width="130" height="34" rx="6" fill="#dcfce7" stroke="#16a34a"/><text x="449" y="146" fill="#14532d">TCP + stan</text>
+<rect x="518" y="124" width="362" height="34" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/><text x="699" y="146" fill="#94a3b8">treść: niewidoczna</text>
+
+<rect x="230" y="214" width="150" height="34" rx="6" fill="#dbeafe" stroke="#1d4ed8"/><text x="305" y="236" fill="#1e3a8a">IP + użytkownik</text>
+<rect x="384" y="214" width="130" height="34" rx="6" fill="#dcfce7" stroke="#16a34a"/><text x="449" y="236" fill="#14532d">TCP + stan</text>
+<rect x="518" y="214" width="362" height="34" rx="6" fill="#ede9fe" stroke="#7c3aed"/><text x="699" y="236" fill="#5b21b6">aplikacja: „Dropbox, wysyłanie pliku”</text>
+
+<rect x="230" y="304" width="150" height="34" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/><text x="305" y="326" fill="#64748b">IP</text>
+<rect x="384" y="304" width="130" height="34" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/><text x="449" y="326" fill="#64748b">TCP</text>
+<rect x="518" y="304" width="362" height="34" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/><text x="699" y="326" font-family="ui-monospace, Consolas, monospace" fill="#7f1d1d">GET /login?user=' OR 1=1--</text>
+</g>
+<g font-size="12" fill="#334155">
+<text x="230" y="88">Decyzja z adresów i portów, każdy pakiet osobno. Szybki, ale łatwo go oszukać.</text>
+<text x="230" y="178">Pamięta połączenia. Wpuści odpowiedź na zapytanie Anny, obcy pakiet „odpowiedzi” odrzuci.</text>
+<text x="230" y="268">Rozpoznaje aplikację i użytkownika, ma IPS. Treść TLS widzi po jej rozszyfrowaniu.</text>
+<text x="230" y="358">Rozumie HTTP i blokuje ataki na aplikację WWW, tu wstrzyknięcie SQL.</text>
+</g>
+<text x="450" y="390" font-size="12.5" text-anchor="middle" fill="#0f172a">Im głębiej firewall zagląda, tym więcej rozumie i tym więcej mocy obliczeniowej potrzebuje.</text>
+</svg>
+<figcaption>Rys. 4. Ten sam ruch oczami czterech rodzajów firewalla. Kolorowe pola to to, na podstawie czego dany firewall podejmuje decyzję.</figcaption>
+</figure>
+
+<p>Firewall może być osobnym urządzeniem (appliance), funkcją routera albo programem na komputerze (<strong>firewall hosta</strong>, na przykład Windows Defender Firewall). Ten ostatni chroni tylko jeden komputer, ale działa także wtedy, gdy laptop jest poza firmą.</p>
+
+<h2>4. IDS i IPS: alarm i bramkarz</h2>
+
+<p><strong>System wykrywania włamań (Intrusion Detection System, IDS)</strong> analizuje ruch i podnosi alarm, kiedy widzi coś podejrzanego. Sam niczego nie blokuje. <strong>System zapobiegania włamaniom (Intrusion Prevention System, IPS)</strong> robi to samo, ale może też zareagować: zablokować pakiet, zerwać połączenie albo przekierować ruch. Różnica wynika z miejsca, w którym stoją.</p>
+
+
+<p>Kopię ruchu dla IDS daje <strong>port lustrzany (SPAN, mirror port)</strong> przełącznika albo <strong>TAP (test access point)</strong>, czyli fizyczny rozdzielacz wpięty w kabel. TAP kopiuje wszystko, nawet przy dużym obciążeniu, SPAN bywa zawodny przy przeciążeniu przełącznika. Oba systemy występują w wersji sieciowej (<strong>NIDS, NIPS</strong>) i na komputerze (<strong>HIDS, HIPS</strong>). Wersja sieciowa lepiej widzi ataki DDoS i skany, wersja na komputerze lepiej widzi zmiany plików systemowych i działania osób z wewnątrz.</p>
+
+<p>Ataki wykrywa się na dwa główne sposoby. <strong>Detekcja sygnaturowa (signature-based)</strong> porównuje ruch z bazą wzorców znanych ataków: jest dokładna, ale nie widzi nowych ataków. <strong>Detekcja anomalii (anomaly-based)</strong> porównuje ruch z wcześniej wyuczoną normą (<em>baseline</em>): wykryje nowe zachowania, ale daje więcej fałszywych alarmów. O tym, jak stroić alarmy (fałszywie pozytywne i fałszywie negatywne) i jak SIEM łączy je z logami, będzie w artykule o monitorowaniu.</p>
+
+<figure>
+<svg viewBox="0 0 900 400" role="img" aria-labelledby="a5t" xmlns="http://www.w3.org/2000/svg">
+<title id="a5t">IPS stoi w linii ruchu i blokuje, IDS dostaje kopię ruchu z portu SPAN albo z TAP i tylko alarmuje, poniżej tryby awarii fail-open i fail-closed</title>
+<defs><marker id="a5a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+<marker id="a5o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker></defs>
+<text x="225" y="30" font-size="14" font-weight="800" text-anchor="middle" fill="#1e3a8a">IPS: w linii (inline)</text>
+<text x="675" y="30" font-size="14" font-weight="800" text-anchor="middle" fill="#1e3a8a">IDS: na kopii ruchu</text>
+<line x1="450" y1="15" x2="450" y2="255" stroke="#cbd5e1" stroke-width="2"/>
+<g text-anchor="middle" font-size="12.5">
+<rect x="20" y="60" width="100" height="56" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/><text x="70" y="93" font-weight="700" fill="#7f1d1d">ruch</text>
+<rect x="160" y="54" width="130" height="68" rx="10" fill="#1e3a8a"/><text x="225" y="84" font-weight="800" fill="#ffffff">IPS</text><text x="225" y="104" font-size="11.5" fill="#dbeafe">ruch idzie przez niego</text>
+<rect x="330" y="60" width="100" height="56" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/><text x="380" y="93" font-weight="700" fill="#14532d">sieć</text>
+<rect x="470" y="60" width="100" height="56" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/><text x="520" y="93" font-weight="700" fill="#7f1d1d">ruch</text>
+<rect x="610" y="60" width="130" height="56" rx="10" fill="#1d4ed8"/><text x="675" y="85" font-weight="700" fill="#ffffff">przełącznik</text><text x="675" y="104" font-size="11.5" fill="#dbeafe">port SPAN</text>
+<rect x="780" y="60" width="100" height="56" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/><text x="830" y="93" font-weight="700" fill="#14532d">sieć</text>
+<rect x="610" y="160" width="130" height="50" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/><text x="675" y="190" font-weight="800" fill="#78350f">IDS</text>
+<rect x="780" y="160" width="100" height="50" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/><text x="830" y="182" font-weight="700" fill="#334155">SIEM,</text><text x="830" y="199" fill="#334155">analityk</text>
+</g>
+<g stroke="#475569" stroke-width="2"><line x1="122" y1="88" x2="156" y2="88" marker-end="url(#a5a)"/><line x1="292" y1="88" x2="326" y2="88" marker-end="url(#a5a)"/><line x1="572" y1="88" x2="606" y2="88" marker-end="url(#a5a)"/><line x1="742" y1="88" x2="776" y2="88" marker-end="url(#a5a)"/><line x1="742" y1="185" x2="776" y2="185" marker-end="url(#a5a)"/></g>
+<line x1="675" y1="118" x2="675" y2="156" stroke="#ea580c" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#a5o)"/>
+<text x="686" y="142" font-size="11.5" fill="#9a3412">kopia</text>
+<circle cx="225" cy="150" r="13" fill="#dc2626"/><path d="M218,143 L232,157 M232,143 L218,157" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+<g font-size="12.5" text-anchor="middle" fill="#0f172a">
+<text x="225" y="186">zły pakiet zatrzymany w locie</text>
+<text x="225" y="212" fill="#475569">aktywny: blokuje, resetuje połączenie</text>
+<text x="225" y="232" fill="#475569">awaria IPS dotyka całego ruchu</text>
+<text x="675" y="236" fill="#475569">pasywny: tylko alarmuje, nie spowalnia ruchu</text>
+</g>
+<rect x="20" y="270" width="420" height="120" rx="12" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5"/>
+<text x="38" y="296" font-size="13.5" font-weight="800" fill="#78350f">Fail-open (awaria = otwarte)</text>
+<text x="38" y="320" font-size="12.5" fill="#0f172a">Przy awarii urządzenie przepuszcza wszystko.</text>
+<text x="38" y="342" font-size="12.5" fill="#0f172a">Priorytet: dostępność. Sklep działa dalej,</text>
+<text x="38" y="364" font-size="12.5" fill="#0f172a">ale chwilowo bez ochrony.</text>
+<rect x="460" y="270" width="420" height="120" rx="12" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="478" y="296" font-size="13.5" font-weight="800" fill="#1e3a8a">Fail-closed (awaria = zamknięte)</text>
+<text x="478" y="320" font-size="12.5" fill="#0f172a">Przy awarii urządzenie blokuje wszystko.</text>
+<text x="478" y="342" font-size="12.5" fill="#0f172a">Priorytet: poufność i integralność. Nic nie</text>
+<text x="478" y="364" font-size="12.5" fill="#0f172a">przejdzie bez kontroli, ale usługa staje.</text>
+</svg>
+<figcaption>Rys. 5. IPS stoi w linii ruchu, więc może blokować, ale jego awaria albo pomyłka dotyka wszystkich. IDS dostaje kopię ruchu, więc nic nie spowalnia, ale też niczego nie zatrzyma.</figcaption>
+</figure>
+
+<div class="tldr">
+<p><strong>W skrócie:</strong> reguły firewalla czyta się od góry, pierwsza pasująca wygrywa, na końcu implicit deny. Stateful pamięta połączenia, NGFW rozumie aplikacje, WAF chroni aplikacje WWW. IPS w linii blokuje, IDS na kopii z SPAN lub TAP alarmuje. Fail-open stawia na dostępność, fail-closed na bezpieczeństwo.</p>
+</div>
+
+<h2>5. Proxy i load balancer: pośrednicy</h2>
+
+<h3>Proxy do przodu i reverse proxy</h3>
+
+<p><strong>Serwer pośredniczący (proxy)</strong> przyjmuje żądanie w czyimś imieniu i sam łączy się dalej. Kierunek ma znaczenie.</p>
+<ul>
+<li><strong>Proxy do przodu (forward proxy)</strong> działa w imieniu pracowników wychodzących do internetu. Blokuje niebezpieczne strony, zapisuje, kto co odwiedzał, może wymagać zalogowania i przechowywać kopie często pobieranych stron. Może być <strong>jawne (non-transparent)</strong>, czyli skonfigurowane w przeglądarce, albo <strong>przezroczyste (transparent)</strong>, czyli przechwytujące ruch bez wiedzy użytkownika.</li>
+<li><strong>Reverse proxy</strong> działa w imieniu serwerów i przyjmuje ruch z internetu. Klient widzi tylko reverse proxy, a prawdziwe serwery zostają ukryte. Reverse proxy często kończy połączenia TLS, filtruje ruch jak WAF i rozkłada go na kilka serwerów.</li>
+</ul>
+
+<figure>
+<svg viewBox="0 0 900 340" role="img" aria-labelledby="a6t" xmlns="http://www.w3.org/2000/svg">
+<title id="a6t">Proxy do przodu działa w imieniu pracowników wychodzących do internetu, reverse proxy działa w imieniu serwerów przyjmujących ruch z internetu</title>
+<defs><marker id="a6a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+<text x="20" y="28" font-size="14" font-weight="800" fill="#1e3a8a">Proxy do przodu (forward): ruch wychodzący</text>
+<g text-anchor="middle" font-size="12.5">
+<rect x="20" y="42" width="180" height="76" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="110" y="74" font-weight="700" fill="#14532d">pracownicy</text><text x="110" y="94" fill="#14532d">sieć firmy</text>
+<rect x="330" y="42" width="240" height="76" rx="10" fill="#1e3a8a"/><text x="450" y="66" font-weight="800" fill="#ffffff">forward proxy</text><text x="450" y="86" font-size="12" fill="#dbeafe">filtr stron, log, logowanie,</text><text x="450" y="104" font-size="12" fill="#dbeafe">kopie stron (cache)</text>
+<rect x="700" y="42" width="180" height="76" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/><text x="790" y="74" font-weight="700" fill="#7f1d1d">strony w internecie</text><text x="790" y="94" fill="#7f1d1d">widzą adres proxy</text>
+</g>
+<text x="20" y="168" font-size="14" font-weight="800" fill="#1e3a8a">Reverse proxy: ruch przychodzący</text>
+<g text-anchor="middle" font-size="12.5">
+<rect x="20" y="182" width="180" height="76" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/><text x="110" y="214" font-weight="700" fill="#7f1d1d">klienci sklepu</text><text x="110" y="234" fill="#7f1d1d">w internecie</text>
+<rect x="330" y="182" width="240" height="76" rx="10" fill="#1e3a8a"/><text x="450" y="206" font-weight="800" fill="#ffffff">reverse proxy</text><text x="450" y="226" font-size="12" fill="#dbeafe">kończy TLS, filtruje (WAF),</text><text x="450" y="244" font-size="12" fill="#dbeafe">rozkłada ruch</text>
+<rect x="700" y="182" width="180" height="76" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/><text x="790" y="214" font-weight="700" fill="#1e3a8a">serwery sklepu</text><text x="790" y="234" fill="#1e3a8a">ukryte za proxy</text>
+</g>
+<g stroke="#475569" stroke-width="2.2"><line x1="202" y1="80" x2="326" y2="80" marker-end="url(#a6a)"/><line x1="572" y1="80" x2="696" y2="80" marker-end="url(#a6a)"/><line x1="202" y1="220" x2="326" y2="220" marker-end="url(#a6a)"/><line x1="572" y1="220" x2="696" y2="220" marker-end="url(#a6a)"/></g>
+<rect x="20" y="282" width="860" height="48" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="450" y="302" font-size="12.5" text-anchor="middle" fill="#0f172a"><tspan font-weight="700">Forward</tspan> chroni i kontroluje <tspan font-weight="700">klientów</tspan>, którzy wychodzą do internetu.</text>
+<text x="450" y="321" font-size="12.5" text-anchor="middle" fill="#0f172a"><tspan font-weight="700">Reverse</tspan> chroni i ukrywa <tspan font-weight="700">serwery</tspan>, do których przychodzi internet.</text>
+</svg>
+<figcaption>Rys. 6. Dwa kierunki proxy. W obu przypadkach druga strona widzi tylko proxy, a nie tego, kto naprawdę wysyła albo odbiera ruch.</figcaption>
+</figure>
+
+<h3>Load balancer</h3>
+
+<p>Sklep Firmy SA w okresie świątecznym nie mieści się na jednym serwerze. <strong>Load balancer</strong> przyjmuje ruch na jednym <strong>adresie wirtualnym (virtual IP)</strong> i rozkłada go na <strong>pulę serwerów (pool, farm)</strong>. Load balancer <strong>warstwy 4</strong> patrzy tylko na adresy i porty. Load balancer <strong>warstwy 7</strong>, nazywany też przełącznikiem treści (<em>content switch</em>), patrzy w treść żądania, na przykład kieruje <code>/api</code> do innej puli niż <code>/sklep</code>.</p>
+
+<figure>
+<svg viewBox="0 0 900 350" role="img" aria-labelledby="a7t" xmlns="http://www.w3.org/2000/svg">
+<title id="a7t">Load balancer rozkłada ruch klientów na trzy serwery, trzeci nie przeszedł testu zdrowia i jest pomijany</title>
+<defs><marker id="a7a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+<g text-anchor="middle" font-size="12.5">
+<rect x="20" y="115" width="150" height="70" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/><text x="95" y="145" font-weight="700" fill="#7f1d1d">klienci sklepu</text><text x="95" y="165" fill="#7f1d1d">tysiące naraz</text>
+<rect x="230" y="100" width="200" height="100" rx="12" fill="#1e3a8a"/><text x="330" y="130" font-weight="800" font-size="14" fill="#ffffff">load balancer</text><text x="330" y="152" fill="#dbeafe">adres wirtualny (VIP)</text><text x="330" y="172" fill="#dbeafe">www.firma.pl</text>
+<rect x="510" y="30" width="170" height="56" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="595" y="54" font-weight="700" fill="#14532d">WEB1</text><text x="595" y="74" fill="#0f172a">34 połączenia</text>
+<rect x="510" y="122" width="170" height="56" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="595" y="146" font-weight="700" fill="#14532d">WEB2</text><text x="595" y="166" fill="#0f172a">31 połączeń</text>
+<rect x="510" y="214" width="170" height="56" rx="10" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5 4"/><text x="595" y="238" font-weight="700" fill="#64748b">WEB3</text><text x="595" y="258" fill="#b91c1c">brak odpowiedzi</text>
+</g>
+<g stroke="#475569" stroke-width="2.2"><line x1="172" y1="150" x2="226" y2="150" marker-end="url(#a7a)"/><line x1="432" y1="130" x2="506" y2="62" marker-end="url(#a7a)"/><line x1="432" y1="150" x2="506" y2="150" marker-end="url(#a7a)"/></g>
+<line x1="432" y1="172" x2="506" y2="238" stroke="#dc2626" stroke-width="2" stroke-dasharray="5 4"/>
+<circle cx="469" cy="205" r="11" fill="#dc2626"/><path d="M463,199 L475,211 M475,199 L463,211" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/>
+<text x="400" y="236" font-size="11.5" text-anchor="middle" fill="#b91c1c">test zdrowia</text><text x="400" y="252" font-size="11.5" text-anchor="middle" fill="#b91c1c">(health check)</text>
+<rect x="705" y="30" width="175" height="240" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+<g font-size="12" fill="#0f172a">
+<text x="720" y="54" font-weight="700" font-size="12.5">Jak wybiera serwer</text>
+<text x="720" y="78"><tspan font-weight="700">round robin</tspan>: po kolei</text>
+<text x="720" y="100"><tspan font-weight="700">najmniej połączeń</tspan></text>
+<text x="720" y="122"><tspan font-weight="700">najkrótszy czas</tspan></text>
+<text x="720" y="140">odpowiedzi</text>
+<text x="720" y="162"><tspan font-weight="700">wagi</tspan>: mocniejszy</text>
+<text x="720" y="180">serwer dostaje więcej</text>
+<text x="720" y="208" font-weight="700" font-size="12.5">Trwałość sesji</text>
+<text x="720" y="230">ten sam klient trafia</text>
+<text x="720" y="248">do tego samego serwera</text>
+</g>
+<rect x="20" y="290" width="860" height="50" rx="12" fill="#eff6ff" stroke="#93c5fd"/>
+<text x="450" y="311" font-size="12.5" text-anchor="middle" fill="#0f172a">Load balancer daje <tspan font-weight="700">dostępność</tspan>: awaria jednego serwera nie zatrzymuje sklepu.</text>
+<text x="450" y="330" font-size="12.5" text-anchor="middle" fill="#0f172a">Sam też jest pojedynczym punktem awarii, dlatego stawia się dwa, w parze aktywny i zapasowy.</text>
+</svg>
+<figcaption>Rys. 7. Load balancer przyjmuje ruch na jednym adresie, rozkłada go na pulę serwerów i pomija serwer, który nie odpowiada na regularny test zdrowia (heartbeat).</figcaption>
+</figure>
+
+<p><strong>Trwałość sesji (session persistence)</strong> jest potrzebna, gdy aplikacja trzyma koszyk klienta w pamięci jednego serwera. Najprostsza metoda to <strong>powinowactwo adresu źródłowego (source IP affinity)</strong>: klient z danego adresu zawsze trafia do tego samego serwera. Load balancer bywa też pierwszą linią obrony przed DDoS, bo może ograniczać liczbę żądań i odrzucać niepełne połączenia.</p>
+
+<h2>6. Zdalny dostęp i VPN</h2>
+
+<p><strong>Wirtualna sieć prywatna (Virtual Private Network, VPN)</strong> tworzy szyfrowany <strong>tunel</strong> przez niezaufaną sieć, zwykle internet. To, co wchodzi do tunelu z jednej strony, wychodzi z drugiej tak, jakby obie strony były połączone kablem w jednym budynku.</p>
+
+<p>Do zestawiania tunelu służą dwa główne protokoły:</p>
+<ul>
+<li><strong>VPN oparty na TLS</strong> zestawia tunel tak jak HTTPS, zwykle na porcie 443, więc przechodzi przez większość firewalli i sieci hotelowych. Brama VPN uwierzytelnia się certyfikatem. Przy <strong>uwierzytelnianiu wzajemnym (mutual authentication)</strong> także klient pokazuje certyfikat, a użytkownik loguje się dodatkowo kontem, często sprawdzanym przez RADIUS. Wersja <strong>bezklientowa (clientless)</strong> działa w samej przeglądarce i daje dostęp do wybranych aplikacji albo pulpitów (HTML5).</li>
+<li><strong>IPsec</strong> działa na warstwie 3 i chroni każdy pakiet IP. Jest standardem przy łączeniu lokalizacji, a w wersji z IKEv2 dobrze sprawdza się też przy dostępie zdalnym. Omawiam go osobno w następnym rozdziale, bo na egzaminie sprawia najwięcej kłopotu.</li>
+</ul>
+
+<p>Firma SA używa VPN na dwa sposoby. Osobno ustala się też, który ruch z laptopa idzie tunelem.</p>
+
+<figure>
+<svg viewBox="0 0 900 430" role="img" aria-labelledby="a8t" xmlns="http://www.w3.org/2000/svg">
+<title id="a8t">VPN dostępu zdalnego i VPN łączący oddział z centralą oraz porównanie pełnego tunelu z tunelem dzielonym</title>
+<defs><marker id="a8a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+<rect x="15" y="12" width="430" height="190" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+<rect x="455" y="12" width="430" height="190" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+<rect x="15" y="214" width="430" height="206" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+<rect x="455" y="214" width="430" height="206" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+<g font-size="13.5" font-weight="800" fill="#1e3a8a"><text x="32" y="38">Dostęp zdalny (remote access)</text><text x="472" y="38">Między lokalizacjami (site-to-site)</text><text x="32" y="240">Pełny tunel (full tunnel)</text><text x="472" y="240">Tunel dzielony (split tunnel)</text></g>
+<g text-anchor="middle" font-size="12.5">
+<rect x="32" y="60" width="120" height="60" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="92" y="86" font-weight="700" fill="#14532d">laptop Anny</text><text x="92" y="105" fill="#14532d">w domu</text>
+<rect x="305" y="60" width="125" height="60" rx="10" fill="#1e3a8a"/><text x="367" y="86" font-weight="700" fill="#ffffff">brama VPN</text><text x="367" y="105" fill="#dbeafe">centrala</text>
+<rect x="472" y="60" width="130" height="60" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/><text x="537" y="86" font-weight="700" fill="#1e3a8a">router</text><text x="537" y="105" fill="#1e3a8a">oddział Gdańsk</text>
+<rect x="740" y="60" width="130" height="60" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/><text x="805" y="86" font-weight="700" fill="#1e3a8a">router</text><text x="805" y="105" fill="#1e3a8a">centrala Warszawa</text>
+</g>
+<rect x="152" y="78" width="153" height="24" rx="12" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1.5"/><text x="228" y="95" font-size="12" font-weight="700" text-anchor="middle" fill="#1e3a8a">tunel przez internet</text>
+<rect x="602" y="78" width="138" height="24" rx="12" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1.5"/><text x="671" y="95" font-size="12" font-weight="700" text-anchor="middle" fill="#1e3a8a">stały tunel IPsec</text>
+<g font-size="12.5" fill="#0f172a">
+<text x="32" y="150">Klient VPN na laptopie, logowanie z MFA.</text>
+<text x="32" y="172">Zwykle TLS (port 443) albo IPsec z IKEv2.</text>
+<text x="32" y="192" fill="#475569">jeden użytkownik do sieci firmy</text>
+<text x="472" y="150">Łączy całe sieci, zestawiany przez routery.</text>
+<text x="472" y="172">Pracownicy oddziału niczego nie instalują.</text>
+<text x="472" y="192" fill="#475569">sieć do sieci</text>
+</g>
+<g text-anchor="middle" font-size="12">
+<rect x="32" y="262" width="105" height="50" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="84" y="292" font-weight="700" fill="#14532d">laptop</text>
+<rect x="200" y="262" width="120" height="50" rx="10" fill="#1e3a8a"/><text x="260" y="284" font-weight="700" fill="#ffffff">centrala</text><text x="260" y="301" fill="#dbeafe">proxy, filtry</text>
+<rect x="350" y="262" width="80" height="50" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/><text x="390" y="292" font-weight="700" fill="#7f1d1d">internet</text>
+<rect x="472" y="262" width="105" height="56" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="524" y="295" font-weight="700" fill="#14532d">laptop</text>
+<rect x="660" y="244" width="110" height="40" rx="10" fill="#1e3a8a"/><text x="715" y="269" font-weight="700" fill="#ffffff">centrala</text>
+<rect x="660" y="300" width="110" height="40" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/><text x="715" y="325" font-weight="700" fill="#7f1d1d">internet</text>
+</g>
+<rect x="137" y="276" width="63" height="22" rx="11" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1.5"/><text x="168" y="292" font-size="11.5" font-weight="700" text-anchor="middle" fill="#1e3a8a">tunel</text>
+<line x1="322" y1="287" x2="346" y2="287" stroke="#475569" stroke-width="2" marker-end="url(#a8a)"/>
+<path d="M577,276 L660,264" stroke="#1d4ed8" stroke-width="9" stroke-linecap="round" opacity="0.45"/>
+<line x1="577" y1="306" x2="656" y2="320" stroke="#64748b" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#a8a)"/>
+<g font-size="12" fill="#0f172a"><text x="780" y="269">ruch do firmy:</text><text x="780" y="285">tunelem</text><text x="780" y="320">reszta: wprost</text></g>
+<g font-size="12.5" fill="#0f172a">
+<text x="32" y="346">Cały ruch idzie przez centralę i jej filtry.</text>
+<text x="32" y="368">Większa ochrona, większe obciążenie łącza</text>
+<text x="32" y="388">centrali i wolniejszy internet.</text>
+<text x="472" y="368">Mniej ruchu w centrali, ale ruch do internetu</text>
+<text x="472" y="388">omija firmowe zabezpieczenia.</text>
+</g>
+</svg>
+<figcaption>Rys. 8. Na górze dwa rodzaje VPN: dla jednej osoby i dla całego oddziału. Na dole dwa sposoby kierowania ruchu z laptopa: wszystko przez firmę albo przez firmę tylko to, co firmowe.</figcaption>
+</figure>
+
+<p>VPN może być też ustawiony dla pojedynczych aplikacji (<em>per-app VPN</em>), co często spotyka się w telefonach.</p>
+
+<h2>7. IPsec bez tajemnic: AH, ESP, transport i tunel</h2>
+
+<p><strong>IPsec (Internet Protocol Security)</strong> to zestaw protokołów, który zabezpiecza ruch na poziomie pakietów IP. Ponieważ działa niżej niż aplikacje, chroni każdy rodzaj ruchu bez zmian w programach. Na egzaminie trzeba odróżnić dwa protokoły i dwa tryby.</p>
+
+<h3>Dwa protokoły: AH i ESP</h3>
+<ul>
+<li><strong>AH (Authentication Header)</strong> podpisuje pakiet (sprawdza integralność i nadawcę), ale <strong>niczego nie szyfruje</strong>. Treść leci jawnie. AH chroni także niezmienne pola nagłówka IP, w tym adresy, dlatego nie działa przez NAT, który te adresy podmienia.</li>
+<li><strong>ESP (Encapsulating Security Payload)</strong> <strong>szyfruje</strong> treść pakietu i może też zapewnić integralność oraz uwierzytelnienie. W praktyce używa się prawie wyłącznie ESP.</li>
+</ul>
+
+<h3>Dwa tryby: transportowy i tunelowy</h3>
+<ul>
+<li><strong>Tryb transportowy (transport mode)</strong> chroni tylko treść pakietu, a oryginalny nagłówek IP zostaje. Służy do połączeń między dwoma komputerami, na przykład między dwoma serwerami w sieci firmy (host do hosta).</li>
+<li><strong>Tryb tunelowy (tunnel mode)</strong> zamyka cały oryginalny pakiet, razem z nagłówkiem, wewnątrz nowego pakietu z nowym nagłówkiem IP. Na zewnątrz widać tylko adresy bram VPN. Służy do łączenia sieci przez internet (brama do bramy) i do dostępu zdalnego.</li>
+</ul>
+
+<figure>
+<svg viewBox="0 0 900 420" role="img" aria-labelledby="a9t" xmlns="http://www.w3.org/2000/svg">
+<title id="a9t">Budowa pakietu w IPsec: pakiet oryginalny, ESP w trybie transportowym, ESP w trybie tunelowym i AH w trybie transportowym, z zaznaczeniem części zaszyfrowanej i podpisanej</title>
+<g font-size="12.5">
+<text x="20" y="50" font-weight="800" fill="#0f172a">Pakiet oryginalny</text><text x="20" y="68" fill="#475569">bez IPsec</text>
+<text x="20" y="130" font-weight="800" fill="#0f172a">ESP, transport</text><text x="20" y="148" fill="#475569">host z hostem</text>
+<text x="20" y="220" font-weight="800" fill="#0f172a">ESP, tunel</text><text x="20" y="238" fill="#475569">brama z bramą</text>
+<text x="20" y="310" font-weight="800" fill="#0f172a">AH, transport</text><text x="20" y="328" fill="#475569">tylko podpis</text>
+</g>
+<g font-size="12" text-anchor="middle">
+<rect x="190" y="34" width="160" height="40" rx="6" fill="#f1f5f9" stroke="#64748b"/><text x="270" y="52" font-weight="700" fill="#0f172a">IP</text><text x="270" y="67" font-size="11" fill="#334155">10.20.0.5 → 192.168.20.15</text>
+<rect x="352" y="34" width="90" height="40" rx="6" fill="#f1f5f9" stroke="#64748b"/><text x="397" y="59" fill="#0f172a">TCP</text>
+<rect x="444" y="34" width="220" height="40" rx="6" fill="#f1f5f9" stroke="#64748b"/><text x="554" y="59" fill="#0f172a">dane</text>
+
+<rect x="190" y="114" width="160" height="40" rx="6" fill="#f1f5f9" stroke="#64748b"/><text x="270" y="139" font-weight="700" fill="#0f172a">IP (oryginalny)</text>
+<rect x="352" y="114" width="64" height="40" rx="6" fill="#fef3c7" stroke="#d97706"/><text x="384" y="139" font-weight="700" fill="#78350f">ESP</text>
+<rect x="418" y="114" width="80" height="40" rx="6" fill="#bfdbfe" stroke="#1d4ed8"/><text x="458" y="139" fill="#1e3a8a">TCP</text>
+<rect x="500" y="114" width="200" height="40" rx="6" fill="#bfdbfe" stroke="#1d4ed8"/><text x="600" y="139" fill="#1e3a8a">dane</text>
+<rect x="702" y="114" width="100" height="40" rx="6" fill="#fef3c7" stroke="#d97706"/><text x="752" y="139" fill="#78350f">ESP + ICV</text>
+
+<rect x="190" y="204" width="130" height="40" rx="6" fill="#fef3c7" stroke="#d97706"/><text x="255" y="222" font-weight="700" fill="#78350f">nowy IP</text><text x="255" y="237" font-size="11" fill="#78350f">adresy bram</text>
+<rect x="322" y="204" width="56" height="40" rx="6" fill="#fef3c7" stroke="#d97706"/><text x="350" y="229" font-weight="700" fill="#78350f">ESP</text>
+<rect x="380" y="204" width="120" height="40" rx="6" fill="#bfdbfe" stroke="#1d4ed8"/><text x="440" y="229" font-weight="700" fill="#1e3a8a">IP oryginalny</text>
+<rect x="502" y="204" width="70" height="40" rx="6" fill="#bfdbfe" stroke="#1d4ed8"/><text x="537" y="229" fill="#1e3a8a">TCP</text>
+<rect x="574" y="204" width="160" height="40" rx="6" fill="#bfdbfe" stroke="#1d4ed8"/><text x="654" y="229" fill="#1e3a8a">dane</text>
+<rect x="736" y="204" width="100" height="40" rx="6" fill="#fef3c7" stroke="#d97706"/><text x="786" y="229" fill="#78350f">ESP + ICV</text>
+
+<rect x="190" y="294" width="160" height="40" rx="6" fill="#dcfce7" stroke="#16a34a"/><text x="270" y="319" font-weight="700" fill="#14532d">IP (oryginalny)</text>
+<rect x="352" y="294" width="64" height="40" rx="6" fill="#fef3c7" stroke="#d97706"/><text x="384" y="319" font-weight="700" fill="#78350f">AH</text>
+<rect x="418" y="294" width="80" height="40" rx="6" fill="#dcfce7" stroke="#16a34a"/><text x="458" y="319" fill="#14532d">TCP</text>
+<rect x="500" y="294" width="200" height="40" rx="6" fill="#dcfce7" stroke="#16a34a"/><text x="600" y="319" fill="#14532d">dane (jawne)</text>
+</g>
+<g fill="none" stroke-width="2">
+<path d="M418,160 L418,166 L700,166 L700,160" stroke="#1d4ed8"/>
+<path d="M380,250 L380,256 L734,256 L734,250" stroke="#1d4ed8"/>
+<path d="M190,340 L190,346 L700,346 L700,340" stroke="#16a34a"/>
+</g>
+<g font-size="12" text-anchor="middle">
+<text x="559" y="182" fill="#1e3a8a" font-weight="700">zaszyfrowane</text>
+<text x="557" y="272" fill="#1e3a8a" font-weight="700">zaszyfrowany cały oryginalny pakiet</text>
+<text x="445" y="362" fill="#15803d" font-weight="700">podpisane razem z adresami IP, nic nie zaszyfrowane</text>
+</g>
+<rect x="20" y="378" width="860" height="36" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="450" y="401" font-size="12.5" text-anchor="middle" fill="#0f172a">Niebieskie = zaszyfrowane, zielone = tylko podpisane, żółte = nagłówki i końcówki dodane przez IPsec (ICV to suma kontrolna integralności).</text>
+</svg>
+<figcaption>Rys. 9. Ten sam pakiet w różnych wariantach IPsec. W trybie tunelowym napastnik w internecie nie widzi nawet adresów komputerów w firmie, tylko adresy dwóch bram.</figcaption>
+</figure>
+
+<h3>IKE, czyli jak strony się umawiają</h3>
+
+<p>Zanim popłyną zaszyfrowane pakiety, obie strony muszą się uwierzytelnić i uzgodnić algorytmy oraz klucze. Robi to protokół <strong>IKE (Internet Key Exchange)</strong>, działający na UDP 500 (i 4500, gdy po drodze jest NAT). Wynik uzgodnień to <strong>skojarzenie bezpieczeństwa (Security Association, SA)</strong>, czyli umowa: jakie algorytmy, jakie klucze, jak długo. IKE ma dwie fazy:</p>
+<ol>
+<li><strong>Faza 1</strong>: strony uwierzytelniają się nawzajem, certyfikatami albo wspólnym hasłem (<em>pre-shared key</em>), i zestawiają bezpieczny kanał do dalszych rozmów (wymiana kluczy Diffie-Hellmana).</li>
+<li><strong>Faza 2</strong>: w tym kanale ustalają parametry właściwego tunelu: AH czy ESP, jakie szyfry, jakie długości kluczy.</li>
+</ol>
+<p>IKEv1 obsługuje połączenia host do hosta i sieć do sieci. <strong>IKEv2</strong> dodaje lepsze wsparcie dla dostępu zdalnego, na przykład logowanie przez EAP i płynne przełączanie się telefonu między Wi-Fi a siecią komórkową.</p>
+
+<blockquote><p><strong>Zapamiętaj jednym zdaniem:</strong> AH = Autentyczność bez szyfrowania, ESP = Szyfrowanie. Transport = komputer z komputerem, nagłówek zostaje. Tunel = sieć z siecią, cały pakiet w nowej kopercie. IKE = umawianie się, faza 1 kto jesteś, faza 2 jak szyfrujemy.</p></blockquote>
+
+<h2>8. Bezpieczna administracja: jump server i zarządzanie poza pasmem</h2>
+
+<p>Konta administratorów to najcenniejszy łup napastnika (zobacz model warstw w artykule o Active Directory). Dlatego administracja serwerami ma własne zasady architektury.</p>
+<ul>
+<li><strong>Bezpieczna stacja administracyjna (Secure Administrative Workstation, SAW)</strong> to komputer tylko do administracji, bez poczty i przeglądania internetu.</li>
+<li><strong>Jump server</strong> (serwer przesiadkowy, <em>jump box</em>) to jedyny komputer, który przyjmuje połączenia SSH i RDP od stacji administracyjnych i przekazuje je dalej. Serwery przyjmują połączenia administracyjne tylko od niego. Jedno wąskie gardło łatwiej pilnować: wymaga MFA, zapisuje i nagrywa każdą sesję.</li>
+<li><strong>Zarządzanie poza pasmem (out-of-band management, OOB)</strong> to osobna droga do urządzeń, niezależna od zwykłej sieci: port konsoli albo szeregowy, osobne okablowanie albo odizolowany VLAN zarządzania. Działa nawet wtedy, gdy główna sieć leży, i nie da się do niej wejść z sieci pracowników.</li>
+</ul>
+
+<figure>
+<svg viewBox="0 0 900 360" role="img" aria-labelledby="a10t" xmlns="http://www.w3.org/2000/svg">
+<title id="a10t">Stacja administracyjna łączy się z serwerami tylko przez jump server, zwykły laptop jest blokowany, osobna sieć zarządzania poza pasmem prowadzi do konsol urządzeń</title>
+<defs><marker id="a10a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#15803d"/></marker>
+<marker id="a10r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker></defs>
+<g text-anchor="middle" font-size="12.5">
+<rect x="20" y="50" width="170" height="74" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/><text x="105" y="76" font-weight="700" fill="#5b21b6">SAW admina</text><text x="105" y="96" fill="#0f172a">VLAN zarządzania</text><text x="105" y="114" fill="#475569">bez poczty i WWW</text>
+<rect x="270" y="50" width="200" height="74" rx="10" fill="#1e3a8a"/><text x="370" y="76" font-weight="800" fill="#ffffff">jump server</text><text x="370" y="96" fill="#dbeafe">MFA, log, nagrywanie</text><text x="370" y="114" fill="#dbeafe">jedyne wejście do serwerów</text>
+<rect x="560" y="26" width="150" height="38" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/><text x="635" y="50" font-weight="700" fill="#1e3a8a">DC01</text>
+<rect x="560" y="72" width="150" height="38" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/><text x="635" y="96" font-weight="700" fill="#1e3a8a">FS01</text>
+<rect x="560" y="118" width="150" height="38" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/><text x="635" y="142" font-weight="700" fill="#1e3a8a">baza danych</text>
+<rect x="20" y="180" width="170" height="60" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/><text x="105" y="205" font-weight="700" fill="#14532d">zwykły laptop</text><text x="105" y="224" fill="#14532d">VLAN pracowników</text>
+</g>
+<g stroke="#15803d" stroke-width="2.4"><line x1="192" y1="87" x2="266" y2="87" marker-end="url(#a10a)"/><line x1="472" y1="80" x2="556" y2="45" marker-end="url(#a10a)"/><line x1="472" y1="88" x2="556" y2="91" marker-end="url(#a10a)"/><line x1="472" y1="96" x2="556" y2="137" marker-end="url(#a10a)"/></g>
+<path d="M192,210 C380,215 480,190 556,150" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="7 4" marker-end="url(#a10r)"/>
+<circle cx="400" cy="203" r="13" fill="#dc2626"/><path d="M393,196 L407,210 M407,196 L393,210" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+<text x="400" y="236" font-size="12" text-anchor="middle" fill="#b91c1c">RDP i SSH bezpośrednio: zablokowane</text>
+<rect x="735" y="26" width="150" height="214" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+<g font-size="12" fill="#0f172a">
+<text x="750" y="50" font-weight="700" font-size="12.5">Reguła firewalla</text>
+<text x="750" y="74">serwery przyjmują</text>
+<text x="750" y="92">SSH i RDP tylko</text>
+<text x="750" y="110">z adresu jump</text>
+<text x="750" y="128">servera</text>
+<text x="750" y="158" font-weight="700" font-size="12.5">Efekt</text>
+<text x="750" y="182">przejęty laptop</text>
+<text x="750" y="200">pracownika nie</text>
+<text x="750" y="218">dosięgnie serwerów</text>
+</g>
+<rect x="20" y="262" width="865" height="88" rx="12" fill="#fff7ed" stroke="#fb923c" stroke-width="1.5" stroke-dasharray="7 4"/>
+<text x="38" y="288" font-size="13.5" font-weight="800" fill="#9a3412">Zarządzanie poza pasmem (out-of-band)</text>
+<text x="38" y="312" font-size="12.5" fill="#0f172a">Osobna sieć albo łącze do portów konsoli routerów, przełączników i serwerów.</text>
+<text x="38" y="334" font-size="12.5" fill="#0f172a">Działa, gdy zwykła sieć jest zepsuta albo zajęta przez atak, i nie ma do niej drogi z sieci pracowników.</text>
+</svg>
+<figcaption>Rys. 10. Jump server jako jedyne wejście administracyjne do serwerów. Pod spodem osobna droga zarządzania poza pasmem, na wypadek awarii głównej sieci.</figcaption>
+</figure>
+
+<p>Do samej administracji służą protokoły szyfrowane. <strong>SSH</strong> uwierzytelnia serwer jego kluczem hosta (<em>host key</em>), a administratora hasłem, kluczem publicznym albo przez Kerberos. Logowanie kluczem jest bezpieczniejsze niż hasłem, ale klucze trzeba spisywać i odbierać przy odejściu pracownika. <strong>RDP</strong> daje pulpit zdalny Windows i nigdy nie powinien być wystawiony wprost do internetu, tylko przez VPN albo bramę RDP.</p>
+
+<h2>9. Zero trust: nigdy nie ufaj, zawsze sprawdzaj</h2>
+
+<p>Model zamku zakładał, że wszystko wewnątrz sieci jest zaufane. <strong>Zero trust</strong> odrzuca to założenie. Każde żądanie dostępu jest oceniane osobno, niezależnie od tego, czy przychodzi z biura, z domu czy z kawiarni. Decyzja zależy od tożsamości użytkownika (z MFA), stanu urządzenia (czy ma aktualne łatki i działający EDR), kontekstu (miejsce, pora, typowe zachowanie) i zasad firmy. Moduł 5 dodaje dwa ważne pojęcia: <strong>ciągła autoryzacja (continuous authorization)</strong>, czyli ocena zaufania na bieżąco, a nie tylko przy logowaniu, i <strong>ponowne uwierzytelnienie przy zmianie kontekstu</strong>. Jeśli laptop Anny nagle traci szyfrowanie dysku albo łączy się z innego kraju, dostęp jest sprawdzany od nowa.</p>
+
+<p>Architektura zero trust (moduł 6, zgodnie z NIST SP 800-207) dzieli się na dwie płaszczyzny.</p>
+
+<figure>
+<svg viewBox="0 0 900 410" role="img" aria-labelledby="a11t" xmlns="http://www.w3.org/2000/svg">
+<title id="a11t">Architektura zero trust: w płaszczyźnie sterowania silnik polityk i administrator polityk podejmują decyzję, w płaszczyźnie danych punkt egzekwowania wpuszcza Annę do systemu kadrowego</title>
+<defs><marker id="a11a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+<rect x="10" y="10" width="880" height="140" rx="14" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="876" y="32" font-size="12.5" font-weight="800" text-anchor="end" fill="#5b21b6">PŁASZCZYZNA STEROWANIA (control plane)</text>
+<g font-size="12" fill="#0f172a">
+<rect x="26" y="40" width="230" height="22" rx="6" fill="#ffffff" stroke="#c4b5fd"/><text x="38" y="56">tożsamość i MFA (IdP)</text>
+<rect x="26" y="66" width="230" height="22" rx="6" fill="#ffffff" stroke="#c4b5fd"/><text x="38" y="82">stan urządzenia (EDR, łatki)</text>
+<rect x="26" y="92" width="230" height="22" rx="6" fill="#ffffff" stroke="#c4b5fd"/><text x="38" y="108">kontekst: miejsce, pora, ryzyko</text>
+<rect x="26" y="118" width="230" height="22" rx="6" fill="#ffffff" stroke="#c4b5fd"/><text x="38" y="134">zasady firmy</text>
+</g>
+<g text-anchor="middle" font-size="12.5">
+<rect x="320" y="48" width="200" height="80" rx="10" fill="#5b21b6"/><text x="420" y="74" font-weight="800" fill="#ffffff">silnik polityk</text><text x="420" y="93" fill="#ede9fe">policy engine</text><text x="420" y="113" fill="#ede9fe">decyduje: tak albo nie</text>
+<rect x="580" y="48" width="200" height="80" rx="10" fill="#7c3aed"/><text x="680" y="74" font-weight="800" fill="#ffffff">administrator polityk</text><text x="680" y="93" fill="#ede9fe">policy administrator</text><text x="680" y="113" fill="#ede9fe">wykonuje decyzję</text>
+</g>
+<g stroke="#475569" stroke-width="2"><line x1="258" y1="88" x2="316" y2="88" marker-end="url(#a11a)"/><line x1="522" y1="88" x2="576" y2="88" marker-end="url(#a11a)"/></g>
+<text x="420" y="144" font-size="11.5" text-anchor="middle" fill="#5b21b6">razem: punkt decyzyjny (PDP)</text>
+<rect x="10" y="170" width="880" height="160" rx="14" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="876" y="192" font-size="12.5" font-weight="800" text-anchor="end" fill="#1e3a8a">PŁASZCZYZNA DANYCH (data plane)</text>
+<g text-anchor="middle" font-size="12.5">
+<rect x="30" y="226" width="190" height="72" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="125" y="252" font-weight="700" fill="#14532d">podmiot (subject)</text><text x="125" y="272" fill="#0f172a">Anna + jej laptop,</text><text x="125" y="289" fill="#0f172a">gdziekolwiek jest</text>
+<rect x="330" y="226" width="200" height="72" rx="10" fill="#1e3a8a"/><text x="430" y="252" font-weight="800" fill="#ffffff">punkt egzekwowania</text><text x="430" y="272" fill="#dbeafe">policy enforcement</text><text x="430" y="289" fill="#dbeafe">point (PEP), bramka</text>
+</g>
+<rect x="590" y="206" width="285" height="112" rx="12" fill="none" stroke="#16a34a" stroke-width="2" stroke-dasharray="7 4"/>
+<text x="732" y="224" font-size="11.5" text-anchor="middle" fill="#15803d">strefa zaufania domniemanego, jak najmniejsza</text>
+<rect x="630" y="236" width="205" height="62" rx="10" fill="#ffffff" stroke="#1d4ed8" stroke-width="2"/>
+<text x="732" y="262" font-size="12.5" font-weight="700" text-anchor="middle" fill="#1e3a8a">zasób</text><text x="732" y="282" font-size="12.5" text-anchor="middle" fill="#0f172a">system kadrowy</text>
+<g stroke="#475569" stroke-width="2.2"><line x1="222" y1="262" x2="326" y2="262" marker-end="url(#a11a)"/><line x1="532" y1="262" x2="626" y2="262" marker-end="url(#a11a)"/></g>
+<line x1="480" y1="224" x2="640" y2="132" stroke="#7c3aed" stroke-width="2" stroke-dasharray="6 4" marker-start="url(#a11a)" marker-end="url(#a11a)"/>
+<text x="570" y="160" font-size="11.5" text-anchor="end" fill="#5b21b6">pytanie i decyzja</text>
+<rect x="10" y="342" width="880" height="60" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="450" y="366" font-size="12.5" text-anchor="middle" fill="#0f172a"><tspan font-weight="700">Każde żądanie przechodzi przez PEP</tspan>, a PEP pyta płaszczyznę sterowania o zgodę.</text>
+<text x="450" y="388" font-size="12.5" text-anchor="middle" fill="#0f172a">Zmiana kontekstu (inny kraj, wyłączony EDR) oznacza nową ocenę, nawet w trakcie sesji.</text>
+</svg>
+<figcaption>Rys. 11. Zero trust w uproszczeniu. Decyzja zapada w płaszczyźnie sterowania, egzekwuje ją bramka w płaszczyźnie danych. Za bramką zostaje tylko mała strefa, której się ufa.</figcaption>
+</figure>
+
+<ul>
+<li><strong>Płaszczyzna sterowania (control plane)</strong> zarządza zasadami i podejmuje decyzje. Jej sercem jest <strong>punkt decyzyjny (Policy Decision Point, PDP)</strong>, złożony z <strong>silnika polityk (policy engine)</strong>, który decyduje, i <strong>administratora polityk (policy administrator)</strong>, który wykonuje decyzję, na przykład wydaje sesję albo ją zamyka.</li>
+<li><strong>Płaszczyzna danych (data plane)</strong> przenosi właściwy ruch. Jest w niej <strong>podmiot (subject)</strong>, czyli użytkownik z urządzeniem, <strong>punkt egzekwowania (Policy Enforcement Point, PEP)</strong>, czyli bramka wpuszczająca do zasobu, oraz sam zasób. Obszar za bramką to <strong>strefa zaufania domniemanego (implicit trust zone)</strong>. Celem zero trust jest, żeby była jak najmniejsza i jak najkrócej istniała.</li>
+</ul>
+
+<p>Wdrożenie zero trust według modułu 5 zaczyna się od inwentaryzacji: trzeba wiedzieć, jakie urządzenia i zasoby ma firma, mieć EDR i NAC, sprawdzać stan urządzeń (<em>device posture</em>, <em>attestation</em>) i silnie uwierzytelniać użytkowników. W praktyce zamiast klasycznego VPN, który wpuszcza do całej sieci, stosuje się <strong>ZTNA (Zero Trust Network Access)</strong>: użytkownik dostaje dostęp tylko do konkretnej aplikacji, a nie do sieci.</p>
+
+<h2>10. SD-WAN, SASE i SSE: sieć i bezpieczeństwo z chmury</h2>
+
+<p>Kiedy pracownicy siedzą w domach, a aplikacje są w chmurze, przepychanie całego ruchu przez firewall w centrali (pełny tunel z rysunku 8) staje się wąskim gardłem. Moduł 6 opisuje dwie odpowiedzi.</p>
+<ul>
+<li><strong>SD-WAN (Software-Defined Wide Area Network)</strong> łączy oddziały przez kilka rodzajów łączy naraz (światłowód, LTE, łącze dzierżawione) i programowo wybiera dla każdego ruchu najlepszą drogę, budując wirtualne tunele nad zwykłym internetem. To sieć, nie bezpieczeństwo.</li>
+<li><strong>SASE (Secure Access Service Edge, czytaj „sassy”)</strong> to architektura, w której funkcje sieciowe (SD-WAN) i funkcje bezpieczeństwa działają jako jedna usługa w chmurze, w punktach blisko użytkowników. Anna w domu, w oddziale i w hotelu łączy się z najbliższym punktem SASE i tam przechodzi przez te same zasady.</li>
+<li><strong>SSE (Security Service Edge)</strong> to sama część bezpieczeństwa SASE, bez SD-WAN.</li>
+</ul>
+
+<figure>
+<svg viewBox="0 0 900 390" role="img" aria-labelledby="a12t" xmlns="http://www.w3.org/2000/svg">
+<title id="a12t">SASE: użytkownicy z biura, oddziału, domu i telefonu łączą się z chmurową usługą SASE złożoną z SD-WAN i usług bezpieczeństwa SSE, która prowadzi do internetu, aplikacji SaaS i centrum danych</title>
+<defs><marker id="a12a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+<g text-anchor="middle" font-size="12.5">
+<rect x="20" y="40" width="150" height="46" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/><text x="95" y="68" font-weight="700" fill="#14532d">centrala</text>
+<rect x="20" y="100" width="150" height="46" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/><text x="95" y="128" font-weight="700" fill="#14532d">oddział Gdańsk</text>
+<rect x="20" y="160" width="150" height="46" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/><text x="95" y="188" font-weight="700" fill="#14532d">Anna w domu</text>
+<rect x="20" y="220" width="150" height="46" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/><text x="95" y="248" font-weight="700" fill="#14532d">telefon w hotelu</text>
+</g>
+<rect x="225" y="20" width="430" height="270" rx="22" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.5"/>
+<text x="440" y="44" font-size="14.5" font-weight="800" text-anchor="middle" fill="#1e3a8a">SASE: usługa w chmurze, blisko użytkownika</text>
+<rect x="245" y="58" width="390" height="48" rx="10" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="440" y="78" font-size="13" font-weight="800" text-anchor="middle" fill="#1e3a8a">SD-WAN</text><text x="440" y="96" font-size="12" text-anchor="middle" fill="#334155">sieć: najlepsza droga przez dostępne łącza</text>
+<rect x="245" y="116" width="390" height="162" rx="12" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="440" y="136" font-size="13" font-weight="800" text-anchor="middle" fill="#5b21b6">SSE: bezpieczeństwo</text>
+<g text-anchor="middle" font-size="12">
+<rect x="258" y="146" width="178" height="58" rx="9" fill="#ffffff" stroke="#a78bfa"/><text x="347" y="168" font-weight="800" fill="#5b21b6">SWG</text><text x="347" y="186" fill="#0f172a">bramka WWW, filtr stron</text>
+<rect x="444" y="146" width="178" height="58" rx="9" fill="#ffffff" stroke="#a78bfa"/><text x="533" y="168" font-weight="800" fill="#5b21b6">CASB</text><text x="533" y="186" fill="#0f172a">kontrola aplikacji SaaS</text>
+<rect x="258" y="212" width="178" height="58" rx="9" fill="#ffffff" stroke="#a78bfa"/><text x="347" y="234" font-weight="800" fill="#5b21b6">ZTNA</text><text x="347" y="252" fill="#0f172a">dostęp do aplikacji firmy</text>
+<rect x="444" y="212" width="178" height="58" rx="9" fill="#ffffff" stroke="#a78bfa"/><text x="533" y="234" font-weight="800" fill="#5b21b6">FWaaS</text><text x="533" y="252" fill="#0f172a">firewall jako usługa</text>
+</g>
+<g text-anchor="middle" font-size="12.5">
+<rect x="720" y="50" width="160" height="50" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/><text x="800" y="80" font-weight="700" fill="#7f1d1d">internet</text>
+<rect x="720" y="130" width="160" height="50" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/><text x="800" y="152" font-weight="700" fill="#78350f">aplikacje SaaS</text><text x="800" y="170" font-size="11.5" fill="#78350f">poczta, CRM</text>
+<rect x="720" y="210" width="160" height="50" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/><text x="800" y="232" font-weight="700" fill="#1e3a8a">centrum danych</text><text x="800" y="250" font-size="11.5" fill="#1e3a8a">i chmura firmy</text>
+</g>
+<g stroke="#475569" stroke-width="2"><line x1="172" y1="63" x2="221" y2="100" marker-end="url(#a12a)"/><line x1="172" y1="123" x2="221" y2="135" marker-end="url(#a12a)"/><line x1="172" y1="183" x2="221" y2="170" marker-end="url(#a12a)"/><line x1="172" y1="243" x2="221" y2="205" marker-end="url(#a12a)"/>
+<line x1="657" y1="100" x2="716" y2="76" marker-end="url(#a12a)"/><line x1="657" y1="155" x2="716" y2="155" marker-end="url(#a12a)"/><line x1="657" y1="210" x2="716" y2="234" marker-end="url(#a12a)"/></g>
+<rect x="20" y="308" width="860" height="72" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="450" y="332" font-size="12.5" text-anchor="middle" fill="#0f172a"><tspan font-weight="700">SASE = SD-WAN + SSE</tspan>, dostarczane z chmury. <tspan font-weight="700">SSE</tspan> = sama część bezpieczeństwa.</text>
+<text x="450" y="354" font-size="12.5" text-anchor="middle" fill="#0f172a">Zasady są te same, niezależnie od tego, gdzie pracuje Anna,</text>
+<text x="450" y="372" font-size="12.5" text-anchor="middle" fill="#0f172a">a ruch nie musi wracać przez centralę.</text>
+</svg>
+<figcaption>Rys. 12. SASE łączy sieć (SD-WAN) i bezpieczeństwo (SSE) w jedną usługę w chmurze. Firma nie musi stawiać firewalli w każdym oddziale ani zawracać ruchu przez centralę.</figcaption>
+</figure>
+
+<p>Cztery usługi SSE z rysunku warto umieć rozwinąć. <strong>SWG (Secure Web Gateway)</strong> to chmurowy odpowiednik forward proxy: filtruje strony i pobierane pliki. <strong>CASB (Cloud Access Security Broker)</strong> pilnuje korzystania z aplikacji SaaS, na przykład wykrywa nieautoryzowane usługi (<em>shadow IT</em>) i blokuje wysyłanie poufnych plików. <strong>ZTNA</strong> zastępuje VPN dostępem do pojedynczych aplikacji, zgodnie z zero trust. <strong>FWaaS (Firewall as a Service)</strong> to firewall nowej generacji prowadzony jako usługa.</p>
+
+<div class="tldr">
+<p><strong>W skrócie:</strong> zero trust sprawdza każde żądanie: PDP (silnik i administrator polityk) decyduje, PEP egzekwuje. SD-WAN to sieć przez wiele łączy. SASE to SD-WAN razem z bezpieczeństwem z chmury, a SSE to sama część bezpieczeństwa: SWG, CASB, ZTNA, FWaaS.</p>
+</div>
+
+<h2>11. Architektura w Security+: scenariusze i pułapki</h2>
+
+<p>Pytania o architekturę zwykle opisują firmę i każą wybrać rozwiązanie. Poniżej typowe scenariusze z najlepszą odpowiedzią.</p>
+
+<table>
+<thead><tr><th>Scenariusz w pytaniu</th><th>Najlepsza odpowiedź</th></tr></thead>
+<tbody>
+<tr><td>serwer WWW musi być dostępny z internetu, ale nie może otwierać drogi do sieci wewnętrznej</td><td>screened subnet (DMZ)</td></tr>
+<tr><td>goście potrzebują internetu, ale nie mogą widzieć urządzeń firmy</td><td>osobny VLAN lub sieć gości, ewentualnie captive portal</td></tr>
+<tr><td>trzeba blokować ataki na aplikację WWW (SQLi, XSS)</td><td>WAF</td></tr>
+<tr><td>trzeba rozpoznawać aplikacje i użytkowników, nie tylko porty</td><td>NGFW (firewall warstwy 7)</td></tr>
+<tr><td>trzeba wykrywać ataki bez ryzyka spowolnienia ruchu</td><td>IDS na porcie SPAN albo TAP</td></tr>
+<tr><td>trzeba automatycznie zatrzymywać ataki w ruchu</td><td>IPS w linii (inline)</td></tr>
+<tr><td>urządzenie bezpieczeństwa ma przy awarii nie przerywać pracy</td><td>fail-open</td></tr>
+<tr><td>dwa biura mają się połączyć bezpiecznie przez internet</td><td>site-to-site VPN, IPsec w trybie tunelowym</td></tr>
+<tr><td>potrzebna jest poufność treści pakietów IPsec</td><td>ESP (AH nie szyfruje)</td></tr>
+<tr><td>administratorzy mają łączyć się z serwerami przez jeden kontrolowany punkt</td><td>jump server</td></tr>
+<tr><td>dostęp do aplikacji na podstawie tożsamości i stanu urządzenia, bez wpuszczania do sieci</td><td>ZTNA, zero trust</td></tr>
+<tr><td>jednolite zasady dla oddziałów i pracowników zdalnych, z chmury</td><td>SASE</td></tr>
+</tbody>
+</table>
+
+<h3>Typowe pułapki</h3>
+<ul>
+<li><strong>IDS nie blokuje.</strong> Jeśli pytanie mówi „zatrzymać”, odpowiedzią jest IPS. Jeśli mówi „wykryć bez wpływu na ruch”, odpowiedzią jest IDS.</li>
+<li><strong>Kolejność reguł ma znaczenie.</strong> Reguła „przepuść wszystko z sieci pracowników” nad regułą blokującą dostęp do bazy sprawi, że blokada nigdy nie zadziała.</li>
+<li><strong>AH nie szyfruje i nie lubi NAT.</strong> Do poufności zawsze ESP.</li>
+<li><strong>Tryb transportowy nie ukrywa adresów</strong>, tunelowy ukrywa oryginalne adresy wewnątrz nowego pakietu.</li>
+<li><strong>Forward proxy kontra reverse proxy:</strong> kogo chroni? Pracowników wychodzących (forward) czy serwery przyjmujące ruch (reverse)?</li>
+<li><strong>Split tunnel</strong> oszczędza łącze centrali, ale ruch do internetu omija firmowe zabezpieczenia. Pytanie o „maksymalną kontrolę ruchu zdalnych pracowników” wskazuje na full tunnel.</li>
+<li><strong>SASE to nie to samo co SD-WAN.</strong> SD-WAN to sama sieć, SASE dodaje do niej bezpieczeństwo z chmury, SSE to samo bezpieczeństwo.</li>
+<li><strong>Zero trust to nie jeden produkt</strong>, tylko sposób projektowania: brak domyślnego zaufania, ciągła weryfikacja, najmniejsze uprawnienia, mikrosegmentacja.</li>
+<li><strong>Load balancer daje dostępność</strong>, ale sam też jest pojedynczym punktem awarii, jeśli jest tylko jeden.</li>
+</ul>
+
+<blockquote><p><strong>Na egzaminie:</strong> strefa buforowa dla serwerów publicznych = screened subnet. Ostatnia reguła „odrzuć wszystko” = implicit deny. Pamięta połączenia = stateful. Kopia ruchu dla IDS = SPAN albo TAP. Ukrywa i chroni serwery WWW = reverse proxy. Szyfruje w IPsec = ESP. Cały pakiet w nowym nagłówku = tryb tunelowy. Uzgadnia SA w dwóch fazach = IKE. Decyduje o dostępie w zero trust = PDP, wpuszcza = PEP. Sieć i bezpieczeństwo jako jedna usługa w chmurze = SASE.</p></blockquote>
+
+<h2>12. Słowniczek PL / EN</h2>
+
+<table>
+<thead><tr><th>Polski</th><th>English</th><th>W jednym zdaniu</th></tr></thead>
+<tbody>
+<tr><td>obrona w głąb</td><td>defense in depth</td><td>wiele warstw zabezpieczeń zamiast jednego muru</td></tr>
+<tr><td>strefa bezpieczeństwa</td><td>security zone</td><td>część sieci o wspólnych wymaganiach bezpieczeństwa</td></tr>
+<tr><td>segmentacja, mikrosegmentacja</td><td>segmentation, microsegmentation</td><td>podział sieci na strefy, aż do pojedynczych systemów</td></tr>
+<tr><td>strefa zdemilitaryzowana</td><td>DMZ, screened subnet</td><td>strefa dla serwerów dostępnych z internetu</td></tr>
+<tr><td>izolacja fizyczna</td><td>air gap</td><td>brak jakiegokolwiek połączenia z innymi sieciami</td></tr>
+<tr><td>kontrola dostępu do sieci</td><td>Network Access Control (NAC), 802.1X</td><td>sprawdzenie urządzenia przed wpuszczeniem do sieci</td></tr>
+<tr><td>lista kontroli dostępu</td><td>Access Control List (ACL)</td><td>uporządkowana lista reguł przepuść lub odrzuć</td></tr>
+<tr><td>domyślna odmowa</td><td>implicit deny</td><td>odrzucenie wszystkiego, czego nie przepuściła żadna reguła</td></tr>
+<tr><td>firewall stanowy</td><td>stateful firewall</td><td>firewall pamiętający otwarte połączenia</td></tr>
+<tr><td>firewall nowej generacji</td><td>next-generation firewall (NGFW)</td><td>firewall rozpoznający aplikacje i użytkowników, z IPS</td></tr>
+<tr><td>zintegrowane zarządzanie zagrożeniami</td><td>Unified Threat Management (UTM)</td><td>wiele zabezpieczeń w jednym urządzeniu</td></tr>
+<tr><td>firewall aplikacji WWW</td><td>Web Application Firewall (WAF)</td><td>filtr ataków na aplikacje WWW</td></tr>
+<tr><td>system wykrywania / zapobiegania włamaniom</td><td>IDS / IPS</td><td>alarmuje / alarmuje i blokuje</td></tr>
+<tr><td>port lustrzany, rozdzielacz</td><td>SPAN, TAP</td><td>źródła kopii ruchu dla IDS</td></tr>
+<tr><td>otwarte / zamknięte przy awarii</td><td>fail-open / fail-closed</td><td>przy awarii przepuszcza wszystko / blokuje wszystko</td></tr>
+<tr><td>serwer pośredniczący</td><td>forward proxy, reverse proxy</td><td>pośrednik w imieniu klientów / w imieniu serwerów</td></tr>
+<tr><td>równoważenie obciążenia</td><td>load balancing</td><td>rozkładanie ruchu na pulę serwerów</td></tr>
+<tr><td>trwałość sesji</td><td>session persistence, affinity</td><td>kierowanie klienta stale do tego samego serwera</td></tr>
+<tr><td>wirtualna sieć prywatna</td><td>VPN, remote access, site-to-site</td><td>szyfrowany tunel dla osoby albo między sieciami</td></tr>
+<tr><td>tunel pełny / dzielony</td><td>full tunnel / split tunnel</td><td>cały ruch przez firmę / tylko ruch firmowy przez firmę</td></tr>
+<tr><td>nagłówek uwierzytelniania</td><td>Authentication Header (AH)</td><td>IPsec podpisujący pakiet bez szyfrowania</td></tr>
+<tr><td>ładunek z szyfrowaniem</td><td>Encapsulating Security Payload (ESP)</td><td>IPsec szyfrujący treść pakietu</td></tr>
+<tr><td>tryb transportowy / tunelowy</td><td>transport mode / tunnel mode</td><td>ochrona treści / ochrona całego pakietu w nowym nagłówku</td></tr>
+<tr><td>wymiana kluczy internetowych</td><td>Internet Key Exchange (IKE)</td><td>uzgadnianie IPsec w dwóch fazach</td></tr>
+<tr><td>skojarzenie bezpieczeństwa</td><td>Security Association (SA)</td><td>umowa o algorytmach i kluczach tunelu</td></tr>
+<tr><td>serwer przesiadkowy</td><td>jump server, jump box</td><td>jedyne wejście administracyjne do serwerów</td></tr>
+<tr><td>zarządzanie poza pasmem</td><td>out-of-band management (OOB)</td><td>osobna droga do konsol urządzeń</td></tr>
+<tr><td>zerowe zaufanie</td><td>zero trust, ZTNA</td><td>każde żądanie sprawdzane osobno, dostęp do aplikacji, nie do sieci</td></tr>
+<tr><td>płaszczyzna sterowania / danych</td><td>control plane / data plane</td><td>gdzie zapadają decyzje / którędy płynie ruch</td></tr>
+<tr><td>punkt decyzyjny / egzekwowania</td><td>Policy Decision Point / Policy Enforcement Point</td><td>decyduje o dostępie / wpuszcza albo blokuje</td></tr>
+<tr><td>programowa sieć rozległa</td><td>SD-WAN</td><td>sieć oddziałów przez wiele łączy sterowana programowo</td></tr>
+<tr><td>bezpieczny dostęp na brzegu usług</td><td>SASE, SSE</td><td>sieć i bezpieczeństwo z chmury / sama część bezpieczeństwa</td></tr>
+<tr><td>bramka WWW, broker dostępu do chmury</td><td>SWG, CASB</td><td>filtr stron w chmurze / kontrola aplikacji SaaS</td></tr>
+</tbody>
+</table>

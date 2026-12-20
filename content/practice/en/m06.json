@@ -1,0 +1,698 @@
+{
+ "module": "m06",
+ "questions": [
+  {
+   "id": "p06-001",
+   "question": "A company leases hardware that is dedicated exclusively to it, but the hardware is located in the provider's data center rather than in the company's own server room. Which of the following cloud deployment models does this describe?",
+   "options": [
+    "Multi-tenant public cloud",
+    "Community cloud",
+    "Hosted private cloud",
+    "Hybrid cloud"
+   ],
+   "justification": "A hosted private cloud uses hardware dedicated to a single customer that sits in the provider's data center. A public cloud is multi-tenant, so many customers share its resources. A community cloud is shared by several organizations with similar requirements, and a hybrid cloud combines at least two models."
+  },
+  {
+   "id": "p06-002",
+   "question": "Which of the following cloud deployment models is multi-tenant by definition, meaning its resources are shared by many of the provider's customers?",
+   "options": [
+    "Hosted private cloud",
+    "Private cloud",
+    "Public cloud",
+    "Single-tenant cloud"
+   ],
+   "justification": "Among the deployment models, the public cloud is the multi-tenant model built on shared infrastructure. Private and hosted private clouds serve a single organization, and single-tenant means infrastructure dedicated to one customer."
+  },
+  {
+   "id": "p06-003",
+   "question": "A bank keeps Active Directory in its own server room, uses Microsoft 365 for email, and runs new applications in AWS. Which of the following deployment models describes this environment?",
+   "options": [
+    "Community cloud",
+    "Hosted private cloud",
+    "Multi-tenant public cloud",
+    "Hybrid cloud"
+   ],
+   "justification": "Combining on-premises infrastructure with public cloud services is the hybrid model, which is the most common one in business. A community cloud serves several organizations with shared requirements, and a hosted private cloud is dedicated hardware at a provider. A multi-tenant public cloud alone does not include on-premises resources."
+  },
+  {
+   "id": "p06-004",
+   "question": "A startup has a small budget and accepts that its resources will run on the same infrastructure as those of the provider's other customers. Which of the following architectures will it choose to reduce costs the MOST?",
+   "options": [
+    "Single-tenant architecture",
+    "Multi-tenant architecture",
+    "Hosted private cloud",
+    "On-premises private cloud"
+   ],
+   "justification": "Multi-tenant means shared infrastructure, and that is cheaper. Single-tenant and hosted private options provide dedicated infrastructure, which gives better isolation at a higher price. A private cloud in the company's own data center requires its own investment in hardware."
+  },
+  {
+   "id": "p06-005",
+   "question": "A team is assessing the risks of moving an application to a public cloud with a multi-tenant architecture. Which of the following risks is MOST characteristic of this architecture?",
+   "options": [
+    "High cost of dedicated hardware",
+    "Weak isolation between tenants",
+    "Inability to scale resources",
+    "Duty to patch the hypervisor"
+   ],
+   "justification": "In a multi-tenant architecture, many customers share the same infrastructure, so the main risk is weak isolation between tenants. The high cost of dedicated hardware applies to single-tenant designs. Multi-tenant environments scale well, and patching the hypervisor in a public cloud is the provider's job."
+  },
+  {
+   "id": "p06-006",
+   "question": "A team is moving order processing to a serverless architecture. Which of the following is the team STILL responsible for?",
+   "options": [
+    "Patching the OS on the servers",
+    "Scaling the compute capacity",
+    "Physical security of the data center",
+    "The function code and its permissions"
+   ],
+   "justification": "In serverless, the provider manages and scales the infrastructure, and physical security is always the provider's responsibility. The team keeps responsibility for what it deploys and configures itself, which is the function code and its access to resources. Server patching, scaling capacity, and protecting the data center all belong to the provider."
+  },
+  {
+   "id": "p06-007",
+   "question": "A company runs virtual machines in the cloud with an operating system that it selected and deployed itself. Who is responsible for securing this operating system?",
+   "options": [
+    "The cloud service customer",
+    "The cloud service provider",
+    "The data center operator",
+    "The provider's compliance auditor"
+   ],
+   "justification": "The customer's list of responsibilities includes securing operating systems when the customer deploys them. The provider and the data center operator secure the hardware, the data centers, and the underlying infrastructure, and an auditor only assesses compliance."
+  },
+  {
+   "id": "p06-008",
+   "question": "A company stores files in a cloud provider's storage service. Which of the following tasks in this area belongs to the provider rather than to the customer?",
+   "options": [
+    "Configuring encryption and protecting the keys",
+    "Controlling user access to the files",
+    "Backup and recovery of the cloud storage itself",
+    "Choosing the region where the files are stored"
+   ],
+   "justification": "Backup and recovery of the cloud storage is on the provider's list of responsibilities. Encryption with key protection, controlling user and service access to resources, and choosing the geographic location of data are all on the customer's list."
+  },
+  {
+   "id": "p06-009",
+   "question": "Before migrating to the cloud, a team did not determine which security controls belong to the team and which belong to the provider. Which of the following risks MOST likely results from this?",
+   "options": [
+    "Lock-in to a single provider",
+    "Gaps that nobody is securing",
+    "Loss of sovereignty over the data",
+    "Higher infrastructure cost"
+   ],
+   "justification": "The shared responsibility model splits security responsibility between the customer and the provider, and the boundary must be agreed so that no vulnerabilities are introduced into the environment. Without it, some controls have no owner. Vendor lock-in, data sovereignty, and cost are other architecture selection criteria that do not result from an unclear boundary."
+  },
+  {
+   "id": "p06-010",
+   "question": "An attacker exploited a vulnerability in a cloud provider's data center infrastructure that is shared by many customers. Who is responsible for monitoring and incident response at this layer?",
+   "options": [
+    "The customer with the largest account",
+    "Each customer separately",
+    "The cloud service provider",
+    "The customer's compliance auditor"
+   ],
+   "justification": "Security, monitoring, and incident response for the infrastructure are on the provider's list of responsibilities, as is resource isolation between tenants. Customers are responsible for their identities, data, configuration, and keys, not for the shared infrastructure. An auditor does not handle incidents."
+  },
+  {
+   "id": "p06-011",
+   "question": "An EU company launched a service in a public cloud, and personal data ended up in a region outside the EU, which violates GDPR requirements. In the shared responsibility model, who was responsible for choosing this location?",
+   "options": [
+    "The cloud service provider",
+    "The data center operator",
+    "The provider's compliance auditor",
+    "The cloud service customer"
+   ],
+   "justification": "Configuring the geographic location where data is stored and services run is the customer's responsibility. It is a customer decision that affects data sovereignty. The provider and the data center operator secure the regions but do not choose them for the customer, and an auditor only assesses compliance."
+  },
+  {
+   "id": "p06-012",
+   "question": "A provider guarantees that a storage service will be available 99.99% of the time or more. Which of the following resilient architecture concepts does this describe?",
+   "options": [
+    "Replication",
+    "High availability",
+    "Geo-redundant storage",
+    "Scalability"
+   ],
+   "justification": "High availability is storage provisioned with a guaranteed availability of 99.99% or higher. Replication is the automatic copying of data between systems, geo-redundant storage keeps a copy in another region, and scalability is the ability to grow."
+  },
+  {
+   "id": "p06-013",
+   "question": "Customer data leaked from a cloud storage bucket that a company administrator had configured as publicly accessible. Who is responsible for this incident?",
+   "options": [
+    "The provider that hosts the storage",
+    "The customer that configured the resource",
+    "The provider and customer in equal parts",
+    "The vendor of the storage software"
+   ],
+   "justification": "Configuring data and application security and controlling user and service access to cloud resources belong to the customer, so the customer is responsible for a leak from a resource it made public. The provider is responsible for the infrastructure, not for the customer's settings. The responsibility is not split equally here, and the software vendor did not configure the resource."
+  },
+  {
+   "id": "p06-014",
+   "question": "Five regional hospitals want to use shared cloud infrastructure from a single provider because they are subject to the same compliance requirements for medical data. Which of the following deployment models BEST fits?",
+   "options": [
+    "Public cloud",
+    "Hosted private cloud",
+    "Hybrid cloud",
+    "Community cloud"
+   ],
+   "justification": "A community cloud is infrastructure shared by several organizations with common requirements, such as compliance. A public cloud is shared by many unrelated customers without common requirements. Hosted private is hardware dedicated to one organization, and a hybrid cloud combines at least two models."
+  },
+  {
+   "id": "p06-015",
+   "question": "A company uses email delivered as SaaS. Which of the following security areas are STILL the company's responsibility rather than the provider's? Select TWO.",
+   "options": [
+    "Patching the servers' operating system",
+    "Maintaining the email application code",
+    "Data stored in the mailboxes",
+    "User accounts and permissions"
+   ],
+   "justification": "In SaaS the provider delivers a ready application, but the customer is always responsible for data and for identities and access. Patching the server operating system and maintaining the application code belong to the provider in this model."
+  },
+  {
+   "id": "p06-016",
+   "question": "A team needs full control over the guest system in the cloud: it installs Linux itself, patches it and configures the services. Which of the following cloud service models BEST supports this?",
+   "options": [
+    "Infrastructure as a Service",
+    "Platform as a Service",
+    "Software as a Service",
+    "Function as a Service"
+   ],
+   "justification": "In IaaS the customer gets virtual machines and manages the operating system, applications and data. In PaaS the provider maintains the platform including the operating system, and the customer supplies code and data. SaaS is a ready application, and in FaaS the customer deploys only individual functions with no access to the operating system."
+  },
+  {
+   "id": "p06-017",
+   "question": "A team is splitting a large monolithic application into dozens of microservices. Which of the following security implications is the MOST important for the team to consider?",
+   "options": [
+    "One bug will stop the whole application",
+    "The provider takes over responsibility for code",
+    "More APIs that need to be secured",
+    "Access control is no longer needed"
+   ],
+   "justification": "Microservices reduce the blast radius of a failure, but every service exposes its own API, so the number of points to authenticate and protect grows. One bug stopping everything is a trait of a monolith, not of microservices. Responsibility for the code stays with the team, and access control is needed for every service."
+  },
+  {
+   "id": "p06-018",
+   "question": "A store's database must be copied automatically and continuously to a second system that will take over if the original system fails. Which of the following mechanisms provides this?",
+   "options": [
+    "Edge computing",
+    "Auto-scaling",
+    "Infrastructure as Code",
+    "Replication"
+   ],
+   "justification": "Replication is the automatic copying of data between two processing systems and is a foundation of resilience, which means staying operational despite failures. Edge computing moves processing closer to the data source, auto-scaling adds resources under load, and IaC deploys resources through scripts."
+  },
+  {
+   "id": "p06-019",
+   "question": "An application and its database currently run in a single data center of a cloud provider. The company wants the service to survive a fire in that building without data loss. Which of the following BEST provides this?",
+   "options": [
+    "Replication to another availability zone",
+    "Disk snapshot in the same data center",
+    "More RAM for the database server",
+    "Auto-scaling instances in that zone"
+   ],
+   "justification": "Replication to another availability zone, that is, another data center in the region, copies data out of the building and provides high availability. A snapshot in the same data center is lost together with the building. More memory improves performance, and auto-scaling adds instances in the same zone, so neither protects against losing the building."
+  },
+  {
+   "id": "p06-020",
+   "question": "Which of the following types of hypervisor runs directly on the hardware, without a host operating system?",
+   "options": [
+    "Type 2 hypervisor",
+    "Container engine",
+    "Application virtualization",
+    "Type 1 hypervisor"
+   ],
+   "justification": "A Type 1 (bare metal) hypervisor runs directly on the hardware, while a Type 2 hypervisor is installed on a host OS. A container engine provides OS-level virtualization, and application virtualization streams an application from a server to the client."
+  },
+  {
+   "id": "p06-021",
+   "question": "A team chooses an open-source platform instead of the cloud provider's proprietary solution. Which of the following consequences of this decision does the team MOST need to plan for?",
+   "options": [
+    "Stronger dependence on the vendor",
+    "Own patching and code maintenance",
+    "No visibility into the source code",
+    "Mandatory move to a community cloud"
+   ],
+   "justification": "Open source gives code transparency and less vendor lock-in risk, but patching and maintenance fall on the team. Stronger dependence on the vendor is a risk of proprietary solutions. Open-source code is public, and choosing open source does not force any cloud deployment model."
+  },
+  {
+   "id": "p06-022",
+   "question": "A hosting provider wants to run applications for two customers on one physical server, and both customers require the strongest possible isolation from each other. Which of the following BEST meets this requirement?",
+   "options": [
+    "Separate containers on the host",
+    "Separate virtual machines",
+    "Separate microservices in a cluster",
+    "One shared streamed application"
+   ],
+   "justification": "Containerization is OS-level virtualization, so containers share the host OS. A virtual machine has its own guest OS on a hypervisor, which gives stronger isolation between customers. Microservices are an application design pattern rather than an isolation mechanism, and a shared streamed application does not separate the customers at all."
+  },
+  {
+   "id": "p06-023",
+   "question": "An attacker exploited a vulnerability in the kernel of a host that runs a dozen containers. Why is the impact especially severe?",
+   "options": [
+    "Each container has its own guest OS",
+    "Containers run on a Type 1 hypervisor",
+    "Containers require a Type 2 hypervisor",
+    "Containers share the host kernel"
+   ],
+   "justification": "Containerization is OS-level virtualization, so containers use the shared host kernel and a single kernel vulnerability affects all of them at once. A virtual machine is what has its own guest OS. Containers are not a Type 1 hypervisor, and they do not require a Type 2 hypervisor."
+  },
+  {
+   "id": "p06-024",
+   "question": "Which of the following is the name for a private network segment provided to a single customer in a public cloud?",
+   "options": [
+    "Virtual Private Cloud",
+    "Software-defined WAN",
+    "Community cloud",
+    "Microservices architecture"
+   ],
+   "justification": "A Virtual Private Cloud (VPC) is a private network segment for a single customer in a public cloud. SD-WAN connects sites with tunnels over different links. A community cloud is a deployment model for several organizations, and microservices are an approach to building applications."
+  },
+  {
+   "id": "p06-025",
+   "question": "A team is building an application as a set of small, independent services, each of which performs one business function. Which of the following is the name of this approach?",
+   "options": [
+    "Serverless computing",
+    "Application virtualization",
+    "Microservices",
+    "Containerization"
+   ],
+   "justification": "Microservices is an approach to building an application as a set of small, independent services focused on a specific business function. Serverless is a model in which the provider allocates resources and bills for usage, and application virtualization streams an application from a server. Containerization is a deployment method, not an application design pattern."
+  },
+  {
+   "id": "p06-026",
+   "question": "During a sale, traffic in an online store grows several times over within an hour. The company wants the cloud to add instances on its own and remove them when traffic drops. Which of the following technologies is the BEST choice?",
+   "options": [
+    "Edge computing",
+    "Network functions virtualization",
+    "Infrastructure as Code",
+    "Auto-scaling"
+   ],
+   "justification": "Auto-scaling is one of the cloud automation technologies that provide responsiveness, because it adjusts the amount of resources to the load by itself. Edge computing moves processing closer to the data source, and NFV deploys network functions on VMs and containers. IaC creates resources from scripts but does not react to traffic on its own."
+  },
+  {
+   "id": "p06-027",
+   "question": "Infrastructure as Code (IaC) is MOST closely associated with which of the following practices?",
+   "options": [
+    "DevOps and CI/CD",
+    "SCADA and HMI",
+    "P2P and blockchain",
+    "Policy engine and PDP"
+   ],
+   "justification": "IaC, which means deploying resources through scripts, automation, and orchestration, is closely tied to DevOps and CI/CD, and Terraform is an example tool. SCADA and HMI are ICS components, P2P and blockchain are examples of decentralization, and the policy engine and PDP belong to Zero Trust."
+  },
+  {
+   "id": "p06-028",
+   "question": "Administrators change cloud settings manually in the console, so the test and production environments drift further apart and nobody knows who changed what. Which of the following BEST solves this problem?",
+   "options": [
+    "Auto-scaling",
+    "Load balancing",
+    "Virtual Private Cloud",
+    "Infrastructure as Code"
+   ],
+   "justification": "Infrastructure as Code deploys resources from scripts, so every environment is built from the same template and changes go through a repository where they can be audited. This limits configuration drift. Auto-scaling and load balancing provide responsiveness, and a VPC creates a network segment, but none of them makes configuration consistent."
+  },
+  {
+   "id": "p06-029",
+   "question": "Before choosing an architecture, a team documents who will patch, monitor and handle incidents in each layer of the service: the company or the provider. Which of the following technical considerations is the team assessing?",
+   "options": [
+    "Ease of recovery",
+    "Responsibility",
+    "Compute",
+    "Usability"
+   ],
+   "justification": "Responsibility defines how security duties are split between the customer and the provider in each layer of the service. Ease of recovery is about how quickly the service returns after a failure, compute is about processing capacity, and usability is about how easy the solution is to use."
+  },
+  {
+   "id": "p06-030",
+   "question": "A new cloud file transfer system is secure but so cumbersome that employees have started sending documents through personal cloud drives. Which of the following technical architecture considerations was overlooked?",
+   "options": [
+    "Compute",
+    "Usability",
+    "Power",
+    "Resilience"
+   ],
+   "justification": "Usability is how easy a solution is to use. When it is too cumbersome, users work around it with their own tools and create shadow IT. Compute and power are about processing capacity and electrical supply, and resilience is the ability to keep working despite failures."
+  },
+  {
+   "id": "p06-031",
+   "question": "A company expects a tenfold increase in customers within a year and wants the new architecture to handle it without a redesign. Which of the following business considerations is the MOST important here?",
+   "options": [
+    "Ownership",
+    "Data sovereignty",
+    "Data classification",
+    "Scalability"
+   ],
+   "justification": "Scalability is the ability of an architecture to handle a higher load without a redesign. Ownership is about who owns the infrastructure, data sovereignty about which country's law applies to the data, and data classification about which data may be placed in a given cloud."
+  },
+  {
+   "id": "p06-032",
+   "question": "A company wants to install a new server cluster in its own server room, but the building has a limited allocation of electrical power and cooling. Which of the following technical architecture considerations MOST limits this plan?",
+   "options": [
+    "Power",
+    "Usability",
+    "Ownership",
+    "Responsibility"
+   ],
+   "justification": "Power, that is, the power requirements, decides whether the server room can support new hardware when the power allocation is limited. Usability is about ease of use, and responsibility about the split of duties. Ownership is a business consideration about who owns the infrastructure."
+  },
+  {
+   "id": "p06-033",
+   "question": "The board wants the company to own the hardware the system runs on and to decide itself when to replace it, even at a higher cost. Which of the following business architecture considerations describes this requirement?",
+   "options": [
+    "Cost",
+    "Scalability",
+    "Ownership",
+    "Risk"
+   ],
+   "justification": "Ownership is about who owns the infrastructure and makes decisions about it. The board deliberately puts cost second, scalability is the ability to grow without a redesign, and risk is the assessment of threats to the organization, not a requirement to own hardware."
+  },
+  {
+   "id": "p06-034",
+   "question": "Before a migration, the CISO wants to determine which data sets are allowed to go to the public cloud at all. Which of the following business criteria decides this?",
+   "options": [
+    "Scalability",
+    "Environmental requirements",
+    "Data classification",
+    "Ownership"
+   ],
+   "justification": "Data classification determines what can be placed in a given cloud. Scalability concerns growth in load, environmental requirements concern operating conditions, and ownership concerns who owns the infrastructure. None of them says whether the data may be moved there."
+  },
+  {
+   "id": "p06-035",
+   "question": "A reporting application runs a few times a day for a few seconds. The company does not want to manage servers and wants to pay only for actual code execution. Which of the following models BEST meets these requirements?",
+   "options": [
+    "Serverless computing",
+    "Virtual Private Cloud",
+    "Hosted private cloud",
+    "Virtual machines in IaaS"
+   ],
+   "justification": "With serverless, the provider manages the infrastructure, allocates resources automatically and charges only for actual use of the application. A VPC is a private network segment, not a billing model. A hosted private cloud is dedicated hardware paid for regardless of use, and IaaS virtual machines run all the time and require operating system management."
+  },
+  {
+   "id": "p06-036",
+   "question": "Which of the following cloud architecture selection criteria is TECHNICAL rather than business-related?",
+   "options": [
+    "Data sovereignty",
+    "Cost",
+    "Ownership",
+    "Ease of recovery"
+   ],
+   "justification": "The technical considerations include availability, resilience, ease of recovery, responsibility, usability, power, compute, and proprietary vs. open source. Data sovereignty, cost, and ownership are business considerations."
+  },
+  {
+   "id": "p06-037",
+   "question": "Which of the following tasks belong to the cloud service customer rather than to the provider? Select TWO.",
+   "options": [
+    "Baseline network protection against DDoS",
+    "Choosing the region where data is stored",
+    "Resource isolation between tenants",
+    "Managing user identities"
+   ],
+   "justification": "The customer is responsible for managing user identities and for choosing the geographic location of data and services. Baseline DDoS protection and resource isolation between tenants are on the provider's list of responsibilities."
+  },
+  {
+   "id": "p06-038",
+   "question": "Which of the following characteristics is attributed to a hybrid architecture that combines public and private infrastructure?",
+   "options": [
+    "Highest security from dedicated hardware",
+    "Flexibility from combining both models",
+    "Lowest cost from shared infrastructure",
+    "The provider manages and scales everything"
+   ],
+   "justification": "A hybrid architecture combines public and private infrastructure and is described as flexible. The highest security from dedicated infrastructure is a trait of single-tenant designs, and the lowest cost from sharing is a trait of multi-tenant designs. The provider managing and scaling everything describes serverless."
+  },
+  {
+   "id": "p06-039",
+   "question": "IP cameras in an office were taken over by a botnet and used in a DDoS attack. It turned out they were running with factory usernames and passwords. Which of the following weaknesses allowed the takeover?",
+   "options": [
+    "No disk encryption on the cameras",
+    "Default credentials",
+    "TLS key that is too short",
+    "No redundant power supply"
+   ],
+   "justification": "The cameras ran with factory credentials, a misconfiguration that botnets such as Mirai exploit at scale. Disk encryption protects data at rest, not access to the admin panel. TLS key length does not matter when the attacker knows the password, and a redundant power supply is about availability, not device takeover."
+  },
+  {
+   "id": "p06-040",
+   "question": "A power plant, a water treatment station and a production line use systems that control physical processes rather than only processing data. Which of the following terms describes this category of systems?",
+   "options": [
+    "Software as a service",
+    "Infrastructure as Code",
+    "Operational technology",
+    "Microservices architecture"
+   ],
+   "justification": "Operational technology (OT) is the set of systems that control physical processes, such as ICS and SCADA in energy, water utilities and manufacturing. SaaS is a ready application delivered from the cloud, IaC is deploying resources from scripts, and microservices is a way of building applications."
+  },
+  {
+   "id": "p06-041",
+   "question": "An attacker got into the company network through a smart temperature sensor in the server room that had outdated firmware. Which of the following threat vector categories BEST describes this attack?",
+   "options": [
+    "IoT-based",
+    "Message-based",
+    "Supply chain-based",
+    "Human-based"
+   ],
+   "justification": "A sensor with network connectivity is an IoT device, so an attack through it is an IoT-based vector, just like one through a camera or a printer. Message-based covers email, SMS and instant messaging, supply chain-based covers threats from vendors and service providers, and human-based covers impersonation, visitors and contractors."
+  },
+  {
+   "id": "p06-042",
+   "question": "An auditor is assessing the network of a manufacturing plant and finds production line controllers, machine operator panels, and a server that collects sensor measurements. Which of the following infrastructure categories do these components belong to?",
+   "options": [
+    "Security Service Edge (SSE)",
+    "Software as a Service (SaaS)",
+    "Operational technology (OT)",
+    "Infrastructure as Code (IaC)"
+   ],
+   "justification": "Controllers, operator panels, and systems that collect measurements from a physical process are operational technology (OT), which runs machines rather than processing documents like traditional IT. SSE is a cloud set of secure access services, SaaS is an application delivered from the cloud, and IaC deploys resources through scripts."
+  },
+  {
+   "id": "p06-043",
+   "question": "A warehouse gate controller has a known vulnerability, but the manufacturer has ended support for that model and will not release a patch. Which of the following BEST describes this type of vulnerability?",
+   "options": [
+    "Zero-day vulnerability",
+    "Shadow IT",
+    "Unsupported product",
+    "Race condition"
+   ],
+   "justification": "A product whose manufacturer has ended support and will not release patches is an unsupported product. A zero-day is a vulnerability previously unknown to defenders and exploited before a patch exists, while this flaw is known. Shadow IT is hardware or services deployed without the IT department's knowledge, and a race condition is a flaw in the order of operations in code."
+  },
+  {
+   "id": "p06-044",
+   "question": "A company is implementing Zero Trust. After signing in, an HR employee should see only the HR system instead of the whole internal network, as was the case with the traditional VPN. Which of the following Zero Trust architecture elements provides this?",
+   "options": [
+    "Application access control",
+    "Port mirroring on the switch",
+    "Full-tunnel remote access VPN",
+    "Flat network with a single VLAN"
+   ],
+   "justification": "Application access control in Zero Trust grants access to a specific application based on policy, not to the whole network. Port mirroring copies traffic for analysis. A full-tunnel VPN gives network-level access, and a flat network with a single VLAN is the opposite of restricting access."
+  },
+  {
+   "id": "p06-045",
+   "question": "Why is it difficult to implement strict security controls on many IoT devices?",
+   "options": [
+    "They have limited processing power and memory",
+    "They do not collect or send any sensitive data",
+    "They are all designed to a single common standard",
+    "They operate only in private 5G networks"
+   ],
+   "justification": "Many IoT devices have limited processing power and memory, which makes it hard to implement strict controls on them. IoT devices do collect and transmit sensitive data, their design lacks common standards, and 5G only makes them easier to connect."
+  },
+  {
+   "id": "p06-046",
+   "question": "A hospital plans to buy wearable IoT medical devices to monitor patients. Which of the following requires the MOST attention BEFORE the purchase?",
+   "options": [
+    "Installing an EDR agent on the hardware",
+    "Configuring SD-WAN tunnels",
+    "Geo-redundant data replication",
+    "Assessing the vendor and supply chain"
+   ],
+   "justification": "For IoT and wearable devices, supply chain assessment is extremely important. Vendors and OEMs must be checked for how seriously they treat security. An EDR agent usually cannot run on such hardware, and SD-WAN and GRS do not solve the problem of devices rushed to market without security."
+  },
+  {
+   "id": "p06-047",
+   "question": "A company is considering giving employees fitness bands connected to a cloud application. Which of the following IoT risks MOST affects employee privacy?",
+   "options": [
+    "The devices require a high-power link",
+    "The devices collect and send sensitive data",
+    "The devices work only on a private network",
+    "The devices require a Type 1 hypervisor"
+   ],
+   "justification": "The list of IoT risks includes devices collecting and transmitting sensitive information, and wearable bands collect health and activity data. The other statements are not IoT risks. These devices usually run on low-power networks, connect to the cloud, and do not require a hypervisor."
+  },
+  {
+   "id": "p06-048",
+   "question": "An attacker phished an employee's password and is trying to sign in to a company application. The company is implementing Zero Trust. Which of the following user authentication elements will BEST stop this attempt?",
+   "options": [
+    "Perimeter firewall with an ACL rule",
+    "Multifactor authentication",
+    "Separate VLAN for users",
+    "Longer session lifetime"
+   ],
+   "justification": "MFA requires a second factor that a phished password alone does not provide, and in Zero Trust the user's identity is verified on every access. A perimeter firewall and a separate VLAN cannot tell an attacker with a valid password from the employee. A longer session lifetime only extends the window in which the compromised account works."
+  },
+  {
+   "id": "p06-049",
+   "question": "Which of the following assumptions is the foundation of the Zero Trust model?",
+   "options": [
+    "LAN traffic is trusted",
+    "Company laptops are trusted",
+    "One login a day is enough",
+    "Nobody is trusted by default"
+   ],
+   "justification": "Zero Trust assumes that all devices, users, and services are inherently untrusted, including those inside the network (never trust, always verify). Trusting LAN traffic or company laptops is an assumption of the perimeter model. A single daily login contradicts continuous verification."
+  },
+  {
+   "id": "p06-050",
+   "question": "A user entered the correct password, but access was denied because the login came at 3 a.m. from an unknown device in another country. Which of the following Zero Trust concepts does this illustrate?",
+   "options": [
+    "Adaptive identity",
+    "Threat scope reduction",
+    "Deperimeterization",
+    "Data sovereignty"
+   ],
+   "justification": "Adaptive identity means that the access decision takes context into account, such as the device, location, and time of day. Threat scope reduction limits the reach of an attack through microsegmentation and least privilege. Deperimeterization is the shift of protection to the resources, and data sovereignty concerns the laws that apply to data."
+  },
+  {
+   "id": "p06-051",
+   "question": "A company implements microsegmentation and the principle of least privilege so that a breach of one system cannot give access to the others. Which of the following Zero Trust concepts does this describe?",
+   "options": [
+    "Adaptive identity",
+    "Application virtualization",
+    "Threat scope reduction",
+    "Deperimeterization"
+   ],
+   "justification": "Threat scope reduction is limiting the reach of an attack, in practice through microsegmentation and least privilege. Adaptive identity evaluates the context of a login. Application virtualization is a software delivery model, and deperimeterization is a trend, not a mechanism that limits reach."
+  },
+  {
+   "id": "p06-052",
+   "question": "Which of the following are part of device management in a Zero Trust architecture? Select TWO.",
+   "options": [
+    "Device inventory",
+    "Traffic copying (port mirroring)",
+    "Device health",
+    "Content filtering"
+   ],
+   "justification": "Device management in Zero Trust includes inventory, that is, knowing every device on the network, and assessing its health, for example whether the system is up to date and protection is running. Port mirroring copies traffic to a sensor and a content filter blocks unwanted content, but neither is about managing devices."
+  },
+  {
+   "id": "p06-053",
+   "question": "An employee entered a valid password and approved the sign-in in an MFA app, but the laptop has its antivirus disabled and an operating system that has not been updated for six months. Which of the following will a Zero Trust architecture MOST likely do?",
+   "options": [
+    "Deny or limit access due to device state",
+    "Allow the user because authentication succeeded",
+    "Allow the user because the laptop is on the LAN",
+    "Move the session permanently to the guest network"
+   ],
+   "justification": "Zero Trust assesses not only the user but also the device health, so a noncompliant laptop is denied or given limited access despite a valid sign-in. A successful authentication alone is not enough, and being on the corporate network does not grant trust. Permanently moving the session to the guest network is not a typical response, because the decision is made on every access."
+  },
+  {
+   "id": "p06-054",
+   "question": "An attacker compromised one workstation at a company that is implementing Zero Trust. Why will this architecture MOST hinder the attacker's lateral movement?",
+   "options": [
+    "The edge firewall blocks network traffic",
+    "LAN workstations trust each other",
+    "The SDN controller encrypts network traffic",
+    "Every new connection is verified"
+   ],
+   "justification": "Zero Trust assumes that all devices, users, and services are inherently untrusted and keeps the trust zone as small and short as possible, so every new connection from the compromised workstation is also verified. An edge firewall does not see internal traffic. Mutual trust between LAN workstations is a trait of the perimeter model, and encryption alone does not stop lateral movement."
+  },
+  {
+   "id": "p06-055",
+   "question": "An architect is designing access to an application in a Zero Trust model. Which of the following BEST describes the trust zone in this architecture?",
+   "options": [
+    "It covers the whole internal network",
+    "It is as small and short-lived as possible",
+    "It is fixed and permanent for company devices",
+    "It covers all of the company's branch offices"
+   ],
+   "justification": "Zero Trust aims to keep the trust zone as small as possible and as short-lived as possible, ideally for a single session only. Trusting the whole internal network, permanently trusting company devices, or covering all branches are traits of the perimeter model."
+  },
+  {
+   "id": "p06-056",
+   "question": "A company is moving an application from IaaS virtual machines to a PaaS platform. How will responsibility for patching the operating system that runs the application change?",
+   "options": [
+    "It moves from customer to provider",
+    "It moves from provider to customer",
+    "It stays with the customer",
+    "It is split equally between them"
+   ],
+   "justification": "In IaaS the customer patches the virtual machine operating system, while in PaaS the provider maintains the platform including the OS and the customer is responsible for code and data. The answers saying the duty moves to the customer or stays with the customer reverse that direction. The shared responsibility model does not split OS patching equally, in PaaS it assigns it to the provider."
+  },
+  {
+   "id": "p06-057",
+   "question": "A company database is continuously replicated to a second availability zone, so the IT manager wants to stop taking backups. Which of the following risks MOST strongly argues against this?",
+   "options": [
+    "Replication does not survive a zone outage",
+    "Replication requires dedicated hardware",
+    "Replication will copy ransomware damage",
+    "Replication lowers availability below 99.99%"
+   ],
+   "justification": "Replication automatically copies every change, including deleted data and data encrypted by ransomware, so it does not replace a backup. Replication to a second zone is exactly what protects against losing one zone. It also does not require dedicated hardware and does not lower availability, it supports it."
+  },
+  {
+   "id": "p06-058",
+   "question": "A public cloud customer wants assurance that the provider properly protects its data centers, although the customer has no access to them. Which of the following BEST provides this assurance?",
+   "options": [
+    "Own physical test of the data center",
+    "Independent audit report of the provider",
+    "Vulnerability scan of the provider hypervisor",
+    "Mapping the provider network with nmap"
+   ],
+   "justification": "The customer has no control over the provider's side and can only verify it through independent audits and attestations, such as a SOC 2 report or an ISO 27001 certificate. An own physical test, a hypervisor scan and mapping the provider's network without consent go beyond the customer's rights and would breach the terms of service."
+  },
+  {
+   "id": "p06-059",
+   "question": "A review of a repository with Terraform files found that main.tf contains a hardcoded access key for the cloud account. Which of the following IaC risks has materialized here?",
+   "options": [
+    "A secret was committed to the repository",
+    "The configuration drifted from its baseline",
+    "Resources were provisioned manually",
+    "Auto-scaling added unneeded instances"
+   ],
+   "justification": "A key hardcoded in an IaC file goes into the repository with it, and anyone with access to the repository can read it. Configuration drift is the environment diverging from the script, which IaC actually reduces. Manual provisioning is the opposite of IaC, and auto-scaling has nothing to do with a stored secret."
+  },
+  {
+   "id": "p06-060",
+   "question": "A team is choosing a platform for a new service. The cloud provider's proprietary solution can be deployed in a week, while the open-source option needs more in-house work. The CISO is concerned that moving to another provider in a few years will be very difficult. Which of the following risks is the CISO describing?",
+   "options": [
+    "Data sovereignty",
+    "Configuration drift",
+    "Vendor lock-in",
+    "Tenant isolation"
+   ],
+   "justification": "A provider's proprietary solution is quick to deploy but hard to leave later, which is called vendor lock-in. Data sovereignty concerns the laws of the country where the data is stored. Configuration drift is an environment diverging from its baseline, and tenant isolation is the separation of different customers' resources in a multi-tenant cloud."
+  },
+  {
+   "id": "p06-061",
+   "question": "At a chemical plant, the IT department wants to apply office rules: immediate controller restarts after patching and automatic disconnection from the network on every alert. The process engineers object. Which of the following BEST justifies their objection?",
+   "options": [
+    "In ICS, data confidentiality comes first",
+    "ICS controllers have a built-in EDR agent",
+    "ICS networks are always air-gapped",
+    "In ICS, availability is the top priority"
+   ],
+   "justification": "In industrial systems, availability and human safety come first and confidentiality comes later, so an unplanned controller restart can cost more than a data leak. Confidentiality is not the top priority in ICS, where the CIA triad is reversed. Controllers usually cannot run an EDR agent, and ICS networks are not air-gapped by definition."
+  },
+  {
+   "id": "p06-062",
+   "question": "A hospital has infusion pumps with embedded vendor software. The manufacturer does not allow any additional software on them, and every update requires its certification. Which of the following is the BEST way to reduce the risk these devices pose?",
+   "options": [
+    "Place them in a separate network segment",
+    "Install an EDR agent on each infusion pump",
+    "Patch the pump software with in-house staff",
+    "Move their control to serverless"
+   ],
+   "justification": "Such a device cannot run an EDR agent, and updates require vendor certification, so it is protected mainly by network segmentation. Installing EDR is not possible here, and in-house patching would break the certification requirement. Serverless is a cloud model for application code and has nothing to do with controlling a physical device."
+  },
+  {
+   "id": "p06-063",
+   "question": "A user signed in correctly in the morning, and in the afternoon the session suddenly downloads thousands of files from an address in another country. Which of the following will a properly implemented Zero Trust architecture do?",
+   "options": [
+    "Keep access until the session ends",
+    "Block the account only after a report",
+    "Reassess the risk and restrict the session",
+    "Trust the session because it started validly"
+   ],
+   "justification": "Zero Trust verifies access continuously, so a change of context during a session (location, behavior) triggers a new risk assessment and restricted access. Keeping access until the session ends, or trusting it because the sign-in was valid, is one-time verification logic. Waiting for a report means reacting only after the fact."
+  }
+ ]
+}

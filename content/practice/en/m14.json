@@ -1,0 +1,687 @@
+{
+ "module": "m14",
+ "questions": [
+  {
+   "id": "p14-001",
+   "question": "Which of the following is a formally approved, strictly enforced set of rules that defines how a task must be performed?",
+   "options": [
+    "Policy",
+    "Guideline",
+    "Playbook",
+    "Security advisory"
+   ],
+   "justification": "A policy is a strictly enforced set of rules that defines how a task is performed and aligns the organization around common goals. A guideline is only a recommendation. A playbook describes the steps for a specific situation, and a security advisory informs about a vulnerability and how to reduce the risk."
+  },
+  {
+   "id": "p14-002",
+   "question": "A marketing manager publishes recommendations on how the team should use social media securely. They are optional, but they set the direction for the department's daily work. Which of the following types of documents is this?",
+   "options": [
+    "Policy",
+    "Procedure",
+    "Standard",
+    "Guideline"
+   ],
+   "justification": "Guidelines are recommendations for a specific role or department and are not strictly enforced. A policy and a standard are mandatory. A procedure describes the specific steps for performing a task."
+  },
+  {
+   "id": "p14-003",
+   "question": "A new employee must sign a document that states what the company laptop, email, and internet access may be used for. Which of the following policies is this?",
+   "options": [
+    "Change management policy",
+    "SDLC policy",
+    "Acceptable use policy",
+    "Incident response policy"
+   ],
+   "justification": "An acceptable use policy (AUP) defines the permitted and prohibited ways of using company resources. A change management policy covers changes to systems. An SDLC policy covers software development, and an incident response policy covers responding to incidents."
+  },
+  {
+   "id": "p14-004",
+   "question": "A company needs a document that describes how its most critical business functions will continue during a prolonged disruption, for example, when the main office is unavailable. Which of the following documents BEST covers this?",
+   "options": [
+    "Acceptable use policy",
+    "Information security policy",
+    "SDLC policy",
+    "Continuity of operations plan"
+   ],
+   "justification": "A continuity of operations plan (COOP) describes how to keep the organization's most critical functions running during a disruption. An AUP governs how users may use resources. An information security policy sets the general rules for protecting information, and an SDLC policy covers the software development life cycle."
+  },
+  {
+   "id": "p14-005",
+   "question": "A manager wants to discipline an employee for installing unauthorized software, but it turns out the company has no approved document that prohibits it. Which of the following is the MOST significant problem?",
+   "options": [
+    "No playbook for handling the incident",
+    "No formal, approved policy in place",
+    "No standard for data encryption",
+    "No maintenance window for changes"
+   ],
+   "justification": "Without a formal, approved document there is nothing to enforce, so the prohibition must come from a policy. A playbook describes response steps but does not create a prohibition. An encryption standard and a maintenance window have nothing to do with this violation."
+  },
+  {
+   "id": "p14-006",
+   "question": "A SOC wants every analyst to handle a reported phishing email in exactly the same steps. Which of the following documents BEST ensures this?",
+   "options": [
+    "Guideline",
+    "Policy",
+    "Playbook",
+    "Industry standard"
+   ],
+   "justification": "A playbook is a step-by-step procedure for a specific task or situation, so it standardizes phishing handling. A guideline only recommends. A policy states what is required but does not spell out the steps. An industry standard describes industry best practices, not a local SOC process."
+  },
+  {
+   "id": "p14-007",
+   "question": "An employee is leaving the company by mutual agreement. Which of the following actions are part of offboarding? Select TWO.",
+   "options": [
+    "Performing an employee background check",
+    "Disabling accounts and revoking access",
+    "Assigning new hardware to the user",
+    "Recovering company assets"
+   ],
+   "justification": "Offboarding includes disabling accounts, revoking access, recovering company assets, and protecting data. A background check is part of hiring. Assigning hardware belongs to onboarding."
+  },
+  {
+   "id": "p14-008",
+   "question": "An administrator wants to change a rule on the perimeter firewall. Which of the following does the administrator use to submit the change for review and approval in a formal process?",
+   "options": [
+    "Security advisory",
+    "Incident playbook",
+    "Request for Change",
+    "Version control"
+   ],
+   "justification": "A Request for Change (RFC) is a formal process for reviewing and approving changes, so changes are subject to governance, compliance, and audit. A security advisory informs about vulnerabilities. An incident playbook describes incident handling steps, and version control tracks versions of code and documents."
+  },
+  {
+   "id": "p14-009",
+   "question": "Which of the following BEST explains why regulations often refer to standards instead of including every technical detail?",
+   "options": [
+    "Standards are always free for companies",
+    "A standard can change without changing the law",
+    "Standards replace organizational policies",
+    "Regulations cannot contain requirements"
+   ],
+   "justification": "Regulations leave the details to standards, and a standard can be updated without a legislative process, so the regulation itself does not change. Whether a standard is free is irrelevant here. Standards do not replace policies, and regulations certainly do contain requirements."
+  },
+  {
+   "id": "p14-010",
+   "question": "An internal document states that server room doors have badge readers and that the entry log is retained for 90 days. The facility security team updates the details. Which of the following types of documents is this?",
+   "options": [
+    "Internal standard",
+    "Guideline",
+    "Acceptable use policy",
+    "Playbook"
+   ],
+   "justification": "This is an internal physical security standard. It contains specific, mandatory details and is managed by specialists. A guideline is not mandatory. An AUP covers how users use resources, and a playbook describes the steps for handling a specific situation."
+  },
+  {
+   "id": "p14-011",
+   "question": "Which of the following is an example of an industry standard?",
+   "options": [
+    "GDPR",
+    "PCI DSS",
+    "CCPA",
+    "FERPA"
+   ],
+   "justification": "PCI DSS is an industry standard, along with the ISO 27000 series, NIST 800 Special Publications, and FIPS. GDPR and CCPA are privacy laws. FERPA is a U.S. law on education records."
+  },
+  {
+   "id": "p14-012",
+   "question": "A Polish online store processes the personal data of customers from the European Union. Which of the following regulations MOST applies to it?",
+   "options": [
+    "CCPA",
+    "GLBA",
+    "GDPR",
+    "FISMA"
+   ],
+   "justification": "GDPR is the EU law on the privacy of personal data. CCPA applies to California. GLBA covers the U.S. financial sector, and FISMA covers U.S. federal agencies."
+  },
+  {
+   "id": "p14-013",
+   "question": "After a fire in the server room, the IT team needs a document that describes, step by step, how to restore systems and data at the backup site after a disaster. Which of the following documents BEST covers this?",
+   "options": [
+    "Acceptable use policy",
+    "Change management policy",
+    "Information security policy",
+    "Disaster recovery plan"
+   ],
+   "justification": "A disaster recovery plan describes how to restore IT systems and data after a disaster, for example at a backup site. An acceptable use policy defines how employees may use company resources. A change management policy governs how changes are planned and approved. An information security policy sets the overall security goals and rules, not the steps to restore systems."
+  },
+  {
+   "id": "p14-014",
+   "question": "An internal document requires AES-256 for data on laptop drives and TLS 1.2 or later for traffic to applications. The cryptography team updates these requirements every year, and the security policy simply refers to the document. Which of the following types of documents is this?",
+   "options": [
+    "Guideline",
+    "Playbook",
+    "Encryption standard",
+    "Security advisory"
+   ],
+   "justification": "An encryption standard is an internal standard with specific encryption requirements, maintained by subject matter experts and changed without changing the policy. A guideline is only a recommendation, while these requirements are mandatory. A playbook describes the steps for handling a specific situation. A security advisory is a notice about a vulnerability or threat with mitigation guidance."
+  },
+  {
+   "id": "p14-015",
+   "question": "A company wants an approved document that defines who can declare a security incident, which roles the response team has, and who must be notified. Which of the following documents BEST covers this?",
+   "options": [
+    "Acceptable use policy",
+    "SDLC policy",
+    "Change management policy",
+    "Incident response policy"
+   ],
+   "justification": "An incident response policy sets the rules for responding to incidents: who has the authority to declare an incident, the roles of the team, and the notification duties. An acceptable use policy covers permitted use of company resources. An SDLC policy covers security in the software development life cycle. A change management policy governs how changes are approved and deployed."
+  },
+  {
+   "id": "p14-016",
+   "question": "Which of the following documents is NOT an example of an internal standard?",
+   "options": [
+    "Acceptable use policy",
+    "Password standard",
+    "Access control standard",
+    "Encryption standard"
+   ],
+   "justification": "An acceptable use policy is a policy: general rules for using company resources, not a standard with technical details. A password standard, an access control standard, and an encryption standard are typical internal standards that give specific requirements and can change more often than a policy."
+  },
+  {
+   "id": "p14-017",
+   "question": "A private clinic in the United States stores electronic medical records of its patients. Which of the following regulations applies to the clinic?",
+   "options": [
+    "GLBA",
+    "PCI DSS",
+    "FISMA",
+    "HIPAA"
+   ],
+   "justification": "HIPAA protects patient data in the U.S. healthcare sector. GLBA covers financial services. FISMA covers federal government systems, and PCI DSS covers payment card data."
+  },
+  {
+   "id": "p14-018",
+   "question": "An online store hires an agency to send its newsletter to customers. The agency processes their email addresses only according to the store's instructions and has no say in the purposes of processing. Which of the following roles does the AGENCY have?",
+   "options": [
+    "Owner",
+    "Controller",
+    "Processor",
+    "Custodian"
+   ],
+   "justification": "A processor handles data on behalf of the controller and according to its instructions, like the agency sending the newsletter. The controller decides on the purposes of processing, and the store has that role. The owner defines data protection requirements within the organization. The custodian implements and maintains data security controls in the company, such as backups."
+  },
+  {
+   "id": "p14-019",
+   "question": "A company has branches in 30 countries and wants to base its security program on a single set of best practices that customers and auditors recognize in all of these countries and that does not depend on the industry. Which of the following types of documents is the BEST choice?",
+   "options": [
+    "Region-specific standard",
+    "Internal guideline",
+    "Security advisory",
+    "International standard"
+   ],
+   "justification": "An international standard, such as one from the ISO 27000 series, is recognized in many countries and does not depend on the industry, so it fits a company operating in 30 countries. A region-specific standard applies only in one region. An internal guideline is an internal recommendation that external customers and auditors do not accept as a benchmark. A security advisory reports a specific vulnerability."
+  },
+  {
+   "id": "p14-020",
+   "question": "The security policy only says that passwords must be strong. A separate document from the IAM team gives the details: a minimum of 14 characters, no reuse of the last 10 passwords, and checking passwords against breached lists. Which of the following documents is this?",
+   "options": [
+    "Password standard",
+    "Acceptable use policy",
+    "Guideline",
+    "Playbook"
+   ],
+   "justification": "A password standard is an internal standard that turns the general rule from the policy into specific, mandatory password requirements. An acceptable use policy defines permitted use of company resources. A guideline is only a recommendation, while these requirements are mandatory. A playbook describes the steps for handling a specific situation."
+  },
+  {
+   "id": "p14-021",
+   "question": "A store accepts card payments, and the company's lawyer claims that no card law applies to the company. An auditor replies that the company must still meet the requirements for cardholder data. Which of the following is the source of this obligation?",
+   "options": [
+    "The GLBA federal statute",
+    "A contract covering PCI DSS",
+    "The FISMA federal regulations",
+    "The NERC sector guidelines"
+   ],
+   "justification": "PCI DSS is a contractual obligation, not a law. The obligation comes from the agreement with the card brands and the bank. GLBA is a law for the financial sector. FISMA covers federal agencies, and NERC covers the energy sector."
+  },
+  {
+   "id": "p14-022",
+   "question": "The board of directors asks how to demonstrate compliance with legal and regulatory requirements to an auditor. Which of the following BEST serves this purpose?",
+   "options": [
+    "Internal guidelines of the IT department",
+    "Private notes kept by administrators",
+    "Frameworks and configuration benchmarks",
+    "Reports from performance tests"
+   ],
+   "justification": "Frameworks, benchmarks, and configuration guides help demonstrate compliance with legal and regulatory requirements. Department guidelines are only recommendations. Administrator notes are not formal evidence, and performance tests are unrelated to compliance."
+  },
+  {
+   "id": "p14-023",
+   "question": "A new threat to the cloud environment has emerged, and the company's policies and standards were last reviewed three years ago. Which of the following governance elements has been neglected?",
+   "options": [
+    "Monitoring and revision",
+    "Data custodianship",
+    "Fail-forward planning",
+    "Desired state management"
+   ],
+   "justification": "Monitoring and revision means regularly reviewing policies, standards, and procedures and adapting practices to new risks. Data custodianship is implementing controls for data. Fail-forward planning deals with failed changes, and desired state management deals with system configuration."
+  },
+  {
+   "id": "p14-024",
+   "question": "A vendor publishes a notice about a new vulnerability in its router along with recommendations on how to reduce the risk. Which of the following BEST describes this notice?",
+   "options": [
+    "Incident playbook",
+    "Internal guideline",
+    "Request for Change",
+    "Security advisory"
+   ],
+   "justification": "A security advisory informs about vulnerabilities and threats, gives recommendations on reducing risk, and supports vulnerability management and incident response. An incident playbook is a step-by-step procedure. A Request for Change (RFC) is used to approve changes, and an internal guideline is a general recommendation for a department."
+  },
+  {
+   "id": "p14-025",
+   "question": "The board approves a top-level document that defines the goals of the security program, management responsibility, and the principles from which the other policies are derived. Which of the following is this document?",
+   "options": [
+    "Acceptable use policy",
+    "Change management policy",
+    "Incident response policy",
+    "Information security policy"
+   ],
+   "justification": "The information security policy is the overarching security policy, approved by the board, from which more detailed policies and standards are derived. An acceptable use policy covers only how employees use resources. A change management policy governs only how changes are approved. An incident response policy covers only incident handling and is itself derived from the overarching policy."
+  },
+  {
+   "id": "p14-026",
+   "question": "A customer in Poland asks an online store to delete all of her personal data because she no longer wants to use its services. Which of the following GDPR rights is she exercising?",
+   "options": [
+    "Data correction",
+    "Opt-out",
+    "Right to be forgotten",
+    "Processing restriction"
+   ],
+   "justification": "The right to be forgotten gives a person the right to have their personal data erased. Data correction means fixing inaccurate data, not deleting it. Opt-out means withdrawing from a specific type of processing, such as marketing. A processing restriction limits how data is processed but does not delete it."
+  },
+  {
+   "id": "p14-027",
+   "question": "The CFO decides which protection requirements apply to accounting data and who is allowed to read it. Which of the following roles does the CFO hold?",
+   "options": [
+    "Custodian",
+    "Processor",
+    "Controller",
+    "Owner"
+   ],
+   "justification": "The owner defines the protection requirements for data. The custodian implements and maintains the technical controls. The processor processes data on behalf of the controller, and the controller manages compliance and processing."
+  },
+  {
+   "id": "p14-028",
+   "question": "An administrator backs up a database and configures its encryption according to the requirements set by the department director. Which of the following roles does the administrator hold?",
+   "options": [
+    "Custodian",
+    "Owner",
+    "Controller",
+    "Processor"
+   ],
+   "justification": "The custodian implements and maintains security controls for data. The owner sets the protection requirements. The controller is responsible for compliance and processing decisions, and the processor processes data on behalf of the controller."
+  },
+  {
+   "id": "p14-029",
+   "question": "A company decides the purposes of processing customer data, is responsible for GDPR compliance, and outsources sending its newsletter to an external agency. Which of the following roles does the COMPANY hold?",
+   "options": [
+    "Processor",
+    "Controller",
+    "Custodian",
+    "Owner"
+   ],
+   "justification": "The controller manages compliance and data processing and engages a processor, which here is the agency. A custodian implements technical controls. An owner defines the protection requirements for a specific data set but does not describe the relationship with an external party."
+  },
+  {
+   "id": "p14-030",
+   "question": "In change management, which of the following is responsible for implementing a change and for its outcome?",
+   "options": [
+    "Stakeholders",
+    "Owner",
+    "Data processor",
+    "Custodian"
+   ],
+   "justification": "Owners are responsible for implementing a change and for its results. Stakeholders review and support proposed changes. A data processor and a custodian are data governance roles, not change process roles."
+  },
+  {
+   "id": "p14-031",
+   "question": "A planned CRM server replacement will affect the sales and customer service departments, so their managers must review and support the change. Which of the following BEST describes their role in the change process?",
+   "options": [
+    "Owners",
+    "Custodians",
+    "Stakeholders",
+    "Processors"
+   ],
+   "justification": "Stakeholders are the people affected by a change, and they review and support the proposal. Owners are responsible for implementation. Custodians and processors are data-related roles."
+  },
+  {
+   "id": "p14-032",
+   "question": "Before approving an update to the payroll system, the team assesses which processes and user groups will feel the effects of the change. Which of the following BEST describes this activity?",
+   "options": [
+    "Impact analysis",
+    "Backout plan",
+    "Maintenance window",
+    "Version control"
+   ],
+   "justification": "An impact analysis assesses the effects of a change before it is implemented. A backout plan describes rolling back a failed change. A maintenance window is the scheduled time for implementation, and version control tracks versions of code and documents."
+  },
+  {
+   "id": "p14-033",
+   "question": "The change advisory board refuses to approve a patch because the team cannot show that it works correctly in the test environment. Which of the following is missing from the request?",
+   "options": [
+    "Impact analysis",
+    "SOP",
+    "Allow list",
+    "Test results"
+   ],
+   "justification": "Test results confirm that a change works correctly before production deployment. An impact analysis assesses effects but does not prove that the change works. An SOP ensures consistent implementation, and an allow list speeds up trusted changes."
+  },
+  {
+   "id": "p14-034",
+   "question": "The deployment of a new API version failed, and after the database schema migration there is no way to return to the old version. The team quickly deploys another fix. Which of the following plans did the team use?",
+   "options": [
+    "Backout plan",
+    "Fail-forward plan",
+    "Impact analysis",
+    "Maintenance window"
+   ],
+   "justification": "A fail-forward plan solves the problem with another fix when rolling back the change is not an option. A backout plan assumes a return to the previous state, which is impossible here. An impact analysis and a maintenance window are planning elements before deployment."
+  },
+  {
+   "id": "p14-035",
+   "question": "An approved change requires a restart of the sales system. Which of the following is the BEST time to perform the change?",
+   "options": [
+    "During a scheduled maintenance window",
+    "Immediately after the request is approved",
+    "During the hours of peak traffic",
+    "After the first customer complaint"
+   ],
+   "justification": "A maintenance window limits disruption because the change is performed at an agreed time when it causes the least impact. Deploying right after approval or during peak traffic hits the business harder. Waiting for a customer complaint has nothing to do with change planning."
+  },
+  {
+   "id": "p14-036",
+   "question": "Different administrators implement the same change on servers using different methods, which leads to errors. Which of the following BEST ensures consistent implementations?",
+   "options": [
+    "A deny list of changes",
+    "A security advisory",
+    "An SOP",
+    "An impact analysis"
+   ],
+   "justification": "A standard operating procedure (SOP) produces consistent implementations because everyone performs the same steps. A deny list blocks prohibited changes. A security advisory informs about vulnerabilities, and an impact analysis assesses the effects of a change."
+  },
+  {
+   "id": "p14-037",
+   "question": "A company wants requests to install P2P clients to always be rejected without review. Which of the following BEST ensures this?",
+   "options": [
+    "Allow list",
+    "Deny list",
+    "Fail-forward plan",
+    "Maintenance window"
+   ],
+   "justification": "A deny list contains blocked software, hardware, and types of changes. An allow list speeds up trusted changes, so it works the opposite way. A fail-forward plan and a maintenance window relate to implementation, not to blocking categories of changes."
+  },
+  {
+   "id": "p14-038",
+   "question": "A planned change affects the configuration of a system that processes payment card data. Which of the following is the BEST way to handle this change?",
+   "options": [
+    "As a trusted change from the allow list",
+    "As a change that needs no documentation",
+    "As a change made outside the process",
+    "As a change requiring higher approval"
+   ],
+   "justification": "Changes to critical systems, systems with sensitive data, or regulated systems are restricted activities that require additional scrutiny and a higher level of approval. The allow list is for trusted, routine changes. Skipping documentation or the process violates change management rules."
+  },
+  {
+   "id": "p14-039",
+   "question": "Which of the following is an example of an allow list used as a TECHNICAL control rather than as part of the change process?",
+   "options": [
+    "A list of routine changes approved on the spot",
+    "Blocking applications that are not on a list",
+    "A list of change advisory board members",
+    "A schedule of maintenance windows"
+   ],
+   "justification": "Allow lists and deny lists are also technical controls, for example, application execution control and firewall rules. A list of routine changes approved on the spot is a procedural allow list in change management. The board membership and the window schedule are organizational elements."
+  },
+  {
+   "id": "p14-040",
+   "question": "Before restarting the mail server, the change manager sends a notice to users and to the owners of dependent services. Which of the following purposes does this serve?",
+   "options": [
+    "Informing stakeholders about the downtime",
+    "Replacing a formal impact analysis",
+    "Bypassing the change approval process",
+    "Extending the scheduled maintenance window"
+   ],
+   "justification": "Change management includes communication, which tells stakeholders about downtime and the progress of the work. The notice does not replace an impact analysis or approval. It also does not serve to extend the maintenance window."
+  },
+  {
+   "id": "p14-041",
+   "question": "A company is planning a patch for a 15-year-old, business-critical production application. Which of the following should the company pay special attention to?",
+   "options": [
+    "No need for testing",
+    "Compatibility issues",
+    "Automatic fail-forward",
+    "A shorter approval process"
+   ],
+   "justification": "Legacy systems are often critical and hard to manage, and changes to them cause compatibility issues. Skipping tests and shortening approval increase the risk. Fail-forward is neither automatic nor always possible."
+  },
+  {
+   "id": "p14-042",
+   "question": "Which of the following changes typically require downtime or a restart? Select TWO.",
+   "options": [
+    "Installing an operating system patch",
+    "Reviewing a report from the SIEM",
+    "Replacing a core switch",
+    "Reading the IT department guidelines"
+   ],
+   "justification": "Software upgrades and patches, as well as infrastructure changes, typically require a restart or downtime. Reviewing a SIEM report and reading guidelines do not change any systems, so they cause no service interruption."
+  },
+  {
+   "id": "p14-043",
+   "question": "After an incorrect edit to a configuration file, an administrator wants to view the change history and restore the previous version of the file. Which of the following makes this possible?",
+   "options": [
+    "Deny list",
+    "Impact analysis",
+    "Security advisory",
+    "Version control"
+   ],
+   "justification": "Version control tracks changes to code and documents, keeps a history, and allows returning to an earlier version. A deny list blocks prohibited changes. An impact analysis assesses effects before implementation, and a security advisory informs about vulnerabilities."
+  },
+  {
+   "id": "p14-044",
+   "question": "A team has changed the backup procedure. Which of the following is the BEST way to handle the old version of the document?",
+   "options": [
+    "Delete it so it does not confuse people",
+    "Archive it and clearly label the new one",
+    "Keep it unchanged next to the new one",
+    "Give it exclusively to the auditors"
+   ],
+   "justification": "When documentation is updated, older versions are archived and new ones are clearly labeled. Deleting destroys the history needed for audits. Keeping both versions without labels confuses people, and handing the old one only to auditors does not solve the versioning problem."
+  },
+  {
+   "id": "p14-045",
+   "question": "After a network topology change, nobody updated the diagrams, and six months later the team rebuilds the environment after an outage using the old diagrams. Which of the following change management goals failed?",
+   "options": [
+    "Keeping documentation consistent with the systems",
+    "Speeding up approval of trusted changes",
+    "Limiting restarts during business hours",
+    "Blocking software that is not permitted"
+   ],
+   "justification": "Change management must ensure that documentation reflects changes to systems, because accurate records, training, and recovery planning depend on it. Speeding up trusted changes is the role of an allow list. Limiting restarts relates to maintenance windows, and blocking software relates to deny lists."
+  },
+  {
+   "id": "p14-046",
+   "question": "When HR approves a hire, a script creates an account, assigns groups based on the role, and enforces MFA. Which of the following automation use cases is this?",
+   "options": [
+    "User provisioning",
+    "Ticket management",
+    "Anomaly detection",
+    "Desired state management"
+   ],
+   "justification": "User provisioning automates creating users and resources and applies access controls and security settings. Ticket management deals with tickets. Anomaly detection identifies unusual activity, and desired state management maintains system configuration."
+  },
+  {
+   "id": "p14-047",
+   "question": "A SOC manager wants every critical alert to automatically create a ticket with an assigned owner and a tracked status, which will improve team accountability. Which of the following automation use cases is this?",
+   "options": [
+    "Provisioning",
+    "Ticket management",
+    "Desired state management",
+    "Version control"
+   ],
+   "justification": "Ticket management automates creating and tracking tickets, which improves response consistency and accountability. Provisioning deals with accounts and resources. Desired state management enforces configurations, and version control tracks file versions."
+  },
+  {
+   "id": "p14-048",
+   "question": "A script compares sign-ins with the typical behavior of accounts and sends an alert when someone signs in at 3 a.m. from another country. Which of the following automation use cases is this?",
+   "options": [
+    "Provisioning",
+    "Desired state management",
+    "Anomaly detection",
+    "Ticket management"
+   ],
+   "justification": "Anomaly detection identifies unusual activity and can trigger automated alerts and responses. Provisioning creates accounts. Desired state management corrects configurations, and ticket management handles tickets."
+  },
+  {
+   "id": "p14-049",
+   "question": "Which of the following terms describes server configurations gradually deviating from the approved baseline because of manual changes?",
+   "options": [
+    "Fail-forward",
+    "Dependency",
+    "Restricted activity",
+    "Configuration drift"
+   ],
+   "justification": "Configuration drift is a deviation from the approved configuration, which desired state management detects and corrects. Fail-forward is a way of responding to a failed change. A dependency is a relationship between services, and a restricted activity is a change that requires higher approval."
+  },
+  {
+   "id": "p14-050",
+   "question": "An alert is sent to a tool that enriches the data, waits for an analyst's decision, isolates the host, and closes the ticket. Which of the following terms BEST describes this entire sequence of steps?",
+   "options": [
+    "Integration",
+    "Workflow",
+    "Automation",
+    "Provisioning"
+   ],
+   "justification": "A workflow is an ordered sequence of tasks, decisions, and processes that leads to a defined outcome. Automation is a single action performed without human involvement. Integration connects systems so they exchange data, and provisioning creates accounts and resources."
+  },
+  {
+   "id": "p14-051",
+   "question": "A script resets an account password by itself after the user's identity is verified, with no administrator involvement. Which of the following terms describes this single action?",
+   "options": [
+    "Workflow",
+    "Integration",
+    "Automation",
+    "Guardrail"
+   ],
+   "justification": "Automation is a single action performed without human intervention. A workflow is an entire sequence of tasks and decisions. Integration connects systems so they exchange data, and a guardrail limits the scope of automation."
+  },
+  {
+   "id": "p14-052",
+   "question": "A script that changes permissions in bulk will run on all of the company's servers. Which of the following safeguards will BEST limit the damage if the script malfunctions?",
+   "options": [
+    "Guardrails that limit the scope",
+    "Disabling the logging of actions",
+    "Running it with a domain account",
+    "Skipping the code review"
+   ],
+   "justification": "A script can break things as quickly as it fixes them, so automation is surrounded by guardrails that limit the scope and impact of errors. Disabling logging makes problems harder to detect. An account with broad privileges increases the damage, and skipping code review raises the risk of errors."
+  },
+  {
+   "id": "p14-053",
+   "question": "A team has automated dozens of interconnected processes, and nobody understands the dependencies between them anymore. Which of the following automation risks does this illustrate?",
+   "options": [
+    "Reduced downtime",
+    "Process complexity",
+    "Proactive response",
+    "Baseline enforcement"
+   ],
+   "justification": "Automation requires managing the complexity and risk of processes, and here the process complexity has gotten out of control. Reduced downtime, proactive response, and baseline enforcement are benefits of automation, not risks."
+  },
+  {
+   "id": "p14-054",
+   "question": "Which of the following are benefits of automating security operations? Select TWO.",
+   "options": [
+    "Enforcing security baselines",
+    "Eliminating the need for testing",
+    "Reducing the team's manual work",
+    "Removing the need to oversee scripts"
+   ],
+   "justification": "Automation enforces baselines and configuration standards and reduces the team's manual work. Testing and staging before deployment are still needed. Oversight is still needed, because a faulty script can cause widespread damage."
+  },
+  {
+   "id": "p14-055",
+   "question": "A company grows from 50 to 2,000 servers, and manual deployments become slow and inconsistent. Which of the following benefits of end-to-end process automation is MOST important here?",
+   "options": [
+    "A higher number of exceptions",
+    "Longer maintenance windows",
+    "Scalability and consistency",
+    "More manual reviews"
+   ],
+   "justification": "End-to-end process automation improves consistency, speed, accuracy, and scalability. More exceptions and more manual reviews are the opposite of this benefit. Longer maintenance windows increase downtime."
+  },
+  {
+   "id": "p14-056",
+   "question": "On day one, a new SOC analyst receives a company laptop and an account with credentials for the systems, and completes security awareness training. Which personnel procedure does this stage represent?",
+   "options": [
+    "Onboarding",
+    "Offboarding",
+    "Background check",
+    "Recruitment"
+   ],
+   "justification": "Onboarding covers training, credential setup, and asset assignment for a new person. Offboarding is the reverse process when someone leaves: disabling accounts and recovering assets. A background check verifies a candidate before hiring. Recruitment is the hiring process itself, which ends before the employee gets any access."
+  },
+  {
+   "id": "p14-057",
+   "question": "An administrator configures servers according to a public set of recommended security settings for a specific operating system and gives the auditor the result of the comparison with that set. Which of the following is the administrator using?",
+   "options": [
+    "Playbook",
+    "Benchmark",
+    "Security advisory",
+    "Request for Change"
+   ],
+   "justification": "A benchmark is a recognized set of recommended configuration settings, and compliance with it helps demonstrate that legal and regulatory requirements are met. A playbook describes the steps for handling a specific situation. A security advisory reports a new vulnerability or threat. A Request for Change asks for approval of a change in the change management process."
+  },
+  {
+   "id": "p14-058",
+   "question": "An administrator with access to production systems is dismissed for misconduct, effective immediately. Which of the following should the IT department do FIRST?",
+   "options": [
+    "Archive the administrator's mailbox",
+    "Collect the company phone and laptop",
+    "Disable the accounts and revoke access",
+    "Update the organizational chart"
+   ],
+   "justification": "During offboarding, especially after a sudden dismissal, the accounts are disabled and access is revoked first, because this immediately removes the ability to cause harm. Collecting equipment is also part of offboarding, but on its own it does not block remote access. Archiving the mailbox can wait. The organizational chart has no effect on security."
+  },
+  {
+   "id": "p14-059",
+   "question": "Which of the following terms describes aligning security practices with laws, regulations, and business objectives, together with management oversight of compliance and risk?",
+   "options": [
+    "Change management",
+    "Version control",
+    "Automation",
+    "Governance"
+   ],
+   "justification": "Governance aligns security practices with laws, regulations, and business objectives and provides oversight of compliance and risk. Change management controls and documents changes to systems. Version control tracks the history of changes to code and documents. Automation performs individual actions without human intervention."
+  },
+  {
+   "id": "p14-060",
+   "question": "An auditor asks for evidence of who approved a change to the firewall rules in the payment zone, when it was approved, and which tests were performed before deployment. Which of the following would BEST provide this evidence?",
+   "options": [
+    "An approved RFC with its documentation",
+    "The version history of the firewall rule file",
+    "Firewall event logs collected in the SIEM",
+    "A current network diagram of the payment zone"
+   ],
+   "justification": "A formal RFC goes through review and approval, and change management documents the plan and the tests, so it supports auditability. Version history shows what changed in the file and when, but not who approved the change or how it was tested. Firewall logs in the SIEM show traffic and events, not the decision to make the change. A network diagram shows the current state without any approval history."
+  },
+  {
+   "id": "p14-061",
+   "question": "A company wants every newly created cloud virtual machine to have disk encryption, an EDR agent, and the correct firewall rules from the first minute, without manual configuration. Which of the following automation use cases BEST describes this?",
+   "options": [
+    "Desired state management",
+    "Ticket management",
+    "Resource provisioning",
+    "Anomaly detection"
+   ],
+   "justification": "Provisioning automates the deployment of users and resources and applies access controls and security settings at the same time. Desired state management enforces the approved configuration of systems that are already running and corrects drift, but here the goal is the moment the VM is created. Ticket management creates and tracks tickets. Anomaly detection identifies unusual activity."
+  },
+  {
+   "id": "p14-062",
+   "question": "Every five minutes, a script checks the disk usage of a log server. When usage exceeds 85%, the script archives old files before the service stops accepting data. Which of the following automation benefits does this BEST illustrate?",
+   "options": [
+    "Enforcing baselines",
+    "Ticket management",
+    "Document version control",
+    "Proactive response"
+   ],
+   "justification": "The script fixes the problem before it causes an outage, so this is proactive response, which also reduces downtime. Enforcing baselines is about keeping an approved configuration, not disk space. Ticket management creates and tracks incidents. Version control tracks changes to code and documents."
+  }
+ ]
+}

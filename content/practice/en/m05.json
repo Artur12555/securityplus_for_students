@@ -1,0 +1,698 @@
+{
+ "module": "m05",
+ "questions": [
+  {
+   "id": "p05-001",
+   "question": "At which layer of the OSI model does a traditional switch that forwards frames based on MAC addresses operate?",
+   "options": [
+    "Layer 2 (data link)",
+    "Layer 3 (network)",
+    "Layer 4 (transport)",
+    "Layer 7 (application)"
+   ],
+   "justification": "Switches, access points, MAC addresses and VLAN IDs all belong to Layer 2, the data link layer. Layer 3 is routers and IP addressing, Layer 4 is TCP and UDP, and Layer 7 covers application protocols such as HTTP and DNS."
+  },
+  {
+   "id": "p05-002",
+   "question": "An architect is redesigning a flat campus network as a hierarchical switching design. Which of the following is one of the PRIMARY goals of this design?",
+   "options": [
+    "Encrypting traffic between switches",
+    "Authenticating laptops through RADIUS",
+    "Limiting the size of broadcast domains",
+    "Copying all traffic to an IDS sensor"
+   ],
+   "justification": "A hierarchical switching infrastructure has two goals: limiting the size of broadcast domains and enforcing segmentation. Neither traffic encryption nor RADIUS authentication comes from the topology itself, and copying traffic to an IDS is the job of a SPAN port or a TAP."
+  },
+  {
+   "id": "p05-003",
+   "question": "Accounting staff sit on three different floors but must belong to one logical segment with a single IP subnet. Which of the following BEST enables this?",
+   "options": [
+    "An air gap for the accounting workstations",
+    "A VLAN that spans ports on all floors",
+    "Port mirroring on the switches of all floors",
+    "A separate core switch for the department"
+   ],
+   "justification": "A VLAN maps Layer 2 switch ports to a Layer 3 subnet and makes the logical topology independent of the physical port location. An air gap cuts hosts off from every other network, which is not the goal here. Port mirroring copies traffic for analysis, and a separate core switch does not create a location-independent logical segment."
+  },
+  {
+   "id": "p05-004",
+   "question": "A company split its flat network into a guest VLAN, a user VLAN and a server VLAN. A test showed that guests can still connect to the servers. Which of the following BEST resolves the issue?",
+   "options": [
+    "Shrinking the subnet mask in the guest VLAN",
+    "Enabling MAC filtering on the guest ports",
+    "Enabling a SPAN port on the core switch",
+    "An ACL on the router that routes inter-VLAN traffic"
+   ],
+   "justification": "VLANs provide logical segmentation at Layer 2 (usually one Layer 3 subnet each), but traffic between zones still has to be subject to access control. A firewall enforces a network ACL and can run as a router function, so an ACL on the router between VLANs will stop the guests. Changing the mask does not block routing, MAC filtering does not apply to traffic between segments, and SPAN only copies traffic for monitoring."
+  },
+  {
+   "id": "p05-005",
+   "question": "A company is launching an online store for customers on the internet and is dividing its network into zones based on compartmentalization. Where should the store servers BEST be placed?",
+   "options": [
+    "In the public application server zone",
+    "In the client device zone",
+    "In the database and file server zone",
+    "In the network infrastructure server zone"
+   ],
+   "justification": "Security zones include a separate zone for publicly accessible application servers, and public zones are kept apart from private ones. Client devices, database and file servers, and network infrastructure servers are private zones that internet traffic should not reach directly."
+  },
+  {
+   "id": "p05-006",
+   "question": "A team is designing security zones for the company network. Which of the following criteria determines that hosts are placed in the same zone?",
+   "options": [
+    "The same floor or the same building",
+    "The same access control requirements",
+    "The same device vendor and model",
+    "The same access switch in the rack"
+   ],
+   "justification": "A security zone is a segment of hosts with the same access control and security requirements, and traffic between zones is controlled. Physical location, hardware vendor and a shared access switch say nothing about the protection the hosts need."
+  },
+  {
+   "id": "p05-007",
+   "question": "During a physical test, an auditor plugs a personal laptop into a live network jack in the waiting room and receives an IP address. Which layer of the attack surface does this weakness affect?",
+   "options": [
+    "Layer 3 (addressing and routing)",
+    "Layer 1/2 (port and physical access)",
+    "Layer 4/7 (services and applications)",
+    "Change management layers"
+   ],
+   "justification": "The attack surface is divided into Layers 1/2, Layer 3 and Layers 4/7. A wall jack and a switch port belong to Layer 1/2, that is, physical access and data link. Layer 3 covers addressing, Layer 4/7 covers services and applications, and change management is a process weakness, not a network layer."
+  },
+  {
+   "id": "p05-008",
+   "question": "The entire company loses connectivity when its only edge router fails. Which of the following BEST describes this network design weakness?",
+   "options": [
+    "Complex dependencies",
+    "Overdependence on perimeter",
+    "Lack of change control",
+    "Single point of failure"
+   ],
+   "justification": "A single point of failure is a component whose failure stops the whole system, like the only edge router. Complex dependencies are tangled relationships between systems. Overdependence on perimeter means relying only on the edge firewall, and lack of change control refers to uncontrolled configuration changes."
+  },
+  {
+   "id": "p05-009",
+   "question": "A conference room has ten network jacks that nobody uses on a daily basis. Which of the following BEST reduces the risk of an unauthorized device being connected?",
+   "options": [
+    "Administratively disabling these ports",
+    "Moving these ports to the server VLAN",
+    "Enabling a SPAN session on these ports",
+    "Changing the TCP port of the web service"
+   ],
+   "justification": "In port security, the basic control over physical network access is administratively disabling unused ports. Moving them to the server VLAN would make things worse because it would give access to a more trusted zone. SPAN only copies traffic, and the TCP port of a service has nothing to do with a physical switch port."
+  },
+  {
+   "id": "p05-010",
+   "question": "The switches allow only known MAC addresses. An attacker read the MAC address of a network printer, configured it on a laptop and gained access. Which of the following BEST prevents this in the future?",
+   "options": [
+    "Lowering the MAC limit on the port",
+    "A longer list of allowed MAC addresses",
+    "802.1X authentication with RADIUS",
+    "Moving the printers to a separate VLAN"
+   ],
+   "justification": "MAC filtering and limiting do not protect against MAC spoofing because the address is easy to change. 802.1X requires the device or user to authenticate against a RADIUS server before the port forwards traffic. A MAC limit or list still relies on a spoofable address, and a separate VLAN will not block a laptop posing as the printer."
+  },
+  {
+   "id": "p05-011",
+   "question": "In an 802.1X architecture, why should the switch NOT store user accounts and make authentication decisions itself?",
+   "options": [
+    "The switch cannot process EAPoL frames without a server",
+    "Duplicating the account database weakens security",
+    "RADIUS encrypts all user traffic on the port",
+    "Local accounts require a separate management VLAN"
+   ],
+   "justification": "Duplicating the account database on access devices weakens security, so the decision is made by a central RADIUS server that uses the directory. The switch handles EAPoL as the authenticator, so that is not the reason. RADIUS protects the exchange between the switch and the server, not all user traffic, and a management VLAN is unrelated."
+  },
+  {
+   "id": "p05-012",
+   "question": "A company enables 802.1X on the office switch ports. What happens to the traffic of a laptop plugged into a wall port before the user completes authentication?",
+   "options": [
+    "The port passes and only logs traffic",
+    "The port copies traffic to a SPAN port",
+    "The port sends the traffic to the DMZ",
+    "The port allows only authentication"
+   ],
+   "justification": "With 802.1X, the port stays unauthorized and passes only authentication traffic until the server confirms the identity of the device or user. Logging traffic without blocking it would give no access control. SPAN copies traffic for monitoring, and a DMZ is a zone for public services, not a waiting area for unauthenticated clients."
+  },
+  {
+   "id": "p05-013",
+   "question": "Which of the following standards provides a common framework for different authentication methods and allows credentials to be protected with a digital certificate?",
+   "options": [
+    "Extensible Authentication Protocol",
+    "Remote Authentication Dial-in User Service",
+    "IEEE 802.1Q VLAN tagging",
+    "Online Certificate Status Protocol"
+   ],
+   "justification": "Extensible Authentication Protocol (EAP) is a standard that packages different credential types and then protects them with certificate-based encryption. RADIUS establishes trust and data exchange between the switch and the authentication server. 802.1Q is used for VLAN tagging, and OCSP checks certificate revocation status."
+  },
+  {
+   "id": "p05-014",
+   "question": "An engineering workstation on an air-gapped network was infected with malware even though it has no connection to any other network. Which of the following is the MOST likely attack vector?",
+   "options": [
+    "Traffic over an 802.1Q trunk",
+    "A hijacked split-tunnel VPN session",
+    "An infected removable USB drive",
+    "An attack on the firewall state table"
+   ],
+   "justification": "An air-gapped host has no connection to any other network, so updates and data reach it on removable media. That is why an infected drive is the most likely vector. An 802.1Q trunk, a VPN tunnel and a firewall all require a network connection, which such a host by definition does not have."
+  },
+  {
+   "id": "p05-015",
+   "question": "Which of the following Zero Trust mechanisms monitors the level of trust in real time and dynamically adjusts permissions during a session?",
+   "options": [
+    "Asset identification",
+    "Continuous authorization",
+    "Session persistence",
+    "Implicit trust zone"
+   ],
+   "justification": "Continuous authorization is ongoing trust monitoring with dynamic permission changes, following the principle “Never Trust. Always Verify”. Asset identification is the device inventory step during deployment. Session persistence is a load balancer feature, and an implicit trust zone is exactly what Zero Trust rejects."
+  },
+  {
+   "id": "p05-016",
+   "question": "An organization is starting a Zero Trust deployment. It does not know how many laptops and servers are currently on its network. Which of the following should it do FIRST?",
+   "options": [
+    "Enforce MFA for all applications",
+    "Enable behavioral analytics in the SOC",
+    "Buy a single-vendor ZTNA platform",
+    "Inventory all devices on the network"
+   ],
+   "justification": "A Zero Trust deployment starts with asset identification, because a device you do not know about cannot be assessed or protected. EDR and NAC help carry out this inventory. MFA and behavioral analytics are later elements, and Zero Trust is a change in mindset, not a product to buy."
+  },
+  {
+   "id": "p05-017",
+   "question": "Before granting access to an application, a system checks whether the laptop has an up-to-date OS, disk encryption enabled and a running EDR agent. Which element of a Zero Trust deployment does this describe?",
+   "options": [
+    "Asset attestation",
+    "Data sovereignty",
+    "Asset identification",
+    "Source IP affinity"
+   ],
+   "justification": "Asset attestation is a health check of the device before access is granted. Asset identification is the earlier inventory step and does not assess device health. Data sovereignty concerns the law that applies where data is stored, and source IP affinity is a load balancer feature."
+  },
+  {
+   "id": "p05-018",
+   "question": "A Polish company plans to store customer personal data in a cloud region outside the European Union. Which of the following architecture considerations requires the MOST analysis?",
+   "options": [
+    "Scalability",
+    "Compute and responsiveness",
+    "Data sovereignty",
+    "Ease of recovery"
+   ],
+   "justification": "Data sovereignty means data is subject to the laws of the country where it is stored, so EU citizens' data stored outside the EU creates a legal issue. Scalability is the ability to grow without redesign, compute and responsiveness relates to performance, and ease of recovery to how quickly service returns after a failure."
+  },
+  {
+   "id": "p05-019",
+   "question": "A team deploys two firewalls in series, deliberately from two different vendors. Which architecture principle is the team applying?",
+   "options": [
+    "Scalability",
+    "Diversity",
+    "Ownership",
+    "Usability"
+   ],
+   "justification": "Diversity means using different vendors and technologies so that a single vulnerability does not open both layers of protection. Scalability concerns system growth, ownership concerns responsibility for the system and its costs, and usability concerns ease of use."
+  },
+  {
+   "id": "p05-020",
+   "question": "An architect is deploying Zero Trust Network Access (ZTNA) for remote employees. Which of the following technologies are typical elements of a Zero Trust architecture? Select TWO.",
+   "options": [
+    "Multi-factor authentication",
+    "MAC address filtering",
+    "Device posture checks",
+    "Round robin load balancing"
+   ],
+   "justification": "A Zero Trust architecture uses MFA, behavioral analytics, device posture checks and risk-based authentication. MAC filtering is a weak port control that is easy to bypass by spoofing the address, and round robin is a method of distributing traffic in a load balancer."
+  },
+  {
+   "id": "p05-021",
+   "question": "An architect is planning control placement in a defense-in-depth model. Where do controls MOST often combine preventive, detective and corrective functions at the same time?",
+   "options": [
+    "On the edge router",
+    "On the switch SPAN port",
+    "On the link between zones",
+    "On the endpoint devices"
+   ],
+   "justification": "Controls on the endpoint can be preventive, detective and corrective at the same time, which is why EDR is so important. An edge router is typically a preventive control, a sensor on a SPAN port is detective, and the link between zones usually hosts preventive or corrective controls."
+  },
+  {
+   "id": "p05-022",
+   "question": "The SOC wants the IDS to see all traffic from the internet before it is filtered by the firewall. Where should the sensor BEST be placed?",
+   "options": [
+    "Between the edge router and the firewall",
+    "On the user access switch",
+    "In the server VLAN behind the firewall",
+    "On the jump server in the management zone"
+   ],
+   "justification": "An IDS sensor between the edge router and the firewall sees traffic before it is filtered. The access switch, the server VLAN and the jump server are all behind the firewall, so they see only traffic that has already passed the rules."
+  },
+  {
+   "id": "p05-023",
+   "question": "A company is choosing a DLP solution that must protect data on laptops even when they work outside the corporate network. The solution requires installing software on every workstation. Which of the following BEST describes this deployment model?",
+   "options": [
+    "Agentless",
+    "Centralized proxy",
+    "Agent-based",
+    "Port mirroring"
+   ],
+   "justification": "An agent-based solution requires software (an agent) installed on every host, so it keeps working outside the corporate network. An agentless solution installs nothing on workstations and collects data remotely. A centralized proxy filters only the traffic that passes through it, and port mirroring copies switch traffic to a sensor."
+  },
+  {
+   "id": "p05-024",
+   "question": "An administrator configures a switch port that receives copies of traffic from other ports so an IDS sensor can analyze it without being inserted into the cable. Which of the following BEST describes this feature?",
+   "options": [
+    "Test access point (TAP)",
+    "Switched port analyzer (SPAN)",
+    "Inline bump-in-the-wire",
+    "Port security with MAC limiting"
+   ],
+   "justification": "SPAN, also called a mirror port, is a switch feature that copies traffic to a designated port for a sensor. A TAP is a separate device inserted into the link. Inline placement means the device sits in the cable path, and MAC limiting restricts the number of addresses on a port and copies nothing."
+  },
+  {
+   "id": "p05-025",
+   "question": "A team is considering placing a new inspection device as a bump-in-the-wire. Which of the following is the MOST significant risk of this placement?",
+   "options": [
+    "The device sees only a copy of the traffic",
+    "The device is unable to block attacks",
+    "The host must have an agent installed",
+    "A device failure can interrupt traffic"
+   ],
+   "justification": "An inline device sits in the cable path, so it is a potential single point of failure. Seeing only a copy of the traffic and being unable to block are traits of a sensor on SPAN or a TAP, not of an inline device. A host agent is a trait of an active control and is unrelated to placement in the link."
+  },
+  {
+   "id": "p05-026",
+   "question": "An inspection device is deployed inline in front of a hospital admissions system. Management requires that a device failure must never cut staff off from the system. Which failure mode should be selected?",
+   "options": [
+    "Fail-open",
+    "Fail-closed",
+    "Implicit deny",
+    "Passive logging"
+   ],
+   "justification": "Fail-open preserves access despite a failure, putting availability first, which a life-critical system requires. Fail-closed blocks traffic on failure and protects confidentiality and integrity at the cost of availability. Implicit deny is the default ACL rule, and passive logging is an IDS trait, not a failure mode."
+  },
+  {
+   "id": "p05-027",
+   "question": "A firewall currently filters only inbound traffic from the internet. The company also wants to control connections that internal workstations open to the internet. Which of the following should the administrator configure?",
+   "options": [
+    "A reject action instead of drop",
+    "ACL rules for outbound traffic",
+    "Bridged mode placement",
+    "Filtering by protocol identifier"
+   ],
+   "justification": "Firewall rules can apply to inbound traffic, outbound traffic or both, so controlling workstation connections requires adding outbound rules. Choosing reject or drop only changes what happens to a packet that matches a rule. Bridged mode is a placement option, and filtering by protocol does not fix the missing rules for that direction."
+  },
+  {
+   "id": "p05-028",
+   "question": "A team wants a control installed as software on the web server itself to analyze code in HTTP requests and compare it with a vulnerability database. Which of the following BEST describes this solution?",
+   "options": [
+    "IDS sensor on a SPAN port",
+    "Web application firewall",
+    "Layer 4 stateful firewall",
+    "Layer 4 load balancer"
+   ],
+   "justification": "A web application firewall (WAF) can inspect code in HTTP packets, match suspicious code against a vulnerability database, and run as host software or as an appliance. An IDS sensor on a traffic copy only alerts and is not installed on the web server. A Layer 4 stateful firewall and load balancer do not analyze application code in HTTP requests."
+  },
+  {
+   "id": "p05-029",
+   "question": "A sensor detected an exploit in a session passing through the network. Which of the following is an example of an active response that is characteristic of an IPS rather than an IDS?",
+   "options": [
+    "Recording the event in the sensor log",
+    "Sending an alert to the SOC console",
+    "Redirecting the attacker's connection",
+    "Analyzing indicators in real time"
+   ],
+   "justification": "An IPS responds actively by blocking, resetting or redirecting traffic. Logging and alerting are the passive response of an IDS, and real-time indicator analysis is the work of the detection engine, which both systems perform."
+  },
+  {
+   "id": "p05-030",
+   "question": "An attacker hid an exploit in the body of a request sent to allowed TCP port 443. Which part of the packet does a traditional packet filtering firewall NOT analyze?",
+   "options": [
+    "The application payload",
+    "The source IP address",
+    "The protocol identifier",
+    "The destination port"
+   ],
+   "justification": "Packet filtering inspects only headers: IP addresses, the protocol identifier (TCP, UDP, ICMP) and ports. It does not analyze payload contents, so an exploit sent to an allowed port will get through. The source address, protocol and destination port are exactly the fields such a firewall filters on."
+  },
+  {
+   "id": "p05-031",
+   "question": "A company wants a firewall that verifies whether traffic on the web service port is really valid HTTP and matches it against threat signatures. Which type of firewall BEST meets this requirement?",
+   "options": [
+    "Stateless packet filter",
+    "Layer 4 stateful firewall",
+    "Layer 7 application firewall",
+    "Layer 4 load balancer"
+   ],
+   "justification": "A Layer 7 firewall, also called an application layer gateway or a deep packet inspection firewall, validates the application protocol and matches threat signatures. A packet filter looks only at headers, and a Layer 4 stateful firewall tracks TCP connection state but does not understand the application protocol. A Layer 4 load balancer distributes traffic rather than validating it."
+  },
+  {
+   "id": "p05-032",
+   "question": "A company wants HTTP requests from the internet to its web servers to go through an intermediary that filters this inbound traffic. Which of the following BEST provides this?",
+   "options": [
+    "Forward proxy server",
+    "Reverse proxy server",
+    "Transparent forward proxy",
+    "Layer 2 access switch"
+   ],
+   "justification": "A reverse proxy handles inbound traffic to servers for a specific protocol, so it mediates requests from the internet to the web servers. A forward proxy, including a transparent one, handles outbound user traffic. A Layer 2 switch does not mediate application sessions."
+  },
+  {
+   "id": "p05-033",
+   "question": "A company wants to route employee web traffic through a forward proxy but cannot change browser settings on the workstations. Which type of proxy BEST fits this requirement?",
+   "options": [
+    "Non-transparent forward proxy",
+    "Reverse proxy in front of servers",
+    "Proxy with SSO sign-in",
+    "Transparent forward proxy"
+   ],
+   "justification": "Proxies are either transparent or non-transparent. A transparent proxy intercepts traffic without client configuration, while a non-transparent proxy must be specified in the browser. A reverse proxy handles inbound traffic to servers, and SSO sign-in does not remove the need for client configuration."
+  },
+  {
+   "id": "p05-034",
+   "question": "An IDS sensor listens on a SPAN port, so it cannot stop traffic itself. The SOC wants attack detection to automatically block the attacker's address. Which of the following BEST enables this?",
+   "options": [
+    "IDS integration with a blocking firewall",
+    "Setting the sensor to fail-open mode",
+    "Adding a second SPAN port on the switch",
+    "Replacing the SPAN port with a passive TAP"
+   ],
+   "justification": "An IDS response can be inline or based on integration with other security tools. A sensor on a traffic copy can therefore hand the decision to a firewall that blocks the address. Fail-open describes failure behavior, and a second SPAN port or a TAP still provides only a copy of the traffic."
+  },
+  {
+   "id": "p05-035",
+   "question": "A company wants to write firewall rules such as “the marketing department may use Teams but not personal messengers,” regardless of port. Which of the following BEST enables this?",
+   "options": [
+    "Stateless packet filter",
+    "Layer 4 load balancer",
+    "Next-generation firewall",
+    "Forward proxy with content caching"
+   ],
+   "justification": "A next-generation firewall (NGFW) filters at Layer 7 by application rather than only by port and integrates with the user directory, so it supports rules for groups and applications. A packet filter sees only addresses and ports. An L4 load balancer distributes traffic across servers, and a caching forward proxy speeds up traffic but does not recognize applications such as Teams."
+  },
+  {
+   "id": "p05-036",
+   "question": "Servers in a farm handle sessions of very different durations. With the current sequential allocation, some nodes are overloaded while others sit idle. Which scheduling method is the BEST choice?",
+   "options": [
+    "Round robin scheduling",
+    "Fewest existing connections",
+    "Source IP affinity",
+    "Session persistence (sticky)"
+   ],
+   "justification": "The fewest existing connections method sends each new request to the node with the fewest open connections, so it evens out the load when session lengths vary. Round robin allocates in turn and is the cause of this problem. Source IP affinity and session persistence pin a client to one server rather than balancing load."
+  },
+  {
+   "id": "p05-037",
+   "question": "Requests to /api must go to one server pool, and requests to /video to another. Which of the following devices BEST accomplishes this?",
+   "options": [
+    "Layer 4 load balancer",
+    "Stateless packet filter",
+    "Network TAP",
+    "Layer 7 load balancer"
+   ],
+   "justification": "A Layer 7 load balancer (content switch) makes decisions based on request contents, such as the URL path. An L4 load balancer sees only IP addresses and ports, so it cannot tell /api from /video. A packet filter does not distribute traffic, and a TAP only copies it for monitoring."
+  },
+  {
+   "id": "p05-038",
+   "question": "One server in a farm stopped responding, but the load balancer still sends some users to it, and they see errors. Which of the following features should BEST be configured?",
+   "options": [
+    "Heartbeat and health checks",
+    "Source IP affinity",
+    "Session persistence",
+    "Round robin scheduling"
+   ],
+   "justification": "Heartbeat and health checks verify node availability and remove an unresponsive server from the pool. Source IP affinity and session persistence pin a client to one server, which only makes a node failure worse. Round robin distributes traffic in turn without checking whether the server is alive."
+  },
+  {
+   "id": "p05-039",
+   "question": "A load balancer pool contains two new, powerful servers and two older, weaker ones. The company wants the more powerful servers to receive more requests. Which of the following features should BEST be configured?",
+   "options": [
+    "Session persistence",
+    "Source IP affinity",
+    "Weighting",
+    "Heartbeat"
+   ],
+   "justification": "Weighting assigns weights to nodes, so more powerful servers receive proportionally more requests. Session persistence and source IP affinity keep a client on one server, and a heartbeat checks whether a node is up without changing the traffic ratio."
+  },
+  {
+   "id": "p05-040",
+   "question": "A new branch office must be connected to headquarters so that traffic between the sites is encrypted and requires no configuration by users. Which VPN topology should be selected?",
+   "options": [
+    "Remote access VPN",
+    "Site-to-site VPN",
+    "Clientless HTML5 VPN",
+    "Per-application VPN"
+   ],
+   "justification": "A site-to-site VPN connects entire locations. The tunnel is built by gateways such as routers or firewalls, so users configure nothing. IPsec tunnel mode and IKEv1 are associated with exactly this site-to-site topology. A remote access VPN connects a single client to the corporate network, and clientless HTML5 and per-application VPNs serve individual users or applications."
+  },
+  {
+   "id": "p05-041",
+   "question": "Remote employees use a split-tunnel VPN. Which of the following security risks is MOST associated with this configuration?",
+   "options": [
+    "All traffic burdens the headquarters internet link",
+    "Corporate apps are unreachable through the tunnel",
+    "The VPN gateway cannot verify the client certificate",
+    "Internet traffic bypasses corporate security controls"
+   ],
+   "justification": "In a split tunnel, only traffic to the corporate network goes through the VPN, while internet traffic exits directly and bypasses corporate inspection. Loading the headquarters link is a drawback of a full tunnel. Corporate applications are reachable through the tunnel, and certificate authentication does not depend on the tunneling mode."
+  },
+  {
+   "id": "p05-042",
+   "question": "A company wants an external partner to access only one application, with no visibility of the rest of the internal network, and with access evaluated for every session. Which of the following BEST meets these requirements?",
+   "options": [
+    "Zero Trust Network Access",
+    "Full-tunnel remote access VPN",
+    "Site-to-site IPsec VPN with IKEv2",
+    "Split-tunnel TLS VPN"
+   ],
+   "justification": "Zero Trust Network Access (ZTNA) replaces the traditional VPN with access to a specific application instead of the whole network. Full tunnel, site-to-site and split tunnel all grant network-level access, so the partner would see more than one application. Site-to-site also connects whole locations, not an individual user."
+  },
+  {
+   "id": "p05-043",
+   "question": "A TLS VPN gateway authenticates machines with PKI certificates. The company wants users to also sign in with accounts from the corporate directory. Which of the following should BEST be used for this?",
+   "options": [
+    "A pre-shared key on the gateway",
+    "Certificate revocation list",
+    "Online Certificate Status Protocol",
+    "Authentication through LDAP"
+   ],
+   "justification": "The VPN gateway can check user accounts in the corporate directory through LDAP, so a directory sign-in is added to the machine certificate. A pre-shared key is a shared secret, not a user account. CRL and OCSP are used to check certificate revocation, not to sign users in."
+  },
+  {
+   "id": "p05-044",
+   "question": "A VPN gateway must admit only corporate laptops, so in addition to presenting its own certificate it also checks the client machine certificate. Which of the following BEST describes this mechanism?",
+   "options": [
+    "Pre-shared key",
+    "Mutual authentication",
+    "Context-based re-authentication",
+    "Source IP affinity"
+   ],
+   "justification": "Mutual authentication lets the VPN gateway authenticate the client certificate and the client authenticate the gateway certificate. A pre-shared key is a shared secret, not a machine certificate. Context-based re-authentication is a Zero Trust mechanism that reacts to context changes, and source IP affinity is a load balancer feature."
+  },
+  {
+   "id": "p05-045",
+   "question": "An employee's laptop with an installed VPN client certificate was stolen. Which of the following BEST prevents the thief from establishing a tunnel?",
+   "options": [
+    "Changing the employee's directory password",
+    "Switching the VPN from full to split tunnel",
+    "Enabling per-application VPN on the laptop",
+    "Revoking the VPN client certificate at the CA"
+   ],
+   "justification": "VPN client certificates require lifecycle management. A revoked certificate is added to the CRL or shows a revoked status in OCSP, and the gateway then rejects it. Changing the password alone does not invalidate the machine certificate. Full or split tunnel mode and per-application VPN only change which traffic goes through the tunnel."
+  },
+  {
+   "id": "p05-046",
+   "question": "A company exchanges files with a contractor over FTP. An audit found that usernames and passwords cross the network in plaintext. Which of the following is the BEST replacement for FTP?",
+   "options": [
+    "File copy with scp over SSH",
+    "File transfer over TFTP",
+    "Telnet session to copy files",
+    "FTP moved to TCP port 443"
+   ],
+   "justification": "scp (Secure Copy) copies files over SSH, so both credentials and data are encrypted. TFTP has no authentication or encryption at all. Telnet sends everything in plaintext just like FTP, and moving FTP to port 443 does not encrypt the traffic."
+  },
+  {
+   "id": "p05-047",
+   "question": "Which of the following IPsec protocols signs the packet and provides authentication and integrity but does NOT encrypt the payload?",
+   "options": [
+    "Encapsulating Security Payload",
+    "Internet Key Exchange v2",
+    "Authentication Header",
+    "Transport Layer Security"
+   ],
+   "justification": "Authentication Header (AH) signs the packet and provides only authentication and integrity, without confidentiality. ESP provides confidentiality and optional integrity. IKE sets up security associations and exchanges keys, and TLS is a separate protocol used in a different type of VPN."
+  },
+  {
+   "id": "p05-048",
+   "question": "Two IPsec peers begin negotiating through Internet Key Exchange (IKE). What does IKE establish between them as the result of this negotiation?",
+   "options": [
+    "An entry in the firewall state table",
+    "A security association between the peers",
+    "A list of revoked certificates",
+    "A sticky session on the load balancer"
+   ],
+   "justification": "IKE establishes a security association between the peers, that is, agreed security parameters. In phase I the parties authenticate, and in phase II they agree on ciphers, key lengths and the use of AH or ESP. A state table belongs to a stateful firewall, a revoked certificate list to PKI, and a sticky session to a load balancer."
+  },
+  {
+   "id": "p05-049",
+   "question": "Two servers on the same private corporate network must protect communication between each other with IPsec, without gateways. Which IPsec mode is intended for this?",
+   "options": [
+    "Tunnel mode",
+    "Split-tunnel mode",
+    "Full-tunnel mode",
+    "Transport mode"
+   ],
+   "justification": "Transport mode is used in a host-to-host topology on a private network and protects the packet payload. Tunnel mode encapsulates the entire packet and is used for gateway-to-gateway and remote access connections. Split tunnel and full tunnel are VPN client routing configurations, not IPsec modes."
+  },
+  {
+   "id": "p05-050",
+   "question": "Two branch offices connect over the internet with an IPsec tunnel. An audit requires that transmitted data be unreadable to an eavesdropper. Which of the following IPsec protocols BEST meets this requirement?",
+   "options": [
+    "Encapsulating Security Payload",
+    "Authentication Header",
+    "Internet Key Exchange",
+    "Remote Desktop Protocol"
+   ],
+   "justification": "ESP encrypts the packet payload, so it provides confidentiality and optionally integrity and authentication. AH only signs the packet and does not encrypt the data. IKE sets up the security association and negotiates keys but does not encrypt the traffic itself, and RDP is a remote desktop protocol, not part of IPsec."
+  },
+  {
+   "id": "p05-051",
+   "question": "Which of the following methods are used to authenticate peers in phase I of Internet Key Exchange (IKE)? Select TWO.",
+   "options": [
+    "Peer MAC address",
+    "PKI certificates",
+    "Sticky session cookie",
+    "Pre-shared key"
+   ],
+   "justification": "In IKE phase I, the parties authenticate with a PKI certificate or a pre-shared key (PSK) and create a secure channel. A MAC address is easy to spoof and is not an IKE authentication method, and a sticky session cookie is a load balancer mechanism."
+  },
+  {
+   "id": "p05-052",
+   "question": "An external scan revealed a server with RDP exposed directly to the internet. Which of the following BEST preserves remote desktop access while reducing risk?",
+   "options": [
+    "Changing the RDP port to 443",
+    "Reverse proxy with content cache",
+    "RDP gateway in front of desktops",
+    "Layer 4 load balancer"
+   ],
+   "justification": "Desktop and application access from the internet goes through a gateway into the internal network, such as an RDP gateway or an HTML5 client. This way the servers are not exposed directly. Changing the port only hides the service, and a caching reverse proxy and an L4 load balancer are not gateways for remote desktop sessions."
+  },
+  {
+   "id": "p05-053",
+   "question": "On an initial SSH connection to a server, the client displays the host key fingerprint and asks whether to trust it. What does this key confirm?",
+   "options": [
+    "The identity of the server the client connects to",
+    "The identity of the user signing in with a key",
+    "The validity of the user's Kerberos ticket",
+    "The integrity of files copied with scp"
+   ],
+   "justification": "The host key identifies the SSH server. The user's identity is confirmed separately with a password, the client's public key or Kerberos. A Kerberos ticket is one of the client authentication methods, and scp only copies files over SSH."
+  },
+  {
+   "id": "p05-054",
+   "question": "Ransomware has crippled the production network, but administrators still need to reconfigure the core switches. Which of the following BEST enables this?",
+   "options": [
+    "Jump server on the production network",
+    "Split-tunnel VPN to the production network",
+    "RDP gateway to user workstations",
+    "Out-of-band management via console"
+   ],
+   "justification": "Out-of-band management uses a separate path, such as a serial port, console, modem or separate VLAN, so it works even when the production network is down or compromised. A jump server, a VPN to the production network and an RDP gateway all require that very network to be working."
+  },
+  {
+   "id": "p05-055",
+   "question": "An attacker connected to the guest VLAN performs ARP spoofing to intercept traffic. The company servers are on a separate VLAN, and traffic between VLANs passes through a router. Which of the following explains why this attack will NOT reach the servers?",
+   "options": [
+    "802.1Q trunk encrypts frames between VLANs",
+    "The switch drops frames from unknown MACs",
+    "The router ends the guest broadcast domain",
+    "ARP works only at the transport layer"
+   ],
+   "justification": "A broadcast domain ends at a layer 3 device, and layer 2 attacks such as ARP spoofing do not cross a router. An 802.1Q trunk tags frames for multiple VLANs but does not encrypt them. A switch without extra protections does not drop unknown MAC addresses, and ARP resolves IP addresses to MAC addresses between layers 2 and 3, not at the transport layer."
+  },
+  {
+   "id": "p05-056",
+   "question": "After the only network administrator left, nobody knows why dozens of rules exist on the routers. Changes were made without tickets or approval, and the latest one cut a branch office off the network for two days. Which of the following network design weaknesses does this describe?",
+   "options": [
+    "Lack of documentation and change control",
+    "Overdependence on perimeter security",
+    "Availability prioritized over confidentiality",
+    "Single point of failure in the core"
+   ],
+   "justification": "Nobody knows what the rules are for, and changes go in without tickets or approval, which is the typical sign of a lack of documentation and change control. Overdependence on perimeter security is the belief that the edge firewall will handle everything. Putting availability over confidentiality is a different weakness, and a single point of failure is one component whose failure stops everything, which the scenario does not describe."
+  },
+  {
+   "id": "p05-057",
+   "question": "The board asks how quickly the sales system will be back in operation after a data center failure. Which of the following architecture considerations does this question address?",
+   "options": [
+    "Scalability",
+    "Resilience",
+    "Patch availability",
+    "Ease of recovery"
+   ],
+   "justification": "Ease of recovery describes how quickly a system returns to operation after a failure. Resilience is the ability to keep operating despite a failure, not the time to come back. Scalability is the ability to grow without redesign, and patch availability is whether the vendor still releases fixes."
+  },
+  {
+   "id": "p05-058",
+   "question": "In a firewall rule list, the first rule allows any traffic from the guest network, and the third rule blocks guest traffic to the servers. Guests can still connect to the servers. Which of the following is the MOST likely cause?",
+   "options": [
+    "The implicit deny at the end overrides the block",
+    "Rules are read top-down and the first match wins",
+    "The reject action passes the packet after replying",
+    "The state table skips rules for new connections"
+   ],
+   "justification": "A firewall processes rules from the top and applies the first match, so a general allow above a specific block disables the block. Implicit deny applies only to traffic no rule has matched, and it never permits anything. Reject drops the packet and tells the sender it was refused, and the state table only lets return traffic of existing sessions through without a rule, not new connections."
+  },
+  {
+   "id": "p05-059",
+   "question": "An IDS sensor listens on a SPAN port of the core switch. During peak hours, analysts notice that some packets are missing from the captured traffic. A sensor failure must not interrupt production traffic. Which of the following BEST solves the problem?",
+   "options": [
+    "Move the sensor inline as an IPS",
+    "Switch the sensor to fail-closed mode",
+    "Install a passive TAP on the monitored link",
+    "Add a second ACL rule on the switch port"
+   ],
+   "justification": "A SPAN port can drop packets when the switch is overloaded, while a TAP is a physical splitter that provides a full copy of the traffic and stays passive. An inline sensor becomes a single point of failure, and fail-closed blocks traffic on failure, which the company does not accept. An extra ACL rule does not change how the SPAN port copies packets."
+  },
+  {
+   "id": "p05-060",
+   "question": "A company enabled HTTPS inspection on its forward proxy. Since then, employee browsers warn that the certificate is untrusted on every website. Which of the following BEST fixes this without disabling inspection?",
+   "options": [
+    "Switch the proxy to transparent mode",
+    "Move the proxy in front of the web servers",
+    "Require proxy sign-in through SSO",
+    "Deploy the proxy CA certificate as trusted"
+   ],
+   "justification": "HTTPS inspection on a proxy requires the company CA certificate, which the proxy uses to sign the certificates it generates, to be installed as trusted on the clients. Transparent mode only changes whether clients need to be configured, not certificate trust. A proxy in front of the web servers is a reverse proxy for inbound traffic, and SSO sign-in authenticates the user but does not remove the warnings."
+  },
+  {
+   "id": "p05-061",
+   "question": "Sales staff work from hotels whose guest networks allow only traffic to TCP port 443. The company needs to give them remote access to the internal network. Which of the following solutions will BEST work on such networks?",
+   "options": [
+    "IPsec VPN in transport mode",
+    "Site-to-site IPsec VPN",
+    "TLS VPN on TCP port 443",
+    "Out-of-band via console port"
+   ],
+   "justification": "A TLS VPN tunnels traffic inside a TLS session and usually runs on port 443, which hotels and airports rarely block. IPsec uses its own protocols and ports, which such a network will drop, and transport mode is meant for host-to-host connections on a private network. Site-to-site connects the gateways of whole locations, and a console port is for out-of-band device management, not for sales staff."
+  },
+  {
+   "id": "p05-062",
+   "question": "An audit of Linux servers found public keys of employees who left the company a year ago in authorized_keys files. Which of the following areas of SSH security was neglected?",
+   "options": [
+    "Server host key verification",
+    "Client key management",
+    "Encrypting copies with scp",
+    "Kerberos authentication"
+   ],
+   "justification": "User public keys in authorized_keys must be managed through their whole lifecycle, and the key of a person who has left should be removed. The host key identifies the server, not users. Scp only copies files over SSH, and Kerberos is a different sign-in method that does not explain the leftover keys."
+  },
+  {
+   "id": "p05-063",
+   "question": "An external consultant must use an internal application and desktop through a standard web browser only, without installing any VPN client. Which of the following solutions enables this?",
+   "options": [
+    "Clientless HTML5 VPN",
+    "Site-to-site IPsec VPN",
+    "IKEv2 remote access VPN",
+    "Per-application VPN"
+   ],
+   "justification": "A clientless HTML5 VPN provides access to desktops and applications through a gateway from within the browser, using the canvas element and WebSockets, with no client to install. Site-to-site connects the gateways of whole networks, not a single consultant. IKEv2 remote access and a per-application VPN both require a VPN client on the device."
+  }
+ ]
+}

@@ -1,0 +1,687 @@
+{
+ "module": "m09",
+ "questions": [
+  {
+   "id": "p09-001",
+   "question": "Which of the following terms describes a set of standard configurations and settings against which the security of an organization's systems is assessed?",
+   "options": [
+    "Secure baseline",
+    "Reference architecture",
+    "Site survey",
+    "Captive portal"
+   ],
+   "justification": "A secure baseline is a set of standard configurations and settings that systems are compared against. A reference architecture is a model design of an entire solution, a site survey measures Wi-Fi coverage, and a captive portal is a page where guests register on a network."
+  },
+  {
+   "id": "p09-002",
+   "question": "A company is deploying new servers and wants to harden them according to recognized, independent configuration recommendations instead of building its own from scratch. Which of the following would be BEST to use?",
+   "options": [
+    "Site survey results",
+    "CIS Benchmarks",
+    "Dynamic VLAN assignment",
+    "Content categorization"
+   ],
+   "justification": "The CIS Benchmarks are recognized, ready-made secure configuration recommendations that a company can use as the basis of its own secure baseline. A site survey measures Wi-Fi coverage, dynamic VLAN assignment places devices into VLANs through NAC, and content categorization blocks categories of websites in a web filter."
+  },
+  {
+   "id": "p09-003",
+   "question": "Which of the following is the PRIMARY goal of hardening a system or network device?",
+   "options": [
+    "Increasing the bandwidth of the link",
+    "Speeding up application deployments",
+    "Reducing the attack surface",
+    "Lowering software licensing costs"
+   ],
+   "justification": "Hardening means securing default settings, applying least privilege and performing regular reviews. Its purpose is a smaller attack surface. Bandwidth, deployment speed and licensing costs are different goals."
+  },
+  {
+   "id": "p09-004",
+   "question": "An IT team must deploy the same secure configuration to 500 Linux servers and automatically remediate any drift. Which of the following solutions would BEST meet this goal?",
+   "options": [
+    "A CSPM platform for the cloud accounts",
+    "A SIEM system with log correlation",
+    "A WIPS sensor in the server room",
+    "Configuration management, e.g., Ansible"
+   ],
+   "justification": "Configuration management tools such as Puppet, Chef and Ansible deploy and enforce a secure baseline across many hosts. CSPM assesses the configuration of cloud services, a SIEM correlates logs and alerts, and a WIPS detects threats on the wireless network."
+  },
+  {
+   "id": "p09-005",
+   "question": "A company uses two IaaS providers. After an incident involving a publicly accessible data container, the company wants to continuously detect misconfigured cloud resources. Which of the following would BEST serve this purpose?",
+   "options": [
+    "An OpenSCAP scanner",
+    "A Snort sensor",
+    "A CSPM tool",
+    "A RADIUS server"
+   ],
+   "justification": "Cloud Security Posture Management (CSPM) continuously assesses the configuration of cloud resources against a baseline and detects errors such as publicly exposed resources. OpenSCAP scans operating systems, Snort analyzes network traffic, and RADIUS authenticates users."
+  },
+  {
+   "id": "p09-006",
+   "question": "Which of the following standards allows configuration requirements to be written in a common format and system compliance to be checked automatically, and is used by tools such as OpenSCAP and SCC?",
+   "options": [
+    "SCAP",
+    "SNMP",
+    "EAPoL",
+    "CSPM"
+   ],
+   "justification": "Security Content Automation Protocol (SCAP) is a standard for automating compliance checks, and OpenSCAP and the SCAP Compliance Checker are built on it. SNMP is used to manage devices, EAPoL carries EAP over a local network, and CSPM is a category of cloud tools."
+  },
+  {
+   "id": "p09-007",
+   "question": "An audit found that branch office routers are managed over Telnet and HTTP, which transmit administrator passwords in cleartext. Which of the following changes would BEST eliminate this risk?",
+   "options": [
+    "Enabling port security on the access ports",
+    "Adding an ACL that blocks user HTTP traffic",
+    "Moving the routers to a locked cabinet",
+    "Switching to SSH and HTTPS for management"
+   ],
+   "justification": "The recommendation to use secure management protocols on switches and routers means replacing unencrypted protocols such as Telnet and HTTP with secure ones, namely SSH and HTTPS. Port security limits the devices on ports, an ACL for user traffic does not encrypt administrative sessions, and physical security does not protect traffic on the network."
+  },
+  {
+   "id": "p09-008",
+   "question": "New switches were delivered to the office with a factory admin account and the password admin. Which of the following should the administrator do FIRST after connecting them to the network?",
+   "options": [
+    "Enable log forwarding to the SIEM",
+    "Change the default credentials",
+    "Configure port security",
+    "Define ACLs"
+   ],
+   "justification": "Default credentials are publicly known, so changing them to a strong password is the first step in hardening a switch. Logging, port security and ACLs are also needed, but as long as admin/admin works, anyone can take over the device and change the rest of the settings."
+  },
+  {
+   "id": "p09-009",
+   "question": "An administrator is preparing a new web server. Which of the following actions would BEST reduce its attack surface? Select TWO.",
+   "options": [
+    "Granting admin rights to the service account",
+    "Disabling unnecessary services",
+    "Leaving the default passwords in place",
+    "Installing patches on a regular basis"
+   ],
+   "justification": "Disabling unnecessary services and patching the system regularly are server hardening recommendations that remove vulnerable components. Administrator rights for a service account violate least privilege, and leaving default passwords in place is a classic attack vector, which is why the recommendations say to change them."
+  },
+  {
+   "id": "p09-010",
+   "question": "An application account on a server has domain administrator privileges, although it only needs read access to a single directory. Which of the following principles has been violated?",
+   "options": [
+    "Least privilege",
+    "Separation of duties",
+    "Non-repudiation",
+    "Defense in depth"
+   ],
+   "justification": "Least privilege means granting only the permissions required for a task. Here the account has far more than that. Separation of duties concerns dividing tasks among people, non-repudiation concerns the undeniability of actions, and defense in depth concerns layering security controls."
+  },
+  {
+   "id": "p09-011",
+   "question": "Part of a warehouse is a dead zone for the corporate Wi-Fi, and the scanners there connect to other networks in range. Which of the following risks does this coverage gap MOST increase?",
+   "options": [
+    "Brute force of the router's WPS PIN",
+    "Connection to a rogue or evil twin AP",
+    "Bypass of captive portal registration",
+    "Client downgrade to the weaker WPA2"
+   ],
+   "justification": "Coverage gaps favor rogue and evil twin APs because devices without the corporate signal look for other networks, which is why WAPs are placed so that no dead zones remain. Brute forcing a PIN applies to an enabled WPS, a captive portal registers guests, and a downgrade to WPA2 comes from WPA3 Transition Mode, not from coverage."
+  },
+  {
+   "id": "p09-012",
+   "question": "A site survey showed a strong company Wi-Fi signal in the public parking lot in front of the building, where employees do not go. Which of the following is the BEST action for the administrator to take?",
+   "options": [
+    "Add more APs next to the building windows",
+    "Enable WPS for faster guest onboarding",
+    "Change the placement of APs in the building",
+    "Switch the network to WPA3 Transition Mode"
+   ],
+   "justification": "A site survey should identify weak areas, but also improper coverage, such as a strong signal outside where employees do not go. The answer is to optimize WAP placement. Additional APs by the windows would strengthen the outside signal even more, WPS is vulnerable to PIN brute forcing, and WPA3 Transition Mode is discouraged and does not change coverage."
+  },
+  {
+   "id": "p09-013",
+   "question": "Users in the cafeteria report dropped Wi-Fi connections at lunchtime. Which of the following would BEST help determine the cause of the problem?",
+   "options": [
+    "Reviewing the RADIUS server logs for that day",
+    "Deploying a captive portal for the cafeteria",
+    "Running an OpenSCAP compliance scan on servers",
+    "Measuring with a Wi-Fi analyzer in a site survey"
+   ],
+   "justification": "A site survey with a Wi-Fi analyzer measures signal strength, channel utilization and interference, for example from microwave ovens. RADIUS logs show authentications rather than radio interference, a captive portal is used for guest registration, and OpenSCAP checks system configuration."
+  },
+  {
+   "id": "p09-014",
+   "question": "Which of the following encryption mechanisms did WPA2 introduce to replace RC4/TKIP?",
+   "options": [
+    "WPA3-SAE",
+    "WEP",
+    "AES-CCMP",
+    "AES-GCMP"
+   ],
+   "justification": "WPA2 replaced RC4/TKIP with AES-CCMP encryption. SAE is the key exchange mechanism in WPA3, rather than a cipher. WEP is the oldest standard and has been broken. AES in GCM mode (GCMP) was introduced only with WPA3."
+  },
+  {
+   "id": "p09-015",
+   "question": "Several older APs in a warehouse have a known WPA2 vulnerability, and the vendor has ended support and will not release a patch. Which of the following is the BEST course of action for the company?",
+   "options": [
+    "Decommission these devices",
+    "Isolate them on a separate SSID",
+    "Change the PSK to a longer passphrase",
+    "Disable SSID broadcast on them"
+   ],
+   "justification": "Hardware that the vendor no longer supports and that cannot be patched cannot be secured through configuration, so it must be decommissioned and replaced. A separate SSID, a longer passphrase or a hidden SSID do not remove the vulnerability in the device itself."
+  },
+  {
+   "id": "p09-016",
+   "question": "An administrator is configuring a corporate WPA2 network because some of the equipment lacks WPA3 support. Which of the following settings are recommended?",
+   "options": [
+    "TKIP with PSK authentication",
+    "AES-CCMP with WPS enabled",
+    "TKIP with 802.1X authentication",
+    "AES-CCMP with 802.1X authentication"
+   ],
+   "justification": "For WPA2 wireless encryption, the recommendation is AES-CCMP encryption and, where possible, 802.1X authentication. TKIP is obsolete regardless of the authentication method, and WPS with a PIN is vulnerable to brute-force attacks."
+  },
+  {
+   "id": "p09-017",
+   "question": "Which of the following mechanisms introduced in WPA3 replaces the PSK key exchange used in WPA2?",
+   "options": [
+    "AES-CCMP",
+    "SAE",
+    "TKIP",
+    "WPS"
+   ],
+   "justification": "In WPA3, Simultaneous Authentication of Equals (SAE) replaces the WPA2 PSK key exchange and makes offline password cracking harder. AES-CCMP is the encryption introduced with WPA2, TKIP is the deprecated mechanism from the original WPA, and WPS makes it easy to join devices and has a vulnerable PIN."
+  },
+  {
+   "id": "p09-018",
+   "question": "A penetration tester captured the handshake of a WPA2-PSK network and is cracking the password offline with a dictionary attack. Which of the following changes would BEST reduce this risk for a small business?",
+   "options": [
+    "WPA3-SAE with a long, random passphrase",
+    "WPA3 Transition Mode with the current password",
+    "Enabling WPS with the PBC method",
+    "Reverting to WPA with TKIP"
+   ],
+   "justification": "Weak WPA2 passwords are vulnerable to offline dictionary and brute-force attacks, so WPA3-SAE with a long, random passphrase is recommended. Transition Mode still allows WPA2, WPS adds its own vulnerabilities, and TKIP is obsolete."
+  },
+  {
+   "id": "p09-019",
+   "question": "An audit found that a branch office router has Wi-Fi Protected Setup enabled with an 8-digit PIN. Which of the following risks does this MOST likely create?",
+   "options": [
+    "Interception of the RADIUS server shared secret",
+    "Guessing the PIN with a brute-force attack",
+    "Bypassing registration on the captive portal",
+    "Incorrect dynamic VLAN assignment"
+   ],
+   "justification": "In WPS, PIN authentication is vulnerable to brute-force attacks, so WPS should be disabled, and a device on which that is impossible should be decommissioned. The RADIUS shared secret, a captive portal and dynamic VLAN assignment are mechanisms unrelated to WPS."
+  },
+  {
+   "id": "p09-020",
+   "question": "An audit found that an old Wi-Fi network in the warehouse still runs WPA with TKIP. Which of the following should the administrator do?",
+   "options": [
+    "Keep TKIP with a longer passphrase",
+    "Hide the SSID of this network",
+    "Move to WPA3 or WPA2 with AES",
+    "Enable WPS for the new scanners"
+   ],
+   "justification": "WPA with TKIP is deprecated, so the network must be moved to WPA2 with AES-CCMP or to WPA3. A longer passphrase does not remove the weakness of TKIP itself, hiding the SSID does not change the encryption, and WPS adds a PIN that is vulnerable to brute force."
+  },
+  {
+   "id": "p09-021",
+   "question": "Everyone in a company uses a single Wi-Fi password. After an employee left, it had to be changed on hundreds of devices. Which of the following would BEST solve this problem?",
+   "options": [
+    "WPA3-SAE with a longer password",
+    "Enhanced Open for employees",
+    "Wi-Fi Easy Connect with QR codes",
+    "WPA3-Enterprise with 802.1X"
+   ],
+   "justification": "Enterprise mode with 802.1X gives each user unique credentials and dynamic keys, so blocking one account is enough. SAE still relies on a shared password, Enhanced Open does not authenticate users, and Easy Connect is used for onboarding devices."
+  },
+  {
+   "id": "p09-022",
+   "question": "Which of the following EAP methods is considered the BEST choice for a WPA2/WPA3-Enterprise network?",
+   "options": [
+    "EAP-MD5",
+    "LEAP",
+    "EAP-TLS",
+    "PEAP-MSCHAPv2"
+   ],
+   "justification": "EAP-TLS with certificates on both sides is the authentication best practice in Enterprise mode. EAP-MD5 and LEAP are obsolete and vulnerable, and PEAP-MSCHAPv2 relies on passwords and is weaker than mutual certificate authentication."
+  },
+  {
+   "id": "p09-023",
+   "question": "A company wants NAC to check, before admitting a laptop to the network, whether it has current patches and running antivirus, and to fix any gaps automatically. Which of the following approaches BEST provides this?",
+   "options": [
+    "Agent-based NAC with remediation",
+    "Agentless NAC with network scans",
+    "Captive portal with AUP acceptance",
+    "Dynamic VLAN assignment"
+   ],
+   "justification": "Agent-based NAC installs an agent on the device that checks its compliance posture and can fix gaps automatically, for example by installing updates or changing settings. Agentless NAC works on any device, but without an agent it cannot fix anything on the host. A captive portal registers guests and enforces AUP acceptance, and dynamic VLAN assignment only assigns a VLAN."
+  },
+  {
+   "id": "p09-024",
+   "question": "After authenticating a Wi-Fi user, the AAA server records when the user connected, how long the user stayed on the network, and how much data was transferred. Which of the following elements of AAA does this?",
+   "options": [
+    "Authentication",
+    "Authorization",
+    "Non-repudiation",
+    "Accounting"
+   ],
+   "justification": "Accounting records user activity such as session time and the amount of data transferred. Authentication confirms identity, authorization decides what the user can access, and non-repudiation is the inability to deny an action, which is not an element of AAA."
+  },
+  {
+   "id": "p09-025",
+   "question": "A laptop has no network access yet, and the switch requires 802.1X. In which of the following forms does the laptop send its EAP credentials to the switch?",
+   "options": [
+    "RADIUS",
+    "EAPoL",
+    "SNMP",
+    "SCAP"
+   ],
+   "justification": "Before gaining access, the supplicant sends its credentials as EAP over LAN (EAPoL) data. RADIUS carries them onward between the NAS and the AAA server, SNMP is used to manage devices, and SCAP is used for compliance checking."
+  },
+  {
+   "id": "p09-026",
+   "question": "After authentication, a NAC solution places contractor laptops in a restricted VLAN and employee laptops in the office VLAN. Which of the following describes this mechanism?",
+   "options": [
+    "Dynamic VLAN assignment",
+    "MAC-based port security",
+    "Screened subnet (DMZ)",
+    "Captive portal for guests"
+   ],
+   "justification": "Dynamic VLAN assignment assigns a VLAN based on user and device attributes. MAC-based port security limits the devices on a port, a screened subnet separates public servers, and a captive portal registers guest devices."
+  },
+  {
+   "id": "p09-027",
+   "question": "A hospital wants to bring printers, medical equipment and cameras that cannot have software installed on them under NAC control. Which of the following approaches is the BEST fit?",
+   "options": [
+    "Agent-based NAC",
+    "Agentless NAC",
+    "Agent-based web filtering",
+    "Host-based IPS"
+   ],
+   "justification": "Agentless NAC covers every device because it relies on port-based NAC or network scans. Agent-based NAC and agent-based filtering require installing software, and a HIPS is also an agent installed on the host."
+  },
+  {
+   "id": "p09-028",
+   "question": "A hotel wants guests to register their devices and accept the acceptable use policy before accessing the internet. Which of the following would BEST provide this?",
+   "options": [
+    "802.1X with EAP-TLS",
+    "Agent-based NAC",
+    "Captive portal",
+    "WPA3-Enterprise"
+   ],
+   "justification": "A captive portal enforces access policies for guests and BYOD, requires device registration and can require acceptance of the AUP. 802.1X with EAP-TLS and WPA3-Enterprise require credentials or certificates that guests do not have, and agent-based NAC requires installing software."
+  },
+  {
+   "id": "p09-029",
+   "question": "Which of the following terms describes the protocols, policies and hardware that authenticate and authorize network access at the device level?",
+   "options": [
+    "Access Control List",
+    "Intrusion Prevention System",
+    "Web filtering",
+    "Network Access Control"
+   ],
+   "justification": "Network Access Control (NAC) authenticates and authorizes network access at the device level. An ACL filters traffic on an interface, an IPS detects and blocks threats, and web filtering controls access to internet content."
+  },
+  {
+   "id": "p09-030",
+   "question": "Core switches are located in an open alcove in a hallway that every employee and visitor can access. Which of the following hardening recommendations is MOST needed here?",
+   "options": [
+    "Use secure management protocols",
+    "Enable logging and monitoring",
+    "Physically secure equipment",
+    "Configure port security"
+   ],
+   "justification": "Physically securing equipment is one of the hardening changes for switches and routers. A device that any passerby can reach can be unplugged, reset or accessed through its console. Secure management protocols protect network sessions, logging only records events, and port security limits devices on access ports, but none of these protects the hardware itself."
+  },
+  {
+   "id": "p09-031",
+   "question": "Six months after a baseline was deployed, some servers have changed settings. Which of the following would BEST allow such deviations to be detected?",
+   "options": [
+    "Periodic compliance scans with a SCAP tool",
+    "Deploying a captive portal for the servers",
+    "Moving the servers to a screened subnet",
+    "Enabling WIPS in the server room"
+   ],
+   "justification": "Hardening includes regular reviews and compliance checks, and SCAP tools such as OpenSCAP or SCC automatically compare systems to the baseline. A captive portal, a screened subnet and WIPS do nothing to check server configuration."
+  },
+  {
+   "id": "p09-032",
+   "question": "The security team wants to know when someone changes a router configuration or unsuccessfully attempts to log in to a router. Which of the following would be BEST to implement?",
+   "options": [
+    "Port security on the access ports",
+    "Changing the default credentials",
+    "Physically locking the network cabinets",
+    "Logging and monitoring with SIEM forwarding"
+   ],
+   "justification": "The recommendation to enable logging and monitoring allows configuration changes and login attempts to be recorded, and a SIEM analyzes them. Port security, changing default passwords and physical security make an attack harder, but they provide no visibility into events."
+  },
+  {
+   "id": "p09-033",
+   "question": "Which of the following terms describes a list of permissions on a network device that controls traffic on an interface?",
+   "options": [
+    "Screened subnet",
+    "Access Control List",
+    "Captive portal",
+    "Secure baseline"
+   ],
+   "justification": "An ACL is a list of permissions on a network device that controls traffic on an interface. A screened subnet is a zone that separates public servers, a captive portal registers guests, and a secure baseline is a configuration standard."
+  },
+  {
+   "id": "p09-034",
+   "question": "A company web server must be reachable from the internet, but it cannot be on the same network as the internal HR database. Where would it be BEST to place the server?",
+   "options": [
+    "In a screened subnet",
+    "In a dynamic NAC VLAN",
+    "Behind a captive portal",
+    "On the guest Wi-Fi network"
+   ],
+   "justification": "A screened subnet is a neutral zone that separates public servers from sensitive internal resources. A dynamic VLAN is meant for NAC clients, a captive portal is for guests, and the guest Wi-Fi network is no place for production servers."
+  },
+  {
+   "id": "p09-035",
+   "question": "A web filter correctly blocks sites by address, but it cannot see files downloaded from many sites because all of that traffic is encrypted. Which of the following known filtering issues is occurring?",
+   "options": [
+    "Overblocking of legitimate services",
+    "Difficulty inspecting HTTPS traffic",
+    "Low reputation of the download sites",
+    "Incorrect categorization of site content"
+   ],
+   "justification": "One of the issues with web filtering is the difficulty of inspecting encrypted (HTTPS) traffic. The filter sees the address, but it cannot see the content of the connection. Overblocking means blocking legitimate sites, and nothing is being blocked here. Reputation and categorization concern how sites are rated, rather than whether the filter can look inside encrypted content."
+  },
+  {
+   "id": "p09-036",
+   "question": "An administrator wants SSH connections to the router management interface to be allowed only from the IT department subnet. Which of the following would be BEST for the administrator to use?",
+   "options": [
+    "Reputation-based web filtering",
+    "Captive portal with AUP acceptance",
+    "ACL on the management interface",
+    "Wireless IPS in the IT department office"
+   ],
+   "justification": "An ACL restricts traffic on an interface to permitted sources, in this case the IT subnet. Reputation-based filtering applies to websites, a captive portal registers guests, and a WIPS protects the wireless network."
+  },
+  {
+   "id": "p09-037",
+   "question": "A company wants a device that both detects an attack in network traffic and automatically blocks it. Which of the following solutions should the company choose?",
+   "options": [
+    "IDS",
+    "SIEM",
+    "CSPM",
+    "IPS"
+   ],
+   "justification": "An IPS is proactive: it detects a threat and takes action, such as blocking traffic. An IDS is passive and only alerts, a SIEM correlates events, and CSPM assesses cloud configuration."
+  },
+  {
+   "id": "p09-038",
+   "question": "A company wants to detect and mitigate DDoS attacks aimed at an entire server segment. Which of the following solutions is the BEST fit?",
+   "options": [
+    "Host-based IDS",
+    "Host-based IPS",
+    "Network-based IPS",
+    "Wireless IPS"
+   ],
+   "justification": "Network-based solutions see the traffic of the entire segment, so they are good at catching DDoS attacks, and an IPS can mitigate them. A HIDS and a HIPS see only one host and are suited to insider threats and file changes. A WIPS protects the wireless network."
+  },
+  {
+   "id": "p09-039",
+   "question": "Someone connected an unauthorized access point in the building. Which of the following solutions would BEST detect and block such an event?",
+   "options": [
+    "Wireless IPS",
+    "Network-based IDS",
+    "Host-based IPS",
+    "Reputation-based filtering"
+   ],
+   "justification": "A WIPS is the wireless version of an IPS: it detects threats and takes action, and a rogue AP is a threat on the wireless network itself. A NIDS is passive and only alerts, a HIPS works on a single host, and reputation-based filtering applies to websites."
+  },
+  {
+   "id": "p09-040",
+   "question": "A company wants to detect unauthorized changes to system files on a single database server, including changes made by a logged-on administrator. Which of the following solutions BEST fits this requirement?",
+   "options": [
+    "Network-based IDS",
+    "Wireless IPS",
+    "Network-based IPS",
+    "Host-based IDS"
+   ],
+   "justification": "Host-based solutions run on the server itself, and their strengths are detecting system file changes and insider threats. A NIDS and a NIPS analyze network traffic and do not see file changes on the disk, and a WIPS protects the wireless network."
+  },
+  {
+   "id": "p09-041",
+   "question": "A company wants the sales team's laptops to follow the same web filtering rules outside the office as well, for example in a hotel or at home. Which of the following should the company implement?",
+   "options": [
+    "Centralized proxy at headquarters",
+    "Agent-based web filtering",
+    "Network-based IPS in the DMZ",
+    "Captive portal for guests"
+   ],
+   "justification": "With agent-based filtering, the agent retrieves policies from a management server and applies them on the device, so they stay in effect after the user leaves the corporate network. A centralized proxy filters only traffic that passes through it, a NIPS in the DMZ protects a segment of the corporate network, and a captive portal registers guests."
+  },
+  {
+   "id": "p09-042",
+   "question": "An IPS blocked the traffic of a new payroll application as an attack, although the traffic was entirely legitimate. Which of the following describes this event?",
+   "options": [
+    "False positive",
+    "False negative",
+    "True positive",
+    "True negative"
+   ],
+   "justification": "A false positive is legitimate activity incorrectly flagged as malicious. Such a case calls for alert tuning. A false negative is a missed attack, a true positive is a correct detection of an attack, and a true negative is legitimate traffic correctly ignored."
+  },
+  {
+   "id": "p09-043",
+   "question": "Employees used email normally all day, and the IDS raised no alerts for this traffic. How should the IDS result be classified?",
+   "options": [
+    "False negative",
+    "True negative",
+    "True positive",
+    "False positive"
+   ],
+   "justification": "A true negative means the system correctly ignored legitimate, non-malicious activity. A false negative would require an actual attack that was missed, and both positive results require an alert."
+  },
+  {
+   "id": "p09-044",
+   "question": "An analyst receives thousands of IDS/IPS alerts and cannot tell real threats from noise. Which of the following would help the analyst the MOST?",
+   "options": [
+    "A second IDS sensor in the same segment",
+    "Disabling the low-priority rules",
+    "A SIEM that correlates alerts with logs",
+    "Switching the IPS to IDS-only mode"
+   ],
+   "justification": "A SIEM ingests IDS/IPS alerts and correlates them with logs, which helps distinguish real threats. A second sensor adds more alerts, disabling rules in bulk risks false negatives, and IDS mode does not reduce the number of alerts."
+  },
+  {
+   "id": "p09-045",
+   "question": "An IDS detects a known exploit by matching traffic against patterns from a database that the vendor updates. Which of the following detection methods is this?",
+   "options": [
+    "Anomaly-based detection",
+    "Stateful protocol analysis",
+    "Trend analysis",
+    "Signature-based detection"
+   ],
+   "justification": "Signature-based detection compares traffic with a database of known attack patterns. Anomaly-based detection looks for deviations from a baseline, stateful protocol analysis checks conformance with the protocol standard, and trend analysis examines traffic over a long period."
+  },
+  {
+   "id": "p09-046",
+   "question": "Traffic that violates the HTTP specification appears on port 80, although it matches no known signature. Which of the following detection methods will catch it?",
+   "options": [
+    "Signature-based detection",
+    "Reputation-based filtering",
+    "Stateful protocol analysis",
+    "Trend analysis"
+   ],
+   "justification": "Stateful protocol analysis checks traffic against defined protocol standards, so it will detect traffic that does not conform to HTTP. By definition no signature matches, reputation rates websites, and trend analysis examines patterns over time rather than individual sessions."
+  },
+  {
+   "id": "p09-047",
+   "question": "A SOC team wants to determine which systems were attacked most often in the last quarter and which threats recurred. Which of the following methods would BEST show this?",
+   "options": [
+    "Trend analysis",
+    "Signature matching",
+    "Protocol analysis",
+    "Content filtering"
+   ],
+   "justification": "Trend analysis examines traffic over a longer period and shows frequent threats and the systems attacked most often. Signature matching and stateful protocol analysis evaluate current traffic, and content filtering (content categorization) concerns blocking categories of websites."
+  },
+  {
+   "id": "p09-048",
+   "question": "An analyst is configuring detection that should create an incident when traffic deviates from a learned pattern of normal behavior. To which of the following methods do UEBA and NTA solutions belong?",
+   "options": [
+    "Signature-based detection",
+    "Stateful protocol analysis",
+    "Trend analysis",
+    "Anomaly-based detection"
+   ],
+   "justification": "Among IDS/IPS detection methods, anomaly-based detection creates an incident for traffic that deviates from a baseline of normal behavior, and its two types are UEBA and NTA. Signature-based detection compares traffic with a database of known patterns, stateful protocol analysis checks conformance with the protocol standard, and trend analysis examines traffic over a longer period."
+  },
+  {
+   "id": "p09-049",
+   "question": "A company wants to block employee access to an entire group of social media sites without entering each address separately. Which of the following filter features would BEST allow this?",
+   "options": [
+    "URL scanning",
+    "Content categorization",
+    "Block rules",
+    "Agent-based filtering"
+   ],
+   "justification": "Content categorization blocks entire categories of sites, such as social media. URL scanning blocks specific addresses, block rules apply to behaviors such as downloading .exe files, and agent-based filtering describes a deployment method rather than a classification method."
+  },
+  {
+   "id": "p09-050",
+   "question": "A company wants employees to be able to browse websites without downloading .exe executable files from them. Which of the following would be BEST to configure on the web filter?",
+   "options": [
+    "Block rules",
+    "Content categorization",
+    "URL scanning",
+    "Captive portal"
+   ],
+   "justification": "Block rules block specific behaviors, such as downloading .exe files, regardless of the site. Categorization and URL scanning block entire sites, and a captive portal is used for guest registration on the network."
+  },
+  {
+   "id": "p09-051",
+   "question": "A proxy blocked a site registered yesterday because a rating database gave it a low score based on observed behavior. Which of the following describes this method?",
+   "options": [
+    "Content categorization",
+    "Reputation-based filtering",
+    "Signature-based detection",
+    "URL scanning"
+   ],
+   "justification": "Reputation-based filtering uses continuously updated databases that rate sites based on observed behavior. Categorization classifies content, signatures relate to IDS, and URL scanning blocks specific, listed addresses."
+  },
+  {
+   "id": "p09-052",
+   "question": "Doctors in a hospital cannot open a reputable sexual health website because the filter classified it as adult content. Which of the following filtering issues occurred?",
+   "options": [
+    "Underblocking",
+    "False negative",
+    "Overblocking",
+    "Trend analysis"
+   ],
+   "justification": "Overblocking means blocking access to legitimate and useful sites. Underblocking means letting harmful content through, a false negative is a missed threat, and trend analysis is an IDS detection method."
+  },
+  {
+   "id": "p09-053",
+   "question": "A company plans to decrypt and inspect all employee HTTPS traffic on a proxy. Which of the following would be BEST for the company to consider before deployment?",
+   "options": [
+    "Buying additional Snort licenses",
+    "Disabling website reputation checks",
+    "Moving from IPS to a passive IDS",
+    "Privacy requirements and regulations"
+   ],
+   "justification": "Decrypting HTTPS raises privacy concerns and must comply with privacy laws. Snort licenses, disabling reputation or changing an IPS to an IDS will not solve the legal issue that traffic inspection creates."
+  },
+  {
+   "id": "p09-054",
+   "question": "A web filter allowed a phishing site through because the site had yet to be added to any category or reputation database. Which of the following filtering issues occurred?",
+   "options": [
+    "Overblocking",
+    "True positive",
+    "Underblocking",
+    "Implicit deny"
+   ],
+   "justification": "Underblocking means allowing access to harmful or inappropriate sites. Overblocking means blocking legitimate sites, a true positive would be a correct block, and implicit deny is the principle of rejecting traffic that does not match any rule."
+  },
+  {
+   "id": "p09-055",
+   "question": "A coffee shop wants to offer guests Wi-Fi with no password at all, but each client's traffic must still be encrypted so it cannot be easily sniffed. Which of the following BEST meets this requirement?",
+   "options": [
+    "WPA3 Enhanced Open",
+    "WPA3-SAE with a passphrase",
+    "Captive portal with an AUP",
+    "WPS in push-button mode"
+   ],
+   "justification": "Enhanced Open, part of WPA3, encrypts traffic on an open network, so clients do not need to know any password. WPA3-SAE requires a shared passphrase that the coffee shop does not want to hand out. A captive portal enforces acceptance of the terms of use but does not encrypt traffic, and WPS is a convenience method for joining devices with a vulnerable PIN."
+  },
+  {
+   "id": "p09-056",
+   "question": "A corporate Wi-Fi network runs in WPA3 Transition Mode to support several older warehouse scanners. An auditor recommends disabling this mode once the scanners are replaced. Which of the following risks MOST justifies this recommendation?",
+   "options": [
+    "WPA3 clients lose AES encryption",
+    "A client can join with weaker WPA2-PSK",
+    "Every client needs its own RADIUS server",
+    "The network stops broadcasting its SSID"
+   ],
+   "justification": "Transition Mode also lets devices connect with WPA2-PSK, so an attacker can force the weaker mode and crack the passphrase offline. That is why it should be avoided in favor of WPA3-SAE only. WPA3 clients do not lose AES encryption, the mode does not require a RADIUS server, and it has nothing to do with SSID broadcasting."
+  },
+  {
+   "id": "p09-057",
+   "question": "An administrator disabled Wi-Fi Protected Setup in the router's management console, but a network scan still shows the WPS service active on the device. Which of the following is the BEST course of action?",
+   "options": [
+    "Change the 8-digit WPS PIN to a random one",
+    "Switch WPS from PIN to push-button mode",
+    "Replace it with a model where WPS is fully off",
+    "Hide the network SSID in the router settings"
+   ],
+   "justification": "On some devices disabling WPS in the console does not actually turn it off, and if it cannot be disabled at the hardware level, the device should be replaced with one where WPS can be disabled permanently. A new PIN can still be brute forced. Push-button mode leaves WPS enabled, and hiding the SSID does not remove the vulnerable service."
+  },
+  {
+   "id": "p09-058",
+   "question": "During a site survey, a Wi-Fi analyzer shows a network in the office with the same name as the corporate one, but broadcast from a device that is not in the AP inventory and without the 802.1X requirement the corporate network uses. Which of the following is this MOST likely to be?",
+   "options": [
+    "Spare corporate AP from inventory",
+    "Guest network with a captive portal",
+    "Neighboring network on the 6 GHz band",
+    "Evil twin impersonating the company"
+   ],
+   "justification": "An evil twin is a fake AP that uses the name of a real network, and a site survey with a Wi-Fi analyzer helps find such unauthorized devices. A spare corporate AP would be in the inventory and would require 802.1X, a guest network with a captive portal does not impersonate the corporate SSID, and the radio band does not explain why a device outside the inventory uses the company's network name."
+  },
+  {
+   "id": "p09-059",
+   "question": "An administrator wants the firewall to block all outbound SMB connections from the internal network to the internet. Which of the following should the administrator configure?",
+   "options": [
+    "Screened subnet",
+    "Content categorization",
+    "Firewall rule",
+    "Wireless IPS"
+   ],
+   "justification": "A firewall rule dictates how the firewall handles inbound or outbound traffic, for example blocking SMB to the internet. A screened subnet is a zone that separates public-facing servers from the internal network. Content categorization blocks categories of websites in a web filter, and a WIPS protects the wireless network."
+  },
+  {
+   "id": "p09-060",
+   "question": "A manufacturing plant wants visibility into attacks on its control network traffic, but it is concerned that a device that automatically blocks traffic after a false alarm could stop the production line. Which of the following BEST fits this requirement?",
+   "options": [
+    "Network-based IDS",
+    "Network-based IPS",
+    "Host-based IPS",
+    "Web filter with block rules"
+   ],
+   "justification": "An IDS is passive: it monitors traffic and reports threats but does not block them, so a false alarm will not stop production. NIPS and HIPS actively block traffic, which is exactly the risk the plant wants to avoid. A web filter controls user access to websites, not control network traffic."
+  },
+  {
+   "id": "p09-061",
+   "question": "A company wants to block access to one specific file-sharing service, while other services in the same category must keep working. Which of the following web filter features should the company use?",
+   "options": [
+    "Content categorization",
+    "Reputation-based filtering",
+    "Agent-based filtering",
+    "URL scanning"
+   ],
+   "justification": "URL scanning blocks specific addresses, so the one service is cut off without affecting the rest of the category. Content categorization would block the whole category, and reputation-based filtering relies on scores of observed site behavior rather than a company decision. Agent-based filtering defines where the policy is enforced, not what is blocked."
+  },
+  {
+   "id": "p09-062",
+   "question": "After aggressive tuning of the IDS rules, the number of alerts dropped by 90%. The next penetration test showed that a known attack crossed the network without a single alert. Which of the following result types did this tuning MOST likely increase?",
+   "options": [
+    "True negative",
+    "False negative",
+    "False positive",
+    "True positive"
+   ],
+   "justification": "A false negative occurs when the system fails to detect actual malicious activity, and overly aggressive tuning causes exactly that. A true negative is correctly ignoring legitimate traffic, a false positive is wrongly flagging legitimate traffic as an attack, and a true positive is a correct detection, which is what was missing here."
+  }
+ ]
+}

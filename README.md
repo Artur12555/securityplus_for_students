@@ -1,0 +1,80 @@
+# Security+ · Nauka we własnym tempie
+
+Czytaj artykuły po polsku, rozwiązuj zadania i wracaj do pytań, które wymagają powtórki. Aplikacja działa na Twoim komputerze, bez konta i logowania. Po instalacji możesz uczyć się bez internetu.
+
+- **Artykuły** — 10 tekstów ze schematami i plikami PDF. Oznaczaj przeczytane materiały, żeby śledzić postępy.
+- **Ćwiczenia** — 1000 pytań z uzasadnieniami w językach polskim i angielskim, 16 modułów i 35 interaktywnych zadań praktycznych (PBQ). Możesz wybrać lekcję, powtórzyć błędy lub uruchomić symulację egzaminu.
+
+## Jak zacząć
+
+[Pobierz ZIP z kodem aplikacji](https://github.com/Artur12555/securityplus_for_students/archive/refs/heads/main.zip), rozpakuj go i otwórz terminal w katalogu zawierającym `compose.yaml` oraz `package.json`. W Windows możesz otworzyć ten katalog w Eksploratorze plików, kliknąć prawym przyciskiem myszy i wybrać **Otwórz w terminalu**.
+
+Jeśli korzystasz z Git, możesz pobrać projekt tymi poleceniami.
+
+```sh
+git clone https://github.com/Artur12555/securityplus_for_students.git
+cd securityplus_for_students
+```
+
+Wybierz **jeden** sposób uruchomienia. Każdy z nich ma własną bazę postępów.
+
+### Docker Compose
+
+Uruchom Docker Desktop lub Docker Engine z Compose. W katalogu projektu wpisz
+
+```sh
+docker compose up -d --build
+```
+
+Po zakończeniu budowania otwórz **[http://127.0.0.1:8787](http://127.0.0.1:8787)**. Przy pierwszym uruchomieniu Docker pobierze obraz i zależności.
+
+- Aby zakończyć pracę, wpisz `docker compose stop`.
+- Aby wrócić do nauki, wpisz `docker compose start` i ponownie otwórz stronę.
+- Po pobraniu zmian przez `git pull` uruchom ponownie `docker compose up -d --build`.
+
+### Node.js i npm
+
+Zainstaluj Node.js 22.13 lub nowszą wersję LTS z npm. W katalogu projektu wykonaj kolejno
+
+```sh
+npm ci
+npm run build
+npm start
+```
+
+Otwórz **[http://127.0.0.1:8787](http://127.0.0.1:8787)**. Podczas nauki pozostaw terminal otwarty. Skrót `Ctrl+C` zatrzymuje serwer. Następnym razem wystarczy `npm start`. Po aktualizacji kodu powtórz wszystkie trzy polecenia.
+
+## Pierwsza sesja
+
+Wybierz **Ćwiczenia → Szybka dziesiątka → Start**. W trybie nauki po każdej odpowiedzi zobaczysz wyjaśnienie. Użyj flagi przy pytaniu, do którego chcesz wrócić. W sekcji **Moje błędy** znajdziesz pytania z ostatnią błędną odpowiedzią. **Powtórki** obejmują pytania oznaczone flagą oraz te, których termin powtórki już nadszedł.
+
+W trybie egzaminu wyjaśnienia pojawią się po zakończeniu sesji. Pełna symulacja trwa 90 minut i obejmuje 86 pytań oraz 4 zadania praktyczne. Do zadań z diagramami i symulowanym terminalem najwygodniej użyć komputera. Sesje egzaminacyjne PBQ są po angielsku. Wynik symulacji jest orientacyjny.
+
+## Postępy i kopia zapasowa
+
+Jedna instalacja ma jeden profil. Wszystkie przeglądarki łączące się z tą instalacją widzą te same wyniki. SQLite przechowuje przeczytane artykuły, sesje, odpowiedzi, terminy powtórek, flagi, historię wyników i stan zadań PBQ. Dane pozostają na komputerze.
+
+| Sposób uruchomienia | Gdzie są dane | Jak zrobić kopię |
+| --- | --- | --- |
+| Docker Compose | Wolumen `progress`, plik `/data/progress.sqlite` | Wykonaj polecenia poniżej. |
+| Node.js | `data/progress.sqlite` w katalogu projektu | Zatrzymaj serwer i skopiuj plik w bezpieczne miejsce. |
+
+Aby skopiować bazę z Dockera do bieżącego katalogu, wykonaj
+
+```sh
+docker compose stop
+docker compose cp app:/data/progress.sqlite ./kopia.sqlite
+docker compose start
+```
+
+Zachowaj ten sam katalog projektu przy aktualizacji. Docker Compose używa jego nazwy do rozpoznania wolumenu. Polecenie `docker compose down -v` usuwa także bazę postępów.
+
+## Rozwiązywanie problemów
+
+- **Port 8787 jest zajęty.** Ustaw inny port przed uruchomieniem, np. `$env:PORT=8788` w PowerShell lub `export PORT=8788` w macOS i Linuksie. Następnie wykonaj `docker compose up -d` albo `npm start` i otwórz [http://127.0.0.1:8788](http://127.0.0.1:8788).
+- **Docker uruchomił się, ale strona się nie otwiera.** Sprawdź `docker compose ps` oraz `docker compose logs app`.
+- **Node wypisał ostrzeżenie ExperimentalWarning dotyczące SQLite.** Jeśli pojawił się również adres aplikacji, serwer działa i możesz otworzyć stronę.
+
+## Kod i testy
+
+Interfejs React znajduje się w `src/`, serwer Node.js w `server/`, a materiały w `content/`. Po wykonaniu `npm ci` i `npm run build` polecenie `npm test` sprawdza materiały, działanie ćwiczeń i trwałość zapisów w tymczasowej bazie. Polecenie `npm run lint` sprawdza kod interfejsu.

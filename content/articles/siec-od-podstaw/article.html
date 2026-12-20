@@ -1,0 +1,784 @@
+<p class="lead">Wiele pytań egzaminu Security+ zakłada, że wiesz, czym jest adres IP, port, TCP albo DNS. Bez tego trudno zrozumieć firewall, VPN, atak on-path czy wpis w logu. Ten tekst tłumaczy sieć od zera na przykładzie jednej fikcyjnej firmy, <strong>Firma SA</strong>, i jednej czynności: Anna z księgowości otwiera rano stronę w przeglądarce. Przyda się do modułów 5, 9, 11 i 13. Nie trzeba nic wcześniej wiedzieć o sieciach.</p>
+
+<div class="tldr">
+<p><strong>W skrócie, zanim zaczniesz</strong></p>
+<ul>
+<li><em>Adres IP</em> mówi, do którego komputera wysłać dane. <em>Maska</em> mówi, które adresy są w tej samej sieci.</li>
+<li><em>Port</em> mówi, do którego programu na tym komputerze. 443 to HTTPS, 22 to SSH, 53 to DNS.</li>
+<li><em>Przełącznik</em> łączy urządzenia w jednej sieci po adresach MAC. <em>Router</em> łączy różne sieci po adresach IP.</li>
+<li><em>TCP</em> działa jak list polecony z potwierdzeniem odbioru. <em>UDP</em> jak zwykła kartka pocztowa.</li>
+<li><em>DHCP</em> nadaje komputerom adresy. <em>DNS</em> zamienia nazwy, takie jak www.example.com, na adresy IP.</li>
+<li>Model <em>OSI</em> dzieli sieć na 7 warstw. Egzamin pyta, na której warstwie działa urządzenie albo atak.</li>
+<li>Stare protokoły (Telnet, HTTP, FTP) wysyłają wszystko jawnym tekstem. Egzamin oczekuje, że wskażesz ich bezpieczne zamienniki.</li>
+</ul>
+</div>
+
+<h2>1. Sieć działa jak poczta</h2>
+
+<p>Kiedy wysyłasz list, piszesz na kopercie adres budynku i numer mieszkania. Poczta nie czyta listu. Patrzy tylko na kopertę i przekazuje ją z sortowni do sortowni, aż trafi pod właściwy adres. Sieć komputerowa robi dokładnie to samo z danymi. Dzieli je na małe porcje, każdą wkłada do „koperty” z adresami i przekazuje dalej.</p>
+
+<p>Ta analogia wystarczy na większość tego artykułu. Rysunek 1 zestawia pojęcia z poczty z ich sieciowymi odpowiednikami. Każde z nich omówimy w osobnym rozdziale.</p>
+
+<figure>
+<svg viewBox="0 0 900 420" role="img" aria-labelledby="n1t" xmlns="http://www.w3.org/2000/svg">
+<title id="n1t">Pojęcia sieciowe porównane z pocztą: adres budynku, numer pokoju, książka adresowa, list polecony, kartka pocztowa, recepcja</title>
+<defs><marker id="n1a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker></defs>
+<g font-size="13" font-weight="700" fill="#475569">
+<text x="30" y="30">NA POCZCIE</text><text x="390" y="30">W SIECI</text><text x="640" y="30">PRZYKŁAD Z FIRMY SA</text>
+</g>
+<g font-size="13.5">
+<rect x="20" y="44" width="310" height="52" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+<text x="38" y="75" fill="#78350f">adres budynku</text>
+<rect x="380" y="44" width="230" height="52" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="398" y="75" font-weight="700" fill="#1e3a8a">adres IP</text>
+<text x="640" y="75" fill="#0f172a" font-family="ui-monospace, Consolas, monospace" font-size="13">203.0.113.10</text>
+
+<rect x="20" y="106" width="310" height="52" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+<text x="38" y="137" fill="#78350f">numer pokoju albo okienka</text>
+<rect x="380" y="106" width="230" height="52" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="398" y="137" font-weight="700" fill="#1e3a8a">port</text>
+<text x="640" y="137" fill="#0f172a">443 (strona WWW, HTTPS)</text>
+
+<rect x="20" y="168" width="310" height="52" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+<text x="38" y="199" fill="#78350f">książka adresowa (nazwa → adres)</text>
+<rect x="380" y="168" width="230" height="52" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="398" y="199" font-weight="700" fill="#1e3a8a">DNS</text>
+<text x="640" y="199" fill="#0f172a">www.example.com → 203.0.113.10</text>
+
+<rect x="20" y="230" width="310" height="52" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+<text x="38" y="261" fill="#78350f">list polecony z potwierdzeniem</text>
+<rect x="380" y="230" width="230" height="52" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+<text x="398" y="261" font-weight="700" fill="#14532d">TCP</text>
+<text x="640" y="261" fill="#0f172a">strona WWW, poczta, SSH</text>
+
+<rect x="20" y="292" width="310" height="52" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+<text x="38" y="323" fill="#78350f">zwykła kartka pocztowa</text>
+<rect x="380" y="292" width="230" height="52" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+<text x="398" y="323" font-weight="700" fill="#14532d">UDP</text>
+<text x="640" y="323" fill="#0f172a">DNS, rozmowy wideo</text>
+
+<rect x="20" y="354" width="310" height="52" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+<text x="38" y="385" fill="#78350f">recepcja wydaje identyfikatory</text>
+<rect x="380" y="354" width="230" height="52" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="398" y="385" font-weight="700" fill="#5b21b6">DHCP</text>
+<text x="640" y="385" fill="#0f172a">laptop Anny dostaje adres</text>
+</g>
+<g stroke="#64748b" stroke-width="2">
+<line x1="334" y1="70" x2="374" y2="70" marker-end="url(#n1a)"/><line x1="334" y1="132" x2="374" y2="132" marker-end="url(#n1a)"/>
+<line x1="334" y1="194" x2="374" y2="194" marker-end="url(#n1a)"/><line x1="334" y1="256" x2="374" y2="256" marker-end="url(#n1a)"/>
+<line x1="334" y1="318" x2="374" y2="318" marker-end="url(#n1a)"/><line x1="334" y1="380" x2="374" y2="380" marker-end="url(#n1a)"/>
+</g>
+</svg>
+<figcaption>Rys. 1. Sieć jak poczta. Adres IP wskazuje budynek (komputer), port wskazuje pokój (program), a DNS jest książką adresową.</figcaption>
+</figure>
+
+<p>W przykładach używam adresów i nazw zarezerwowanych do dokumentacji (<code>example.com</code>, <code>203.0.113.x</code>, <code>198.51.100.x</code>), więc nie należą do żadnej prawdziwej firmy.</p>
+
+<h2>2. Adres IP, maska i brama domyślna</h2>
+
+<h3>Adres IP</h3>
+
+<p><strong>Adres IP (IP address)</strong> to numer urządzenia w sieci. W najpopularniejszej wersji, <strong>IPv4</strong>, ma 32 bity zapisane jako cztery liczby od 0 do 255, oddzielone kropkami, na przykład <code>192.168.10.25</code>. Tak wygląda adres laptopa Anny w biurze Firmy SA.</p>
+
+<p>Adres składa się z dwóch części. Pierwsza mówi, w jakiej sieci jest urządzenie (jak nazwa ulicy). Druga mówi, które to urządzenie w tej sieci (jak numer domu). Gdzie kończy się jedna część, a zaczyna druga, mówi maska.</p>
+
+<h3>Maska podsieci</h3>
+
+<p><strong>Maska podsieci (subnet mask)</strong> ma taką samą postać jak adres, na przykład <code>255.255.255.0</code>. Jedynki w zapisie binarnym oznaczają część sieci, zera część urządzenia. Krócej zapisuje się ją jako liczbę jedynek po ukośniku: <code>/24</code> to 24 jedynki, czyli <code>255.255.255.0</code>. Ten zapis to <strong>CIDR</strong> (Classless Inter-Domain Routing).</p>
+
+<figure>
+<svg viewBox="0 0 900 340" role="img" aria-labelledby="n2t" xmlns="http://www.w3.org/2000/svg">
+<title id="n2t">Adres 192.168.10.25 z maską /24 rozpisany na bity: trzy pierwsze bajty to część sieci, ostatni to część urządzenia</title>
+<g font-size="12.5" fill="#475569" font-weight="700">
+<text x="20" y="63">adres IP</text><text x="20" y="111">binarnie</text><text x="20" y="157">maska /24</text><text x="20" y="201">binarnie</text>
+</g>
+<g text-anchor="middle">
+<rect x="160" y="34" width="150" height="48" rx="9" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+<rect x="335" y="34" width="150" height="48" rx="9" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+<rect x="510" y="34" width="150" height="48" rx="9" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+<rect x="685" y="34" width="150" height="48" rx="9" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<g font-size="24" font-weight="800"><text x="235" y="67" fill="#1e3a8a">192</text><text x="410" y="67" fill="#1e3a8a">168</text><text x="585" y="67" fill="#1e3a8a">10</text><text x="760" y="67" fill="#14532d">25</text></g>
+<g font-size="24" font-weight="800" fill="#64748b"><text x="322" y="70">.</text><text x="497" y="70">.</text><text x="672" y="70">.</text></g>
+<g font-size="14" font-family="ui-monospace, Consolas, monospace" fill="#0f172a"><text x="235" y="111">11000000</text><text x="410" y="111">10101000</text><text x="585" y="111">00001010</text><text x="760" y="111">00011001</text></g>
+<rect x="160" y="130" width="150" height="40" rx="9" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<rect x="335" y="130" width="150" height="40" rx="9" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<rect x="510" y="130" width="150" height="40" rx="9" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<rect x="685" y="130" width="150" height="40" rx="9" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<g font-size="20" font-weight="700" fill="#334155"><text x="235" y="157">255</text><text x="410" y="157">255</text><text x="585" y="157">255</text><text x="760" y="157">0</text></g>
+<g font-size="14" font-family="ui-monospace, Consolas, monospace"><text x="235" y="201" fill="#1d4ed8">11111111</text><text x="410" y="201" fill="#1d4ed8">11111111</text><text x="585" y="201" fill="#1d4ed8">11111111</text><text x="760" y="201" fill="#15803d">00000000</text></g>
+</g>
+<path d="M160,218 L160,228 L660,228 L660,218" fill="none" stroke="#1d4ed8" stroke-width="2"/>
+<path d="M685,218 L685,228 L835,228 L835,218" fill="none" stroke="#16a34a" stroke-width="2"/>
+<text x="410" y="250" font-size="13.5" font-weight="700" text-anchor="middle" fill="#1e3a8a">część sieci (network): 192.168.10</text>
+<text x="760" y="250" font-size="13.5" font-weight="700" text-anchor="middle" fill="#14532d">urządzenie (host): 25</text>
+<rect x="20" y="268" width="860" height="62" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="40" y="293" font-size="12.5" fill="#0f172a">Wszystkie komputery w biurze mają adresy 192.168.10.x. Do urządzeń można przypisać x od 1 do 254.</text>
+<text x="40" y="316" font-size="12.5" fill="#0f172a">Adres .0 oznacza całą sieć, a .255 to adres rozgłoszeniowy (broadcast), czyli „do wszystkich w tej sieci”.</text>
+</svg>
+<figcaption>Rys. 2. Maska /24 odcina pierwsze 24 bity adresu jako numer sieci. Zostaje 8 bitów, czyli 256 kombinacji, z czego 254 da się przypisać urządzeniom.</figcaption>
+</figure>
+
+<p>Na egzaminie nie trzeba liczyć podsieci w pamięci. Trzeba za to rozumieć, że maska decyduje, czy dwa komputery są „w tej samej sieci”, a podział na podsieci (<em>subnetting</em>) to sposób na rozdzielenie firmy na mniejsze, łatwiejsze do pilnowania kawałki. Wrócimy do tego przy segmentacji.</p>
+
+<h3>Brama domyślna</h3>
+
+<p>Kiedy laptop Anny chce coś wysłać, najpierw porównuje adres celu ze swoją maską. Jeśli cel jest w tej samej sieci (na przykład serwer plików <code>192.168.10.6</code>), wysyła dane prosto do niego. Jeśli nie (na przykład serwer w internecie <code>203.0.113.10</code>), oddaje je <strong>bramie domyślnej (default gateway)</strong>. To router, który zna drogę do innych sieci. W biurze Firmy SA brama ma adres <code>192.168.10.1</code>. Brama działa jak skrzynka nadawcza na korytarzu: wszystko, co ma wyjść poza budynek, wrzucasz właśnie tam.</p>
+
+<h3>Adresy prywatne, publiczne i NAT</h3>
+
+<p>Adresów IPv4 jest około 4,3 miliarda, czyli za mało dla wszystkich urządzeń na świecie. Dlatego wydzielono trzy zakresy <strong>adresów prywatnych (private addresses)</strong>, których może używać każda firma w swojej sieci wewnętrznej, bo w internecie nie są one przekazywane dalej:</p>
+<ul>
+<li><code>10.0.0.0/8</code> (od 10.0.0.0 do 10.255.255.255),</li>
+<li><code>172.16.0.0/12</code> (od 172.16.0.0 do 172.31.255.255),</li>
+<li><code>192.168.0.0/16</code> (od 192.168.0.0 do 192.168.255.255).</li>
+</ul>
+
+<p>Do internetu firma wychodzi przez jeden lub kilka <strong>adresów publicznych (public addresses)</strong>, przydzielonych przez operatora. Router podmienia prywatny adres nadawcy na publiczny i zapamiętuje, komu ma oddać odpowiedź. Ten mechanizm to <strong>NAT (Network Address Translation)</strong>, a jego najczęstsza odmiana, w której wiele komputerów dzieli jeden adres publiczny, to <strong>PAT</strong> (Port Address Translation). NAT działa jak recepcja biurowca: listy z zewnątrz trafiają pod jeden adres budynku, a recepcja wie, do którego pokoju je zanieść. Firma SA ma jeden adres publiczny <code>198.51.100.7</code>.</p>
+
+<p>Warto znać jeszcze trzy adresy specjalne. <code>127.0.0.1</code> to <strong>pętla zwrotna (loopback)</strong>, czyli „ten sam komputer”. Adres z zakresu <code>169.254.x.x</code> (<strong>APIPA</strong>) komputer nadaje sobie sam, kiedy nie dostał adresu z DHCP. Na egzaminie to sygnał, że serwer DHCP nie działa albo coś blokuje jego odpowiedzi. Trzeci to adres rozgłoszeniowy sieci, opisany pod rysunkiem 2.</p>
+
+<h3>IPv6 w jednym akapicie</h3>
+
+<p><strong>IPv6</strong> ma adresy 128-bitowe zapisane szesnastkowo, na przykład <code>2001:db8:10::25</code>. Adresów jest tyle, że NAT przestaje być potrzebny. Dwukropek podwójny <code>::</code> skraca ciąg zer, <code>::1</code> to loopback, a adresy zaczynające się od <code>fe80:</code> działają tylko w lokalnym segmencie sieci (<em>link-local</em>). Uwaga praktyczna z audytów: wiele firm pilnuje IPv4, a o włączonym domyślnie IPv6 zapomina. Reguły firewalla trzeba pisać dla obu wersji.</p>
+
+<div class="tldr">
+<p><strong>W skrócie:</strong> adres IP to numer urządzenia, maska oddziela numer sieci od numeru urządzenia, a do innych sieci dane idą przez bramę domyślną. Adresy 10.x, 172.16–31.x i 192.168.x są prywatne, a NAT zamienia je na publiczny adres firmy.</p>
+</div>
+
+<h2>3. Przełącznik, router i adres MAC</h2>
+
+<p>Każda karta sieciowa ma swój <strong>adres MAC (Media Access Control)</strong>. To 48-bitowy numer nadany przez producenta, zapisywany szesnastkowo, na przykład <code>3c:52:82:1a:4f:07</code>. Pierwsza połowa wskazuje producenta karty. Adres IP można porównać do adresu korespondencyjnego, który zmienia się po przeprowadzce. Adres MAC jest bliższy numerowi seryjnemu urządzenia (choć da się go programowo zmienić, co atakujący chętnie robią).</p>
+
+<ul>
+<li><strong>Przełącznik (switch)</strong> łączy urządzenia w jednej sieci lokalnej, czyli <strong>LAN (Local Area Network)</strong>. Uczy się, pod którym gniazdem jest który adres MAC, i wysyła dane tylko tam, gdzie trzeba. Działa na warstwie 2 modelu OSI (o warstwach w rozdziale 7).</li>
+<li><strong>Router</strong> łączy różne sieci i wybiera drogę między nimi na podstawie adresów IP. Działa na warstwie 3. Router w biurze to brama domyślna, a w internecie dane przechodzą przez kilkanaście kolejnych routerów.</li>
+<li><strong>Koncentrator (hub)</strong> to stary, prosty poprzednik przełącznika. Każdą ramkę powtarza na wszystkie gniazda, więc każdy podłączony komputer widzi cudzy ruch. Dzisiaj spotkasz go głównie w pytaniach egzaminacyjnych.</li>
+</ul>
+
+<figure>
+<svg viewBox="0 0 900 420" role="img" aria-labelledby="n3t" xmlns="http://www.w3.org/2000/svg">
+<title id="n3t">Sieć biura Firmy SA: laptop, kontroler domeny, serwer plików i drukarka przy przełączniku, router z firewallem łączący biuro z internetem i serwerem www.example.com</title>
+<rect x="20" y="20" width="500" height="385" rx="18" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+<text x="40" y="48" font-size="15" font-weight="700" fill="#1e3a8a">Sieć biura Firmy SA: 192.168.10.0/24</text>
+<g text-anchor="middle">
+<rect x="35" y="70" width="150" height="80" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+<text x="110" y="93" font-size="13" font-weight="700" fill="#14532d">laptop Anny</text>
+<text x="110" y="113" font-size="12.5" fill="#0f172a">192.168.10.25</text>
+<text x="110" y="134" font-size="11" font-family="ui-monospace, Consolas, monospace" fill="#475569">3c:52:82:1a:4f:07</text>
+<rect x="195" y="70" width="150" height="80" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+<text x="270" y="93" font-size="13" font-weight="700" fill="#14532d">DC01 (AD + DNS)</text>
+<text x="270" y="113" font-size="12.5" fill="#0f172a">192.168.10.5</text>
+<text x="270" y="134" font-size="11" font-family="ui-monospace, Consolas, monospace" fill="#475569">00:15:5d:0a:01:05</text>
+<rect x="355" y="70" width="150" height="80" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+<text x="430" y="93" font-size="13" font-weight="700" fill="#14532d">FS01 (pliki)</text>
+<text x="430" y="113" font-size="12.5" fill="#0f172a">192.168.10.6</text>
+<text x="430" y="134" font-size="11" font-family="ui-monospace, Consolas, monospace" fill="#475569">00:15:5d:0a:01:06</text>
+<rect x="35" y="290" width="150" height="62" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+<text x="110" y="315" font-size="13" font-weight="700" fill="#14532d">drukarka</text>
+<text x="110" y="336" font-size="12.5" fill="#0f172a">192.168.10.30</text>
+</g>
+<g stroke="#475569" stroke-width="2"><line x1="110" y1="150" x2="215" y2="205"/><line x1="270" y1="150" x2="270" y2="205"/><line x1="430" y1="150" x2="325" y2="205"/><line x1="200" y1="255" x2="130" y2="290"/><line x1="345" y1="245" x2="440" y2="290"/></g>
+<rect x="180" y="205" width="180" height="50" rx="10" fill="#1d4ed8"/>
+<text x="270" y="227" font-size="13.5" font-weight="700" text-anchor="middle" fill="#ffffff">przełącznik (switch)</text>
+<text x="270" y="245" font-size="11.5" text-anchor="middle" fill="#dbeafe">warstwa 2, adresy MAC</text>
+<rect x="420" y="290" width="210" height="80" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="525" y="312" font-size="13.5" font-weight="700" text-anchor="middle" fill="#78350f">router z firewallem</text>
+<text x="525" y="332" font-size="12" text-anchor="middle" fill="#0f172a">LAN: 192.168.10.1 (brama)</text>
+<text x="525" y="352" font-size="12" text-anchor="middle" fill="#0f172a">WAN: 198.51.100.7 (publiczny)</text>
+<path d="M690,215 C660,215 655,175 690,170 C695,130 760,125 775,150 C800,125 860,140 855,175 C885,185 880,230 845,232 C840,258 780,262 765,240 C745,262 690,255 690,215 z" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="770" y="200" font-size="15" font-weight="700" text-anchor="middle" fill="#334155">Internet</text>
+<text x="770" y="219" font-size="11.5" text-anchor="middle" fill="#475569">wiele routerów</text>
+<g stroke="#475569" stroke-width="2"><line x1="630" y1="320" x2="700" y2="245"/><line x1="790" y1="258" x2="790" y2="300"/></g>
+<rect x="680" y="300" width="200" height="70" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="780" y="326" font-size="13" font-weight="700" text-anchor="middle" fill="#5b21b6">www.example.com</text>
+<text x="780" y="348" font-size="12.5" text-anchor="middle" fill="#0f172a">203.0.113.10</text>
+<text x="560" y="50" font-size="12.5" fill="#0f172a"><tspan font-weight="700">Przełącznik</tspan> łączy urządzenia</text>
+<text x="560" y="68" font-size="12.5" fill="#0f172a">w jednej sieci po adresach MAC.</text>
+<text x="560" y="96" font-size="12.5" fill="#0f172a"><tspan font-weight="700">Router</tspan> łączy różne sieci</text>
+<text x="560" y="114" font-size="12.5" fill="#0f172a">i wybiera drogę po adresach IP.</text>
+<text x="40" y="385" font-size="11.5" fill="#475569">pod nazwą: adres IP, niżej adres MAC karty</text>
+</svg>
+<figcaption>Rys. 3. Biuro Firmy SA. Urządzenia w biurze rozmawiają przez przełącznik. Wszystko, co idzie poza biuro, przechodzi przez router, który jest jednocześnie bramą domyślną i firewallem.</figcaption>
+</figure>
+
+<h3>ARP, czyli jak znaleźć MAC do adresu IP</h3>
+
+<p>Tu pojawia się praktyczny problem. Przełącznik dostarcza dane po adresach MAC, a laptop Anny zna tylko adres IP bramy (<code>192.168.10.1</code>). Brakujące ogniwo to <strong>ARP (Address Resolution Protocol)</strong>. Laptop pyta wszystkich w sieci: „kto ma adres 192.168.10.1?”. Właściciel odpowiada swoim adresem MAC, a laptop zapisuje tę parę w <strong>pamięci podręcznej ARP (ARP cache)</strong>, żeby nie pytać przy każdym pakiecie.</p>
+
+<figure>
+<svg viewBox="0 0 900 380" role="img" aria-labelledby="n4t" xmlns="http://www.w3.org/2000/svg">
+<title id="n4t">ARP: laptop Anny pyta wszystkich, kto ma adres bramy, i dostaje odpowiedź tylko od routera</title>
+<defs>
+<marker id="n4o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker>
+<marker id="n4g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#15803d"/></marker>
+</defs>
+<rect x="30" y="105" width="170" height="80" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="115" y="132" font-size="13.5" font-weight="700" text-anchor="middle" fill="#14532d">laptop Anny</text>
+<text x="115" y="152" font-size="12.5" text-anchor="middle" fill="#0f172a">192.168.10.25</text>
+<text x="115" y="171" font-size="11.5" text-anchor="middle" fill="#475569">zna IP bramy, nie zna MAC</text>
+<rect x="330" y="120" width="150" height="50" rx="10" fill="#1d4ed8"/>
+<text x="405" y="150" font-size="13.5" font-weight="700" text-anchor="middle" fill="#ffffff">przełącznik</text>
+<g text-anchor="middle">
+<rect x="640" y="22" width="235" height="56" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="757" y="45" font-size="13" font-weight="700" fill="#78350f">router 192.168.10.1</text>
+<text x="757" y="65" font-size="11.5" fill="#15803d" font-weight="700">„to ja”, odpowiada</text>
+<rect x="640" y="118" width="235" height="56" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="757" y="141" font-size="13" font-weight="700" fill="#334155">DC01 192.168.10.5</text>
+<text x="757" y="161" font-size="11.5" fill="#64748b">nie moje, ignoruje</text>
+<rect x="640" y="214" width="235" height="56" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="757" y="237" font-size="13" font-weight="700" fill="#334155">drukarka 192.168.10.30</text>
+<text x="757" y="257" font-size="11.5" fill="#64748b">nie moje, ignoruje</text>
+</g>
+<g stroke="#ea580c" stroke-width="2.2" stroke-dasharray="7 4">
+<line x1="202" y1="135" x2="326" y2="135" marker-end="url(#n4o)"/>
+<line x1="482" y1="132" x2="636" y2="60" marker-end="url(#n4o)"/>
+<line x1="482" y1="145" x2="636" y2="146" marker-end="url(#n4o)"/>
+<line x1="482" y1="158" x2="636" y2="236" marker-end="url(#n4o)"/>
+</g>
+<g stroke="#15803d" stroke-width="2.4">
+<line x1="638" y1="40" x2="474" y2="118" marker-end="url(#n4g)"/>
+<line x1="328" y1="162" x2="204" y2="162" marker-end="url(#n4g)"/>
+</g>
+<g font-size="12" font-weight="700" text-anchor="middle" fill="#ffffff">
+<circle cx="264" cy="118" r="11" fill="#ea580c"/><text x="264" y="122">1</text>
+<circle cx="560" cy="68" r="11" fill="#15803d"/><text x="560" y="72">2</text>
+<circle cx="264" cy="180" r="11" fill="#15803d"/><text x="264" y="184">2</text>
+</g>
+<rect x="30" y="290" width="845" height="80" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="48" y="314" font-size="12.5" fill="#9a3412"><tspan font-weight="700">1.</tspan> Anna wysyła rozgłoszenie do wszystkich: „Kto ma 192.168.10.1? Odpowiedz 192.168.10.25”.</text>
+<text x="48" y="336" font-size="12.5" fill="#14532d"><tspan font-weight="700">2.</tspan> Router odpowiada tylko Annie: „192.168.10.1 to ja, mój MAC to 00:1a:2b:3c:4d:01”.</text>
+<text x="48" y="358" font-size="12.5" fill="#0f172a">Laptop zapisuje parę IP → MAC w pamięci ARP. <tspan font-weight="700" fill="#b91c1c">ARP nie sprawdza, kto odpowiada.</tspan></text>
+</svg>
+<figcaption>Rys. 4. ARP. Pytanie idzie do wszystkich (rozgłoszenie), odpowiedź tylko do pytającego. Brak jakiejkolwiek weryfikacji to podstawa ataku ARP poisoning z rozdziału 9.</figcaption>
+</figure>
+
+<p>Zapamiętaj ostatnie zdanie z rysunku. ARP powstał w czasach, kiedy wszyscy w sieci sobie ufali. Każdy może odpowiedzieć na pytanie, nawet niepytany, a komputer uwierzy. Z tego bierze się jeden z najczęstszych ataków w sieci lokalnej.</p>
+
+<h3>Domena rozgłoszeniowa i VLAN</h3>
+
+<p>Pytanie ARP dociera do wszystkich urządzeń podłączonych do tych samych przełączników. Ten obszar to <strong>domena rozgłoszeniowa (broadcast domain)</strong>. Im jest większa, tym więcej zbędnego ruchu i tym dalej sięga atakujący, który podłączył się do jednego gniazdka. Dlatego sieć firmową dzieli się na mniejsze części. Robi to <strong>wirtualna sieć lokalna (Virtual LAN, VLAN)</strong>: jeden fizyczny przełącznik zachowuje się jak kilka osobnych. Księgowość jest w VLAN 10, goście w VLAN 99, i bez routera (a więc bez reguł firewalla) nie mogą ze sobą rozmawiać. To podstawa segmentacji z modułu 5.</p>
+
+<div class="tldr">
+<p><strong>W skrócie:</strong> MAC to numer karty sieciowej, IP to adres w sieci. Przełącznik (warstwa 2) dostarcza dane w jednej sieci po MAC, router (warstwa 3) łączy sieci po IP. ARP tłumaczy IP na MAC i nikogo nie weryfikuje. VLAN dzieli jeden przełącznik na kilka osobnych sieci.</p>
+</div>
+
+<h2>4. Porty i protokoły: do którego programu</h2>
+
+<p>Na jednym serwerze działa naraz kilka programów: serwer WWW, serwer poczty, zdalny dostęp dla administratora. Adres IP doprowadza dane do serwera, ale potrzebny jest jeszcze numer programu. To <strong>port</strong>, liczba od 0 do 65535. Port działa jak numer okienka na poczcie: budynek jest jeden, ale paczki odbierasz przy okienku 3, a emeryturę przy okienku 7.</p>
+
+<ul>
+<li>Porty <strong>0–1023</strong> to <strong>porty dobrze znane (well-known ports)</strong>, zarezerwowane dla popularnych usług.</li>
+<li>Porty <strong>1024–49151</strong> to porty zarejestrowane, używane przez konkretne aplikacje (na przykład 3389 dla RDP).</li>
+<li>Porty <strong>49152–65535</strong> to porty dynamiczne, które system losuje dla strony, która nawiązuje połączenie (tak zwany <em>port efemeryczny</em>).</li>
+</ul>
+
+<p>Para „adres IP i port” to <strong>gniazdo (socket)</strong>. Każde połączenie w sieci opisują dwa gniazda: nadawcy i odbiorcy.</p>
+
+<figure>
+<svg viewBox="0 0 900 350" role="img" aria-labelledby="n5t" xmlns="http://www.w3.org/2000/svg">
+<title id="n5t">Laptop Anny łączy się z losowego portu do portu 443 serwera, na którym firewall przepuszcza tylko porty 80 i 443</title>
+<defs><marker id="n5a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1d4ed8"/></marker></defs>
+<rect x="25" y="105" width="225" height="100" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="137" y="132" font-size="14" font-weight="700" text-anchor="middle" fill="#14532d">przeglądarka Anny</text>
+<text x="137" y="154" font-size="12.5" text-anchor="middle" fill="#0f172a">198.51.100.7 (po NAT)</text>
+<text x="137" y="176" font-size="12.5" text-anchor="middle" fill="#0f172a">port źródłowy 51734</text>
+<text x="137" y="194" font-size="11" text-anchor="middle" fill="#475569">(losowy, efemeryczny)</text>
+<rect x="520" y="18" width="360" height="262" rx="14" fill="#f8fafc" stroke="#7c3aed" stroke-width="2"/>
+<text x="540" y="44" font-size="14" font-weight="700" fill="#5b21b6">serwer 203.0.113.10</text>
+<g font-size="13">
+<rect x="540" y="58" width="320" height="30" rx="7" fill="#f1f5f9" stroke="#cbd5e1"/><text x="556" y="78" font-weight="700" fill="#64748b">22</text><text x="610" y="78" fill="#64748b">SSH: zamknięty z internetu</text>
+<rect x="540" y="94" width="320" height="30" rx="7" fill="#f1f5f9" stroke="#cbd5e1"/><text x="556" y="114" font-weight="700" fill="#64748b">25</text><text x="610" y="114" fill="#64748b">SMTP: nieużywany, zamknięty</text>
+<rect x="540" y="130" width="320" height="30" rx="7" fill="#fef3c7" stroke="#d97706"/><text x="556" y="150" font-weight="700" fill="#78350f">80</text><text x="610" y="150" fill="#78350f">HTTP: tylko przekierowanie na 443</text>
+<rect x="540" y="166" width="320" height="30" rx="7" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="556" y="186" font-weight="700" fill="#14532d">443</text><text x="610" y="186" font-weight="700" fill="#14532d">HTTPS: serwer WWW</text>
+<rect x="540" y="202" width="320" height="30" rx="7" fill="#f1f5f9" stroke="#cbd5e1"/><text x="556" y="222" font-weight="700" fill="#64748b">3389</text><text x="610" y="222" fill="#64748b">RDP: zamknięty z internetu</text>
+<text x="545" y="262" font-size="12" fill="#5b21b6">Otwarte tylko to, co musi być dostępne.</text>
+</g>
+<line x1="252" y1="160" x2="536" y2="181" stroke="#1d4ed8" stroke-width="2.6" marker-end="url(#n5a)"/>
+<text x="395" y="150" font-size="12.5" font-weight="700" text-anchor="middle" fill="#1e3a8a">do portu 443</text>
+<rect x="25" y="295" width="855" height="45" rx="12" fill="#eff6ff" stroke="#93c5fd"/>
+<text x="452" y="323" font-size="13" text-anchor="middle" fill="#0f172a">Połączenie = dwa gniazda: <tspan font-family="ui-monospace, Consolas, monospace" font-weight="700">198.51.100.7:51734 → 203.0.113.10:443</tspan></text>
+</svg>
+<figcaption>Rys. 5. Port wskazuje program na serwerze. Firewall serwera przepuszcza tylko porty 80 i 443. Zarządzanie (SSH, RDP) nie jest wystawione do internetu.</figcaption>
+</figure>
+
+<p>Egzamin lubi pytania o numery portów, bo z nich odczytuje się, co działa na serwerze albo co pokazuje log firewalla. Tabela poniżej zbiera te, które warto znać. Wiersze z pogrubionym słowem „jawny” to protokoły, które przesyłają dane, w tym hasła, bez szyfrowania.</p>
+
+<table>
+<thead><tr><th>Port</th><th>Protokół</th><th>Do czego</th><th>Uwagi</th></tr></thead>
+<tbody>
+<tr><td>20, 21 TCP</td><td>FTP</td><td>przesyłanie plików</td><td><strong>jawny</strong>, zamienniki: SFTP (22), FTPS (990)</td></tr>
+<tr><td>22 TCP</td><td>SSH, SFTP, SCP</td><td>zdalna konsola, bezpieczne pliki</td><td>szyfrowany, zastępuje Telnet</td></tr>
+<tr><td>23 TCP</td><td>Telnet</td><td>zdalna konsola</td><td><strong>jawny</strong>, nie używać</td></tr>
+<tr><td>25 TCP</td><td>SMTP</td><td>poczta między serwerami</td><td>587 i 465: wysyłanie z TLS</td></tr>
+<tr><td>53 UDP i TCP</td><td>DNS</td><td>nazwy na adresy</td><td>TCP przy dużych odpowiedziach i transferze strefy</td></tr>
+<tr><td>67, 68 UDP</td><td>DHCP</td><td>przydział adresów</td><td>67 serwer, 68 klient</td></tr>
+<tr><td>80 TCP</td><td>HTTP</td><td>strony WWW</td><td><strong>jawny</strong></td></tr>
+<tr><td>88 TCP i UDP</td><td>Kerberos</td><td>logowanie w domenie AD</td><td>zob. artykuł o Active Directory</td></tr>
+<tr><td>123 UDP</td><td>NTP</td><td>synchronizacja czasu</td><td>ważny dla logów i Kerberosa</td></tr>
+<tr><td>143, 110 TCP</td><td>IMAP, POP3</td><td>odbiór poczty</td><td><strong>jawne</strong>, zamienniki: 993 IMAPS, 995 POP3S</td></tr>
+<tr><td>161, 162 UDP</td><td>SNMP</td><td>monitorowanie urządzeń</td><td>162 to alerty (trap), bezpieczna wersja: SNMPv3</td></tr>
+<tr><td>389 / 636 TCP</td><td>LDAP / LDAPS</td><td>zapytania do katalogu</td><td>636 szyfrowany certyfikatem</td></tr>
+<tr><td>443 TCP</td><td>HTTPS</td><td>strony WWW z TLS</td><td>HTTP/3 używa UDP 443</td></tr>
+<tr><td>445 TCP</td><td>SMB</td><td>udziały plików Windows</td><td>nigdy nie wystawiać do internetu</td></tr>
+<tr><td>514 UDP</td><td>syslog</td><td>przesyłanie logów</td><td>wersja z TLS: 6514 TCP</td></tr>
+<tr><td>3389 TCP</td><td>RDP</td><td>pulpit zdalny Windows</td><td>częsty cel ataków, tylko przez VPN</td></tr>
+</tbody>
+</table>
+
+<blockquote><p><strong>Nie myl:</strong> numer portu to umowa, a nie prawo natury. Usługę SSH można uruchomić na porcie 2222, a złośliwy program może rozmawiać przez port 443, żeby wyglądać jak zwykła przeglądarka. Firewall, który patrzy tylko na port, tego nie odróżni. Odróżni go firewall warstwy 7, który rozumie treść ruchu.</p></blockquote>
+
+<h2>5. TCP i UDP: list polecony i kartka pocztowa</h2>
+
+<p>Port to część nagłówka jednego z dwóch protokołów warstwy transportowej. Oba wyznaczają porty, ale zupełnie inaczej traktują dostarczanie danych.</p>
+
+<p><strong>TCP (Transmission Control Protocol)</strong> przypomina list polecony z potwierdzeniem odbioru. Zanim wyśle dane, nawiązuje połączenie w trzech krokach, tak zwanym <strong>uzgadnianiu trójetapowym (three-way handshake)</strong>: SYN („chcę rozmawiać”), SYN-ACK („zgoda, ja też”), ACK („przyjąłem, zaczynamy”). Potem numeruje każdą porcję danych, odbiorca potwierdza odbiór, a zgubione porcje są wysyłane ponownie. Dane dochodzą w całości i we właściwej kolejności. Połączenie kończy się pakietami FIN albo jest zrywane pakietem RST.</p>
+
+<p><strong>UDP (User Datagram Protocol)</strong> przypomina kartkę pocztową. Nie ma uzgadniania, numeracji ani potwierdzeń. Nadawca po prostu wysyła. Jeśli coś zginie, UDP tego nie zauważy, a ewentualnie zapyta ponownie sama aplikacja. Za to jest szybki i lekki. Dlatego używają go DNS, DHCP, NTP, SNMP, a także rozmowy głosowe i wideo, w których spóźniony pakiet i tak jest bezużyteczny.</p>
+
+<figure>
+<svg viewBox="0 0 900 420" role="img" aria-labelledby="n6t" xmlns="http://www.w3.org/2000/svg">
+<title id="n6t">Porównanie TCP z uzgadnianiem trójetapowym i potwierdzeniami oraz UDP z jednym zapytaniem i jedną odpowiedzią</title>
+<defs>
+<marker id="n6b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1e3a8a"/></marker>
+<marker id="n6g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#15803d"/></marker>
+</defs>
+<text x="225" y="28" font-size="16" font-weight="800" text-anchor="middle" fill="#1e3a8a">TCP: list polecony</text>
+<text x="675" y="28" font-size="16" font-weight="800" text-anchor="middle" fill="#7c2d12">UDP: kartka pocztowa</text>
+<line x1="450" y1="12" x2="450" y2="410" stroke="#cbd5e1" stroke-width="2"/>
+<g font-size="12.5" font-weight="700" text-anchor="middle">
+<rect x="30" y="42" width="110" height="34" rx="8" fill="#dcfce7" stroke="#16a34a"/><text x="85" y="64" fill="#14532d">klient</text>
+<rect x="310" y="42" width="110" height="34" rx="8" fill="#ede9fe" stroke="#7c3aed"/><text x="365" y="64" fill="#5b21b6">serwer</text>
+<rect x="480" y="42" width="110" height="34" rx="8" fill="#dcfce7" stroke="#16a34a"/><text x="535" y="64" fill="#14532d">klient</text>
+<rect x="760" y="42" width="110" height="34" rx="8" fill="#ede9fe" stroke="#7c3aed"/><text x="815" y="64" fill="#5b21b6">serwer DNS</text>
+</g>
+<g stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 5"><line x1="85" y1="76" x2="85" y2="320"/><line x1="365" y1="76" x2="365" y2="320"/><line x1="535" y1="76" x2="535" y2="320"/><line x1="815" y1="76" x2="815" y2="320"/></g>
+<g font-size="12.5" text-anchor="middle" fill="#0f172a">
+<line x1="87" y1="112" x2="361" y2="112" stroke="#1e3a8a" stroke-width="2.2" marker-end="url(#n6b)"/><text x="225" y="104"><tspan font-weight="700">SYN</tspan>: chcę rozmawiać</text>
+<line x1="363" y1="152" x2="89" y2="152" stroke="#15803d" stroke-width="2.2" marker-end="url(#n6g)"/><text x="225" y="144"><tspan font-weight="700">SYN-ACK</tspan>: zgoda</text>
+<line x1="87" y1="192" x2="361" y2="192" stroke="#1e3a8a" stroke-width="2.2" marker-end="url(#n6b)"/><text x="225" y="184"><tspan font-weight="700">ACK</tspan>: zaczynamy</text>
+<line x1="87" y1="250" x2="361" y2="250" stroke="#1e3a8a" stroke-width="2.2" marker-end="url(#n6b)"/><text x="225" y="242">dane, porcja nr 1</text>
+<line x1="363" y1="292" x2="89" y2="292" stroke="#15803d" stroke-width="2.2" marker-end="url(#n6g)"/><text x="225" y="284">ACK: mam nr 1, proszę dalej</text>
+<rect x="40" y="212" width="370" height="2" fill="#cbd5e1"/>
+<text x="225" y="226" font-size="11" fill="#64748b">połączenie nawiązane</text>
+<line x1="537" y1="132" x2="811" y2="132" stroke="#1e3a8a" stroke-width="2.2" marker-end="url(#n6b)"/><text x="675" y="124">jaki adres ma www.example.com?</text>
+<line x1="813" y1="192" x2="539" y2="192" stroke="#15803d" stroke-width="2.2" marker-end="url(#n6g)"/><text x="675" y="184">203.0.113.10</text>
+<text x="675" y="250" fill="#475569">i to wszystko</text>
+<text x="675" y="272" fill="#475569">zgubiona odpowiedź? aplikacja zapyta znowu</text>
+</g>
+<rect x="20" y="334" width="415" height="76" rx="12" fill="#eff6ff" stroke="#93c5fd"/>
+<text x="36" y="356" font-size="12.5" fill="#0f172a"><tspan font-weight="700">Gwarantuje</tspan> dostarczenie i kolejność.</text>
+<text x="36" y="376" font-size="12.5" fill="#0f172a"><tspan font-weight="700">Kosztem</tspan> wolniejszego startu i narzutu.</text>
+<text x="36" y="398" font-size="12.5" fill="#0f172a"><tspan font-weight="700">Np.</tspan> HTTPS, SSH, SMTP, RDP, SMB</text>
+<rect x="465" y="334" width="415" height="76" rx="12" fill="#fff7ed" stroke="#fdba74"/>
+<text x="481" y="356" font-size="12.5" fill="#0f172a"><tspan font-weight="700">Nie gwarantuje</tspan> niczego, nie ma połączenia.</text>
+<text x="481" y="376" font-size="12.5" fill="#0f172a"><tspan font-weight="700">Zyskuje</tspan> szybkość i prostotę.</text>
+<text x="481" y="398" font-size="12.5" fill="#0f172a"><tspan font-weight="700">Np.</tspan> DNS, DHCP, NTP, SNMP, VoIP, wideo</text>
+</svg>
+<figcaption>Rys. 6. TCP najpierw nawiązuje połączenie i potwierdza każdą porcję danych. UDP wysyła i nie czeka na żadne potwierdzenie.</figcaption>
+</figure>
+
+<p>Uzgadnianie trójetapowe pojawia się w Security+ przy atakach. W <strong>ataku SYN flood</strong> napastnik wysyła tysiące pakietów SYN i nigdy nie odsyła ostatniego ACK. Serwer trzyma w pamięci tysiące połowicznie otwartych połączeń, aż zabraknie mu miejsca na prawdziwych klientów. To odmiana odmowy usługi (DoS) na warstwie transportowej.</p>
+
+<p>Obok TCP i UDP warto znać jeszcze <strong>ICMP (Internet Control Message Protocol)</strong>. Przenosi komunikaty diagnostyczne, na przykład „cel nieosiągalny”, i używa go polecenie <code>ping</code>. ICMP działa na warstwie 3 i <strong>nie ma portów</strong>. To częsta pułapka w pytaniach o reguły firewalla.</p>
+
+<div class="tldr">
+<p><strong>W skrócie:</strong> TCP nawiązuje połączenie (SYN, SYN-ACK, ACK), potwierdza i ponawia, więc jest niezawodny. UDP tylko wysyła, więc jest szybki. ICMP (ping) nie ma portów. SYN flood nadużywa uzgadniania TCP.</p>
+</div>
+
+<h2>6. DHCP i DNS: skąd komputer wie, gdzie jest i dokąd iść</h2>
+
+<h3>DHCP, czyli recepcja wydająca identyfikatory</h3>
+
+<p>Anna nie wpisywała w laptopie adresu IP, maski ani bramy. Zrobił to za nią <strong>DHCP (Dynamic Host Configuration Protocol)</strong>. Kiedy laptop włącza się w sieci, nie ma jeszcze adresu, więc woła do wszystkich. Serwer DHCP (w małym biurze zwykle router, w większej firmie serwer) proponuje mu wolny adres na określony czas. Ten czas to <strong>dzierżawa (lease)</strong>. Wymiana ma cztery kroki, zapamiętywane jako <strong>DORA</strong>.</p>
+
+<figure>
+<svg viewBox="0 0 900 350" role="img" aria-labelledby="n7t" xmlns="http://www.w3.org/2000/svg">
+<title id="n7t">DHCP w czterech krokach DORA: Discover, Offer, Request, Acknowledge</title>
+<defs>
+<marker id="n7b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1e3a8a"/></marker>
+<marker id="n7g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#15803d"/></marker>
+</defs>
+<g text-anchor="middle">
+<rect x="30" y="18" width="200" height="54" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="130" y="41" font-size="13.5" font-weight="700" fill="#14532d">laptop Anny</text>
+<text x="130" y="60" font-size="11.5" fill="#14532d">jeszcze bez adresu IP</text>
+<rect x="670" y="18" width="200" height="54" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+<text x="770" y="41" font-size="13.5" font-weight="700" fill="#5b21b6">serwer DHCP</text>
+<text x="770" y="60" font-size="11.5" fill="#5b21b6">UDP 67 (klient: UDP 68)</text>
+</g>
+<g stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 5"><line x1="130" y1="72" x2="130" y2="262"/><line x1="770" y1="72" x2="770" y2="262"/></g>
+<g font-size="13" text-anchor="middle" fill="#0f172a">
+<line x1="132" y1="112" x2="766" y2="112" stroke="#1e3a8a" stroke-width="2.2" stroke-dasharray="8 4" marker-end="url(#n7b)"/>
+<text x="450" y="104"><tspan font-weight="800" fill="#1e3a8a">D</tspan><tspan font-weight="700">iscover</tspan> (do wszystkich): czy jest tu serwer DHCP?</text>
+<line x1="768" y1="157" x2="134" y2="157" stroke="#15803d" stroke-width="2.2" marker-end="url(#n7g)"/>
+<text x="450" y="149"><tspan font-weight="800" fill="#15803d">O</tspan><tspan font-weight="700">ffer</tspan>: proponuję adres 192.168.10.25</text>
+<line x1="132" y1="202" x2="766" y2="202" stroke="#1e3a8a" stroke-width="2.2" stroke-dasharray="8 4" marker-end="url(#n7b)"/>
+<text x="450" y="194"><tspan font-weight="800" fill="#1e3a8a">R</tspan><tspan font-weight="700">equest</tspan> (do wszystkich): biorę 192.168.10.25</text>
+<line x1="768" y1="247" x2="134" y2="247" stroke="#15803d" stroke-width="2.2" marker-end="url(#n7g)"/>
+<text x="450" y="239"><tspan font-weight="800" fill="#15803d">A</tspan><tspan font-weight="700">cknowledge</tspan>: potwierdzam, adres jest twój na 8 godzin</text>
+</g>
+<rect x="30" y="276" width="840" height="64" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="50" y="301" font-size="12.5" fill="#0f172a"><tspan font-weight="700">Anna dostaje:</tspan> adres 192.168.10.25, maskę /24, bramę 192.168.10.1, serwer DNS 192.168.10.5 i czas dzierżawy.</text>
+<text x="50" y="324" font-size="12.5" fill="#0f172a"><tspan font-weight="700">Linia przerywana</tspan> = rozgłoszenie. Słyszy je każdy w sieci, także fałszywy serwer DHCP.</text>
+</svg>
+<figcaption>Rys. 7. DHCP krok po kroku (DORA). Oprócz adresu laptop dostaje bramę i adres serwera DNS, więc ten, kto kontroluje DHCP, kontroluje, dokąd laptop wysyła ruch.</figcaption>
+</figure>
+
+<p>Ostatnie zdanie podpisu jest ważne dla bezpieczeństwa. Jeśli atakujący postawi w sieci własny, <strong>nieautoryzowany serwer DHCP (rogue DHCP)</strong> i odpowie szybciej niż prawdziwy, może podać siebie jako bramę albo serwer DNS. Wtedy cały ruch ofiary przechodzi przez niego. Obroną jest funkcja przełącznika <strong>DHCP snooping</strong>: odpowiedzi DHCP są przyjmowane tylko z gniazd oznaczonych jako zaufane. Odwrotny atak, <strong>DHCP starvation</strong>, wyczerpuje pulę adresów tysiącami fałszywych próśb, żeby prawdziwe komputery nie dostały adresu.</p>
+
+<h3>DNS, czyli książka adresowa internetu</h3>
+
+<p>Ludzie pamiętają nazwy, komputery potrzebują adresów. <strong>DNS (Domain Name System)</strong> zamienia nazwę, na przykład <code>www.example.com</code>, na adres IP. Nazwę czyta się od prawej: <code>.com</code> to <strong>domena najwyższego poziomu (Top-Level Domain, TLD)</strong>, <code>example</code> to domena firmy, a <code>www</code> to konkretny serwer w tej domenie.</p>
+
+<p>Żaden serwer nie zna wszystkich nazw. Wiedza jest podzielona hierarchicznie, a zapytanie przechodzi przez kolejne poziomy. W Firmie SA laptop Anny pyta serwer DNS firmy na DC01 (Active Directory bez DNS nie działa, więc kontrolery domeny zwykle pełnią też tę rolę). Ten serwer, zwany <strong>resolwerem (resolver)</strong>, odszukuje odpowiedź i zapamiętuje ją w pamięci podręcznej na czas podany w rekordzie (TTL).</p>
+
+<figure>
+<svg viewBox="0 0 900 450" role="img" aria-labelledby="n8t" xmlns="http://www.w3.org/2000/svg">
+<title id="n8t">Rozwiązywanie nazwy www.example.com: laptop pyta resolwer na DC01, ten pyta kolejno serwer główny, serwer .com i serwer autorytatywny example.com</title>
+<defs><marker id="n8a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+<g text-anchor="middle">
+<rect x="20" y="170" width="160" height="80" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="100" y="196" font-size="13.5" font-weight="700" fill="#14532d">laptop Anny</text>
+<text x="100" y="216" font-size="11.5" fill="#14532d">pyta raz</text>
+<text x="100" y="234" font-size="11.5" fill="#14532d">i czeka na wynik</text>
+<rect x="290" y="160" width="200" height="100" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+<text x="390" y="186" font-size="13.5" font-weight="700" fill="#1e3a8a">resolwer DNS</text>
+<text x="390" y="206" font-size="12" fill="#1e3a8a">DC01, 192.168.10.5</text>
+<text x="390" y="226" font-size="11.5" fill="#1e3a8a">szuka odpowiedzi</text>
+<text x="390" y="244" font-size="11.5" fill="#1e3a8a">i zapamiętuje ją (cache)</text>
+<rect x="620" y="20" width="260" height="78" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="750" y="45" font-size="13.5" font-weight="700" fill="#0f172a">serwer główny (root, „.”)</text>
+<text x="750" y="67" font-size="12" fill="#334155">„.com? zapytaj serwery .com”</text>
+<text x="750" y="86" font-size="11" fill="#64748b">13 nazw, setki kopii na świecie</text>
+<rect x="620" y="171" width="260" height="78" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="750" y="196" font-size="13.5" font-weight="700" fill="#0f172a">serwer TLD .com</text>
+<text x="750" y="218" font-size="12" fill="#334155">„example.com? zapytaj</text>
+<text x="750" y="236" font-size="12" fill="#334155">serwer tej domeny”</text>
+<rect x="620" y="322" width="260" height="78" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+<text x="750" y="347" font-size="13.5" font-weight="700" fill="#5b21b6">serwer autorytatywny</text>
+<text x="750" y="367" font-size="12" fill="#334155">domeny example.com</text>
+<text x="750" y="387" font-size="12" font-weight="700" fill="#5b21b6">„www to 203.0.113.10”</text>
+</g>
+<g stroke="#475569" stroke-width="2">
+<line x1="184" y1="200" x2="286" y2="200" marker-end="url(#n8a)"/>
+<line x1="286" y1="225" x2="184" y2="225" marker-end="url(#n8a)"/>
+<line x1="494" y1="180" x2="616" y2="62" marker-start="url(#n8a)" marker-end="url(#n8a)"/>
+<line x1="494" y1="210" x2="616" y2="210" marker-start="url(#n8a)" marker-end="url(#n8a)"/>
+<line x1="494" y1="240" x2="616" y2="358" marker-start="url(#n8a)" marker-end="url(#n8a)"/>
+</g>
+<g font-size="12" font-weight="700" text-anchor="middle" fill="#ffffff">
+<circle cx="235" cy="186" r="11" fill="#1d4ed8"/><text x="235" y="190">1</text>
+<circle cx="548" cy="110" r="11" fill="#475569"/><text x="548" y="114">2</text>
+<circle cx="555" cy="195" r="11" fill="#475569"/><text x="555" y="199">3</text>
+<circle cx="548" cy="310" r="11" fill="#475569"/><text x="548" y="314">4</text>
+<circle cx="235" cy="242" r="11" fill="#15803d"/><text x="235" y="246">5</text>
+</g>
+<rect x="20" y="20" width="440" height="100" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="38" y="44" font-size="12.5" fill="#0f172a"><tspan font-weight="700">1.</tspan> Anna: jaki adres ma www.example.com?</text>
+<text x="38" y="66" font-size="12.5" fill="#0f172a"><tspan font-weight="700">2–4.</tspan> resolwer pyta kolejne poziomy, od ogółu</text>
+<text x="38" y="84" font-size="12.5" fill="#0f172a">do szczegółu (od prawej strony nazwy)</text>
+<text x="38" y="106" font-size="12.5" fill="#0f172a"><tspan font-weight="700">5.</tspan> resolwer oddaje Annie wynik: 203.0.113.10</text>
+<rect x="20" y="290" width="440" height="140" rx="12" fill="#fffbeb" stroke="#f59e0b"/>
+<text x="38" y="314" font-size="13" font-weight="700" fill="#78350f">Najważniejsze typy rekordów DNS</text>
+<g font-size="12.5" fill="#0f172a">
+<text x="38" y="338"><tspan font-weight="700">A</tspan> nazwa → IPv4</text><text x="240" y="338"><tspan font-weight="700">AAAA</tspan> nazwa → IPv6</text>
+<text x="38" y="360"><tspan font-weight="700">MX</tspan> serwer poczty domeny</text><text x="240" y="360"><tspan font-weight="700">CNAME</tspan> alias innej nazwy</text>
+<text x="38" y="382"><tspan font-weight="700">TXT</tspan> tekst, np. SPF, DMARC</text><text x="240" y="382"><tspan font-weight="700">PTR</tspan> adres IP → nazwa</text>
+<text x="38" y="404"><tspan font-weight="700">NS</tspan> serwery odpowiedzialne</text><text x="240" y="404"><tspan font-weight="700">SOA</tspan> dane o całej strefie</text>
+</g>
+</svg>
+<figcaption>Rys. 8. Rozwiązywanie nazwy. Laptop zadaje jedno pytanie, a resolwer chodzi po hierarchii: serwer główny, serwer domeny .com, serwer domeny example.com. Wynik zapamiętuje, więc następne pytanie o tę samą nazwę obsłuży od razu.</figcaption>
+</figure>
+
+<p>Rekordy TXT wrócą w module 11 przy zabezpieczeniach poczty, bo w nich zapisuje się SPF, DKIM i DMARC. Plik z rekordami jednej domeny to <strong>strefa (zone)</strong>. Kopiowanie całej strefy między serwerami DNS to <strong>transfer strefy (zone transfer)</strong>. Jeśli serwer odda strefę komukolwiek, atakujący dostaje gotową mapę firmy z nazwami wszystkich serwerów. Dlatego transfer strefy ogranicza się do zaufanych serwerów.</p>
+
+<p>Słabością DNS jest to, że klasyczne odpowiedzi nie są ani szyfrowane, ani podpisane. Atakujący, który wstrzyknie fałszywy rekord do pamięci resolwera, przekieruje wszystkich jego użytkowników na swój serwer. To <strong>zatruwanie DNS (DNS poisoning)</strong>. Przed podrobionymi odpowiedziami chroni <strong>DNSSEC</strong>, który podpisuje rekordy cyfrowo. Przed podsłuchem zapytań chronią szyfrowane odmiany DNS: <strong>DoH</strong> (DNS over HTTPS, port 443) i <strong>DoT</strong> (DNS over TLS, port 853). Pamiętaj o różnicy: DNSSEC daje integralność i autentyczność, ale nie szyfruje.</p>
+
+<div class="tldr">
+<p><strong>W skrócie:</strong> DHCP nadaje adres, maskę, bramę i DNS w czterech krokach (DORA). DNS zamienia nazwy na adresy, pytając kolejno serwer główny, serwer TLD i serwer autorytatywny. Rekord A to IPv4, MX to poczta, TXT to SPF i DMARC. DNSSEC podpisuje, DoH i DoT szyfrują.</p>
+</div>
+
+<h2>7. Model OSI: siedem warstw, jeden list</h2>
+
+<p>Do tej pory omówiliśmy wiele elementów: kabel, adres MAC, adres IP, port, aplikację. <strong>Model OSI (Open Systems Interconnection)</strong> układa je w siedem warstw. Każda warstwa robi jedną rzecz i korzysta z usług warstwy pod sobą. To umowny model, a nie program, ale bardzo przydatny. Kiedy egzamin pyta o „firewall warstwy 7” albo „atak warstwy 2”, odwołuje się właśnie do niego.</p>
+
+<figure>
+<svg viewBox="0 0 900 520" role="img" aria-labelledby="n9t" xmlns="http://www.w3.org/2000/svg">
+<title id="n9t">Siedem warstw modelu OSI z przykładami protokołów, urządzeń i nazwą porcji danych oraz odpowiadające im cztery warstwy modelu TCP/IP</title>
+<g font-size="12" font-weight="700" fill="#475569"><text x="20" y="28">MODEL TCP/IP</text><text x="170" y="28">MODEL OSI</text><text x="460" y="28">PRZYKŁADY, URZĄDZENIA, NAZWA PORCJI DANYCH</text></g>
+<g>
+<rect x="20" y="40" width="135" height="164" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="87" y="118" font-size="13" font-weight="700" text-anchor="middle" fill="#5b21b6">aplikacji</text>
+<text x="87" y="136" font-size="11" text-anchor="middle" fill="#5b21b6">(Application)</text>
+<rect x="20" y="210" width="135" height="52" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+<text x="87" y="240" font-size="13" font-weight="700" text-anchor="middle" fill="#14532d">transportowa</text>
+<rect x="20" y="268" width="135" height="52" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="87" y="298" font-size="13" font-weight="700" text-anchor="middle" fill="#1e3a8a">internetowa</text>
+<rect x="20" y="326" width="135" height="110" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+<text x="87" y="378" font-size="13" font-weight="700" text-anchor="middle" fill="#78350f">dostępu</text>
+<text x="87" y="396" font-size="13" font-weight="700" text-anchor="middle" fill="#78350f">do sieci</text>
+</g>
+<g font-size="13.5">
+<rect x="168" y="40" width="280" height="52" rx="9" fill="#ede9fe" stroke="#7c3aed"/><text x="184" y="71" fill="#0f172a"><tspan font-weight="800">7</tspan>  aplikacji <tspan fill="#64748b" font-size="12">(Application)</tspan></text>
+<rect x="168" y="96" width="280" height="52" rx="9" fill="#ede9fe" stroke="#7c3aed"/><text x="184" y="127" fill="#0f172a"><tspan font-weight="800">6</tspan>  prezentacji <tspan fill="#64748b" font-size="12">(Presentation)</tspan></text>
+<rect x="168" y="152" width="280" height="52" rx="9" fill="#ede9fe" stroke="#7c3aed"/><text x="184" y="183" fill="#0f172a"><tspan font-weight="800">5</tspan>  sesji <tspan fill="#64748b" font-size="12">(Session)</tspan></text>
+<rect x="168" y="210" width="280" height="52" rx="9" fill="#dcfce7" stroke="#16a34a"/><text x="184" y="241" fill="#0f172a"><tspan font-weight="800">4</tspan>  transportowa <tspan fill="#64748b" font-size="12">(Transport)</tspan></text>
+<rect x="168" y="268" width="280" height="52" rx="9" fill="#dbeafe" stroke="#1d4ed8"/><text x="184" y="299" fill="#0f172a"><tspan font-weight="800">3</tspan>  sieciowa <tspan fill="#64748b" font-size="12">(Network)</tspan></text>
+<rect x="168" y="326" width="280" height="52" rx="9" fill="#fef3c7" stroke="#d97706"/><text x="184" y="357" fill="#0f172a"><tspan font-weight="800">2</tspan>  łącza danych <tspan fill="#64748b" font-size="12">(Data Link)</tspan></text>
+<rect x="168" y="384" width="280" height="52" rx="9" fill="#fef3c7" stroke="#d97706"/><text x="184" y="415" fill="#0f172a"><tspan font-weight="800">1</tspan>  fizyczna <tspan fill="#64748b" font-size="12">(Physical)</tspan></text>
+</g>
+<g font-size="12.5" fill="#0f172a">
+<rect x="460" y="40" width="420" height="52" rx="9" fill="#ffffff" stroke="#cbd5e1"/><text x="474" y="62">HTTP, DNS, SMTP, SSH, przeglądarka</text><text x="474" y="81" fill="#475569"><tspan font-weight="700">WAF, proxy</tspan> · porcja: dane</text>
+<rect x="460" y="96" width="420" height="52" rx="9" fill="#ffffff" stroke="#cbd5e1"/><text x="474" y="118">format danych: kodowanie znaków,</text><text x="474" y="137">kompresja, szyfrowanie</text>
+<rect x="460" y="152" width="420" height="52" rx="9" fill="#ffffff" stroke="#cbd5e1"/><text x="474" y="174">otwieranie, utrzymanie i zamykanie</text><text x="474" y="193">sesji między programami</text>
+<rect x="460" y="210" width="420" height="52" rx="9" fill="#ffffff" stroke="#cbd5e1"/><text x="474" y="232">TCP, UDP, <tspan font-weight="700">porty</tspan></text><text x="474" y="251" fill="#475569"><tspan font-weight="700">firewall stanowy</tspan> · porcja: segment</text>
+<rect x="460" y="268" width="420" height="52" rx="9" fill="#ffffff" stroke="#cbd5e1"/><text x="474" y="290">IP, ICMP, <tspan font-weight="700">adresy IP</tspan>, routing</text><text x="474" y="309" fill="#475569"><tspan font-weight="700">router</tspan> · porcja: pakiet</text>
+<rect x="460" y="326" width="420" height="52" rx="9" fill="#ffffff" stroke="#cbd5e1"/><text x="474" y="348">Ethernet, Wi-Fi, <tspan font-weight="700">adresy MAC</tspan>, ARP, VLAN</text><text x="474" y="367" fill="#475569"><tspan font-weight="700">przełącznik, punkt dostępowy</tspan> · porcja: ramka</text>
+<rect x="460" y="384" width="420" height="52" rx="9" fill="#ffffff" stroke="#cbd5e1"/><text x="474" y="406">kable, światłowód, fale radiowe</text><text x="474" y="425" fill="#475569"><tspan font-weight="700">hub, wzmacniak</tspan> · porcja: bity</text>
+</g>
+<rect x="20" y="448" width="860" height="64" rx="10" fill="#eff6ff" stroke="#93c5fd"/>
+<text x="450" y="474" font-size="12.5" text-anchor="middle" fill="#0f172a">Ściąga po angielsku, od warstwy 1 do 7: <tspan font-weight="700">P</tspan>lease <tspan font-weight="700">D</tspan>o <tspan font-weight="700">N</tspan>ot <tspan font-weight="700">T</tspan>hrow <tspan font-weight="700">S</tspan>ausage <tspan font-weight="700">P</tspan>izza <tspan font-weight="700">A</tspan>way</text>
+<text x="450" y="497" font-size="12.5" text-anchor="middle" fill="#334155">Physical, Data Link, Network, Transport, Session, Presentation, Application</text>
+</svg>
+<figcaption>Rys. 9. Model OSI. Środkowa kolumna to warstwy, prawa to protokoły i urządzenia, które na nich działają. Po lewej prostszy model TCP/IP, który łączy warstwy 5–7 w jedną i 1–2 w jedną.</figcaption>
+</figure>
+
+<p>W praktyce wystarczy zapamiętać cztery warstwy: <strong>2</strong> (MAC, przełącznik), <strong>3</strong> (IP, router), <strong>4</strong> (porty, TCP i UDP) oraz <strong>7</strong> (aplikacja). Warstwy 5 i 6 rzadko pojawiają się w pytaniach osobno. Model, z którego naprawdę korzysta internet, to prostszy <strong>model TCP/IP</strong> z czterema warstwami (lewa kolumna rysunku 9).</p>
+
+<h3>Enkapsulacja, czyli koperta w kopercie</h3>
+
+<p>Kiedy przeglądarka Anny wysyła prośbę o stronę, każda warstwa dokłada do danych swój nagłówek, jak kolejną kopertę. Warstwa 4 dopisuje porty, warstwa 3 adresy IP, warstwa 2 adresy MAC. Ten proces to <strong>enkapsulacja (encapsulation)</strong>. Odbiorca zdejmuje koperty w odwrotnej kolejności.</p>
+
+<figure>
+<svg viewBox="0 0 900 340" role="img" aria-labelledby="n10t" xmlns="http://www.w3.org/2000/svg">
+<title id="n10t">Enkapsulacja: dane dostają nagłówek TCP, potem nagłówek IP, potem nagłówek Ethernet, i stają się kolejno segmentem, pakietem i ramką</title>
+<g font-size="12.5">
+<rect x="600" y="28" width="280" height="48" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="740" y="50" text-anchor="middle" font-weight="700" fill="#5b21b6">dane aplikacji</text>
+<text x="740" y="67" text-anchor="middle" fill="#5b21b6" font-size="11.5">GET / (zaszyfrowane przez TLS)</text>
+<text x="40" y="57" font-weight="700" fill="#475569">dane (warstwa 7)</text>
+
+<rect x="425" y="92" width="170" height="48" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+<text x="510" y="114" text-anchor="middle" font-weight="700" fill="#14532d">nagłówek TCP</text>
+<text x="510" y="131" text-anchor="middle" fill="#14532d" font-size="11.5">port 51734 → 443</text>
+<rect x="600" y="92" width="280" height="48" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1"/>
+<text x="740" y="121" text-anchor="middle" fill="#5b21b6">dane</text>
+<text x="40" y="121" font-weight="700" fill="#475569">segment (warstwa 4)</text>
+
+<rect x="230" y="156" width="190" height="48" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="325" y="178" text-anchor="middle" font-weight="700" fill="#1e3a8a">nagłówek IP</text>
+<text x="325" y="195" text-anchor="middle" fill="#1e3a8a" font-size="11.5">192.168.10.25 → 203.0.113.10</text>
+<rect x="425" y="156" width="170" height="48" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1"/>
+<text x="510" y="185" text-anchor="middle" fill="#14532d">TCP</text>
+<rect x="600" y="156" width="280" height="48" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1"/>
+<text x="740" y="185" text-anchor="middle" fill="#5b21b6">dane</text>
+<text x="40" y="185" font-weight="700" fill="#475569">pakiet (warstwa 3)</text>
+
+<rect x="20" y="220" width="205" height="48" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+<text x="122" y="242" text-anchor="middle" font-weight="700" fill="#78350f">nagłówek Ethernet</text>
+<text x="122" y="259" text-anchor="middle" fill="#78350f" font-size="11.5">MAC Anny → MAC routera</text>
+<rect x="230" y="220" width="190" height="48" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1"/>
+<text x="325" y="249" text-anchor="middle" fill="#1e3a8a">IP</text>
+<rect x="425" y="220" width="170" height="48" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1"/>
+<text x="510" y="249" text-anchor="middle" fill="#14532d">TCP</text>
+<rect x="600" y="220" width="280" height="48" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1"/>
+<text x="740" y="249" text-anchor="middle" fill="#5b21b6">dane</text>
+</g>
+<text x="20" y="292" font-size="12.5" font-weight="700" fill="#475569">ramka (warstwa 2), która na kablu albo w powietrzu staje się ciągiem bitów (warstwa 1)</text>
+<text x="20" y="320" font-size="12.5" fill="#0f172a">Każdy router po drodze zdejmuje ramkę i zakłada nową, z nowymi adresami MAC. Adresy IP zostają do końca drogi, chyba że podmieni je NAT.</text>
+</svg>
+<figcaption>Rys. 10. Enkapsulacja. Każda warstwa dokłada swój nagłówek z przodu. Warstwa 2 dodaje też na końcu ramki sumę kontrolną, której tu nie rysuję.</figcaption>
+</figure>
+
+<div class="tldr">
+<p><strong>W skrócie:</strong> OSI ma 7 warstw: fizyczna, łącza danych, sieciowa, transportowa, sesji, prezentacji, aplikacji. Najważniejsze dla egzaminu: 2 = MAC i przełącznik, 3 = IP i router, 4 = porty, 7 = aplikacja. Każda warstwa dokłada swój nagłówek (enkapsulacja).</p>
+</div>
+
+<h2>8. Podróż jednego kliknięcia</h2>
+
+<p>Teraz możemy złożyć wszystko w całość. Anna przychodzi rano do biura, włącza laptop i wpisuje w przeglądarce <code>https://www.example.com</code>. Rysunek 11 pokazuje, co dzieje się w ciągu ułamka sekundy.</p>
+
+<figure>
+<svg viewBox="0 0 900 480" role="img" aria-labelledby="n11t" xmlns="http://www.w3.org/2000/svg">
+<title id="n11t">Siedem kroków od włączenia laptopa do wyświetlenia strony: DHCP, DNS, decyzja na podstawie maski, ARP, uzgadnianie TCP, TLS i HTTP, NAT na routerze</title>
+<g font-size="13">
+<rect x="20" y="14" width="860" height="56" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+<circle cx="50" cy="42" r="16" fill="#7c3aed"/><text x="50" y="47" font-weight="800" text-anchor="middle" fill="#ffffff">1</text>
+<text x="80" y="37" font-weight="700" fill="#0f172a">DHCP: laptop dostaje adres 192.168.10.25, bramę .1 i DNS .5</text>
+<text x="80" y="57" font-size="12" fill="#475569">raz rano, ważne przez czas dzierżawy</text>
+<rect x="700" y="28" width="166" height="28" rx="14" fill="#ffffff" stroke="#7c3aed"/><text x="783" y="47" font-size="12" text-anchor="middle" fill="#5b21b6">UDP 67/68</text>
+
+<rect x="20" y="80" width="860" height="56" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+<circle cx="50" cy="108" r="16" fill="#7c3aed"/><text x="50" y="113" font-weight="800" text-anchor="middle" fill="#ffffff">2</text>
+<text x="80" y="103" font-weight="700" fill="#0f172a">DNS: jaki adres ma www.example.com? Odpowiedź: 203.0.113.10</text>
+<text x="80" y="123" font-size="12" fill="#475569">pytanie do resolwera na DC01 (rysunek 8)</text>
+<rect x="700" y="94" width="166" height="28" rx="14" fill="#ffffff" stroke="#7c3aed"/><text x="783" y="113" font-size="12" text-anchor="middle" fill="#5b21b6">UDP 53</text>
+
+<rect x="20" y="146" width="860" height="56" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<circle cx="50" cy="174" r="16" fill="#1d4ed8"/><text x="50" y="179" font-weight="800" text-anchor="middle" fill="#ffffff">3</text>
+<text x="80" y="169" font-weight="700" fill="#0f172a">Maska /24: 203.0.113.10 nie jest w mojej sieci, więc wysyłam do bramy</text>
+<text x="80" y="189" font-size="12" fill="#475569">decyzja laptopa, bez wysyłania czegokolwiek</text>
+<rect x="700" y="160" width="166" height="28" rx="14" fill="#ffffff" stroke="#1d4ed8"/><text x="783" y="179" font-size="12" text-anchor="middle" fill="#1e3a8a">warstwa 3</text>
+
+<rect x="20" y="212" width="860" height="56" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+<circle cx="50" cy="240" r="16" fill="#d97706"/><text x="50" y="245" font-weight="800" text-anchor="middle" fill="#ffffff">4</text>
+<text x="80" y="235" font-weight="700" fill="#0f172a">ARP: jaki MAC ma brama 192.168.10.1? Odpowiedź: 00:1a:2b:3c:4d:01</text>
+<text x="80" y="255" font-size="12" fill="#475569">pomijane, jeśli odpowiedź jest już w pamięci ARP</text>
+<rect x="700" y="226" width="166" height="28" rx="14" fill="#ffffff" stroke="#d97706"/><text x="783" y="245" font-size="12" text-anchor="middle" fill="#78350f">warstwa 2</text>
+
+<rect x="20" y="278" width="860" height="56" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+<circle cx="50" cy="306" r="16" fill="#16a34a"/><text x="50" y="311" font-weight="800" text-anchor="middle" fill="#ffffff">5</text>
+<text x="80" y="301" font-weight="700" fill="#0f172a">TCP: SYN, SYN-ACK, ACK z serwerem 203.0.113.10 na porcie 443</text>
+<text x="80" y="321" font-size="12" fill="#475569">połączenie nawiązane (rysunek 6)</text>
+<rect x="700" y="292" width="166" height="28" rx="14" fill="#ffffff" stroke="#16a34a"/><text x="783" y="311" font-size="12" text-anchor="middle" fill="#14532d">TCP 443, warstwa 4</text>
+
+<rect x="20" y="344" width="860" height="56" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+<circle cx="50" cy="372" r="16" fill="#7c3aed"/><text x="50" y="377" font-weight="800" text-anchor="middle" fill="#ffffff">6</text>
+<text x="80" y="367" font-weight="700" fill="#0f172a">TLS: serwer pokazuje certyfikat, strony ustalają klucz. Potem HTTP: GET /</text>
+<text x="80" y="387" font-size="12" fill="#475569">od tej chwili nikt po drodze nie czyta treści, widzi tylko adresy i porty</text>
+<rect x="700" y="358" width="166" height="28" rx="14" fill="#ffffff" stroke="#7c3aed"/><text x="783" y="377" font-size="12" text-anchor="middle" fill="#5b21b6">TLS + HTTP, w. 7</text>
+
+<rect x="20" y="410" width="860" height="56" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+<circle cx="50" cy="438" r="16" fill="#d97706"/><text x="50" y="443" font-weight="800" text-anchor="middle" fill="#ffffff">7</text>
+<text x="80" y="433" font-weight="700" fill="#0f172a">Router: firewall sprawdza regułę, NAT zamienia 192.168.10.25 na 198.51.100.7</text>
+<text x="80" y="453" font-size="12" fill="#475569">odpowiedź serwera wraca tą samą drogą, NAT oddaje ją laptopowi Anny</text>
+<rect x="700" y="424" width="166" height="28" rx="14" fill="#ffffff" stroke="#d97706"/><text x="783" y="443" font-size="12" text-anchor="middle" fill="#78350f">NAT, warstwa 3</text>
+</g>
+</svg>
+<figcaption>Rys. 11. Co się dzieje, kiedy Anna otwiera stronę. Kroki 5–7 w rzeczywistości przeplatają się, bo każdy pakiet połączenia przechodzi przez router z NAT, ale kolejność logiczna jest właśnie taka.</figcaption>
+</figure>
+
+<p>Każdy z tych kroków to miejsce, w którym atakujący może coś zepsuć, i każdy zostawia ślad w logach. Fałszywy DHCP w kroku 1, zatruty DNS w kroku 2, podrobiony ARP w kroku 4, SYN flood w kroku 5, fałszywy certyfikat w kroku 6. Kiedy analityk w SOC czyta log firewalla z wpisem „192.168.10.25:51734 → 203.0.113.10:443 TCP ALLOW”, widzi dokładnie krok 7.</p>
+
+<p>Certyfikaty i szyfrowanie TLS z kroku 6 omawia osobny artykuł o kryptografii. Tutaj wystarczy wiedzieć, że TLS chroni treść, ale nie ukrywa, kto z kim rozmawia.</p>
+
+<h2>9. Sieć w Security+: pułapki, ataki i obrona</h2>
+
+<h3>Protokoły niebezpieczne i ich zamienniki</h3>
+
+<p>Egzamin bardzo często pyta: „który protokół należy wdrożyć zamiast X?”. Reguła jest prosta. Protokół przesyłający dane jawnym tekstem zastępuje się jego wersją z szyfrowaniem.</p>
+
+<table>
+<thead><tr><th>Niebezpieczny</th><th>Bezpieczny zamiennik</th><th>Port zamiennika</th></tr></thead>
+<tbody>
+<tr><td>Telnet (23)</td><td>SSH</td><td>22</td></tr>
+<tr><td>HTTP (80)</td><td>HTTPS (HTTP z TLS)</td><td>443</td></tr>
+<tr><td>FTP (20, 21)</td><td>SFTP (przez SSH) albo FTPS (z TLS)</td><td>22 albo 990 (FTPS explicit: 21)</td></tr>
+<tr><td>LDAP (389)</td><td>LDAPS</td><td>636</td></tr>
+<tr><td>SNMPv1 i v2c</td><td>SNMPv3 (uwierzytelnianie i szyfrowanie)</td><td>161, 162</td></tr>
+<tr><td>POP3 (110), IMAP (143)</td><td>POP3S, IMAPS</td><td>995, 993</td></tr>
+<tr><td>SMTP bez szyfrowania</td><td>SMTP ze STARTTLS albo SMTPS</td><td>587, 465</td></tr>
+<tr><td>DNS bez ochrony</td><td>DNSSEC (podpis), DoH i DoT (szyfrowanie)</td><td>53, 443, 853</td></tr>
+</tbody>
+</table>
+
+<h3>Ataki w sieci lokalnej</h3>
+
+<p><strong>Podsłuch (sniffing)</strong> to przechwytywanie ruchu w sieci. W wersji biernej atakujący tylko czyta to, co do niego dociera, i zbiera hasła z protokołów jawnych. W wersji czynnej manipuluje siecią, żeby cudzy ruch w ogóle do niego trafiał. Najczęściej służy do tego atak na ARP.</p>
+
+<p><strong>Zatruwanie ARP (ARP poisoning, ARP spoofing)</strong> wykorzystuje słabość z rysunku 4. Atakujący rozsyła niepytany fałszywe odpowiedzi ARP: laptopowi Anny mówi, że to on jest bramą, a routerowi, że to on jest Anną. Od tej chwili cały ruch między nimi przechodzi przez jego komputer. To klasyczny <strong>atak on-path (dawniej man-in-the-middle, MITM)</strong>.</p>
+
+<figure>
+<svg viewBox="0 0 900 394" role="img" aria-labelledby="n12t" xmlns="http://www.w3.org/2000/svg">
+<title id="n12t">Atak ARP poisoning: napastnik wysyła fałszywe odpowiedzi ARP do laptopa i routera i przejmuje ruch między nimi</title>
+<defs>
+<marker id="n12r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+</defs>
+<g text-anchor="middle">
+<rect x="30" y="40" width="200" height="80" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="130" y="66" font-size="13.5" font-weight="700" fill="#14532d">laptop Anny</text>
+<text x="130" y="86" font-size="12" fill="#0f172a">pamięć ARP: brama .1 =</text>
+<text x="130" y="105" font-size="12" font-weight="700" fill="#b91c1c">MAC napastnika</text>
+<rect x="670" y="40" width="200" height="80" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="770" y="66" font-size="13.5" font-weight="700" fill="#78350f">router 192.168.10.1</text>
+<text x="770" y="86" font-size="12" fill="#0f172a">pamięć ARP: Anna .25 =</text>
+<text x="770" y="105" font-size="12" font-weight="700" fill="#b91c1c">MAC napastnika</text>
+<rect x="340" y="215" width="220" height="80" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+<text x="450" y="241" font-size="13.5" font-weight="700" fill="#7f1d1d">napastnik</text>
+<text x="450" y="261" font-size="12" fill="#7f1d1d">192.168.10.66, w tej samej sieci</text>
+<text x="450" y="281" font-size="12" fill="#7f1d1d">czyta i przekazuje dalej</text>
+</g>
+<line x1="234" y1="70" x2="666" y2="70" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6 5"/>
+<rect x="378" y="58" width="144" height="24" rx="6" fill="#ffffff"/>
+<text x="450" y="75" font-size="12" text-anchor="middle" fill="#64748b">zwykła droga</text>
+<circle cx="450" cy="100" r="13" fill="#dc2626"/><path d="M443,93 L457,107 M457,93 L443,107" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+<g stroke="#dc2626" stroke-width="2.6" fill="none">
+<path d="M150,122 C170,200 260,250 334,252" marker-end="url(#n12r)"/>
+<path d="M566,252 C640,250 730,200 750,124" marker-end="url(#n12r)"/>
+</g>
+<g font-size="12" fill="#b91c1c" text-anchor="middle">
+<text x="170" y="284" font-weight="700">ruch Anny trafia do napastnika</text>
+<text x="170" y="301" fill="#475569">bo uwierzyła w „brama .1 to ja”</text>
+<text x="730" y="284" font-weight="700">napastnik oddaje go routerowi</text>
+<text x="730" y="301" fill="#475569">router uwierzył w „Anna .25 to ja”</text>
+</g>
+<rect x="30" y="326" width="840" height="58" rx="12" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.5"/>
+<text x="48" y="349" font-size="12.5" fill="#14532d"><tspan font-weight="700">Obrona:</tspan> Dynamic ARP Inspection (DAI) z DHCP snooping, port security, 802.1X na gniazdach.</text>
+<text x="48" y="371" font-size="12.5" fill="#14532d"><tspan font-weight="700">Ograniczenie szkód:</tspan> szyfrowanie (HTTPS, SSH, VPN), więc przechwycony ruch jest nieczytelny.</text>
+</svg>
+<figcaption>Rys. 12. ARP poisoning. Laptop i router uwierzyły w fałszywe odpowiedzi, więc wysyłają sobie dane przez komputer napastnika. Atak działa tylko z wnętrza tej samej sieci lokalnej.</figcaption>
+</figure>
+
+<p>Pozostałe ataki, które egzamin wiąże z podstawami sieci:</p>
+<ul>
+<li><strong>Zalewanie MAC (MAC flooding):</strong> atakujący zasypuje przełącznik tysiącami fałszywych adresów MAC. Tablica przełącznika się przepełnia, a on zaczyna zachowywać się jak hub i rozsyła ruch na wszystkie gniazda. Obrona: <strong>port security</strong>, czyli limit adresów MAC na gniazdo.</li>
+<li><strong>Fałszywy serwer DHCP (rogue DHCP)</strong> i <strong>wyczerpanie puli (DHCP starvation)</strong>, opisane w rozdziale 6. Obrona: DHCP snooping.</li>
+<li><strong>Zatruwanie DNS (DNS poisoning)</strong> i przejęcie ruchu DNS, na przykład przez ARP poisoning albo fałszywy DHCP podający złośliwy serwer DNS. Obrona: DNSSEC, zatwierdzone resolwery, filtrowanie DNS.</li>
+<li><strong>SYN flood</strong> i inne ataki DoS na protokoły, opisane w rozdziale 5. Obrona: SYN cookies, ograniczanie liczby żądań (rate limiting), usługi ochrony przed DDoS.</li>
+<li><strong>Skanowanie portów (port scanning)</strong>, czyli sprawdzanie, które porty na serwerze odpowiadają. To rekonesans przed atakiem, a nie sam atak. Obrona: zamykanie nieużywanych usług, firewall, IDS, który wykryje skan.</li>
+<li><strong>Uwierzytelnianie urządzeń przed wpuszczeniem do sieci:</strong> standard <strong>802.1X</strong> z serwerem RADIUS sprawdza urządzenie, zanim gniazdo przełącznika albo Wi-Fi przepuści jakikolwiek ruch. To rozwiązuje problem „ktoś podłączył laptop do gniazdka w sali konferencyjnej”.</li>
+</ul>
+
+<h3>Typowe pułapki w pytaniach</h3>
+
+<ul>
+<li><strong>Przełącznik to warstwa 2, router to warstwa 3.</strong> Atak na ARP, MAC flooding i przeskakiwanie VLAN (<em>VLAN hopping</em>) to ataki warstwy 2. Przełącznik warstwy 3 (<em>layer 3 switch</em>) potrafi też routować, ale w pytaniach i tak liczy się funkcja.</li>
+<li><strong>Ping to ICMP, nie TCP ani UDP.</strong> Blokada portów nie blokuje pingu. Robi to reguła dla ICMP.</li>
+<li><strong>DNS używa UDP 53, ale też TCP 53.</strong> TCP pojawia się przy transferze strefy, a nieautoryzowany transfer strefy to sposób na zebranie informacji o sieci.</li>
+<li><strong>Adres 169.254.x.x</strong> oznacza, że komputer nie dostał adresu z DHCP. W scenariuszu „użytkownicy nie mają sieci” to wskazówka, a nie atak sam w sobie.</li>
+<li><strong>Adresy prywatne nie są widoczne w internecie.</strong> Jeśli w logu serwera publicznego widzisz źródło 10.x.x.x, ruch przyszedł z wnętrza sieci albo przez VPN.</li>
+<li><strong>Szyfrowanie nie zatrzymuje ARP poisoning</strong>, tylko sprawia, że przechwycone dane są bezużyteczne. Samemu atakowi zapobiega przełącznik z funkcją DAI (razem z DHCP snooping).</li>
+<li><strong>DNSSEC nie szyfruje.</strong> Podpisuje odpowiedzi, czyli zapewnia integralność. Poufność dają DoH i DoT.</li>
+</ul>
+
+<blockquote><p><strong>Na egzaminie:</strong> fałszywe odpowiedzi ARP i ruch przez komputer napastnika = ARP poisoning (on-path). Zamiennik Telnetu = SSH na porcie 22. Bezpieczny LDAP = LDAPS na 636. Bezpieczny SNMP = SNMPv3. Tysiące SYN bez ACK = SYN flood. Fałszywy serwer DHCP = rogue DHCP, obrona DHCP snooping. Firewall, który rozumie treść ruchu = warstwa 7.</p></blockquote>
+
+<h2>10. Słowniczek PL / EN</h2>
+
+<table>
+<thead><tr><th>Polski</th><th>English</th><th>W jednym zdaniu</th></tr></thead>
+<tbody>
+<tr><td>adres IP</td><td>IP address</td><td>numer urządzenia w sieci, IPv4 ma 32 bity, IPv6 ma 128</td></tr>
+<tr><td>maska podsieci</td><td>subnet mask, CIDR (/24)</td><td>oddziela numer sieci od numeru urządzenia</td></tr>
+<tr><td>podsieć, podział na podsieci</td><td>subnet, subnetting</td><td>dzielenie sieci na mniejsze części</td></tr>
+<tr><td>brama domyślna</td><td>default gateway</td><td>router, przez który idzie ruch do innych sieci</td></tr>
+<tr><td>adres prywatny / publiczny</td><td>private / public address</td><td>prywatny działa tylko wewnątrz firmy, publiczny w internecie</td></tr>
+<tr><td>translacja adresów</td><td>NAT, PAT</td><td>zamiana adresów prywatnych na publiczny na routerze</td></tr>
+<tr><td>pętla zwrotna</td><td>loopback (127.0.0.1, ::1)</td><td>adres „ten sam komputer”</td></tr>
+<tr><td>adres MAC</td><td>MAC address</td><td>48-bitowy numer karty sieciowej</td></tr>
+<tr><td>przełącznik</td><td>switch</td><td>łączy urządzenia w jednej sieci, warstwa 2</td></tr>
+<tr><td>router</td><td>router</td><td>łączy sieci i wybiera drogę, warstwa 3</td></tr>
+<tr><td>koncentrator</td><td>hub</td><td>powtarza ruch na wszystkie gniazda, warstwa 1</td></tr>
+<tr><td>sieć lokalna</td><td>Local Area Network (LAN)</td><td>sieć w jednym budynku lub biurze</td></tr>
+<tr><td>wirtualna sieć lokalna</td><td>Virtual LAN (VLAN)</td><td>logicznie oddzielona sieć na wspólnym przełączniku</td></tr>
+<tr><td>domena rozgłoszeniowa</td><td>broadcast domain</td><td>obszar, do którego dociera rozgłoszenie</td></tr>
+<tr><td>protokół rozwiązywania adresów</td><td>ARP</td><td>tłumaczy adres IP na adres MAC</td></tr>
+<tr><td>port</td><td>port</td><td>numer programu na komputerze, od 0 do 65535</td></tr>
+<tr><td>gniazdo</td><td>socket</td><td>adres IP razem z portem</td></tr>
+<tr><td>uzgadnianie trójetapowe</td><td>three-way handshake</td><td>SYN, SYN-ACK, ACK na początku połączenia TCP</td></tr>
+<tr><td>dzierżawa</td><td>DHCP lease</td><td>czas, na który DHCP przydziela adres</td></tr>
+<tr><td>system nazw domen</td><td>Domain Name System (DNS)</td><td>zamienia nazwy na adresy IP</td></tr>
+<tr><td>resolwer</td><td>resolver</td><td>serwer DNS, który szuka odpowiedzi w imieniu klienta</td></tr>
+<tr><td>serwer autorytatywny</td><td>authoritative name server</td><td>serwer, który zna rekordy danej domeny</td></tr>
+<tr><td>strefa, transfer strefy</td><td>zone, zone transfer</td><td>rekordy domeny i ich kopiowanie między serwerami</td></tr>
+<tr><td>enkapsulacja</td><td>encapsulation</td><td>dokładanie nagłówków kolejnych warstw</td></tr>
+<tr><td>ramka, pakiet, segment</td><td>frame, packet, segment</td><td>porcja danych w warstwie 2, 3 i 4</td></tr>
+<tr><td>podsłuch</td><td>sniffing</td><td>przechwytywanie ruchu sieciowego</td></tr>
+<tr><td>zatruwanie ARP</td><td>ARP poisoning, ARP spoofing</td><td>fałszywe odpowiedzi ARP kierujące ruch do napastnika</td></tr>
+<tr><td>atak „na ścieżce”</td><td>on-path attack (MITM)</td><td>napastnik pośredniczy w komunikacji ofiar</td></tr>
+<tr><td>zatruwanie DNS</td><td>DNS poisoning</td><td>fałszywe rekordy w pamięci serwera DNS</td></tr>
+<tr><td>zalewanie MAC</td><td>MAC flooding</td><td>przepełnienie tablicy przełącznika</td></tr>
+<tr><td>zabezpieczenie portu</td><td>port security</td><td>limit adresów MAC na gniazdo przełącznika</td></tr>
+<tr><td>inspekcja ARP</td><td>Dynamic ARP Inspection (DAI)</td><td>przełącznik odrzuca fałszywe odpowiedzi ARP</td></tr>
+</tbody>
+</table>

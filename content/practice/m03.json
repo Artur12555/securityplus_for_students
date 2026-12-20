@@ -1,0 +1,1352 @@
+{
+  "module": "m03",
+  "title": "Moduł 3: Rozwiązania kryptograficzne",
+  "questions": [
+    {
+      "id": "p03-001",
+      "module": "m03",
+      "lesson": "3.1",
+      "domain": 1,
+      "objective": "1.3",
+      "difficulty": 1,
+      "question": "Który termin oznacza sam algorytm, czyli sposób przekształcania tekstu jawnego, a nie tajną wartość używaną przez ten algorytm?",
+      "options": [
+        "Cipher",
+        "Key",
+        "Ciphertext",
+        "Keyspace"
+      ],
+      "correct": 0,
+      "justification": "Cipher to sposób zmiany danych, czyli algorytm, a klucz to sekret, którym algorytm się posługuje. Key to właśnie ta tajna wartość. Ciphertext to zakodowana wiadomość, a keyspace to zakres możliwych wartości klucza.",
+      "tags": [
+        "cipher",
+        "key"
+      ]
+    },
+    {
+      "id": "p03-002",
+      "module": "m03",
+      "lesson": "3.1",
+      "domain": 1,
+      "objective": "1.3",
+      "difficulty": 2,
+      "question": "Dwie firmy wymieniają pliki zaszyfrowane wspólnym kluczem AES. W sporze jedna z nich twierdzi, że spreparowany plik utworzyła druga strona. Dlaczego samo szyfrowanie symetryczne nie rozstrzygnie, kto jest autorem?",
+      "options": [
+        "AES nie zapewnia poufności plików przesyłanych przez sieć",
+        "Szyfrogram AES można odwrócić bez znajomości klucza",
+        "Obie strony znają klucz i każda mogła utworzyć plik",
+        "Klucz AES jest za krótki dla plików tej wielkości"
+      ],
+      "correct": 2,
+      "justification": "Szyfr symetryczny daje tylko poufność. Nadawca i odbiorca znają ten sam klucz, więc nie da się wykazać, kto utworzył plik, a to oznacza brak non-repudiation. AES właśnie zapewnia poufność, a bez klucza szyfrogramu nie da się odczytać. Długość klucza nie zależy od wielkości pliku i nie ma związku z ustaleniem autora.",
+      "tags": [
+        "symmetric encryption",
+        "non-repudiation"
+      ]
+    },
+    {
+      "id": "p03-003",
+      "module": "m03",
+      "lesson": "3.1",
+      "domain": 1,
+      "objective": "1.3",
+      "difficulty": 3,
+      "question": "Audyt wykazał, że aplikacja generuje klucze AES-256 za pomocą słabego generatora liczb losowych. Jaki jest NAJBARDZIEJ prawdopodobny skutek?",
+      "options": [
+        "AES-256 traci wtedy status szyfru symetrycznego",
+        "Klucze są przewidywalne i łatwiejsze do złamania",
+        "Szyfrogram zaczyna mieć zmienną długość każdego bloku",
+        "Algorytm zaczyna przyjmować tylko słabe klucze"
+      ],
+      "correct": 1,
+      "justification": "AES nie ma słabych kluczy, ale przy słabym generatorze liczb losowych klucze stają się dużo łatwiejsze do złamania kryptoanalizą. Szyfr nie przestaje być symetryczny ani nie zmienia budowy szyfrogramu. Problemem nie jest algorytm, który miałby przyjmować słabe klucze, tylko przewidywalne źródło losowości.",
+      "tags": [
+        "key length",
+        "random number generation"
+      ]
+    },
+    {
+      "id": "p03-004",
+      "module": "m03",
+      "lesson": "3.1",
+      "domain": 1,
+      "objective": "1.3",
+      "difficulty": 1,
+      "question": "Co w kryptografii oznacza termin keyspace?",
+      "options": [
+        "Miejsce przechowywania kluczy w HSM",
+        "Liczbę rund wykonywanych przez szyfr",
+        "Długość szyfrogramu podaną w bajtach",
+        "Zakres możliwych wartości klucza"
+      ],
+      "correct": 3,
+      "justification": "Keyspace to zakres wartości, jakie może przyjąć klucz. Dłuższy klucz daje większy keyspace i lepiej chroni przed brute force. HSM to urządzenie do przechowywania kluczy, rundy dotyczą key stretching, a długość szyfrogramu nie jest przestrzenią kluczy.",
+      "tags": [
+        "keyspace",
+        "brute force"
+      ]
+    },
+    {
+      "id": "p03-005",
+      "module": "m03",
+      "lesson": "3.1",
+      "domain": 1,
+      "objective": "1.3",
+      "difficulty": 3,
+      "question": "Inżynier IoT twierdzi, że ECC z kluczem 256-bitowym jest słabsze od RSA z kluczem 2048-bitowym, bo klucz jest krótszy. Które stwierdzenie NAJLEPIEJ koryguje ten błąd?",
+      "options": [
+        "Krótszy klucz zawsze oznacza słabszą ochronę danych",
+        "Klucz ECC powinien mieć co najmniej 2048 bitów",
+        "Różne szyfry mają różne zalecane długości klucza",
+        "RSA i ECC to szyfry symetryczne o różnej długości"
+      ],
+      "correct": 2,
+      "justification": "Różne szyfry asymetryczne mają różne zalecane długości klucza: RSA 2048 bitów lub więcej, ECC 256 bitów lub więcej. Dlatego krótszy klucz innego algorytmu nie musi oznaczać słabszej ochrony. Minimum dla ECC to 256 bitów, nie 2048, a RSA i ECC to szyfry asymetryczne, nie symetryczne.",
+      "tags": [
+        "ECC",
+        "RSA",
+        "key length"
+      ]
+    },
+    {
+      "id": "p03-006",
+      "module": "m03",
+      "lesson": "3.1",
+      "domain": 1,
+      "objective": "1.3",
+      "difficulty": 2,
+      "question": "Firma chce bezpiecznie uwierzytelniać partnerów i wymieniać z nimi klucze, choć wcześniej nie przekazała im żadnego wspólnego sekretu. Która rodzina algorytmów NAJLEPIEJ do tego pasuje?",
+      "options": [
+        "Asymmetric encryption",
+        "Symmetric encryption",
+        "Hashing algorithms",
+        "Steganography techniques"
+      ],
+      "correct": 0,
+      "justification": "Szyfry asymetryczne używają pary kluczy, a klucz publiczny można swobodnie rozdać, więc służą głównie do uwierzytelnienia, non-repudiation i wymiany kluczy. Szyfr symetryczny wymaga wcześniej przekazanego wspólnego klucza. Haszowanie służy do integralności, a steganografia do ukrywania wiadomości.",
+      "tags": [
+        "asymmetric encryption",
+        "key exchange"
+      ]
+    },
+    {
+      "id": "p03-007",
+      "module": "m03",
+      "lesson": "3.1",
+      "domain": 1,
+      "objective": "1.3",
+      "difficulty": 2,
+      "question": "Alicja chce podpisać cyfrowo wiadomość do Boba, żeby mógł sprawdzić, że naprawdę pochodzi od niej. Czym Alicja zaszyfruje skrót wiadomości?",
+      "options": [
+        "Kluczem publicznym Boba",
+        "Swoim kluczem publicznym",
+        "Kluczem prywatnym Boba",
+        "Swoim kluczem prywatnym"
+      ],
+      "correct": 3,
+      "justification": "Podpis cyfrowy łączy kryptografię klucza publicznego z haszowaniem i daje uwierzytelnienie oraz non-repudiation. Taki dowód może dać tylko klucz, który zna wyłącznie Alicja, czyli jej klucz prywatny, a Bob sprawdzi podpis jej kluczem publicznym. Klucz publiczny Boba służy do szyfrowania wiadomości dla Boba, własny klucz publiczny Alicji może mieć każdy, a klucza prywatnego Boba Alicja nie zna.",
+      "tags": [
+        "digital signature",
+        "private key"
+      ]
+    },
+    {
+      "id": "p03-008",
+      "module": "m03",
+      "lesson": "3.1",
+      "domain": 1,
+      "objective": "1.3",
+      "difficulty": 3,
+      "question": "Dysk Boba się zepsuł, a jego klucz prywatny nie miał kopii. Jaki jest bezpośredni skutek tej utraty?",
+      "options": [
+        "Brak możliwości weryfikacji dawnych podpisów Boba",
+        "Utrata dostępu do danych zaszyfrowanych dla Boba",
+        "Konieczność wyliczenia klucza z klucza publicznego",
+        "Konieczność zmiany kluczy prywatnych nadawców"
+      ],
+      "correct": 1,
+      "justification": "Bob traci dostęp do danych zaszyfrowanych dla niego, bo odszyfruje je tylko ten klucz. Dawne podpisy nadal da się weryfikować kluczem publicznym Boba. Klucza prywatnego nie da się wyliczyć z publicznego, a klucze prywatne nadawców nie mają tu znaczenia.",
+      "tags": [
+        "private key",
+        "asymmetric encryption"
+      ]
+    },
+    {
+      "id": "p03-009",
+      "module": "m03",
+      "lesson": "3.1",
+      "domain": 1,
+      "objective": "1.3",
+      "difficulty": 1,
+      "question": "Administrator liczy skrót SHA-256 dla pliku tekstowego o rozmiarze 2 KB oraz dla obrazu dysku o rozmiarze 40 GB. Co jest prawdą o długości obu skrótów?",
+      "options": [
+        "Skrót obrazu jest dłuższy niż pliku",
+        "Oba skróty mają taką samą długość",
+        "Długość skrótu zależy od użytego klucza",
+        "Skrót pliku ma rozmiar około 2 KB"
+      ],
+      "correct": 1,
+      "justification": "Funkcja skrótu daje digest o stałej długości, niezależnie od wielkości danych wejściowych. Dla SHA-256 to zawsze 256 bitów. Skrót obrazu nie jest więc dłuższy, a skrót pliku nie ma rozmiaru pliku. Funkcja skrótu nie używa klucza, więc długość skrótu nie może od niego zależeć.",
+      "tags": [
+        "hashing",
+        "fixed length"
+      ]
+    },
+    {
+      "id": "p03-010",
+      "module": "m03",
+      "lesson": "3.1",
+      "domain": 1,
+      "objective": "1.3",
+      "difficulty": 2,
+      "question": "Audytor odrzuca MD5 jako mechanizm ochrony integralności w nowym systemie. Które uzasadnienie jest NAJBARDZIEJ trafne?",
+      "options": [
+        "Jest szyfrem symetrycznym, a nie funkcją skrótu",
+        "Pozwala łatwo odzyskać tekst jawny ze skrótu",
+        "Daje skróty o długości zależnej od wejścia",
+        "Daje tylko 128-bitowy skrót, mniej niż SHA-256"
+      ],
+      "correct": 3,
+      "justification": "Dzisiejsze minimum to SHA-256 lub dłuższy wariant SHA-2, a MD5 daje skrót tylko 128-bitowy, więc nie spełnia dzisiejszego minimum. MD5 jest funkcją skrótu, nie szyfrem. Skrót jest jednokierunkowy, więc nie da się z niego odzyskać tekstu jawnego, a długość digestu jest stała.",
+      "tags": [
+        "MD5",
+        "anti-collision"
+      ]
+    },
+    {
+      "id": "p03-011",
+      "module": "m03",
+      "lesson": "3.1",
+      "domain": 1,
+      "objective": "1.3",
+      "difficulty": 3,
+      "question": "Napastnik przejął serwer producenta i podmienił zarówno instalator, jak i opublikowany obok skrót SHA-256. Które zabezpieczenie NAJLEPIEJ pozwoliłoby klientom wykryć podmianę?",
+      "options": [
+        "Podpis cyfrowy instalatora kluczem producenta",
+        "Porównanie pliku ze skrótem SHA-256 ze strony",
+        "Pobieranie instalatora wyłącznie przez TLS",
+        "Skrót MD5 publikowany obok skrótu SHA-256"
+      ],
+      "correct": 0,
+      "justification": "Gdy napastnik podmieni plik i skrót, sam hash nic nie da. Potrzebny jest podpis cyfrowy, bo napastnik nie ma klucza prywatnego producenta. Porównanie ze skrótem ze strony nic nie wykryje, skoro skrót też podmieniono. TLS chroni tylko transmisję z przejętego serwera, a dodatkowy skrót MD5 napastnik też podmieni.",
+      "tags": [
+        "digital signature",
+        "hashing",
+        "supply chain"
+      ]
+    },
+    {
+      "id": "p03-012",
+      "module": "m03",
+      "lesson": "3.1",
+      "domain": 1,
+      "objective": "1.3",
+      "difficulty": 2,
+      "question": "Administrator pobrał aktualizację firmware i wyliczył jej skrót. Wynik nie zgadza się z wartością referencyjną z zaufanego źródła. Co powinien zrobić?",
+      "options": [
+        "Zainstalować plik, bo to zapewne kolizja",
+        "Przeliczyć skrót algorytmem MD5 i porównać",
+        "Odrzucić plik i nie instalować aktualizacji",
+        "Zaszyfrować plik AES przed instalacją"
+      ],
+      "correct": 2,
+      "justification": "Gdy skrót nie zgadza się z wartością referencyjną, plik trzeba odrzucić, bo jego integralność jest naruszona. Różnicy nie tłumaczy kolizja, tylko zmiana pliku. Liczenie słabszym MD5 nic nie naprawi, a szyfrowanie nie przywraca integralności zmienionego pliku.",
+      "tags": [
+        "hashing",
+        "integrity"
+      ]
+    },
+    {
+      "id": "p03-013",
+      "module": "m03",
+      "lesson": "3.1",
+      "domain": 1,
+      "objective": "1.3",
+      "difficulty": 1,
+      "question": "Które cele bezpieczeństwa zapewnia podpis cyfrowy dokumentu? (Wybierz DWIE.)",
+      "options": [
+        "Confidentiality",
+        "Non-repudiation",
+        "Availability",
+        "Integrity"
+      ],
+      "correct": [
+        1,
+        3
+      ],
+      "justification": "Podpis cyfrowy zapewnia integrity, authentication i non-repudiation. Nie zapewnia confidentiality, bo nie ukrywa treści dokumentu. Availability nie ma związku z podpisem.",
+      "tags": [
+        "digital signature",
+        "integrity",
+        "non-repudiation"
+      ]
+    },
+    {
+      "id": "p03-014",
+      "module": "m03",
+      "lesson": "3.1",
+      "domain": 1,
+      "objective": "1.3",
+      "difficulty": 2,
+      "question": "Bob odszyfrowuje skrót z podpisu kluczem publicznym Alicji i porównuje go ze skrótem, który sam wyliczył z otrzymanej wiadomości. Wartości się różnią. Co to oznacza?",
+      "options": [
+        "Wiadomość poprawnie zaszyfrowano dla Boba",
+        "Klucz prywatny Boba wymaga pilnego odnowienia",
+        "Treść pozostała poufna i nikt jej nie czytał",
+        "Wiadomość zmieniono albo nie podpisała jej Alicja"
+      ],
+      "correct": 3,
+      "justification": "Weryfikacja podpisu polega na porównaniu skrótu z podpisu ze skrótem wyliczonym z wiadomości. Różnica oznacza, że wiadomość zmieniono albo że podpisu nie złożono kluczem prywatnym Alicji. Podpis nie dotyczy szyfrowania dla Boba ani poufności, a klucz prywatny Boba w tej weryfikacji nie uczestniczy.",
+      "tags": [
+        "digital signature",
+        "integrity"
+      ]
+    },
+    {
+      "id": "p03-015",
+      "module": "m03",
+      "lesson": "3.1",
+      "domain": 1,
+      "objective": "1.3",
+      "difficulty": 2,
+      "question": "Dostawca reklamuje urządzenie szyfrujące „własnym, tajnym algorytmem, którego nikt nie zna”. Jak NAJLEPIEJ ocenić to podejście?",
+      "options": [
+        "Jako silną kontrolę, bo algorytm jest nieznany",
+        "Jako słabą kontrolę opartą na obscurity",
+        "Jako odpowiednik AES-256 przy długim kluczu",
+        "Jako wystarczającą ochronę bez klucza"
+      ],
+      "correct": 1,
+      "justification": "To klucz ma chronić szyfrogram nawet wtedy, gdy działanie algorytmu jest znane, bo łatwiej chronić dystrybucję klucza niż projekt algorytmu. Tajny algorytm to security through obscurity, więc nie jest silną kontrolą. Nie ma podstaw, by uznać go za równoważny przetestowanemu AES, a szyfrowanie bez klucza nie chroni niczego.",
+      "tags": [
+        "security through obscurity",
+        "key"
+      ]
+    },
+    {
+      "id": "p03-016",
+      "module": "m03",
+      "lesson": "3.1",
+      "domain": 1,
+      "objective": "1.3",
+      "difficulty": 1,
+      "question": "System kopii zapasowych ma co noc szybko zaszyfrować około 20 TB danych. Która rodzina algorytmów NAJLEPIEJ się do tego nadaje?",
+      "options": [
+        "Asymmetric encryption",
+        "Hashing algorithms",
+        "Symmetric encryption",
+        "Digital signatures"
+      ],
+      "correct": 2,
+      "justification": "Szyfry symetryczne są szybkie i odpowiednie do bulk encryption dużych ilości danych. Szyfry asymetryczne są wolne i służą do małych porcji danych. Haszowanie i podpisy nie zapewniają poufności kopii, więc nie rozwiązują tego zadania.",
+      "tags": [
+        "symmetric encryption",
+        "bulk encryption"
+      ]
+    },
+    {
+      "id": "p03-017",
+      "module": "m03",
+      "lesson": "3.2",
+      "domain": 3,
+      "objective": "3.3",
+      "difficulty": 2,
+      "question": "Firma szyfruje dyski serwerów i cały ruch przez TLS. Napastnik wykonał jednak zrzut pamięci działającego procesu i odczytał rekordy klientów. Który stan danych zaatakowano?",
+      "options": [
+        "Data in use",
+        "Data at rest",
+        "Data in transit",
+        "Data in motion"
+      ],
+      "correct": 0,
+      "justification": "Dane przetwarzane w pamięci RAM i w procesorze to data in use. To najtrudniejszy przypadek, bo w pamięci są jawne. Szyfrowanie dysków chroni data at rest, a TLS chroni data in transit, czyli data in motion. Zrzut pamięci omija oba te zabezpieczenia.",
+      "tags": [
+        "data in use",
+        "data states"
+      ]
+    },
+    {
+      "id": "p03-018",
+      "module": "m03",
+      "lesson": "3.2",
+      "domain": 1,
+      "objective": "1.3",
+      "difficulty": 3,
+      "question": "Administrator zmienia hasło odblokowania woluminu BitLocker o pojemności 2 TB i operacja kończy się w kilka sekund. Dlaczego nie trzeba ponownie szyfrować całego woluminu?",
+      "options": [
+        "Dane szyfruje DEK, a zmienia się tylko chroniący go KEK",
+        "BitLocker szyfruje tylko pliki tymczasowe i plik wymiany",
+        "Dane szyfruje bezpośrednio klucz prywatny użytkownika",
+        "Wolumin przechowuje dane wyłącznie w postaci skrótów"
+      ],
+      "correct": 0,
+      "justification": "Dane szyfruje klucz symetryczny (DEK lub MEK), a ten klucz chroni key encryption key. Zmiana klucza nadrzędnego wymaga tylko ponownego zaszyfrowania małego DEK, nie całego dysku. BitLocker szyfruje cały wolumin, klucza prywatnego nie używa się do bulk encryption, a wolumin nie przechowuje danych jako skrótów.",
+      "tags": [
+        "KEK",
+        "DEK",
+        "bulk encryption"
+      ]
+    },
+    {
+      "id": "p03-019",
+      "module": "m03",
+      "lesson": "3.2",
+      "domain": 3,
+      "objective": "3.3",
+      "difficulty": 2,
+      "question": "Sklep internetowy zastępuje numery kart w swojej bazie losowymi wartościami. Prawdziwy numer zna tylko osobny serwer, który zwraca go systemowi płatności, gdy trzeba obciążyć kartę. Jak nazywa się ta technika?",
+      "options": [
+        "Data masking",
+        "De-identification",
+        "Tokenization",
+        "Steganography"
+      ],
+      "correct": 2,
+      "justification": "Tokenization podmienia dane na token, a oryginał da się odzyskać tylko z dostępem do serwera tokenów, dokładnie jak w tym sklepie. Data masking zasłania część pola, na przykład cyfry numeru karty, i jest nieodwracalne. De-identification usuwa dane identyfikujące osobę, a steganografia ukrywa wiadomość w innym pliku.",
+      "tags": [
+        "tokenization",
+        "data masking"
+      ]
+    },
+    {
+      "id": "p03-020",
+      "module": "m03",
+      "lesson": "3.2",
+      "domain": 2,
+      "objective": "2.5",
+      "difficulty": 1,
+      "question": "Napastnik ma skrót hasła z wykradzionej bazy i po kolei generuje każdą możliwą wartość, aż jej skrót zgodzi się z wykradzionym. Jak nazywa się ten atak?",
+      "options": [
+        "Password salting",
+        "Brute force attack",
+        "Data tokenization",
+        "Key stretching"
+      ],
+      "correct": 1,
+      "justification": "Brute force to atak, który odkrywa wartość, generując każdą możliwą wartość i szukając dopasowania. Salting i key stretching to obrona przed takimi atakami, a nie sam atak. Tokenization podmienia dane na token i nie dotyczy łamania skrótów.",
+      "tags": [
+        "brute force",
+        "password hashes"
+      ]
+    },
+    {
+      "id": "p03-021",
+      "module": "m03",
+      "lesson": "3.2",
+      "domain": 1,
+      "objective": "1.3",
+      "difficulty": 2,
+      "question": "Administrator próbuje włączyć szyfrowanie EFS dla plików na pendrivie sformatowanym w FAT32, ale opcja jest niedostępna. Co jest NAJBARDZIEJ prawdopodobną przyczyną?",
+      "options": [
+        "Pendrive nie ma wbudowanego modułu TPM",
+        "EFS szyfruje wyłącznie całe partycje systemowe",
+        "FAT32 obsługuje tylko szyfrowanie w firmware",
+        "Szyfrowanie plików wymaga wsparcia systemu plików"
+      ],
+      "correct": 3,
+      "justification": "Szyfrowanie woluminów i plików zwykle wymaga wsparcia systemu plików, a EFS szyfruje właśnie pliki. TPM nie jest tu warunkiem. EFS szyfruje pliki i foldery, a nie całe partycje, a szyfrowanie w firmware dotyczy dysków samoszyfrujących, nie systemu plików.",
+      "tags": [
+        "EFS",
+        "file encryption"
+      ]
+    },
+    {
+      "id": "p03-022",
+      "module": "m03",
+      "lesson": "3.2",
+      "domain": 1,
+      "objective": "1.3",
+      "difficulty": 2,
+      "question": "Firma chce, żeby kradzież plików bazy danych lub jej kopii zapasowej nie ujawniła danych. Nie chce przy tym zmieniać aplikacji ani uprawnień administratorów. Które rozwiązanie NAJLEPIEJ pasuje?",
+      "options": [
+        "Record-level encryption",
+        "Tokenization",
+        "Database-level encryption",
+        "Data masking"
+      ],
+      "correct": 2,
+      "justification": "Database-level encryption szyfruje strony przy zapisie na dysk i odszyfrowuje je przy wczytaniu do pamięci, więc skradzione pliki i kopie są nieczytelne, a admin bazy dalej widzi dane. Record-level encryption daje dokładniejszą kontrolę, ale wymaga decyzji, kto czyta które rekordy. Tokenization i data masking zmieniają same wartości, a nie chronią całych plików bazy.",
+      "tags": [
+        "database encryption",
+        "data at rest"
+      ]
+    },
+    {
+      "id": "p03-023",
+      "module": "m03",
+      "lesson": "3.2",
+      "domain": 1,
+      "objective": "1.3",
+      "difficulty": 2,
+      "question": "Szpital chce szyfrować każdy rekord pacjenta osobno, tak żeby lekarz mógł odszyfrować tylko rekordy swoich pacjentów. Które rozwiązanie NAJLEPIEJ to zapewni?",
+      "options": [
+        "Record-level encryption",
+        "Database-level encryption",
+        "Full disk encryption",
+        "Volume encryption"
+      ],
+      "correct": 0,
+      "justification": "Record-level encryption pozwala nadać szczegółowe uprawnienia zgodne z wymogami prywatności. Database-level encryption chroni całą bazę jednakowo i każdy uprawniony do bazy widzi wszystkie rekordy. Full disk i volume encryption chronią nośnik, a nie dostęp do pojedynczych rekordów.",
+      "tags": [
+        "record-level encryption",
+        "database encryption"
+      ]
+    },
+    {
+      "id": "p03-024",
+      "module": "m03",
+      "lesson": "3.2",
+      "domain": 1,
+      "objective": "1.3",
+      "difficulty": 2,
+      "question": "Dwa systemy wymieniają komunikaty przez API. Odbiorca ma sprawdzić, czy nikt nie zmienił komunikatu i czy wysłała go strona, która zna wspólny tajny klucz. Co NAJLEPIEJ to zapewni?",
+      "options": [
+        "Zwykły skrót SHA-256",
+        "Key stretching",
+        "Salting",
+        "HMAC"
+      ],
+      "correct": 3,
+      "justification": "HMAC łączy funkcję skrótu ze wspólnym tajnym kluczem, co daje integralność i uwierzytelnienie wiadomości. Zwykły skrót SHA-256 może przeliczyć każdy, kto zmienił komunikat, więc nie uwierzytelnia nadawcy. Key stretching i salting służą do ochrony przechowywanych haseł.",
+      "tags": [
+        "HMAC",
+        "integrity"
+      ]
+    },
+    {
+      "id": "p03-025",
+      "module": "m03",
+      "lesson": "3.2",
+      "domain": 1,
+      "objective": "1.3",
+      "difficulty": 1,
+      "question": "Firma chce zaszyfrować ruch w swojej sieci bezprzewodowej w biurze. Która technologia transport encryption do tego służy?",
+      "options": [
+        "IPsec",
+        "WPA",
+        "TLS",
+        "KMIP"
+      ],
+      "correct": 1,
+      "justification": "Wi-Fi Protected Access (WPA) to transport encryption, czyli szyfrowanie danych w ruchu w sieci bezprzewodowej. IPsec (Internet Protocol Security) chroni ruch IP, a TLS chroni sesje aplikacji. KMIP to protokół zarządzania kluczami, nie szyfrowanie transmisji.",
+      "tags": [
+        "WPA",
+        "transport encryption"
+      ]
+    },
+    {
+      "id": "p03-026",
+      "module": "m03",
+      "lesson": "3.2",
+      "domain": 1,
+      "objective": "1.3",
+      "difficulty": 3,
+      "question": "Agencja przez lata nagrywa zaszyfrowany ruch TLS do serwera, a potem kradnie jego klucz prywatny. Która konfiguracja NAJLEPIEJ uniemożliwi odszyfrowanie nagranych sesji?",
+      "options": [
+        "Dłuższy klucz RSA w klasycznej wymianie kluczy",
+        "Uzgadnianie klucza Diffie-Hellman z PFS",
+        "Certyfikat z polem SAN zamiast pola CN",
+        "Skrót SHA-256 zamiast SHA-1 w certyfikacie"
+      ],
+      "correct": 1,
+      "justification": "Przy klasycznej wymianie RSA klient przesyła klucz sesji zaszyfrowany kluczem publicznym serwera, więc złodziej klucza prywatnego odszyfruje nagrane klucze sesji. Przy key agreement Diffie-Hellman klucza sesji się nie przesyła, a TLS 1.3 dopuszcza tylko takie zestawy szyfrów z Perfect Forward Secrecy. Dłuższy klucz RSA nie zmienia tego mechanizmu, a pole SAN i algorytm skrótu w certyfikacie nie wpływają na ustalanie klucza sesji.",
+      "tags": [
+        "PFS",
+        "Diffie-Hellman",
+        "key exchange"
+      ]
+    },
+    {
+      "id": "p03-027",
+      "module": "m03",
+      "lesson": "3.2",
+      "domain": 1,
+      "objective": "1.3",
+      "difficulty": 3,
+      "question": "Dlaczego wartości przesyłane w wymianie Diffie-Hellman muszą być podpisane?",
+      "options": [
+        "By ukryć przed podsłuchującym jawne wartości p oraz g",
+        "By skrócić czas zestawiania sesji między stronami",
+        "By klucz sesji można było przesłać jako szyfrogram",
+        "By potwierdzić ich autentyczność i zapobiec atakowi on-path"
+      ],
+      "correct": 3,
+      "justification": "Wartości wymieniane w D-H trzeba podpisać, żeby potwierdzić ich autentyczność i zapobiec atakowi on-path. Wartości p i g są jawne z założenia. Podpis nie przyspiesza zestawiania sesji, a w key agreement klucza sesji w ogóle się nie przesyła.",
+      "tags": [
+        "Diffie-Hellman",
+        "on-path attack"
+      ]
+    },
+    {
+      "id": "p03-028",
+      "module": "m03",
+      "lesson": "3.2",
+      "domain": 1,
+      "objective": "1.3",
+      "difficulty": 2,
+      "question": "Czym key agreement oparty na Diffie-Hellman różni się od klasycznej wymiany klucza RSA?",
+      "options": [
+        "Strony wyliczają wspólny sekret bez przesyłania klucza",
+        "Klient szyfruje klucz sesji kluczem publicznym serwera",
+        "Serwer wysyła klientowi swój klucz prywatny podczas sesji",
+        "Obie strony używają tego samego klucza sesji przez lata"
+      ],
+      "correct": 0,
+      "justification": "Przy key agreement klient nie przesyła zaszyfrowanego klucza sesji, tylko obie strony wyliczają tę samą wartość przez D-H. Szyfrowanie klucza sesji kluczem publicznym serwera to właśnie klasyczna wymiana RSA. Klucz prywatny nigdy nie jest wysyłany, a klucze sesji w PFS są efemeryczne.",
+      "tags": [
+        "key agreement",
+        "Diffie-Hellman"
+      ]
+    },
+    {
+      "id": "p03-029",
+      "module": "m03",
+      "lesson": "3.2",
+      "domain": 1,
+      "objective": "1.3",
+      "difficulty": 2,
+      "question": "Zespół aktualizuje serwer do TLS 1.3. Co zmienia się w sposobie ustalania klucza sesji?",
+      "options": [
+        "Wymagana jest klasyczna wymiana kluczy RSA",
+        "RSA nie może już służyć nawet do podpisów",
+        "Dozwolone są tylko zestawy szyfrów z PFS",
+        "Sesja nie używa już szyfrowania symetrycznego"
+      ],
+      "correct": 2,
+      "justification": "W TLS 1.3 dopuszczone są tylko zestawy szyfrów z PFS, a wymianę kluczy RSA wycofano. RSA nadal może służyć do podpisywania. Dane sesji dalej szyfruje szybki klucz symetryczny.",
+      "tags": [
+        "TLS",
+        "PFS"
+      ]
+    },
+    {
+      "id": "p03-030",
+      "module": "m03",
+      "lesson": "3.2",
+      "domain": 1,
+      "objective": "1.3",
+      "difficulty": 2,
+      "question": "Baza przechowuje hasła jako skróty SHA-256, a mimo to napastnik złamał większość z nich w kilka godzin. Co jest NAJBARDZIEJ prawdopodobną przyczyną?",
+      "options": [
+        "SHA-256 da się odwrócić bez szukania kolizji",
+        "Skróty SHA-256 mają długość zależną od hasła",
+        "SHA-256 to szyfr symetryczny z jawnym kluczem",
+        "Hasła mają niską entropię i łatwo je zgadnąć"
+      ],
+      "correct": 3,
+      "justification": "Dane wymyślane przez użytkowników mają niską entropię, więc brute force szybko znajduje pasujące wartości. SHA-256 jest jednokierunkowy i nie da się go odwrócić. Skrót ma stałą długość, a SHA-256 jest funkcją skrótu, nie szyfrem.",
+      "tags": [
+        "password hashing",
+        "brute force"
+      ]
+    },
+    {
+      "id": "p03-031",
+      "module": "m03",
+      "lesson": "3.2",
+      "domain": 1,
+      "objective": "1.3",
+      "difficulty": 2,
+      "question": "Które techniki utrudniają łamanie skradzionych skrótów haseł? (Wybierz DWIE.)",
+      "options": [
+        "Password salting",
+        "Data masking",
+        "Key stretching",
+        "Steganography"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "justification": "Password salting dodaje losową wartość do każdego hasła i blokuje użycie gotowych tablic skrótów, a key stretching dodaje rundy i spowalnia brute force. Data masking zasłania fragmenty pól przy wyświetlaniu. Steganografia ukrywa wiadomości w plikach i nie chroni skrótów.",
+      "tags": [
+        "salting",
+        "key stretching"
+      ]
+    },
+    {
+      "id": "p03-032",
+      "module": "m03",
+      "lesson": "3.2",
+      "domain": 3,
+      "objective": "3.3",
+      "difficulty": 1,
+      "question": "Zespół badawczy dostaje zbiór danych medycznych, z którego trwale usunięto wszystkie informacje pozwalające ustalić tożsamość pacjentów. Jak nazywa się ta technika?",
+      "options": [
+        "Tokenization",
+        "De-identification",
+        "Steganography",
+        "Key escrow agent"
+      ],
+      "correct": 1,
+      "justification": "Jedną z technik obfuskacji jest de-identification, czyli usunięcie lub ukrycie danych identyfikujących osobę. Tokenization podmienia dane na token, który serwer tokenów potrafi odwrócić. Steganografia ukrywa wiadomość w nośniku, a key escrow agent przechowuje kopie kluczy.",
+      "tags": [
+        "de-identification",
+        "obfuscation"
+      ]
+    },
+    {
+      "id": "p03-033",
+      "module": "m03",
+      "lesson": "3.2",
+      "domain": 1,
+      "objective": "1.3",
+      "difficulty": 2,
+      "question": "System DLP nie zgłosił żadnego alertu, choć pracownik codziennie wysyłał na prywatny adres zwykłe zdjęcia z wakacji. Analiza wykazała, że w pikselach tych zdjęć ukryto dane klientów. Jaką technikę zastosował pracownik?",
+      "options": [
+        "Tokenization",
+        "Data masking",
+        "Steganography",
+        "Key stretching"
+      ],
+      "correct": 2,
+      "justification": "Steganografia ukrywa wiadomość w nośniku (covertext), na przykład w obrazie, tak żeby plik wyglądał zwyczajnie, dlatego DLP widział tylko zdjęcia. Tokenization podmienia dane na token z serwera tokenów, a data masking zasłania część pola. Key stretching dodaje rundy przy haszowaniu haseł i nie służy do ukrywania danych.",
+      "tags": [
+        "steganography",
+        "obfuscation"
+      ]
+    },
+    {
+      "id": "p03-034",
+      "module": "m03",
+      "lesson": "3.3",
+      "domain": 1,
+      "objective": "1.3",
+      "difficulty": 1,
+      "question": "Jaki jest podstawowy cel infrastruktury klucza publicznego (PKI)?",
+      "options": [
+        "Potwierdzenie, do kogo należy klucz publiczny",
+        "Przyspieszenie szyfrowania dużych ilości danych",
+        "Ukrycie wiadomości wewnątrz pliku nośnika",
+        "Zastąpienie numerów kart tokenami w bazie"
+      ],
+      "correct": 0,
+      "justification": "PKI ma udowodnić tożsamość posiadacza klucza publicznego, czyli użytkownika lub komputera. Szybkie szyfrowanie dużych danych zapewnia szyfr symetryczny. Ukrywanie wiadomości to steganografia, a podmiana na tokeny to tokenizacja.",
+      "tags": [
+        "PKI"
+      ]
+    },
+    {
+      "id": "p03-035",
+      "module": "m03",
+      "lesson": "3.3",
+      "domain": 1,
+      "objective": "1.3",
+      "difficulty": 2,
+      "question": "Firma wydaje certyfikaty dla VPN i Wi-Fi z wewnętrznego CA. Nowy laptop spoza domeny przy łączeniu z VPN zgłasza, że certyfikat serwera jest niezaufany. Co NAJLEPIEJ rozwiąże problem?",
+      "options": [
+        "Instalacja certyfikatu root firmowego CA na laptopie",
+        "Wygenerowanie na laptopie nowego CSR dla serwera VPN",
+        "Odwołanie certyfikatu serwera VPN i wydanie go ponownie",
+        "Przekazanie klucza prywatnego serwera do key escrow"
+      ],
+      "correct": 0,
+      "justification": "Wewnętrznemu CA ufają tylko maszyny, na które wgrano jego certyfikat główny, a klient weryfikuje certyfikat serwera kluczem publicznym CA z magazynu zaufanych. CSR tworzy podmiot, który ubiega się o certyfikat, czyli serwer, a nie klient. Ponowne wydanie certyfikatu nic nie zmieni, skoro laptop nie ufa wystawcy, a escrow dotyczy kopii kluczy.",
+      "tags": [
+        "certificate authority",
+        "root certificate",
+        "trust store"
+      ]
+    },
+    {
+      "id": "p03-036",
+      "module": "m03",
+      "lesson": "3.3",
+      "domain": 1,
+      "objective": "1.3",
+      "difficulty": 2,
+      "question": "Którym kluczem przeglądarka sprawdza podpis urzędu certyfikacji na certyfikacie serwera WWW?",
+      "options": [
+        "Kluczem prywatnym CA pobranym z listy CRL",
+        "Kluczem prywatnym serwera przesłanym w CSR",
+        "Kluczem publicznym CA z magazynu zaufanych",
+        "Kluczem sesji wynegocjowanym w połączeniu"
+      ],
+      "correct": 2,
+      "justification": "CA podpisuje certyfikat swoim kluczem prywatnym, a klient weryfikuje ten podpis kluczem publicznym CA z magazynu zaufanych certyfikatów. Klucz prywatny CA nigdy nie trafia do klientów ani na CRL. CSR nie zawiera klucza prywatnego, a klucz sesji powstaje dopiero po weryfikacji certyfikatu.",
+      "tags": [
+        "certificate authority",
+        "digital signature"
+      ]
+    },
+    {
+      "id": "p03-037",
+      "module": "m03",
+      "lesson": "3.3",
+      "domain": 1,
+      "objective": "1.3",
+      "difficulty": 1,
+      "question": "Który element NIE znajduje się w certyfikacie cyfrowym serwera?",
+      "options": [
+        "Klucz publiczny serwera",
+        "Klucz prywatny serwera",
+        "Okres ważności",
+        "Dane identyfikujące podmiot"
+      ],
+      "correct": 1,
+      "justification": "Certyfikat zawiera klucz publiczny podmiotu, informacje identyfikujące podmiot oraz przeznaczenie i okres ważności. Klucz prywatny pozostaje wyłącznie u podmiotu i nigdy nie trafia do certyfikatu. Pozostałe trzy elementy to standardowa zawartość certyfikatu.",
+      "tags": [
+        "digital certificate",
+        "private key"
+      ]
+    },
+    {
+      "id": "p03-038",
+      "module": "m03",
+      "lesson": "3.3",
+      "domain": 1,
+      "objective": "1.3",
+      "difficulty": 3,
+      "question": "Zespół wdrożył OCSP, żeby klienci dostawali status certyfikatów w czasie rzeczywistym. Mimo to odwołany certyfikat przez kilka godzin był zgłaszany jako ważny. Co jest NAJBARDZIEJ prawdopodobną przyczyną?",
+      "options": [
+        "OCSP zwraca status wielu certyfikatów naraz",
+        "Certyfikat odwołano zamiast go zawiesić",
+        "Responder OCSP opiera się na liście CRL",
+        "Klient sprawdza podpis kluczem prywatnym CA"
+      ],
+      "correct": 2,
+      "justification": "OCSP podaje status w czasie rzeczywistym, choć część wdrożeń opiera się na CRL, a lista CRL obejmuje tylko odwołania już na nią wpisane. OCSP zwraca status jednego certyfikatu na transakcję, nie wielu naraz. Odwołanie zamiast zawieszenia nie sprawia, że certyfikat wygląda na ważny, a klient nie ma klucza prywatnego CA.",
+      "tags": [
+        "OCSP",
+        "CRL",
+        "revocation"
+      ]
+    },
+    {
+      "id": "p03-039",
+      "module": "m03",
+      "lesson": "3.3",
+      "domain": 1,
+      "objective": "1.3",
+      "difficulty": 2,
+      "question": "Certyfikat root CA jest samopodpisany. Na czym w takim razie opiera się zaufanie do niego?",
+      "options": [
+        "Na podpisie złożonym przez pośrednie CA",
+        "Na nazwach wpisanych w polu SAN",
+        "Na procedurach bezpieczeństwa danego CA",
+        "Na odpowiedzi serwera OCSP dla roota"
+      ],
+      "correct": 2,
+      "justification": "Certyfikat główny jest self-signed, więc użytkownicy muszą zaufać procedurom bezpieczeństwa CA. To kwestia decyzji, nie matematyki. Pośrednie CA jest podpisane przez root, a nie odwrotnie. Pole SAN opisuje nazwy hosta, a OCSP służy do sprawdzania odwołania.",
+      "tags": [
+        "root of trust",
+        "root certificate"
+      ]
+    },
+    {
+      "id": "p03-040",
+      "module": "m03",
+      "lesson": "3.3",
+      "domain": 1,
+      "objective": "1.3",
+      "difficulty": 1,
+      "question": "Mała firma ma jeden urząd certyfikacji, który wydaje certyfikaty bezpośrednio użytkownikom i komputerom, bez pośrednich CA. Jak nazywa się ten model?",
+      "options": [
+        "Single CA",
+        "Hierarchical CA",
+        "Self-signed",
+        "Third-party CA"
+      ],
+      "correct": 0,
+      "justification": "Model single CA to taki, w którym CA wydaje certyfikaty bezpośrednio podmiotom. Model hierarchiczny ma root, intermediate i leaf. Certyfikat self-signed działa bez PKI i nie daje korzenia zaufania, a third-party CA to zewnętrzny urząd o szeroko uznanym zaufaniu.",
+      "tags": [
+        "single CA",
+        "PKI"
+      ]
+    },
+    {
+      "id": "p03-041",
+      "module": "m03",
+      "lesson": "3.3",
+      "domain": 1,
+      "objective": "1.3",
+      "difficulty": 2,
+      "question": "Firma zamawia certyfikat TLS dla nowego serwera. Kto generuje parę kluczy w poprawnym procesie?",
+      "options": [
+        "Urząd certyfikacji po weryfikacji",
+        "Pośrednie CA wydające certyfikat",
+        "Serwer OCSP obsługujący klientów",
+        "Serwer, który potem wysyła CSR"
+      ],
+      "correct": 3,
+      "justification": "Przy CSR to podmiot generuje parę kluczy i wysyła do CA klucz publiczny w CSR. CA sprawdza tożsamość, podpisuje i wydaje certyfikat, ale kluczy podmiotu nie generuje. Pośrednie CA też tylko podpisuje certyfikaty, a OCSP podaje status certyfikatów.",
+      "tags": [
+        "CSR",
+        "key generation"
+      ]
+    },
+    {
+      "id": "p03-042",
+      "module": "m03",
+      "lesson": "3.3",
+      "domain": 1,
+      "objective": "1.3",
+      "difficulty": 3,
+      "question": "Administrator wysłał do CA mailem plik .pfx zawierający klucz prywatny serwera, żeby „przyspieszyć wydanie certyfikatu”. Co NAJLEPIEJ opisuje ten błąd?",
+      "options": [
+        "CSR powinien zawierać jeszcze klucz prywatny w postaci skrótu",
+        "Klucz prywatny opuścił podmiot, a powinien zostać na hoście",
+        "Plik należało przesłać przez OCSP zamiast poczty e-mail",
+        "CA powinno było samo wygenerować parę kluczy dla serwera"
+      ],
+      "correct": 1,
+      "justification": "Podmiot nie wysyła klucza prywatnego, bo musi go znać tylko on, więc klucz ma zostać na hoście lub na karcie inteligentnej. CSR zawiera tylko klucz publiczny, prywatnego nie zawiera w żadnej postaci. OCSP służy do sprawdzania statusu certyfikatów, a CA nie generuje kluczy podmiotu.",
+      "tags": [
+        "CSR",
+        "private key"
+      ]
+    },
+    {
+      "id": "p03-043",
+      "module": "m03",
+      "lesson": "3.3",
+      "domain": 1,
+      "objective": "1.3",
+      "difficulty": 1,
+      "question": "CA otrzymało CSR od firmy. Co robi przed podpisaniem i wydaniem certyfikatu?",
+      "options": [
+        "Generuje podmiotowi klucz prywatny",
+        "Sprawdza tożsamość podmiotu",
+        "Wpisuje certyfikat na listę CRL",
+        "Dzieli klucz między agentów"
+      ],
+      "correct": 1,
+      "justification": "CA najpierw sprawdza tożsamość podmiotu, a dopiero potem podpisuje i wydaje certyfikat. CA nie generuje kluczy podmiotu. Na CRL trafiają certyfikaty odwołane, a podział klucza między agentów dotyczy kontroli M-of-N przy escrow.",
+      "tags": [
+        "CSR",
+        "certificate authority"
+      ]
+    },
+    {
+      "id": "p03-044",
+      "module": "m03",
+      "lesson": "3.3",
+      "domain": 1,
+      "objective": "1.3",
+      "difficulty": 2,
+      "question": "Sklep internetowy ma kilkanaście subdomen sklep.pl i co miesiąc dochodzą nowe. Administrator chce chronić je jednym certyfikatem bez dopisywania każdej nowej nazwy. Co NAJLEPIEJ to umożliwi?",
+      "options": [
+        "Nazwy kolejno dopisywane do pola CN",
+        "Certyfikat self-signed dla domeny",
+        "Osobne pośrednie CA dla subdomen",
+        "Wildcard *.sklep.pl w polu SAN"
+      ],
+      "correct": 3,
+      "justification": "SAN pozwala wpisać wiele nazw hostów i użyć wildcard dla subdomen, więc *.sklep.pl obejmie także nowe subdomeny. CN to przestarzały sposób zapisu jednej nazwy FQDN. Certyfikat self-signed nie daje korzenia zaufania, a pośrednie CA wydaje certyfikaty, ale nie zmniejsza liczby nazw do wpisania.",
+      "tags": [
+        "wildcard",
+        "SAN"
+      ]
+    },
+    {
+      "id": "p03-045",
+      "module": "m03",
+      "lesson": "3.3",
+      "domain": 1,
+      "objective": "1.3",
+      "difficulty": 3,
+      "question": "Wewnętrzna aplikacja ma certyfikat z nazwą hosta wpisaną tylko w polu Common Name, bez rozszerzenia SAN. Nowe przeglądarki odrzucają połączenie. Co jest przyczyną?",
+      "options": [
+        "Przeglądarki czytają SAN, a CN jest przestarzałe",
+        "Certyfikat z CN musi być podpisany przez root CA",
+        "Pole CN może zawierać wyłącznie adresy IP hostów",
+        "Brak SAN oznacza, że certyfikat został odwołany"
+      ],
+      "correct": 0,
+      "justification": "CN to dawny sposób zapisu FQDN, wycofany przez standardy, a nazwy hostów zapisuje się dziś jako ustrukturyzowane identyfikatory w SAN. Typ podpisującego CA nie ma związku z polem CN. CN zawierało nazwę FQDN, a nie wyłącznie adresy IP, a brak SAN nie oznacza odwołania certyfikatu.",
+      "tags": [
+        "SAN",
+        "common name"
+      ]
+    },
+    {
+      "id": "p03-046",
+      "module": "m03",
+      "lesson": "3.3",
+      "domain": 1,
+      "objective": "1.3",
+      "difficulty": 2,
+      "question": "Certyfikat serwera wygasa za tydzień, a jego klucz nie wyciekł i nadal jest bezpieczny. Który etap cyklu życia klucza należy teraz przeprowadzić?",
+      "options": [
+        "Odwołanie z kodem przyczyny",
+        "Odnowienie przed wygaśnięciem",
+        "Zawieszenie do czasu wymiany",
+        "Przekazanie klucza do escrow"
+      ],
+      "correct": 1,
+      "justification": "Cykl życia klucza obejmuje etapy: generation, storage, revocation oraz expiration and renewal. Zbliżające się wygaśnięcie przy bezpiecznym kluczu oznacza odnowienie. Odwołanie służy do unieważnienia certyfikatu przed czasem, zawieszenie wstrzymuje certyfikat, a escrow to przechowywanie kopii kluczy u zaufanej strony trzeciej.",
+      "tags": [
+        "key lifecycle",
+        "renewal"
+      ]
+    },
+    {
+      "id": "p03-047",
+      "module": "m03",
+      "lesson": "3.3",
+      "domain": 1,
+      "objective": "1.3",
+      "difficulty": 2,
+      "question": "Klucz prywatny certyfikatu serwera WWW trafił do publicznego repozytorium Git. Co NAJPIERW należy zrobić z certyfikatem?",
+      "options": [
+        "Przenieść jego klucz prywatny do key escrow",
+        "Odnowić go z użyciem dotychczasowego klucza",
+        "Dopisać nową nazwę hosta do pola SAN",
+        "Odwołać go z podaniem kodu przyczyny"
+      ],
+      "correct": 3,
+      "justification": "Odwołanie certyfikatu ma kod przyczyny (reason code), a odwołany certyfikat trafia na CRL i taki status zwraca OCSP. Ujawniony klucz prywatny wymaga więc odwołania certyfikatu. Odnowienie z tym samym kluczem i zmiana SAN zostawiają skompromitowany klucz w użyciu, a kopia w key escrow niczego nie unieważnia.",
+      "tags": [
+        "revocation",
+        "reason code",
+        "CRL"
+      ]
+    },
+    {
+      "id": "p03-048",
+      "module": "m03",
+      "lesson": "3.3",
+      "domain": 1,
+      "objective": "1.3",
+      "difficulty": 2,
+      "question": "Klient sprawdza status certyfikatów tylko przez pobraną listę CRL. Dlaczego może zaakceptować certyfikat odwołany godzinę temu?",
+      "options": [
+        "CRL zawiera wyłącznie certyfikaty zawieszone",
+        "CRL jest publikowana okresowo i bywa nieaktualna",
+        "CRL wymaga zapytania o każdy certyfikat osobno",
+        "CRL podpisuje serwer WWW zamiast urzędu CA"
+      ],
+      "correct": 1,
+      "justification": "CRL jest publikowana okresowo, więc bywa nieaktualna, w przeciwieństwie do OCSP, które podaje status na żądanie. CRL zawiera certyfikaty odwołane i zawieszone. Zapytanie o jeden certyfikat to cecha OCSP, a CRL publikuje urząd CA.",
+      "tags": [
+        "CRL",
+        "OCSP",
+        "revocation"
+      ]
+    },
+    {
+      "id": "p03-049",
+      "module": "m03",
+      "lesson": "3.3",
+      "domain": 1,
+      "objective": "1.3",
+      "difficulty": 1,
+      "question": "Zespół PKI spisuje procedurę zarządzania kluczami kryptograficznymi. Które DWA etapy należą do cyklu życia klucza? (Wybierz DWIE.)",
+      "options": [
+        "Key stretching",
+        "Tokenization",
+        "Key generation",
+        "Key expiration"
+      ],
+      "correct": [
+        2,
+        3
+      ],
+      "justification": "Cykl życia klucza obejmuje generation, storage, revocation oraz expiration and renewal. Key stretching to technika wzmacniania skrótów haseł. Tokenization to podmiana danych na token, a nie etap życia klucza.",
+      "tags": [
+        "key lifecycle",
+        "key management"
+      ]
+    },
+    {
+      "id": "p03-050",
+      "module": "m03",
+      "lesson": "3.3",
+      "domain": 1,
+      "objective": "1.3",
+      "difficulty": 2,
+      "question": "Każdy administrator trzyma własne klucze SSH na swoim laptopie i serwerach, a firma nie wie, ile kluczy istnieje ani kiedy je zmieniano. Który model zarządzania kluczami opisuje ta sytuacja?",
+      "options": [
+        "Centralized key management",
+        "M-of-N control",
+        "Decentralized key management",
+        "Key escrow"
+      ],
+      "correct": 2,
+      "justification": "W zdecentralizowanym zarządzaniu kluczami każdy host lub konto przechowuje własny klucz prywatny, więc nikt nie ma pełnego inwentarza. Przy centralnym zarządzaniu system KMS generuje i przechowuje klucze w jednym miejscu. M-of-N control i key escrow dotyczą odzyskiwania kopii kluczy.",
+      "tags": [
+        "decentralized key management",
+        "SSH keys"
+      ]
+    },
+    {
+      "id": "p03-051",
+      "module": "m03",
+      "lesson": "3.3",
+      "domain": 1,
+      "objective": "1.3",
+      "difficulty": 2,
+      "question": "Firma chce chronić klucze kryptograficzne, które są już załadowane do pamięci systemu. Co NAJLEPIEJ do tego służy?",
+      "options": [
+        "Secure enclave",
+        "Key escrow agent",
+        "KMIP",
+        "TPM"
+      ],
+      "correct": 0,
+      "justification": "Secure enclave chroni klucze załadowane do pamięci systemu. Agent key escrow przechowuje kopie kluczy, a KMIP to protokół komunikacji z systemem zarządzania kluczami. TPM to kryptoprocesor w CPU lub na płycie głównej, a nie ochrona kluczy już załadowanych do pamięci.",
+      "tags": [
+        "secure enclave",
+        "cryptoprocessor"
+      ]
+    },
+    {
+      "id": "p03-052",
+      "module": "m03",
+      "lesson": "3.3",
+      "domain": 1,
+      "objective": "1.3",
+      "difficulty": 3,
+      "question": "Klucze generowane na świeżo sklonowanych maszynach wirtualnych okazały się częściowo przewidywalne mimo dużej długości. Jaka jest NAJBARDZIEJ prawdopodobna przyczyna?",
+      "options": [
+        "Za mała entropia generatora liczb losowych",
+        "Za długi klucz w stosunku do mocy CPU",
+        "Brak rozszerzenia SAN w certyfikacie hosta",
+        "Brak serwera OCSP w sieci tych maszyn"
+      ],
+      "correct": 0,
+      "justification": "Entropia i generowanie liczb losowych to wyzwanie przy tworzeniu kluczy, bo bez dobrej losowości nawet długi klucz można przewidzieć, a na świeżych maszynach wirtualnych entropii bywa mało. Sama długość nie sprawia, że klucz staje się przewidywalny. SAN i OCSP dotyczą certyfikatów, nie losowości kluczy.",
+      "tags": [
+        "entropy",
+        "key generation"
+      ]
+    },
+    {
+      "id": "p03-053",
+      "module": "m03",
+      "lesson": "3.3",
+      "domain": 1,
+      "objective": "1.3",
+      "difficulty": 1,
+      "question": "Który element PKI weryfikuje tożsamość podmiotów i prowadzi repozytorium wydanych im certyfikatów oraz kluczy publicznych?",
+      "options": [
+        "Key recovery agent",
+        "Secure enclave",
+        "Certificate authority",
+        "Subject (podmiot)"
+      ],
+      "correct": 2,
+      "justification": "CA to repozytorium certyfikatów i kluczy publicznych wydanych zweryfikowanym podmiotom. Key recovery agent przechowuje część klucza przy kontroli M-of-N, secure enclave chroni klucze w pamięci, a subject to użytkownik lub komputer, który dostaje certyfikat.",
+      "tags": [
+        "certificate authority",
+        "PKI"
+      ]
+    },
+    {
+      "id": "p03-054",
+      "module": "m03",
+      "lesson": "3.3",
+      "domain": 1,
+      "objective": "1.3",
+      "difficulty": 3,
+      "question": "Firma przechowuje kopie kluczy prywatnych na wypadek ich utraty. Jakie ryzyko NAJBARDZIEJ wiąże się z takimi kopiami?",
+      "options": [
+        "Kopia klucza skraca okres ważności certyfikatu właściciela",
+        "Osoba z dostępem do kopii może podszyć się pod właściciela",
+        "Istnienie kopii blokuje sprawdzanie statusu przez OCSP",
+        "Każda kopia wymusza ponowne wydanie certyfikatu root CA"
+      ],
+      "correct": 1,
+      "justification": "Każdy z dostępem do kopii kluczy w key escrow może podszyć się pod prawdziwego właściciela. Dlatego proces odzyskiwania chroni się kontrolą M-of-N. Kopia nie zmienia okresu ważności, nie wpływa na OCSP i nie wymaga nowego root CA.",
+      "tags": [
+        "key escrow",
+        "impersonation"
+      ]
+    },
+    {
+      "id": "p03-055",
+      "module": "m03",
+      "lesson": "3.3",
+      "domain": 1,
+      "objective": "1.3",
+      "difficulty": 3,
+      "question": "Klaster dwunastu serwerów płatności ma korzystać ze wspólnych kluczy przechowywanych w jednym osobnym urządzeniu odpornym na manipulację. Które rozwiązanie NAJLEPIEJ to zapewnia?",
+      "options": [
+        "TPM",
+        "Secure enclave",
+        "Key escrow",
+        "HSM"
+      ],
+      "correct": 3,
+      "justification": "HSM to kryptoprocesor w osobnym urządzeniu lub wirtualnym appliance, z ograniczoną powierzchnią ataku i obudową tamper-evident. TPM jest wbudowany w CPU lub płytę jednego komputera, więc nie obsłuży wspólnie całego klastra. Secure enclave chroni klucze w pamięci jednego systemu, a key escrow to przechowywanie kopii kluczy, a nie urządzenie do ich użycia.",
+      "tags": [
+        "HSM",
+        "TPM"
+      ]
+    },
+    {
+      "id": "p03-056",
+      "module": "m03",
+      "lesson": "3.1",
+      "domain": 1,
+      "objective": "1.3",
+      "difficulty": 2,
+      "question": "Użytkownik zapomniał hasła do wewnętrznego portalu, w którym hasła są przechowywane jako skróty SHA-256. Technik helpdesku chce odczytać pierwotne hasło i podyktować je użytkownikowi. Co powinien zrobić?",
+      "options": [
+        "Odszyfrować skrót kluczem prywatnym serwera portalu",
+        "Odczytać hasło z wartości salt zapisanej przy skrócie",
+        "Przeliczyć funkcję SHA-256 w odwrotnym kierunku",
+        "Ustawić nowe hasło, bo skrótu nie da się odwrócić"
+      ],
+      "correct": 3,
+      "justification": "Funkcja skrótu jest jednokierunkowa: z digestu nie da się odzyskać tekstu jawnego, można go najwyżej zgadywać, więc jedyną drogą jest ustawienie nowego hasła. Odszyfrowanie kluczem prywatnym nie ma sensu, bo skrót nie jest szyfrogramem. Sól to losowa wartość dodawana przed haszowaniem, a nie zapis hasła, a odwrotne przeliczenie SHA-256 nie istnieje właśnie z powodu jednokierunkowości.",
+      "tags": [
+        "hashing",
+        "one-way"
+      ]
+    },
+    {
+      "id": "p03-057",
+      "module": "m03",
+      "lesson": "3.1",
+      "domain": 1,
+      "objective": "1.3",
+      "difficulty": 3,
+      "question": "Alicja wysyła Bobowi umowę. Treść ma przeczytać tylko Bob, a Bob ma móc sprawdzić, że umowę wysłała właśnie Alicja. Których kluczy użyje Alicja? (Wybierz DWIE.)",
+      "options": [
+        "Klucza publicznego Boba do zaszyfrowania treści",
+        "Klucza prywatnego Boba do zaszyfrowania treści",
+        "Klucza publicznego Alicji do podpisania skrótu",
+        "Klucza prywatnego Alicji do podpisania skrótu"
+      ],
+      "correct": [
+        0,
+        3
+      ],
+      "justification": "Poufność daje szyfrowanie kluczem publicznym odbiorcy, więc treść odczyta tylko Bob swoim kluczem prywatnym. Podpis powstaje przez zaszyfrowanie skrótu kluczem prywatnym nadawcy, a Bob weryfikuje go kluczem publicznym Alicji. Klucza prywatnego Boba Alicja nie zna i nie powinna znać. Klucz publiczny Alicji jest jawny, więc operacja nim nie dowodziłaby, kto wysłał umowę.",
+      "tags": [
+        "digital signature",
+        "asymmetric encryption",
+        "public key"
+      ]
+    },
+    {
+      "id": "p03-058",
+      "module": "m03",
+      "lesson": "3.2",
+      "domain": 1,
+      "objective": "1.3",
+      "difficulty": 1,
+      "question": "Firma uruchamia portal dla klientów dostępny przez przeglądarkę. Które rozwiązanie NAJLEPIEJ zaszyfruje sesje użytkowników między przeglądarką a serwerem portalu?",
+      "options": [
+        "Internet Protocol Security (IPsec)",
+        "Wi-Fi Protected Access 3 (WPA3)",
+        "Transport Layer Security (TLS)",
+        "Hash-based Message Authentication Code (HMAC)"
+      ],
+      "correct": 2,
+      "justification": "TLS chroni sesje aplikacji, na przykład ruch WWW między przeglądarką a serwerem. IPsec szyfruje ruch IP na poziomie sieci, typowo między oddziałem a centralą. WPA3 zabezpiecza tylko sieć bezprzewodową, a HMAC daje integralność i uwierzytelnienie wiadomości, ale sam nie szyfruje sesji.",
+      "tags": [
+        "TLS",
+        "transport encryption"
+      ]
+    },
+    {
+      "id": "p03-059",
+      "module": "m03",
+      "lesson": "3.2",
+      "domain": 1,
+      "objective": "1.3",
+      "difficulty": 3,
+      "question": "Bank wdrożył szyfrowanie na poziomie całej bazy danych (database-level encryption), które szyfruje strony przy zapisie na dysk. Przed którym zagrożeniem to rozwiązanie NIE chroni?",
+      "options": [
+        "Odczytem numerów kart przez administratora bazy",
+        "Kradzieżą kopii zapasowej plików bazy danych",
+        "Odczytem plików bazy z wymontowanego dysku",
+        "Skopiowaniem plików danych z serwera przez intruza"
+      ],
+      "correct": 0,
+      "justification": "Szyfrowanie na poziomie bazy odszyfrowuje strony przy wczytaniu do pamięci, więc administrator pracujący przez DBMS nadal widzi dane jawne. Przed nim chroni dopiero szyfrowanie kolumn lub rekordów. Kradzież kopii zapasowej, odczyt wymontowanego dysku i skopiowanie plików danych dają napastnikowi tylko zaszyfrowane strony.",
+      "tags": [
+        "database-level encryption",
+        "column-level encryption"
+      ]
+    },
+    {
+      "id": "p03-060",
+      "module": "m03",
+      "lesson": "3.2",
+      "domain": 1,
+      "objective": "1.3",
+      "difficulty": 2,
+      "question": "Na współdzielonej stacji roboczej pracuje kilka osób, a cały dysk jest zaszyfrowany przez BitLocker. Księgowa chce, żeby jej pliki były nieczytelne dla innych użytkowników zalogowanych na tym komputerze. Które rozwiązanie NAJLEPIEJ to zapewni?",
+      "options": [
+        "Dysk samoszyfrujący (self-encrypting drive)",
+        "Szyfrowanie partycji systemowej z kluczem w TPM",
+        "Pełne szyfrowanie dysku z dłuższym kluczem",
+        "Szyfrowanie plików i folderów przez EFS na NTFS"
+      ],
+      "correct": 3,
+      "justification": "Pełne szyfrowanie dysku chroni przed kradzieżą sprzętu, ale gdy system działa, dane są dostępne dla zalogowanych kont z uprawnieniami. EFS szyfruje pliki dla konkretnego użytkownika, więc chroni je także przed innymi osobami na tym samym komputerze. Dysk samoszyfrujący, szyfrowanie partycji z TPM i dłuższy klucz pełnego szyfrowania dalej działają na poziomie całego nośnika i nie rozróżniają użytkowników.",
+      "tags": [
+        "EFS",
+        "file encryption",
+        "full disk encryption"
+      ]
+    },
+    {
+      "id": "p03-061",
+      "module": "m03",
+      "lesson": "3.2",
+      "domain": 1,
+      "objective": "1.3",
+      "difficulty": 2,
+      "question": "Alicja wysyła Bobowi duży plik w schemacie hybrydowym: plik zaszyfrowała kluczem symetrycznym, a ten klucz kluczem publicznym Boba. Co Bob musi zrobić NAJPIERW, żeby odczytać plik?",
+      "options": [
+        "Odszyfrować plik kluczem publicznym Alicji",
+        "Odszyfrować klucz symetryczny swoim kluczem prywatnym",
+        "Odszyfrować plik swoim kluczem publicznym",
+        "Wyliczyć klucz symetryczny z klucza publicznego Alicji"
+      ],
+      "correct": 1,
+      "justification": "W szyfrowaniu hybrydowym asymetryka chroni tylko mały klucz sesyjny, więc Bob najpierw otwiera tę kopertę swoim kluczem prywatnym, a dopiero potem odszyfrowuje plik kluczem symetrycznym. Klucz publiczny Alicji nie bierze udziału w tym szyfrowaniu. Swoim kluczem publicznym Bob nie odszyfruje tego, co nim zaszyfrowano, a klucza symetrycznego nie da się wyliczyć z żadnego klucza publicznego.",
+      "tags": [
+        "hybrid encryption",
+        "key exchange"
+      ]
+    },
+    {
+      "id": "p03-062",
+      "module": "m03",
+      "lesson": "3.3",
+      "domain": 1,
+      "objective": "1.3",
+      "difficulty": 3,
+      "question": "Architekt PKI projektuje hierarchię z root CA i kilkoma pośrednimi CA. Root CA ma być wyłączony i przechowywany offline, a certyfikaty mają wydawać pośrednie CA. Jaka jest NAJWAŻNIEJSZA korzyść z takiego układu?",
+      "options": [
+        "Certyfikaty liści nie wymagają już okresu ważności",
+        "Klienci nie muszą mieć root CA w magazynie zaufanych",
+        "Przejęte pośrednie CA odwołuje się, a root zostaje",
+        "Pośrednie CA same generują klucze prywatne serwerów"
+      ],
+      "correct": 2,
+      "justification": "Gdy root CA jest offline, a certyfikaty wydają pośrednie CA, kompromitacja pośredniego wymaga tylko odwołania jego certyfikatu, a root i zaufanie klientów zostają. Certyfikaty liści nadal mają okres ważności. Klienci dalej muszą ufać certyfikatowi root CA, bo od niego zaczyna się łańcuch, a parę kluczy generuje sam podmiot, nie żadne CA.",
+      "tags": [
+        "root CA",
+        "intermediate CA",
+        "root of trust"
+      ]
+    },
+    {
+      "id": "p03-063",
+      "module": "m03",
+      "lesson": "3.3",
+      "domain": 1,
+      "objective": "1.3",
+      "difficulty": 2,
+      "question": "Firma ma certyfikat wildcard *.firma.pl. Działa on dla sklep.firma.pl, ale przeglądarki zgłaszają błąd nazwy dla api.test.firma.pl. Co jest NAJBARDZIEJ prawdopodobną przyczyną?",
+      "options": [
+        "Nazwa hosta nie jest wpisana w polu Common Name",
+        "Certyfikat wildcard nie może zawierać pola SAN",
+        "Subdomena wymaga osobnego root CA w magazynie",
+        "Wildcard obejmuje tylko jeden poziom subdomen"
+      ],
+      "correct": 3,
+      "justification": "Wildcard *.firma.pl pasuje tylko do jednego poziomu nazw, więc obejmuje sklep.firma.pl, ale nie api.test.firma.pl. Przeglądarki i tak sprawdzają nazwę w SAN, a Common Name jest przestarzały. Wildcard zapisuje się właśnie w SAN, a dodatkowa subdomena nie wymaga osobnego root CA.",
+      "tags": [
+        "wildcard",
+        "SAN"
+      ]
+    }
+  ]
+}

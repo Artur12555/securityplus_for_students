@@ -1,0 +1,1297 @@
+{
+  "module": "m15",
+  "title": "Moduł 15: Omówienie procesów zarządzania ryzykiem",
+  "questions": [
+    {
+      "id": "p15-001",
+      "module": "m15",
+      "lesson": "15.1",
+      "domain": 5,
+      "objective": "5.2",
+      "difficulty": 1,
+      "question": "Zespół bezpieczeństwa tworzy listę źródeł ryzyka wynikających z zagrożeń i podatności, na razie bez szacowania ich poziomu. Jak nazywa się ten proces?",
+      "options": [
+        "Risk assessment",
+        "Risk reporting",
+        "Risk threshold",
+        "Risk identification"
+      ],
+      "correct": 3,
+      "justification": "Risk identification to spisanie źródeł ryzyka, które wynikają z zagrożeń i podatności. Risk assessment szacuje poziomy ryzyka i ich znaczenie, a risk reporting komunikuje profil ryzyka. Risk threshold to granica akceptowalnego ryzyka, a nie proces.",
+      "tags": [
+        "risk identification"
+      ]
+    },
+    {
+      "id": "p15-002",
+      "module": "m15",
+      "lesson": "15.1",
+      "domain": 5,
+      "objective": "5.2",
+      "difficulty": 2,
+      "question": "Komitet ocenia ryzyka w skali: niskie, średnie, wysokie na podstawie opinii ekspertów, bez wartości pieniężnych. Jaka jest NAJWIĘKSZA słabość tej metody?",
+      "options": [
+        "Konieczność wyliczania ALE",
+        "Stronniczość i niespójność ocen",
+        "Brak możliwości użycia heat map",
+        "Wymóg podania wartości SLE"
+      ],
+      "correct": 1,
+      "justification": "Qualitative risk analysis opiera się na subiektywnej ocenie, więc grozi jej stronniczość i niespójność. Wyliczanie ALE i SLE dotyczy analizy ilościowej. Heat mapy dobrze nadają się do prezentacji ocen jakościowych.",
+      "tags": [
+        "qualitative risk analysis"
+      ]
+    },
+    {
+      "id": "p15-003",
+      "module": "m15",
+      "lesson": "15.1",
+      "domain": 5,
+      "objective": "5.2",
+      "difficulty": 2,
+      "question": "Zarząd uważa oceny ryzyka w skali niskie, średnie, wysokie za zbyt subiektywne. Chce dla każdego ryzyka wartości pieniężnej, którą porówna z kosztem zabezpieczeń. Którą miarę powinien przygotować analityk?",
+      "options": [
+        "Annualized Loss Expectancy (ALE)",
+        "Traffic light impact grid",
+        "Formal risk appetite statement",
+        "Inherent risk heat map"
+      ],
+      "correct": 0,
+      "justification": "Quantitative risk analysis przypisuje każdemu ryzyku wymierną wartość, a jej miarami są SLE i ALE. Traffic light impact grid i heat map pokazują ryzyka w poziomach wpływu (low, moderate, high), a nie w kwotach. Risk appetite statement opisuje akceptowalny poziom ryzyka, a nie wycenia pojedynczych ryzyk.",
+      "tags": [
+        "ALE",
+        "quantitative risk analysis"
+      ]
+    },
+    {
+      "id": "p15-004",
+      "module": "m15",
+      "lesson": "15.1",
+      "domain": 5,
+      "objective": "5.2",
+      "difficulty": 1,
+      "question": "Przed wdrożeniem jakichkolwiek zabezpieczeń zespół ocenia ryzyko nowej aplikacji mobilnej. Jaki poziom ryzyka właśnie określa?",
+      "options": [
+        "Residual risk",
+        "Risk appetite",
+        "Inherent risk",
+        "Risk threshold"
+      ],
+      "correct": 2,
+      "justification": "Inherent risk to poziom ryzyka przed jakąkolwiek mitygacją. Residual risk zostaje dopiero po wdrożeniu mitygacji. Risk appetite i risk threshold opisują, ile ryzyka organizacja akceptuje, a nie ile go jest.",
+      "tags": [
+        "inherent risk"
+      ]
+    },
+    {
+      "id": "p15-005",
+      "module": "m15",
+      "lesson": "15.1",
+      "domain": 5,
+      "objective": "5.2",
+      "difficulty": 1,
+      "question": "Zarząd chce na jednej grafice zobaczyć wszystkie ryzyka ułożone według prawdopodobieństwa i wpływu, w kolorach zielonym, żółtym i czerwonym. Które narzędzie NAJLEPIEJ to pokaże?",
+      "options": [
+        "Key risk indicator",
+        "Gap analysis",
+        "Benchmarking",
+        "Heat map"
+      ],
+      "correct": 3,
+      "justification": "Heat map to siatka w kolorach sygnalizacji świetlnej, która pokazuje ryzyka według wpływu i prawdopodobieństwa. Key risk indicator to pojedynczy wskaźnik predykcyjny. Gap analysis porównuje kontrole z normą, a benchmarking z innymi firmami.",
+      "tags": [
+        "heat map"
+      ]
+    },
+    {
+      "id": "p15-006",
+      "module": "m15",
+      "lesson": "15.1",
+      "domain": 5,
+      "objective": "5.2",
+      "difficulty": 2,
+      "question": "Ryzyko awarii systemu rozliczeń oznaczono na heat mapie jako high impact. Co oznacza taka ocena wpływu?",
+      "options": [
+        "Poważna szkoda lub brak kluczowych funkcji",
+        "Drobna szkoda bez wpływu na kluczowe funkcje",
+        "Znacząca szkoda, ale funkcje kluczowe działają",
+        "Tylko formalne naruszenie wewnętrznej polityki"
+      ],
+      "correct": 0,
+      "justification": "High impact oznacza poważną szkodę albo utratę zdolności do realizacji kluczowych funkcji. Drobna szkoda to low impact, a znacząca szkoda przy działających funkcjach odpowiada moderate impact. Samo formalne naruszenie polityki nie jest poziomem wpływu na heat mapie.",
+      "tags": [
+        "heat map",
+        "impact"
+      ]
+    },
+    {
+      "id": "p15-007",
+      "module": "m15",
+      "lesson": "15.1",
+      "domain": 5,
+      "objective": "5.2",
+      "difficulty": 2,
+      "question": "Firma rezygnuje z uruchomienia usługi płatniczej w kraju objętym sankcjami, bo ryzyko przewyższa spodziewane korzyści. Którą odpowiedź na ryzyko wybrała?",
+      "options": [
+        "Transfer",
+        "Avoid",
+        "Accept",
+        "Mitigate"
+      ],
+      "correct": 1,
+      "justification": "Avoid to rezygnacja z działania, które niesie ryzyko. Transfer przenosi skutki finansowe na inny podmiot, na przykład ubezpieczyciela. Accept oznacza świadome pozostawienie ryzyka, a mitigate obniżenie go kontrolami bez rezygnacji z działalności.",
+      "tags": [
+        "risk response",
+        "avoid"
+      ]
+    },
+    {
+      "id": "p15-008",
+      "module": "m15",
+      "lesson": "15.1",
+      "domain": 5,
+      "objective": "5.2",
+      "difficulty": 2,
+      "question": "Koszt zabezpieczenia starego serwera testowego bez danych produkcyjnych przewyższa możliwą stratę. Kierownik formalnie decyduje, że nic nie zmienia. Która to odpowiedź na ryzyko?",
+      "options": [
+        "Avoid",
+        "Transfer",
+        "Accept",
+        "Mitigate"
+      ],
+      "correct": 2,
+      "justification": "Accept to świadoma decyzja o pozostawieniu ryzyka, typowa, gdy koszt kontroli przewyższa stratę. Avoid wymagałby wyłączenia serwera, transfer przeniesienia skutków na inny podmiot, a mitigate wdrożenia zabezpieczeń.",
+      "tags": [
+        "risk response",
+        "accept"
+      ]
+    },
+    {
+      "id": "p15-009",
+      "module": "m15",
+      "lesson": "15.1",
+      "domain": 5,
+      "objective": "5.2",
+      "difficulty": 3,
+      "question": "Po wdrożeniu MFA i EDR ryzyko przejęcia kont nadal przekracza poziom zapisany przez zarząd w risk appetite statement. Co NAJLEPIEJ zrobić?",
+      "options": [
+        "Dodać kontrole lub zmienić odpowiedź na ryzyko",
+        "Uznać, że ryzyko zostało całkowicie usunięte",
+        "Podnieść ocenę inherent risk w rejestrze",
+        "Usunąć to ryzyko z risk register"
+      ],
+      "correct": 0,
+      "justification": "Residual risk powyżej apetytu na ryzyko wymaga dalszego działania: kolejnych mitygacji albo innej odpowiedzi, na przykład transferu. Ryzyka nie da się całkowicie wyeliminować. Zmiana oceny inherent risk niczego nie obniża, a usunięcie wpisu z rejestru tylko ukrywa problem.",
+      "tags": [
+        "residual risk",
+        "risk appetite"
+      ]
+    },
+    {
+      "id": "p15-010",
+      "module": "m15",
+      "lesson": "15.1",
+      "domain": 5,
+      "objective": "5.2",
+      "difficulty": 1,
+      "question": "Bank stawia na minimalne ryzyko, nawet kosztem wolniejszego rozwoju i rezygnacji z części innowacji. Jaki typ risk appetite przyjął?",
+      "options": [
+        "Expansionary",
+        "Conservative",
+        "Neutral",
+        "Inherent"
+      ],
+      "correct": 1,
+      "justification": "Conservative risk appetite oznacza niską gotowość do przyjmowania ryzyka. Expansionary to odwrotność, czyli akceptacja wysokiego ryzyka dla wzrostu. Neutral to podejście pośrednie, a inherent dotyczy ryzyka przed mitygacją, nie apetytu.",
+      "tags": [
+        "risk appetite",
+        "conservative"
+      ]
+    },
+    {
+      "id": "p15-011",
+      "module": "m15",
+      "lesson": "15.1",
+      "domain": 5,
+      "objective": "5.2",
+      "difficulty": 2,
+      "question": "Firma zaczyna budować program zarządzania ryzykiem od zera. Co w ramach risk identification powinna zrobić NAJPIERW?",
+      "options": [
+        "Dobrać strategie odpowiedzi na ryzyko",
+        "Obliczyć ALE dla każdego zagrożenia",
+        "Wskazać kluczowe zasoby i funkcje firmy",
+        "Ustalić próg ryzyka dla decyzji zarządu"
+      ],
+      "correct": 2,
+      "justification": "Risk identification zaczyna się od asset identification, czyli wskazania zasobów i mission essential functions, bo to one wyznaczają, co trzeba chronić. Wyliczenie ALE wymaga już znanych zasobów i zagrożeń, a próg ryzyka i odpowiedź na ryzyko ustala się dopiero po ocenie i analizie.",
+      "tags": [
+        "risk identification",
+        "asset identification"
+      ]
+    },
+    {
+      "id": "p15-012",
+      "module": "m15",
+      "lesson": "15.1",
+      "domain": 5,
+      "objective": "5.2",
+      "difficulty": 2,
+      "question": "Polityka mówi, że każde ryzyko ocenione powyżej 15 punktów musi trafić do decyzji zarządu. Co określa ta wartość?",
+      "options": [
+        "Key risk indicator",
+        "Inherent risk",
+        "Risk register",
+        "Risk threshold"
+      ],
+      "correct": 3,
+      "justification": "Risk threshold wyznacza granicę akceptowalnego ryzyka. Po jej przekroczeniu trzeba zareagować. Key risk indicator to wskaźnik predykcyjny do monitorowania, inherent risk to poziom przed mitygacją, a risk register to dokument z wynikami ocen.",
+      "tags": [
+        "risk threshold"
+      ]
+    },
+    {
+      "id": "p15-013",
+      "module": "m15",
+      "lesson": "15.1",
+      "domain": 5,
+      "objective": "5.2",
+      "difficulty": 2,
+      "question": "Dyrektor sprzedaży szacuje, że po ośmiu godzinach przestoju sklepu online klienci odejdą do konkurencji na stałe. Jaką wartość BIA właśnie wskazał?",
+      "options": [
+        "MTD",
+        "RTO",
+        "RPO",
+        "MTBF"
+      ],
+      "correct": 0,
+      "justification": "MTD to najdłuższy czas niedostępności funkcji, po którym szkody stają się nie do przyjęcia. RTO to czas na przywrócenie systemu i musi zmieścić się w MTD razem z WRT. RPO dotyczy dopuszczalnej utraty danych, a MTBF niezawodności sprzętu.",
+      "tags": [
+        "MTD",
+        "BIA"
+      ]
+    },
+    {
+      "id": "p15-014",
+      "module": "m15",
+      "lesson": "15.1",
+      "domain": 3,
+      "objective": "3.4",
+      "difficulty": 2,
+      "question": "Kopie bazy zamówień powstają co cztery godziny. Zarząd zgodził się, że po awarii firma może stracić najwyżej cztery godziny transakcji. Który wskaźnik opisuje ten limit?",
+      "options": [
+        "Mean Time to Repair (MTTR)",
+        "Recovery Time Objective (RTO)",
+        "Mean Time Between Failures (MTBF)",
+        "Recovery Point Objective (RPO)"
+      ],
+      "correct": 3,
+      "justification": "RPO określa maksymalną akceptowalną utratę danych liczoną w czasie, więc wyznacza, jak często trzeba robić kopie. RTO to czas, w jakim system ma znowu działać, a nie ilość utraconych danych. MTTR to średni czas naprawy, a MTBF średni czas pracy między awariami.",
+      "tags": [
+        "RPO",
+        "recovery metrics"
+      ]
+    },
+    {
+      "id": "p15-015",
+      "module": "m15",
+      "lesson": "15.1",
+      "domain": 3,
+      "objective": "3.4",
+      "difficulty": 1,
+      "question": "Zespół infrastruktury porównuje dwa modele macierzy dyskowych i wybiera ten, który średnio dłużej pracuje bez awarii. Na który wskaźnik patrzy?",
+      "options": [
+        "MTTR",
+        "MTBF",
+        "RTO",
+        "WRT"
+      ],
+      "correct": 1,
+      "justification": "MTBF (Mean Time Between Failures) mierzy średni czas pracy między awariami, czyli niezawodność. MTTR mierzy czas naprawy, a RTO i WRT dotyczą odtwarzania po awarii, nie częstości awarii.",
+      "tags": [
+        "MTBF"
+      ]
+    },
+    {
+      "id": "p15-016",
+      "module": "m15",
+      "lesson": "15.1",
+      "domain": 3,
+      "objective": "3.4",
+      "difficulty": 3,
+      "question": "Właściciel systemu kadrowego wymaga, aby po awarii system działał ponownie w ciągu sześciu godzin, a utrata danych nie przekroczyła jednej godziny. Jak NAJLEPIEJ zapisać te wymagania?",
+      "options": [
+        "RPO 6 godzin i RTO 1 godzina",
+        "MTTR 6 godzin i MTBF 1 godzina",
+        "RTO 6 godzin i RPO 1 godzina",
+        "MTBF 6 godzin i RTO 1 godzina"
+      ],
+      "correct": 2,
+      "justification": "RTO to czas, w którym system musi znowu działać, czyli sześć godzin, a RPO to dopuszczalna utrata danych, czyli jedna godzina. Odwrotne przypisanie myli czas przywrócenia z utratą danych. MTTR i MTBF to średnie z historii awarii i napraw sprzętu, a nie cele odtworzenia ustalone przez właściciela.",
+      "tags": [
+        "RTO",
+        "RPO",
+        "recovery metrics"
+      ]
+    },
+    {
+      "id": "p15-017",
+      "module": "m15",
+      "lesson": "15.2",
+      "domain": 5,
+      "objective": "5.3",
+      "difficulty": 1,
+      "question": "Przed podpisaniem umowy z dostawcą SaaS firma weryfikuje jego kontrole bezpieczeństwa, zgodność z przepisami i stabilność finansową. Jak nazywa się ten proces?",
+      "options": [
+        "Benchmarking",
+        "Due diligence",
+        "Risk acceptance",
+        "Scoping"
+      ],
+      "correct": 1,
+      "justification": "Due diligence to ocena ryzyka, bezpieczeństwa, zgodności i wiarygodności dostawcy przed nawiązaniem współpracy. Benchmarking porównuje dojrzałość z innymi firmami, risk acceptance to odpowiedź na ryzyko, a scoping wyznacza granice oceny.",
+      "tags": [
+        "due diligence",
+        "vendor selection"
+      ]
+    },
+    {
+      "id": "p15-018",
+      "module": "m15",
+      "lesson": "15.2",
+      "domain": 5,
+      "objective": "5.3",
+      "difficulty": 3,
+      "question": "Firma chce zmienić dostawcę CRM, ale okazuje się, że dane są w zamkniętym formacie i migracja byłaby bardzo kosztowna. Jakie ryzyko third-party się zmaterializowało?",
+      "options": [
+        "Vendor lock-in",
+        "Conflict of interest",
+        "Insider information",
+        "Weak assurance"
+      ],
+      "correct": 0,
+      "justification": "Vendor lock-in to uzależnienie od dostawcy, które utrudnia lub uniemożliwia zmianę. Conflict of interest dotyczy stronniczości przy wyborze, insider information wykorzystania poufnych informacji, a weak assurance to brak wiarygodnych gwarancji co do zabezpieczeń dostawcy, a nie problem z migracją danych.",
+      "tags": [
+        "vendor lock-in",
+        "third-party risk"
+      ]
+    },
+    {
+      "id": "p15-019",
+      "module": "m15",
+      "lesson": "15.2",
+      "domain": 5,
+      "objective": "5.3",
+      "difficulty": 3,
+      "question": "Członek komisji oceniającej oferty dostawców ma udziały w jednej z firm startujących w przetargu. Co należy zrobić NAJPIERW?",
+      "options": [
+        "Poprosić tę firmę o compliance attestation",
+        "Dopisać do umowy klauzulę right-to-audit",
+        "Zgłosić konflikt i wyłączyć go z oceny",
+        "Wysłać wszystkim oferentom nowy kwestionariusz"
+      ],
+      "correct": 2,
+      "justification": "To conflict of interest, który trzeba zidentyfikować i rozwiązać w trakcie oceny dostawców, zanim wpłynie na decyzję. Attestation, right-to-audit i kwestionariusz oceniają dostawcę, ale nie usuwają stronniczości po stronie oceniającego.",
+      "tags": [
+        "conflict of interest"
+      ]
+    },
+    {
+      "id": "p15-020",
+      "module": "m15",
+      "lesson": "15.2",
+      "domain": 5,
+      "objective": "5.3",
+      "difficulty": 2,
+      "question": "Firma nie zna jeszcze rynku rozwiązań DLP i chce zebrać od wielu dostawców ogólne informacje o ich produktach. Który dokument powinna wysłać?",
+      "options": [
+        "Request for Proposal (RFP)",
+        "Request for Quote (RFQ)",
+        "Request for Tender (RFT)",
+        "Request for Information (RFI)"
+      ],
+      "correct": 3,
+      "justification": "RFI zbiera informacje o dostawcach i rynku na wczesnym etapie. RFP prosi o szczegółowe propozycje rozwiązania, RFQ porównuje ceny, a RFT uruchamia formalny przetarg konkurencyjny.",
+      "tags": [
+        "RFI",
+        "procurement"
+      ]
+    },
+    {
+      "id": "p15-021",
+      "module": "m15",
+      "lesson": "15.2",
+      "domain": 5,
+      "objective": "5.3",
+      "difficulty": 2,
+      "question": "Firma dokładnie opisała problem z zarządzaniem tożsamością i chce, aby dostawcy przedstawili szczegółowe rozwiązania z architekturą i harmonogramem wdrożenia. Który dokument wyśle?",
+      "options": [
+        "Request for Information (RFI)",
+        "Request for Quote (RFQ)",
+        "Request for Proposal (RFP)",
+        "Expression of Interest (EOI)"
+      ],
+      "correct": 2,
+      "justification": "RFP prosi dostawców o szczegółowe rozwiązania i propozycje. RFI i EOI zbierają tylko ogólne informacje o dostawcach i rynku, a RFQ skupia się na cenach i warunkach zakupu.",
+      "tags": [
+        "RFP",
+        "procurement"
+      ]
+    },
+    {
+      "id": "p15-022",
+      "module": "m15",
+      "lesson": "15.2",
+      "domain": 5,
+      "objective": "5.3",
+      "difficulty": 2,
+      "question": "Firma planuje za rok zlecić zewnętrzny SOC. Na razie chce tylko sprawdzić, którzy dostawcy w ogóle chcą wziąć udział w takim postępowaniu. Który dokument NAJLEPIEJ temu służy?",
+      "options": [
+        "Expression of Interest (EOI)",
+        "Request for Quote (RFQ)",
+        "Request for Proposal (RFP)",
+        "Memorandum of Understanding (MOU)"
+      ],
+      "correct": 0,
+      "justification": "EOI pozwala na wczesnym etapie sprawdzić, którzy dostawcy są zainteresowani przyszłym zamówieniem. RFQ porównuje ceny i warunki zakupu, RFP prosi już o szczegółowe rozwiązanie, a MOU opisuje wspólne cele dwóch stron i nie służy do wyboru dostawcy.",
+      "tags": [
+        "EOI",
+        "vendor selection"
+      ]
+    },
+    {
+      "id": "p15-023",
+      "module": "m15",
+      "lesson": "15.2",
+      "domain": 5,
+      "objective": "5.3",
+      "difficulty": 2,
+      "question": "Dział compliance nie potrafi odpowiedzieć, ilu zewnętrznych dostawców ma dostęp do danych klientów. Co NAJLEPIEJ rozwiąże ten problem?",
+      "options": [
+        "Non-disclosure agreement",
+        "Vendor registry",
+        "Benchmarking",
+        "Penetration testing"
+      ],
+      "correct": 1,
+      "justification": "Vendor registry to centralny spis dostawców i usługodawców, przydatny w zarządzaniu ryzykiem i monitoringu. NDA chroni poufność, benchmarking porównuje dojrzałość z innymi, a pentest szuka podatności, ale żadne z nich nie daje spisu dostawców.",
+      "tags": [
+        "vendor registry"
+      ]
+    },
+    {
+      "id": "p15-024",
+      "module": "m15",
+      "lesson": "15.2",
+      "domain": 5,
+      "objective": "5.3",
+      "difficulty": 2,
+      "question": "Firma ocenia nie tylko samego dostawcę oprogramowania, ale także jego podwykonawców i komponenty open source, z których korzysta. Jaką czynność wykonuje?",
+      "options": [
+        "Gap analysis",
+        "Self-assessment",
+        "Vendor pre-qualification",
+        "Supply chain analysis"
+      ],
+      "correct": 3,
+      "justification": "Supply chain analysis wykrywa ryzyka od stron trzecich w całym łańcuchu dostaw. Gap analysis porównuje kontrole z normą, self-assessment to ocena własna firmy, a vendor pre-qualification to wstępne odsianie kwalifikowanych dostawców przed zakupem.",
+      "tags": [
+        "supply chain analysis"
+      ]
+    },
+    {
+      "id": "p15-025",
+      "module": "m15",
+      "lesson": "15.2",
+      "domain": 5,
+      "objective": "5.3",
+      "difficulty": 2,
+      "question": "Dostawca przesyła raport z audytu bezpieczeństwa wykonanego przez niezależną firmę audytorską. Jaką metodę oceny dostawcy wykorzystano?",
+      "options": [
+        "Evidence of internal audits",
+        "Right-to-audit clause",
+        "Vendor registry",
+        "Independent assessment"
+      ],
+      "correct": 3,
+      "justification": "Independent assessment to ocena wykonana przez niezależną stronę trzecią. Evidence of internal audits pochodzi od samego dostawcy, right-to-audit to prawo klienta do własnego audytu, a vendor registry to spis dostawców.",
+      "tags": [
+        "independent assessment",
+        "vendor assessment"
+      ]
+    },
+    {
+      "id": "p15-026",
+      "module": "m15",
+      "lesson": "15.2",
+      "domain": 5,
+      "objective": "5.3",
+      "difficulty": 2,
+      "question": "Dwie firmy chcą na piśmie opisać wspólne cele i intencję współpracy, zanim ustalą szczegółowe, wiążące warunki. Który dokument wybiorą?",
+      "options": [
+        "Memorandum of Agreement (MOA)",
+        "Memorandum of Understanding (MOU)",
+        "Business Partnership Agreement (BPA)",
+        "Statement of Work (SOW)"
+      ],
+      "correct": 1,
+      "justification": "MOU opisuje wspólne cele i intencje stron. MOA określa już konkretne warunki i obowiązki, BPA reguluje długoterminowe strategiczne partnerstwo, a SOW definiuje zakres prac i rezultaty.",
+      "tags": [
+        "MOU",
+        "legal agreements"
+      ]
+    },
+    {
+      "id": "p15-027",
+      "module": "m15",
+      "lesson": "15.2",
+      "domain": 5,
+      "objective": "5.3",
+      "difficulty": 1,
+      "question": "Przed pokazaniem integratorowi schematów sieci i konfiguracji zapór firma chce prawnie zabezpieczyć poufność tych informacji. Którą umowę powinna podpisać?",
+      "options": [
+        "Non-disclosure agreement (NDA)",
+        "Memorandum of Understanding (MOU)",
+        "Service-level objective (SLO)",
+        "Business Partnership Agreement (BPA)"
+      ],
+      "correct": 0,
+      "justification": "NDA chroni informacje poufne przekazywane drugiej stronie. MOU opisuje wspólne cele, SLO definiuje oczekiwany poziom usługi, a BPA reguluje strategiczne partnerstwo.",
+      "tags": [
+        "NDA",
+        "legal agreements"
+      ]
+    },
+    {
+      "id": "p15-028",
+      "module": "m15",
+      "lesson": "15.2",
+      "domain": 5,
+      "objective": "5.3",
+      "difficulty": 3,
+      "question": "Firma chce tanio i według jednego wzoru porównać praktyki bezpieczeństwa dwudziestu mniejszych dostawców. Która metoda NAJLEPIEJ się do tego nada?",
+      "options": [
+        "Penetration testing",
+        "Right-to-audit clause",
+        "Questionnaires",
+        "Integrated testing"
+      ],
+      "correct": 2,
+      "justification": "Kwestionariusze sprawdzają bezpieczeństwo, zgodność i zarządzanie ryzykiem u dostawców, a jednolite odpowiedzi łatwo porównać. Pentest i integrated testing są kosztowne przy dwudziestu firmach, a right-to-audit to prawo zapisane w umowie, nie metoda porównania.",
+      "tags": [
+        "questionnaires",
+        "vendor assessment"
+      ]
+    },
+    {
+      "id": "p15-029",
+      "module": "m15",
+      "lesson": "15.2",
+      "domain": 5,
+      "objective": "5.3",
+      "difficulty": 2,
+      "question": "Firma porządkuje umowy z dostawcą. Które DWA dokumenty należą do umów szczegółowych (detailed agreements)? (Wybierz DWIE.)",
+      "options": [
+        "MOU",
+        "SLA",
+        "NDA",
+        "SOW"
+      ],
+      "correct": [
+        1,
+        3
+      ],
+      "justification": "SLA z SLO określają oczekiwany poziom usługi, a SOW/WO zakres prac, rezultaty i odpowiedzialności, więc to umowy szczegółowe. MOU i NDA należą do umów wstępnych (initial agreements).",
+      "tags": [
+        "SLA",
+        "SOW",
+        "legal agreements"
+      ]
+    },
+    {
+      "id": "p15-030",
+      "module": "m15",
+      "lesson": "15.3",
+      "domain": 5,
+      "objective": "5.5",
+      "difficulty": 1,
+      "question": "Audytor nie sprawdza wszystkich 5000 kont w systemie, tylko losowo wybraną setkę, i na tej podstawie ocenia kontrolę. Jakiej techniki zbierania danych użył?",
+      "options": [
+        "Sampling",
+        "Assertions",
+        "Benchmarking",
+        "Scoping"
+      ],
+      "correct": 0,
+      "justification": "Sampling to badanie wybranej próbki zamiast całej populacji. Assertions to deklaracje kierownictwa, benchmarking porównuje firmę z innymi, a scoping wyznacza granice oceny przed jej rozpoczęciem.",
+      "tags": [
+        "sampling",
+        "data gathering"
+      ]
+    },
+    {
+      "id": "p15-031",
+      "module": "m15",
+      "lesson": "15.3",
+      "domain": 5,
+      "objective": "5.5",
+      "difficulty": 3,
+      "question": "Zespół planujący ocenę chce odwzorować konkretne zachowania atakujących na taktyki i techniki, aby dobrać scenariusze testów. Które źródło referencyjne NAJLEPIEJ się nada?",
+      "options": [
+        "Cyber Kill Chain",
+        "Diamond Model",
+        "MITRE ATT&CK",
+        "ISO 27002"
+      ],
+      "correct": 2,
+      "justification": "MITRE ATT&CK mapuje zachowania atakujących na taktyki i techniki. Cyber Kill Chain opisuje ogólne fazy ataku bez katalogu technik, Diamond Model analizuje relacje przeciwnika, zdolności, infrastruktury i ofiary, a ISO 27002 to katalog kontroli.",
+      "tags": [
+        "MITRE ATT&CK"
+      ]
+    },
+    {
+      "id": "p15-032",
+      "module": "m15",
+      "lesson": "15.3",
+      "domain": 5,
+      "objective": "5.5",
+      "difficulty": 2,
+      "question": "Zespół planuje program ocen bezpieczeństwa na kolejne lata. Na jakiej podstawie NAJLEPIEJ ustalić, jak często oceniać poszczególne obszary?",
+      "options": [
+        "Raz w roku dla każdego obszaru",
+        "Na podstawie ryzyka i wymagań",
+        "Tylko po poważnym incydencie",
+        "Według kalendarza audytu dostawców"
+      ],
+      "correct": 1,
+      "justification": "W planowaniu oceny (assessment planning) częstotliwość wynika z ryzyka i wymagań, na przykład regulacyjnych. Stały roczny cykl dla wszystkiego ignoruje różnice w ryzyku, ocena tylko po incydencie przychodzi za późno, a kalendarz audytów dostawców nie mówi nic o ryzyku własnych obszarów.",
+      "tags": [
+        "assessment frequency",
+        "assessment planning"
+      ]
+    },
+    {
+      "id": "p15-033",
+      "module": "m15",
+      "lesson": "15.3",
+      "domain": 5,
+      "objective": "5.5",
+      "difficulty": 1,
+      "question": "Przed oceną bezpieczeństwa firma ustala, które lokalizacje, segmenty sieci i systemy są objęte badaniem, a które wyłączone. Jak nazywa się ta czynność?",
+      "options": [
+        "Benchmarking",
+        "Scoping",
+        "Gap analysis",
+        "Attestation"
+      ],
+      "correct": 1,
+      "justification": "Scoping wyznacza granice oceny. Benchmarking porównuje dojrzałość z innymi firmami, gap analysis szuka braków względem normy, a attestation potwierdza skuteczność kontroli wobec interesariuszy.",
+      "tags": [
+        "scoping",
+        "assessment planning"
+      ]
+    },
+    {
+      "id": "p15-034",
+      "module": "m15",
+      "lesson": "15.3",
+      "domain": 5,
+      "objective": "5.5",
+      "difficulty": 1,
+      "question": "Zespół compliance porządkuje listę frameworków, z których korzysta firma. Do której kategorii należą PCI DSS i HIPAA?",
+      "options": [
+        "Industry-based standards",
+        "International standards",
+        "Region-specific standards",
+        "Reference sources"
+      ],
+      "correct": 0,
+      "justification": "PCI DSS i HIPAA to standardy branżowe (industry-based standards). ISO 27001 i ISO 27002 to standardy międzynarodowe, region-specific standards obowiązują w danym regionie, a reference sources, takie jak MITRE ATT&CK, opisują zachowania atakujących, a nie wymagania.",
+      "tags": [
+        "PCI DSS",
+        "HIPAA",
+        "frameworks"
+      ]
+    },
+    {
+      "id": "p15-035",
+      "module": "m15",
+      "lesson": "15.3",
+      "domain": 5,
+      "objective": "5.5",
+      "difficulty": 2,
+      "question": "Klient wymaga od dostawcy formalnego potwierdzenia, że jego kontrole bezpieczeństwa działają i spełniają wymagania. Chce mieć tę pewność przed podpisaniem umowy. Czego oczekuje?",
+      "options": [
+        "Benchmarking",
+        "Gap analysis",
+        "Attestation",
+        "Scoping"
+      ],
+      "correct": 2,
+      "justification": "Attestation to formalne potwierdzenie dla interesariuszy, że kontrole działają i są zgodne z wymaganiami. Benchmarking porównuje dojrzałość z rynkiem, gap analysis wskazuje braki względem norm, a scoping określa zakres oceny.",
+      "tags": [
+        "attestation"
+      ]
+    },
+    {
+      "id": "p15-036",
+      "module": "m15",
+      "lesson": "15.3",
+      "domain": 5,
+      "objective": "5.5",
+      "difficulty": 2,
+      "question": "Zarząd banku chce wiedzieć, jak dojrzałość bezpieczeństwa firmy wypada na tle innych banków w regionie. Jaką czynność należy przeprowadzić?",
+      "options": [
+        "Gap analysis",
+        "Attestation",
+        "Self-assessment",
+        "Benchmarking"
+      ],
+      "correct": 3,
+      "justification": "Benchmarking porównuje dojrzałość bezpieczeństwa z firmami z branży. Gap analysis porównuje kontrole z normą, a nie z konkurencją. Attestation potwierdza działanie kontroli, a self-assessment to ocena własna bez odniesienia do rynku.",
+      "tags": [
+        "benchmarking"
+      ]
+    },
+    {
+      "id": "p15-037",
+      "module": "m15",
+      "lesson": "15.3",
+      "domain": 5,
+      "objective": "5.5",
+      "difficulty": 1,
+      "question": "Zespół IT co kwartał sam, bez udziału audytora, przechodzi listę kontrolną zgodności i zapisuje znalezione braki. Jaki to rodzaj oceny?",
+      "options": [
+        "Third-party audit",
+        "Regulatory review",
+        "External examination",
+        "Self-assessment"
+      ],
+      "correct": 3,
+      "justification": "Self-assessment to ocena, którą organizacja wykonuje sama, na potrzeby ciągłego doskonalenia. Third-party audit, regulatory review i external examination to oceny zewnętrzne.",
+      "tags": [
+        "self-assessment",
+        "internal assessment"
+      ]
+    },
+    {
+      "id": "p15-038",
+      "module": "m15",
+      "lesson": "15.3",
+      "domain": 5,
+      "objective": "5.5",
+      "difficulty": 2,
+      "question": "Urząd nadzoru finansowego kontroluje bank pod kątem przestrzegania przepisów dotyczących bezpieczeństwa danych. Jaki to rodzaj oceny?",
+      "options": [
+        "Self-assessment",
+        "Audit committee",
+        "Regulatory review",
+        "Benchmarking"
+      ],
+      "correct": 2,
+      "justification": "Regulatory review to ocena zewnętrzna prowadzona przez regulatora. Self-assessment i audit committee to oceny wewnętrzne. Benchmarking porównuje firmę z innymi i nie sprawdza zgodności z prawem.",
+      "tags": [
+        "regulatory review",
+        "external assessment"
+      ]
+    },
+    {
+      "id": "p15-039",
+      "module": "m15",
+      "lesson": "15.3",
+      "domain": 5,
+      "objective": "5.5",
+      "difficulty": 3,
+      "question": "Kierownik pyta, czym test penetracyjny różni się od vulnerability assessment. Która odpowiedź jest NAJLEPSZA?",
+      "options": [
+        "Pentest tylko wylicza znane podatności",
+        "Pentest aktywnie wykorzystuje podatności",
+        "Pentest opiera się na kwestionariuszach",
+        "Pentest porównuje firmę z konkurencją"
+      ],
+      "correct": 1,
+      "justification": "Test penetracyjny używa autoryzowanych technik ataku, by obejść kontrole i wykorzystać podatności. Samo wyliczanie znanych podatności to vulnerability assessment. Kwestionariusze służą ocenie dostawców, a porównanie z konkurencją to benchmarking.",
+      "tags": [
+        "penetration testing",
+        "vulnerability assessment"
+      ]
+    },
+    {
+      "id": "p15-040",
+      "module": "m15",
+      "lesson": "15.3",
+      "domain": 5,
+      "objective": "5.5",
+      "difficulty": 2,
+      "question": "Firma ma mały budżet na test i przekazuje testerom pełną dokumentację, kod źródłowy oraz konta administracyjne. Jaki typ testu penetracyjnego wybrała?",
+      "options": [
+        "Known environment",
+        "Partially known environment",
+        "Unknown environment",
+        "Passive reconnaissance"
+      ],
+      "correct": 0,
+      "justification": "Known environment oznacza szczegółową wiedzę o celu i wymaga mniej zasobów. Partially known daje ograniczoną wiedzę, unknown prawie żadnej, a passive reconnaissance to technika zbierania informacji, nie typ testu.",
+      "tags": [
+        "known environment"
+      ]
+    },
+    {
+      "id": "p15-041",
+      "module": "m15",
+      "lesson": "15.3",
+      "domain": 5,
+      "objective": "5.5",
+      "difficulty": 2,
+      "question": "Testerzy otrzymali jedynie zakres adresów IP i jedno konto zwykłego użytkownika, bez schematów sieci ani dokumentacji. Jaki to typ testu penetracyjnego?",
+      "options": [
+        "Known environment",
+        "Unknown environment",
+        "Integrated penetration testing",
+        "Partially known environment"
+      ],
+      "correct": 3,
+      "justification": "Partially known environment to test z ograniczoną wiedzą o celu. Known daje szczegółową wiedzę, unknown niemal żadnej, a integrated penetration testing łączy różne rodzaje testów, nie opisuje poziomu wiedzy.",
+      "tags": [
+        "partially known environment"
+      ]
+    },
+    {
+      "id": "p15-042",
+      "module": "m15",
+      "lesson": "15.3",
+      "domain": 5,
+      "objective": "5.5",
+      "difficulty": 3,
+      "question": "Tester ma zebrać informacje o sieci klienta, tak, by IDS miał jak najmniejszą szansę go wykryć. Która technika NAJLEPIEJ spełni ten warunek?",
+      "options": [
+        "Port scanning",
+        "Service enumeration",
+        "Packet sniffing",
+        "Web application crawling"
+      ],
+      "correct": 2,
+      "justification": "Packet sniffing to rekonesans pasywny, bez bezpośredniej interakcji z celem, więc najtrudniej go wykryć. Port scanning, service enumeration i web application crawling to techniki aktywne, które wysyłają ruch do systemów celu.",
+      "tags": [
+        "passive reconnaissance",
+        "packet sniffing"
+      ]
+    },
+    {
+      "id": "p15-043",
+      "module": "m15",
+      "lesson": "15.3",
+      "domain": 5,
+      "objective": "5.5",
+      "difficulty": 2,
+      "question": "Po skanie portów tester wie, że na serwerze otwarte są porty 22 i 443. Teraz chce poznać dokładne wersje i konfigurację działających usług. Jaką technikę zastosuje?",
+      "options": [
+        "Port scanning",
+        "Service enumeration",
+        "DNS enumeration",
+        "OS fingerprinting"
+      ],
+      "correct": 1,
+      "justification": "Service enumeration zbiera szczegóły wersji i konfiguracji usług. Port scanning tester już wykonał, DNS enumeration zbiera dane o infrastrukturze domeny, a OS fingerprinting identyfikuje system operacyjny, nie usługi.",
+      "tags": [
+        "service enumeration",
+        "active reconnaissance"
+      ]
+    },
+    {
+      "id": "p15-044",
+      "module": "m15",
+      "lesson": "15.3",
+      "domain": 5,
+      "objective": "5.5",
+      "difficulty": 2,
+      "question": "Tester zbiera adresy e-mail pracowników i subdomeny klienta wyłącznie z wyszukiwarek, rejestrów domen i serwisów publicznych. Nie wysyła żadnych pakietów do systemów klienta. Jaką technikę stosuje?",
+      "options": [
+        "OSINT gathering",
+        "Service enumeration",
+        "Port scanning",
+        "OS fingerprinting"
+      ],
+      "correct": 0,
+      "justification": "OSINT gathering to pasywny rekonesans z publicznie dostępnych źródeł, bez bezpośredniego kontaktu z celem. Service enumeration, port scanning i OS fingerprinting to techniki aktywne, które wymagają wysyłania ruchu do systemów klienta.",
+      "tags": [
+        "OSINT",
+        "passive reconnaissance"
+      ]
+    },
+    {
+      "id": "p15-045",
+      "module": "m15",
+      "lesson": "15.3",
+      "domain": 5,
+      "objective": "5.5",
+      "difficulty": 2,
+      "question": "Tester wysyła do serwera specjalnie przygotowane pakiety i po sposobie, w jaki odpowiada stos TCP/IP, ustala, czy działa na nim Windows, czy Linux. Jak nazywa się ta technika?",
+      "options": [
+        "Packet sniffing",
+        "Port scanning",
+        "OS fingerprinting",
+        "Dumpster diving"
+      ],
+      "correct": 2,
+      "justification": "OS fingerprinting to technika aktywnego rekonesansu, która rozpoznaje system operacyjny celu po jego odpowiedziach. Port scanning wykrywa otwarte porty, a nie system. Packet sniffing i dumpster diving to techniki pasywne, które nie wysyłają pakietów do celu.",
+      "tags": [
+        "OS fingerprinting",
+        "active reconnaissance"
+      ]
+    },
+    {
+      "id": "p15-046",
+      "module": "m15",
+      "lesson": "15.3",
+      "domain": 4,
+      "objective": "4.3",
+      "difficulty": 1,
+      "question": "Administrator chce regularnie i automatycznie sprawdzać serwery pod kątem znanych podatności i słabych konfiguracji, bez prób ich wykorzystania. Które narzędzie NAJLEPIEJ do tego służy?",
+      "options": [
+        "Packet analyzer",
+        "Vulnerability scanner",
+        "Network mapper",
+        "NetFlow analyzer"
+      ],
+      "correct": 1,
+      "justification": "Vulnerability scanner porównuje systemy z bazą znanych podatności i błędów konfiguracji, ale ich nie wykorzystuje. Packet analyzer przechwytuje i analizuje ruch, network mapper wykrywa hosty i otwarte porty, a NetFlow analyzer pokazuje statystyki przepływów w sieci.",
+      "tags": [
+        "vulnerability scanner",
+        "scanning"
+      ]
+    },
+    {
+      "id": "p15-047",
+      "module": "m15",
+      "lesson": "15.3",
+      "domain": 5,
+      "objective": "5.5",
+      "difficulty": 1,
+      "question": "Firma chce, by atakujący i obrońcy pracowali razem w jednym ćwiczeniu i na bieżąco dzielili się wynikami, aby szybciej poprawiać detekcję. Jaki to typ zespołu?",
+      "options": [
+        "Purple Team",
+        "Red Team",
+        "Blue Team",
+        "White Team"
+      ],
+      "correct": 0,
+      "justification": "Purple Team łączy techniki ofensywne i defensywne. Red Team tylko symuluje ataki, Blue Team broni i ocenia detekcję, a White Team koordynuje ćwiczenie i ocenia wyniki.",
+      "tags": [
+        "Purple Team",
+        "exercise types"
+      ]
+    },
+    {
+      "id": "p15-048",
+      "module": "m15",
+      "lesson": "15.3",
+      "domain": 5,
+      "objective": "5.5",
+      "difficulty": 2,
+      "question": "Tester w kamizelce odblaskowej wchodzi do budynku za pracownikiem, a potem sprawdza, czy kamery pokrywają wejście do serwerowni. Jaki rodzaj testu wykonuje?",
+      "options": [
+        "Integrated penetration testing",
+        "Functional testing",
+        "Behavioral testing",
+        "Physical penetration testing"
+      ],
+      "correct": 3,
+      "justification": "Physical penetration testing sprawdza fizyczne kontrole, takie jak kontrola dostępu, monitoring i ochrona obwodowa. Integrated łączy wiele podejść naraz, functional sprawdza, czy kontrola działa zgodnie z założeniem, a behavioral zachowanie systemu w nietypowych warunkach.",
+      "tags": [
+        "physical penetration testing"
+      ]
+    },
+    {
+      "id": "p15-049",
+      "module": "m15",
+      "lesson": "15.3",
+      "domain": 5,
+      "objective": "5.5",
+      "difficulty": 2,
+      "question": "Firma zamawia jeden test, który ma objąć sieć, aplikacje webowe, socjotechnikę i próbę fizycznego wejścia, aby dostać pełny obraz bezpieczeństwa. Jak nazywa się takie podejście?",
+      "options": [
+        "Physical penetration testing",
+        "Integrated penetration testing",
+        "Functional testing",
+        "Unknown environment testing"
+      ],
+      "correct": 1,
+      "justification": "Integrated penetration testing łączy różne podejścia w jedną pełną ocenę. Physical obejmuje tylko kontrole fizyczne, functional sprawdza działanie kontroli, a unknown environment opisuje poziom wiedzy testerów, nie zakres testu.",
+      "tags": [
+        "integrated penetration testing"
+      ]
+    },
+    {
+      "id": "p15-050",
+      "module": "m15",
+      "lesson": "15.3",
+      "domain": 5,
+      "objective": "5.5",
+      "difficulty": 3,
+      "question": "Wymaganie mówi, że konto blokuje się po pięciu błędnych hasłach. Zespół sprawdza, czy blokada rzeczywiście działa tak, jak opisano. Jaki to rodzaj testu?",
+      "options": [
+        "Behavioral testing",
+        "Chaos engineering",
+        "Functional testing",
+        "Adversarial testing"
+      ],
+      "correct": 2,
+      "justification": "Functional testing weryfikuje, czy kontrola działa zgodnie z założeniem. Behavioral testing bada zachowanie w nietypowych lub złośliwych warunkach, chaos engineering celowo wprowadza awarie, a adversarial testing symuluje przeciwnika.",
+      "tags": [
+        "functional testing"
+      ]
+    },
+    {
+      "id": "p15-051",
+      "module": "m15",
+      "lesson": "15.3",
+      "domain": 5,
+      "objective": "5.5",
+      "difficulty": 3,
+      "question": "Zespół wysyła do API zniekształcone i złośliwe dane, a potem obserwuje, jak system się zachowuje i czy nie ujawnia błędów. Jaki to rodzaj testu?",
+      "options": [
+        "Behavioral testing",
+        "Functional testing",
+        "Security regression testing",
+        "Benchmarking"
+      ],
+      "correct": 0,
+      "justification": "Behavioral testing ocenia zachowanie systemu w nietypowych lub złośliwych warunkach. Functional testing weryfikuje działanie zgodnie z wymaganiem, security regression testing sprawdza, czy po zmianach nie wróciły stare błędy, a benchmarking porównuje firmy.",
+      "tags": [
+        "behavioral testing"
+      ]
+    },
+    {
+      "id": "p15-052",
+      "module": "m15",
+      "lesson": "15.3",
+      "domain": 5,
+      "objective": "5.5",
+      "difficulty": 2,
+      "question": "Po zebraniu informacji z publicznych źródeł tester zaczyna bezpośrednio sondować systemy klienta, aby zbudować mapę sieci i wybrać cele dalszych testów. Jaki etap właśnie rozpoczyna?",
+      "options": [
+        "Passive reconnaissance",
+        "Gap analysis",
+        "Self-assessment",
+        "Active reconnaissance"
+      ],
+      "correct": 3,
+      "justification": "Active reconnaissance bezpośrednio sonduje systemy celu, a jego celem jest między innymi mapa sieci i wskazanie celów dalszych testów. Passive reconnaissance zbiera dane bez kontaktu z celem, czyli to etap, który tester właśnie zakończył. Gap analysis i self-assessment to rodzaje ocen, a nie etapy testu penetracyjnego.",
+      "tags": [
+        "active reconnaissance"
+      ]
+    },
+    {
+      "id": "p15-053",
+      "module": "m15",
+      "lesson": "15.3",
+      "domain": 5,
+      "objective": "5.5",
+      "difficulty": 2,
+      "question": "Tester przygotowuje rekonesans firmy. Które DWIE techniki są pasywne? (Wybierz DWIE.)",
+      "options": [
+        "Port scanning",
+        "Dumpster diving",
+        "DNS enumeration",
+        "OSINT gathering"
+      ],
+      "correct": [
+        1,
+        3
+      ],
+      "justification": "Dumpster diving i OSINT zbierają informacje bez bezpośredniej interakcji z systemami celu, więc to rekonesans pasywny. Port scanning i DNS enumeration bezpośrednio odpytują infrastrukturę celu, więc są aktywne.",
+      "tags": [
+        "passive reconnaissance",
+        "OSINT"
+      ]
+    },
+    {
+      "id": "p15-054",
+      "module": "m15",
+      "lesson": "15.1",
+      "domain": 5,
+      "objective": "5.2",
+      "difficulty": 1,
+      "question": "Po analizie ryzyka włamania do sklepu internetowego firma wdraża WAF i regularne łatanie, aby zmniejszyć prawdopodobieństwo i skutki ataku. Którą odpowiedź na ryzyko wybrała?",
+      "options": [
+        "Transfer",
+        "Avoid",
+        "Accept",
+        "Mitigate"
+      ],
+      "correct": 3,
+      "justification": "Mitigate oznacza wdrożenie kontroli, które obniżają prawdopodobieństwo lub skutki ryzyka, a WAF i łatanie właśnie to robią. Transfer przenosi ryzyko na inną stronę, na przykład ubezpieczyciela. Avoid oznacza rezygnację z działalności, która rodzi ryzyko, a accept świadome pozostawienie ryzyka bez zmian.",
+      "tags": [
+        "risk response",
+        "mitigate"
+      ]
+    },
+    {
+      "id": "p15-055",
+      "module": "m15",
+      "lesson": "15.1",
+      "domain": 3,
+      "objective": "3.4",
+      "difficulty": 2,
+      "question": "Z historii zgłoszeń wynika, że technicy przywracają uszkodzony przełącznik dostępowy do działania średnio w trzy godziny. Który wskaźnik BIA opisuje ta wartość?",
+      "options": [
+        "Mean Time to Repair (MTTR)",
+        "Mean Time Between Failures (MTBF)",
+        "Recovery Time Objective (RTO)",
+        "Work Recovery Time (WRT)"
+      ],
+      "correct": 0,
+      "justification": "MTTR to średni czas potrzebny na naprawę i przywrócenie urządzenia do działania, liczony z rzeczywistych awarii. MTBF mówi, jak długo urządzenie średnio pracuje między awariami. RTO to docelowy czas przywrócenia systemu ustalony w BIA, a nie średnia z historii, a WRT to czas na weryfikację danych po odtworzeniu systemu.",
+      "tags": [
+        "MTTR",
+        "BIA"
+      ]
+    },
+    {
+      "id": "p15-056",
+      "module": "m15",
+      "lesson": "15.1",
+      "domain": 5,
+      "objective": "5.2",
+      "difficulty": 2,
+      "question": "CISO co kwartał przedstawia zarządowi aktualny profil ryzyka firmy i ocenę, na ile skutecznie działa program zarządzania ryzykiem. Jak nazywa się ta czynność?",
+      "options": [
+        "Key risk indicators",
+        "Risk reporting",
+        "Risk register",
+        "Risk threshold"
+      ],
+      "correct": 1,
+      "justification": "Risk reporting służy do komunikowania profilu ryzyka organizacji i skuteczności programu zarządzania ryzykiem. Key risk indicators to wskaźniki predykcyjne, które sygnalizują rosnące ryzyko, ale same nie są komunikacją do zarządu. Risk register to dokument z wynikami ocen ryzyka, a risk threshold określa granicę akceptowalnego ryzyka.",
+      "tags": [
+        "risk reporting"
+      ]
+    },
+    {
+      "id": "p15-057",
+      "module": "m15",
+      "lesson": "15.2",
+      "domain": 5,
+      "objective": "5.3",
+      "difficulty": 3,
+      "question": "Uczelnia i firma podpisały już ogólne porozumienie o wspólnych celach. Teraz chcą dla jednego projektu badawczego spisać konkretne warunki oraz obowiązki każdej ze stron. Który dokument NAJLEPIEJ do tego służy?",
+      "options": [
+        "Memorandum of Understanding (MOU)",
+        "Business Partnership Agreement (BPA)",
+        "Memorandum of Agreement (MOA)",
+        "Non-disclosure agreement (NDA)"
+      ],
+      "correct": 2,
+      "justification": "MOA definiuje konkretne warunki i obowiązki stron, więc pasuje do etapu po ogólnym porozumieniu. MOU opisuje tylko wspólne cele i intencje, a to strony już mają. BPA reguluje długoterminowe partnerstwo strategiczne, a nie jeden projekt, a NDA chroni wyłącznie poufne informacje.",
+      "tags": [
+        "legal agreements",
+        "MOA"
+      ]
+    },
+    {
+      "id": "p15-058",
+      "module": "m15",
+      "lesson": "15.2",
+      "domain": 5,
+      "objective": "5.3",
+      "difficulty": 2,
+      "question": "Firma wybrała już konkretny model zapory i zna potrzebną liczbę licencji. Teraz chce porównać ceny i warunki zakupu u trzech resellerów. Który dokument powinna wysłać?",
+      "options": [
+        "Request for Information (RFI)",
+        "Expression of Interest (EOI)",
+        "Request for Proposal (RFP)",
+        "Request for Quote (RFQ)"
+      ],
+      "correct": 3,
+      "justification": "RFQ służy do porównania cen i warunków zakupu, gdy firma wie już dokładnie, co kupuje. RFI i EOI zbierają ogólne informacje o rynku i zainteresowaniu dostawców na wcześniejszym etapie. RFP prosi o zaprojektowanie rozwiązania, a tu produkt jest już wybrany.",
+      "tags": [
+        "RFQ",
+        "vendor selection"
+      ]
+    },
+    {
+      "id": "p15-059",
+      "module": "m15",
+      "lesson": "15.2",
+      "domain": 5,
+      "objective": "5.3",
+      "difficulty": 2,
+      "question": "Dostawca usług płacowych przeszedł due diligence trzy lata temu. Od tamtej pory zmienił właściciela i centrum danych, a firma nic o tym nie wiedziała. Czego NAJBARDZIEJ zabrakło?",
+      "options": [
+        "Continuous vendor monitoring",
+        "Vendor pre-qualification",
+        "Request for Information (RFI)",
+        "Non-disclosure agreement"
+      ],
+      "correct": 0,
+      "justification": "Ocena dostawcy nie kończy się na podpisaniu umowy, a continuous vendor monitoring wykrywa zmiany w ryzyku third-party w trakcie współpracy. Vendor pre-qualification i RFI to etapy przed wyborem dostawcy, więc nie wychwyciłyby zmian po latach. NDA chroni poufne informacje, ale nie śledzi zmian u dostawcy.",
+      "tags": [
+        "third-party risk",
+        "vendor monitoring"
+      ]
+    },
+    {
+      "id": "p15-060",
+      "module": "m15",
+      "lesson": "15.3",
+      "domain": 5,
+      "objective": "5.5",
+      "difficulty": 1,
+      "question": "Tester uruchamia narzędzie, które automatycznie przechodzi po linkach serwisu klienta, aby poznać jego strukturę, podstrony i formularze. Jaką technikę aktywnego rekonesansu stosuje?",
+      "options": [
+        "DNS enumeration",
+        "Web application crawling",
+        "Operating system fingerprinting",
+        "Service enumeration"
+      ],
+      "correct": 1,
+      "justification": "Web application crawling odkrywa zawartość i strukturę aplikacji, przechodząc po jej stronach. DNS enumeration zbiera informacje o infrastrukturze z DNS, operating system fingerprinting rozpoznaje system operacyjny celu, a service enumeration zbiera wersje i konfigurację usług na znanych portach.",
+      "tags": [
+        "active reconnaissance",
+        "web application crawling"
+      ]
+    },
+    {
+      "id": "p15-061",
+      "module": "m15",
+      "lesson": "15.3",
+      "domain": 5,
+      "objective": "5.5",
+      "difficulty": 2,
+      "question": "Komitet audytu powołany przy radzie nadzorczej firmy przegląda wyniki kontroli bezpieczeństwa i nadzoruje usuwanie wykrytych braków. Do której kategorii ocen to należy?",
+      "options": [
+        "External assessment",
+        "Regulatory review",
+        "Internal assessment",
+        "Third-party audit"
+      ],
+      "correct": 2,
+      "justification": "Audit committees to jeden z typów internal assessments, obok compliance assessments i self-assessments, i wspierają ciągłe monitorowanie oraz szybkie usuwanie problemów. External assessment, regulatory review i third-party audit prowadzą podmioty spoza organizacji, takie jak regulator lub niezależny audytor.",
+      "tags": [
+        "internal assessment",
+        "audit committees"
+      ]
+    },
+    {
+      "id": "p15-062",
+      "module": "m15",
+      "lesson": "15.3",
+      "domain": 5,
+      "objective": "5.5",
+      "difficulty": 3,
+      "question": "Zewnętrzny zespół symuluje ataki, ale zlecenie mierzy przede wszystkim, czy SOC wykrywa te działania i reaguje zgodnie z playbookami. Jaki typ testu NAJLEPIEJ opisuje to zlecenie?",
+      "options": [
+        "Offensive penetration testing",
+        "Physical penetration testing",
+        "Functional testing",
+        "Defensive penetration testing"
+      ],
+      "correct": 3,
+      "justification": "Defensive penetration testing ocenia zdolność obrońców do wykrywania i reagowania oraz skuteczność kontroli. Offensive penetration testing skupia się na znalezieniu podatności i ścieżek ataku, a nie na ocenie SOC. Physical penetration testing sprawdza zabezpieczenia fizyczne, a functional testing potwierdza, że pojedyncza kontrola działa zgodnie z opisem.",
+      "tags": [
+        "defensive penetration testing",
+        "exercise types"
+      ]
+    }
+  ]
+}

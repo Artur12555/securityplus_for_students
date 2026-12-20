@@ -1,0 +1,94 @@
+{
+  "articles": [
+    {
+      "id": "ad-wprowadzenie",
+      "title": "Wprowadzenie do Active Directory",
+      "description": "Las, domena, OU, kontroler domeny, Kerberos i NTLM, zasady grupy, konta uprzywilejowane oraz typowe ataki na AD. Podstawy dla początkujących, w zakresie modułu 4 Security+.",
+      "module": "Moduł 4 · Zarządzanie tożsamością i dostępem",
+      "minutes": 14,
+      "added": "2026-12-11",
+      "pdf": "AD_wprowadzenie.pdf"
+    },
+    {
+      "id": "siec-od-podstaw",
+      "title": "Sieć od podstaw: jak dane wędrują przez sieć",
+      "description": "Adres IP i maska, MAC, przełącznik i router, ARP, porty, TCP i UDP, DHCP, DNS, model OSI i droga jednego kliknięcia. Na koniec ataki w sieci lokalnej i pułapki z egzaminu Security+.",
+      "module": "Moduły 5, 9, 11 i 13 · Sieci",
+      "minutes": 19,
+      "added": "2026-12-19",
+      "pdf": "Siec_od_podstaw.pdf"
+    },
+    {
+      "id": "kryptografia-pki",
+      "title": "Kryptografia i certyfikaty bez wzorów",
+      "description": "Szyfrowanie symetryczne i asymetryczne, hash, sól i key stretching, podpis cyfrowy, certyfikaty, PKI, CSR, CRL i OCSP, TLS, TPM i HSM, key escrow. Pułapki z egzaminu Security+.",
+      "module": "Moduł 3 · Rozwiązania kryptograficzne",
+      "minutes": 18,
+      "added": "2026-12-19",
+      "pdf": "Kryptografia_i_certyfikaty.pdf"
+    },
+    {
+      "id": "tozsamosc-dostep",
+      "title": "Tożsamość i dostęp: MFA, SSO, SAML, OAuth i modele uprawnień",
+      "description": "Uwierzytelnienie i autoryzacja, hasła i passkeys, MFA, biometria (FAR, FRR, CER), DAC, MAC, RBAC i ABAC, privilege creep, PAM, SSO, federacja, SAML, OAuth i OpenID Connect. Pułapki z egzaminu Security+.",
+      "module": "Moduł 4 · Zarządzanie tożsamością i dostępem",
+      "minutes": 18,
+      "added": "2026-12-19",
+      "pdf": "Tozsamosc_i_dostep.pdf"
+    },
+    {
+      "id": "siec-architektura",
+      "title": "Architektura sieci firmy: strefy, firewalle, VPN i zero trust",
+      "description": "Strefy i DMZ, VLAN i 802.1X, rodzaje firewalli, IDS i IPS, proxy i load balancer, VPN, IPsec (AH, ESP, tryby, IKE), jump server, zero trust, SD-WAN i SASE. Scenariusze i pułapki z egzaminu Security+.",
+      "module": "Moduły 5 i 9 · Architektura sieci",
+      "minutes": 20,
+      "added": "2026-12-19",
+      "pdf": "Architektura_sieci.pdf"
+    },
+    {
+      "id": "chmura-wirtualizacja",
+      "title": "Chmura i wirtualizacja: IaaS, PaaS, SaaS, kontenery i IaC",
+      "description": "Modele usług i wdrożenia chmury, współdzielona odpowiedzialność, hiperwizory, maszyny wirtualne i kontenery, VPC, mikrousługi i serverless, replikacja, IaC, SDN i NFV, CASB. Scenariusze i pułapki z egzaminu Security+.",
+      "module": "Moduł 6 · Architektura chmurowa",
+      "minutes": 21,
+      "added": "2026-12-19",
+      "pdf": "Chmura_i_wirtualizacja.pdf"
+    },
+    {
+      "id": "ataki-web",
+      "title": "Ataki na aplikacje webowe: SQLi, XSS, CSRF, SSRF i inne",
+      "description": "Jak działa HTTP, sesja i ciasteczka, SQL injection i inne wstrzyknięcia, XSS, CSRF, SSRF, directory traversal, eskalacja uprawnień, buffer overflow i race condition. Obrona, ślady w logach i pułapki z egzaminu Security+.",
+      "module": "Moduły 8, 11 i 13 · Aplikacje",
+      "minutes": 17,
+      "added": "2026-12-19",
+      "pdf": "Ataki_na_aplikacje_webowe.pdf"
+    },
+    {
+      "id": "monitorowanie-logi",
+      "title": "Monitorowanie i ślady ataku: logi, SIEM, EDR i wskaźniki",
+      "description": "Jak czytać wpis w logu, źródła danych, NetFlow i pcap, SIEM i korelacja, fałszywe alarmy, EDR, XDR, UEBA i SOAR, wskaźniki ataku, zatruwanie ARP i DNS, DDoS, ataki na hasła w logach. Pułapki z egzaminu Security+.",
+      "module": "Moduły 9, 10, 12 i 13 · Monitorowanie",
+      "minutes": 20,
+      "added": "2026-12-19",
+      "pdf": "Monitorowanie_i_slady_ataku.pdf"
+    },
+    {
+      "id": "aktorzy-wektory",
+      "title": "Kto atakuje i jak: aktorzy zagrożeń, wektory i socjotechnika",
+      "description": "Podatność, zagrożenie i ryzyko, cechy i motywacje aktorów (państwo i APT, przestępczość, haktywiści, insiderzy), powierzchnia ataku i wektory, łańcuch dostaw, socjotechnika, pretexting, phishing, BEC, pharming i watering hole. Pułapki z egzaminu Security+.",
+      "module": "Moduł 2 · Typy zagrożeń",
+      "minutes": 13,
+      "added": "2026-12-19",
+      "pdf": "Kto_atakuje_i_jak.pdf"
+    },
+    {
+      "id": "ryzyko-ciaglosc",
+      "title": "Ryzyko i ciągłość działania: SLE, ALE, RTO, RPO i kopie zapasowe",
+      "description": "Analiza jakościowa i ilościowa ryzyka (AV, EF, SLE, ARO, ALE), cztery reakcje na ryzyko, apetyt i rejestr ryzyka, BIA (MTD, RTO, WRT, RPO, MTBF, MTTR), typy kopii zapasowych, wysoka dostępność, ośrodki zapasowe, zasilanie i testy ciągłości. Pułapki z egzaminu Security+.",
+      "module": "Moduły 7 i 15 · Odporność i zarządzanie ryzykiem",
+      "minutes": 16,
+      "added": "2026-12-19",
+      "pdf": "Ryzyko_i_ciaglosc_dzialania.pdf"
+    }
+  ]
+}

@@ -1,0 +1,687 @@
+{
+ "module": "m11",
+ "questions": [
+  {
+   "id": "p11-001",
+   "question": "A hospital wants physicians to exchange patient messages on company phones in a way that prevents the messaging provider from reading the content. Which of the following BEST meets this requirement?",
+   "options": [
+    "Standard SMS over the carrier network",
+    "Email sent over SMTP on port 25",
+    "A messaging app with E2EE",
+    "A chat portal accessed over HTTP"
+   ],
+   "justification": "E2EE messaging apps such as Signal encrypt the content on the endpoints, and some healthcare organizations require this kind of solution. SMS has no end-to-end encryption, so the carrier can see the content. SMTP on port 25 sends mail in cleartext by default, and HTTP does not encrypt traffic at all."
+  },
+  {
+   "id": "p11-002",
+   "question": "Which of the following BEST describes protocols that are considered insecure, such as Telnet and FTP?",
+   "options": [
+    "They transmit data in cleartext",
+    "They require a server certificate",
+    "They run exclusively over UDP",
+    "They encrypt only packet headers"
+   ],
+   "justification": "Insecure protocols send data, including passwords, in cleartext and usually cannot be secured, so they should be avoided. Requiring a certificate is a feature of secure protocols such as TLS or LDAPS. Telnet and FTP run over TCP, and they do not encrypt headers at all."
+  },
+  {
+   "id": "p11-003",
+   "question": "An administrator replaces a legacy protocol with its secure equivalent. Which of the following is the typical cost of this change?",
+   "options": [
+    "Loss of some service functionality",
+    "Inability to authenticate users",
+    "The need to stop using TCP",
+    "More complex configuration"
+   ],
+   "justification": "Secure protocols do the same job as their insecure equivalents, but they are harder to configure because of certificates, keys and versions. The service functionality stays the same. Secure protocols strengthen authentication rather than remove it, and they still use TCP."
+  },
+  {
+   "id": "p11-004",
+   "question": "A company already uses TLS for HTTPS. Which of the following is the MOST common use of TLS besides HTTPS?",
+   "options": [
+    "Forwarding SNMP traps",
+    "Virtual Private Networking (VPN)",
+    "Broadcasting ARP requests",
+    "Assigning addresses through DHCP"
+   ],
+   "justification": "The most common uses of TLS are HTTPS and VPNs. SNMP traps, ARP and DHCP are infrastructure protocols that do not use TLS as a protection layer by themselves."
+  },
+  {
+   "id": "p11-005",
+   "question": "A team maintains a legacy payment terminal that supports only TLS 1.0, and the server has TLS 1.0, 1.2 and 1.3 enabled. Which of the following BEST explains why leaving TLS 1.0 enabled on the server also creates risk for modern clients?",
+   "options": [
+    "The client will be unable to validate DNSSEC",
+    "An attacker can force a downgrade attack",
+    "The server will stop accepting certificates",
+    "Traffic will be redirected to port 990"
+   ],
+   "justification": "The recommendation is to use only TLS 1.3 or later and disable all other versions, because an on-path attacker can force both sides to negotiate a weaker version (a downgrade attack). DNSSEC applies to DNS responses, not to TLS versions. An older version does not block certificates, and port 990 is used by implicit FTPS."
+  },
+  {
+   "id": "p11-006",
+   "question": "A company is deploying TLS on the web server that runs its online store. What does TLS use so that a client can authenticate the server before establishing an encrypted session?",
+   "options": [
+    "A PSK shared with all clients",
+    "An SPF record published in DNS",
+    "The SNMP agent community name",
+    "The server's digital certificate"
+   ],
+   "justification": "TLS uses certificates for authentication and encryption, so the client checks the server's certificate issued by a trusted authority. A PSK shared with all clients does not prove the identity of a public server. An SPF record lists the servers allowed to send mail, and a community name is an SNMP access string."
+  },
+  {
+   "id": "p11-007",
+   "question": "Management asks why the company is deploying DLP specifically for email when sensitive data also sits in other systems. Which of the following characteristics of email BEST justifies this?",
+   "options": [
+    "Ease of sending encourages careless handling",
+    "SMTP always encrypts content end to end",
+    "Email cannot carry attachments with data",
+    "DKIM exposes message content in DNS"
+   ],
+   "justification": "Email is a common channel for data loss because it is convenient and encourages careless handling of sensitive data, and GDPR, HIPAA and PCI DSS require that data to be protected. SMTP does not encrypt content end to end by default, email certainly carries attachments, and DKIM publishes only a signature verification key in DNS."
+  },
+  {
+   "id": "p11-008",
+   "question": "Which of the following is the set of algorithms that a client and a server agree on to secure a TLS connection?",
+   "options": [
+    "Key escrow",
+    "Certificate chain",
+    "Cipher suite",
+    "Session ticket"
+   ],
+   "justification": "A cipher suite is the set of algorithms that protect a TLS connection: bulk encryption, mode and hash, and before TLS 1.3 also key exchange and signature. Key escrow is the storage of keys by a third party. A certificate chain is the chain of trust for certificates, and a session ticket is used to resume sessions."
+  },
+  {
+   "id": "p11-009",
+   "question": "An application connects to an LDAP directory without supplying a username or password. Which of the following describes this mode?",
+   "options": [
+    "Simple bind with a DN and password",
+    "Authentication through SASL",
+    "No authentication (anonymous bind)",
+    "An LDAPS connection on port 636"
+   ],
+   "justification": "The weakest LDAP mode is no authentication, which is an anonymous connection without credentials. Simple bind requires a distinguished name and a password. SASL uses a mechanism such as Kerberos, and LDAPS is a tunnel with a certificate on port 636."
+  },
+  {
+   "id": "p11-010",
+   "question": "An attacker took over a help desk account and used the DNS management panel to change the A record of the company portal, sending customers to the attacker server. Which of the following BEST prevents such a change in the future?",
+   "options": [
+    "Access control on DNS record changes",
+    "Encrypting DNS queries from clients",
+    "Enforcing approved resolvers",
+    "DNS filtering on workstations"
+   ],
+   "justification": "DNS security best practices include access control that stops unauthorized accounts from changing records. Encrypting queries protects their confidentiality but does not stop a record from being changed in the zone itself. Approved resolvers and DNS filtering protect clients from bad domains, but here the false entry comes from the official company zone."
+  },
+  {
+   "id": "p11-011",
+   "question": "Which of the following is the default port for LDAPS?",
+   "options": [
+    "389",
+    "993",
+    "161",
+    "636"
+   ],
+   "justification": "LDAPS sets up a secure tunnel on port 636 using a digital certificate. Port 389 is plain LDAP, 993 is IMAPS, and 161 is used for SNMP queries."
+  },
+  {
+   "id": "p11-012",
+   "question": "An audit finds that network printers have SNMP enabled with the community string \"public\", even though nobody uses it. Which of the following should the administrator do FIRST?",
+   "options": [
+    "Change the community string to \"private\"",
+    "Disable SNMP on these printers",
+    "Move the traps to port 161",
+    "Allow SNMP only from the guest VLAN"
+   ],
+   "justification": "Unused SNMP should be disabled on every device, including switches, firewalls and printers. The name \"private\" is still a default, and renaming the community string does not remove an unneeded service. Traps go to port 162, and allowing access from the guest network widens access instead of narrowing it."
+  },
+  {
+   "id": "p11-013",
+   "question": "A team must keep SNMP monitoring of its switches and wants to reduce the risk of management data being intercepted. Which of the following actions BEST achieve this? Select TWO.",
+   "options": [
+    "Migrating monitoring to SNMP v3",
+    "Moving the queries to port 162",
+    "Non-default community names and ACLs",
+    "Enabling SNMP on all hosts"
+   ],
+   "justification": "SNMP best practices are version 3, which adds authentication and encryption, and non-default community names with access restricted by ACLs. Port 162 is used for traps, not queries, and changing the port protects nothing. Enabling SNMP everywhere increases the attack surface."
+  },
+  {
+   "id": "p11-014",
+   "question": "A management station periodically polls SNMP agents on routers for interface counters. Which of the following port and protocol combinations do these queries use?",
+   "options": [
+    "UDP 162",
+    "UDP 161",
+    "TCP 22",
+    "TCP 636"
+   ],
+   "justification": "Queries to SNMP devices go to UDP 161, while UDP 162 receives the traps and alerts that agents send. TCP 22 is SSH, and TCP 636 is LDAPS."
+  },
+  {
+   "id": "p11-015",
+   "question": "Which of the following protocols is used primarily for remote shell access but can also tunnel other protocols?",
+   "options": [
+    "FTP",
+    "SNMP",
+    "SMTP",
+    "SSH"
+   ],
+   "justification": "SSH is used primarily for remote shell access and is very versatile, because it can tunnel other protocols, for example FTP in the form of SFTP. FTP transfers files in cleartext, SNMP manages devices, and SMTP transfers mail."
+  },
+  {
+   "id": "p11-016",
+   "question": "A business partner connects to an FTP server on port 21, and after a specific command is sent, the session switches to TLS. Which of the following FTP variants is in use?",
+   "options": [
+    "Explicit TLS (FTPES)",
+    "Implicit SSL (FTPS)",
+    "SFTP (FTP over SSH)",
+    "File transfer over HTTPS"
+   ],
+   "justification": "Explicit TLS (FTPES) starts on port 21 and upgrades an unsecured connection to a secure one. Implicit SSL (FTPS) is secured from the start and runs on port 990. SFTP is FTP tunneled through SSH on port 22, and file transfer over HTTPS moves files through web applications and APIs, not through an FTP server."
+  },
+  {
+   "id": "p11-017",
+   "question": "A vendor firewall allows only TCP port 990 to the file server. Which of the following secure file transfer variants should the client configure?",
+   "options": [
+    "Explicit TLS (FTPES)",
+    "SFTP over SSH",
+    "Implicit FTPS",
+    "Plain FTP"
+   ],
+   "justification": "Implicit FTPS is FTP secured with TLS from the start of the connection on port 990. FTPES starts on port 21, SFTP runs over SSH on port 22, and plain FTP sends data in cleartext on port 21."
+  },
+  {
+   "id": "p11-018",
+   "question": "A company lets customers exchange documents through an HTTPS portal and a cloud API. Apart from encryption itself, which of the following BEST reduces the risk of this service?",
+   "options": [
+    "Moving the service to anonymous FTP",
+    "Disabling login to make access easier",
+    "Malware scanning of files and least privilege",
+    "Replacing HTTPS with plain HTTP on the LAN"
+   ],
+   "justification": "File transfer over HTTPS requires authentication, malware scanning, encryption and monitoring, and least privilege reduces the risk further. Anonymous FTP and HTTP give up confidentiality protection. Disabling login removes authentication."
+  },
+  {
+   "id": "p11-019",
+   "question": "An email client sends a message over SMTP on port 587, and the server upgrades the connection to TLS before the data is transferred. Which of the following BEST describes this mechanism?",
+   "options": [
+    "STARTTLS",
+    "S/MIME",
+    "DKIM",
+    "DMARC"
+   ],
+   "justification": "STARTTLS upgrades an existing connection, such as SMTP, to encrypted TLS. S/MIME encrypts and signs the message itself from sender to recipient. DKIM and DMARC deal with authenticating the sender domain, not with encrypting the channel."
+  },
+  {
+   "id": "p11-020",
+   "question": "An employee wants the same mailbox synchronized on a laptop, a phone and a tablet over an encrypted connection. Which of the following protocol and port combinations BEST fits?",
+   "options": [
+    "POP3S on port 995",
+    "SMTP on port 25",
+    "SMTPS on port 465",
+    "IMAPS on port 993"
+   ],
+   "justification": "IMAP synchronizes mail across multiple devices, and IMAPS secures it with TLS on port 993. POP3S downloads mail from the server to a single client, so it does not synchronize devices. SMTP and SMTPS are used for sending mail, not for mailbox access."
+  },
+  {
+   "id": "p11-021",
+   "question": "Which of the following protocols provide mailbox access rather than transferring mail between servers? Select TWO.",
+   "options": [
+    "SMTP",
+    "IMAPS",
+    "SMTPS",
+    "POP3S"
+   ],
+   "justification": "Mailbox access is provided by IMAP and POP3, whose secured versions are IMAPS (993) and POP3S (995). SMTP and SMTPS transfer mail between systems (mail transfer) on ports 25, 587 and 465."
+  },
+  {
+   "id": "p11-022",
+   "question": "An SPF policy lists the servers that are authorized to send mail for a domain. Where is this policy published?",
+   "options": [
+    "In the header of every message",
+    "In a TXT record in the domain's DNS",
+    "In the sender's S/MIME certificate",
+    "In the mail server MIB database"
+   ],
+   "justification": "SPF is an email validation method in which the list of authorized senders is stored in a TXT record in DNS. A message header carries the DKIM signature, not the SPF policy. An S/MIME certificate is used to encrypt and sign content, and a MIB is an SNMP database."
+  },
+  {
+   "id": "p11-023",
+   "question": "A recipient wants to verify the digital signature that the sender domain applied to a message, using a key published in that domain's DNS. Which of the following mechanisms makes this possible?",
+   "options": [
+    "SPF",
+    "DKIM",
+    "STARTTLS",
+    "DNS filtering"
+   ],
+   "justification": "With DKIM, the sender digitally signs the message, and the recipient verifies the signature against the DKIM record in the sender's DNS. SPF also uses DNS, but it only lists authorized senders and signs nothing. STARTTLS encrypts the transport channel, and DNS filtering blocks access to domains."
+  },
+  {
+   "id": "p11-024",
+   "question": "A domain owner wants to receive reports showing which systems send mail on behalf of the domain in order to detect unauthorized sending. Which of the following mechanisms provides this?",
+   "options": [
+    "SPF",
+    "DKIM",
+    "S/MIME",
+    "DMARC"
+   ],
+   "justification": "DMARC uses the results of SPF and DKIM, defines rules for handling messages and sends reports on mail activity, including the sending systems and unauthorized sending. SPF and DKIM do not report by themselves. S/MIME encrypts and signs individual messages."
+  },
+  {
+   "id": "p11-025",
+   "question": "A domain has no SPF or DKIM records. The administrator wants to deploy DMARC immediately with a reject policy. Which of the following BEST explains why this approach will NOT work as expected?",
+   "options": [
+    "DMARC relies on the results of SPF and DKIM",
+    "DMARC works only with S/MIME certificates",
+    "DMARC requires SNMP v3 to be enabled",
+    "DMARC filters only DNS queries"
+   ],
+   "justification": "DMARC uses the results of SPF and DKIM checks to decide how to handle messages, so without them there is nothing to evaluate. S/MIME, SNMP v3 and DNS query filtering are not DMARC requirements."
+  },
+  {
+   "id": "p11-026",
+   "question": "A user clicks a link in an email, but the mail gateway previously rewrote the address so that the click goes to a reputation-checking service before the destination page opens. Which of the following BEST describes this technique?",
+   "options": [
+    "Sender Policy Framework",
+    "Policy-based encryption",
+    "URL sanitization",
+    "DNS footprinting"
+   ],
+   "justification": "An email gateway can rewrite links (URL sanitization, link anonymization, safe linking, web link transformation) to check them at the time of the click. SPF verifies the sending server. Policy-based encryption encrypts messages that match rules, and DNS footprinting is an attack on zone transfers."
+  },
+  {
+   "id": "p11-027",
+   "question": "A company wants a single point of control for all inbound and outbound mail, with anti-spam filters, antivirus and BEC detection. Which of the following BEST provides this?",
+   "options": [
+    "A DMARC record",
+    "An IMAPS server",
+    "An email gateway",
+    "A DNSSEC resolver"
+   ],
+   "justification": "An email gateway is a point of control for all inbound and outbound mail, with anti-spam filters, antivirus scanners and detection of phishing and Business Email Compromise. DMARC only defines rules for SPF and DKIM results. IMAPS provides mailbox access, and DNSSEC validates DNS responses."
+  },
+  {
+   "id": "p11-028",
+   "question": "A company wants messages that contain the word \"Confidential\" or account numbers to be encrypted automatically, without a user decision. Which of the following BEST achieves this?",
+   "options": [
+    "Policy-based encryption with S/MIME",
+    "An SPF record listing the servers",
+    "Implicit FTPS for the attachments",
+    "A DKIM signature on the sending server"
+   ],
+   "justification": "Policy-based encryption enforces S/MIME when a message matches keywords. S/MIME encrypts the content and provides confidentiality and integrity, but it requires a PKI. SPF and DKIM authenticate the domain but do not encrypt content. FTPS does not apply to email."
+  },
+  {
+   "id": "p11-029",
+   "question": "An employee tries to send a spreadsheet containing customer payment card numbers to a personal mailbox. Which of the following would BEST stop this leak?",
+   "options": [
+    "An SPF record for the company domain",
+    "DNS filtering with Pi-hole",
+    "Channel encryption through STARTTLS",
+    "Email DLP with a blocking rule"
+   ],
+   "justification": "DLP inspects emails and attachments for sensitive data and, depending on the rules, can block the message, warn the sender or encrypt it. SPF does not analyze content. Pi-hole blocks domains, and STARTTLS only encrypts the channel, so the data would still reach the recipient."
+  },
+  {
+   "id": "p11-030",
+   "question": "Which of the following is NOT a typical action of an email DLP rule?",
+   "options": [
+    "Blocking the message",
+    "Signing a DNSSEC record",
+    "Warning the sender",
+    "Automatic encryption"
+   ],
+   "justification": "Typical DLP actions for email are blocking the message, notifying the sender and encrypting automatically. Signing resource record sets (RRsets) is a DNSSEC function that has nothing to do with DLP."
+  },
+  {
+   "id": "p11-031",
+   "question": "A company wants to block access to known malware domains for all devices on the network, including printers and IoT, without installing agents. Which of the following would BEST provide this?",
+   "options": [
+    "Antivirus on every laptop",
+    "DNS filtering on the resolver",
+    "SPF and DKIM records",
+    "SNMP v3 on the switches"
+   ],
+   "justification": "DNS filtering compares queries against a database of domains and blocks malicious sites for every device that uses the resolver. Antivirus protects only hosts that have the agent. SPF, DKIM and SNMP do not filter traffic to websites."
+  },
+  {
+   "id": "p11-032",
+   "question": "A company filters DNS on its office resolver, but its sales staff work on laptops in hotels and at customer sites, outside the company network. Which of the following deployments BEST extends protection to them?",
+   "options": [
+    "Restricting DNS zone transfers",
+    "An SPF record listing the company's servers",
+    "A DNS filter on the office resolver only",
+    "An endpoint agent with DNS filtering"
+   ],
+   "justification": "DNS filtering can be built into endpoint protection tools, so an agent on the laptop blocks malicious domains on any network. A filter on the office resolver only protects devices that use it. Restricting zone transfers protects the company DNS server, and SPF is about email."
+  },
+  {
+   "id": "p11-033",
+   "question": "An external attacker performs a zone transfer from an internal DNS server to a server the attacker controls and learns host names and addresses. Which of the following BEST describes this technique?",
+   "options": [
+    "DNS footprinting",
+    "DNS poisoning",
+    "Downgrade attack",
+    "Business Email Compromise"
+   ],
+   "justification": "DNS footprinting is gathering information about a private network through a zone transfer from its DNS server to an unauthorized server. DNS poisoning supplies forged responses, a downgrade attack lowers the protocol version, and BEC is email fraud."
+  },
+  {
+   "id": "p11-034",
+   "question": "Workstations at a company can use any public DNS resolver, which bypasses the corporate filtering. Which of the following BEST fixes this?",
+   "options": [
+    "Disabling TXT records in the zone",
+    "Moving DNS to port 162",
+    "Enforcing approved resolvers",
+    "Enabling SASL on the controller"
+   ],
+   "justification": "DNS security best practices include using only approved resolvers, restricting zone transfers, controlling who can change records and encrypting DNS traffic. Removing TXT records would break SPF. Port 162 is used for SNMP traps, and SASL applies to LDAP."
+  },
+  {
+   "id": "p11-035",
+   "question": "A company is concerned that an attacker will spoof DNS responses and redirect clients to a fake website. Which of the following BEST allows resolvers to verify that responses are authentic?",
+   "options": [
+    "DNS filtering",
+    "DMARC",
+    "DNSSEC",
+    "LDAPS"
+   ],
+   "justification": "DNSSEC mitigates spoofing and poisoning because the authoritative server signs resource record sets (RRsets) with a key and the resolver verifies the signature. DNS filtering blocks known bad domains but does not check whether responses are authentic. DMARC applies to email, and LDAPS to directories."
+  },
+  {
+   "id": "p11-036",
+   "question": "A public cloud application was hardened at deployment, but later changes by various teams gradually open unnecessary permissions and ports. Which of the following BEST helps catch such deviations?",
+   "options": [
+    "Regular audits and configuration monitoring",
+    "Signing the code for every release",
+    "Fuzz testing the application APIs",
+    "Validating input in the browser"
+   ],
+   "justification": "Cloud hardening means least privilege, data encryption, and regular audits and monitoring that detect changes drifting from the approved configuration. Code signing confirms the publisher and code integrity, fuzz testing looks for input handling bugs, and browser validation is easy to bypass and has nothing to do with cloud configuration."
+  },
+  {
+   "id": "p11-037",
+   "question": "A team moves security testing and quality assurance to earlier stages of development, into the CI/CD pipeline on every commit. Which of the following benefits is MOST likely to result from this change?",
+   "options": [
+    "Postponing testing until the project ends",
+    "No further need for code reviews",
+    "One large deployment after a year of work",
+    "Earlier and cheaper detection of defects"
+   ],
+   "justification": "Shift left means testing and quality assurance earlier in development, so defects and vulnerabilities are found before they reach production, when fixing them costs less. Postponing tests, dropping code reviews and a single large deployment are the opposite of this approach."
+  },
+  {
+   "id": "p11-038",
+   "question": "An API endpoint returns full customer personal data to anyone who knows the URL, without a login. Which of the following vulnerabilities does this describe?",
+   "options": [
+    "Dead code",
+    "Data exposure",
+    "Code reuse",
+    "Memory leak"
+   ],
+   "justification": "Data exposure means that sensitive data is accessible without proper authorization, and strong access control together with encryption in transit and at rest protects against it. Dead code is unused code, code reuse is using existing code again, and a memory leak is a memory management problem."
+  },
+  {
+   "id": "p11-039",
+   "question": "A developer copies a file-parsing module from another, older company project. Which of the following should the developer do before including it in the new application?",
+   "options": [
+    "Remove its error handling for performance",
+    "Test it for security issues",
+    "Move validation to the client browser",
+    "Sign it digitally instead of testing it"
+   ],
+   "justification": "Code reuse saves time and provides consistency, but reused code must be thoroughly tested for security. Removing error handling and validating only on the client side weaken the application. Code signing confirms origin but does not guarantee that the code is secure."
+  },
+  {
+   "id": "p11-040",
+   "question": "A code review reveals an administrative function that nothing has called for several versions but that is still compiled. Which of the following describes this problem?",
+   "options": [
+    "Data exposure",
+    "Code signing",
+    "Fuzz testing",
+    "Dead code"
+   ],
+   "justification": "Dead code is unused code that can be a source of risk, so it should be reviewed and removed regularly. Data exposure is access to data without authorization. Code signing and fuzz testing are protection techniques, not vulnerabilities."
+  },
+  {
+   "id": "p11-041",
+   "question": "A mobile team wants to add a third-party analytics SDK to speed up development. Which of the following BEST reduces the risk of this decision?",
+   "options": [
+    "Testing and validating the SDK before use",
+    "Removing error logging from the app",
+    "Disabling the mobile app sandbox",
+    "Moving secrets into the client code"
+   ],
+   "justification": "Third-party libraries and SDKs speed up development but can bring in outside vulnerabilities, so they must be tested and verified before use. Removing logs, disabling the sandbox and placing secrets in client code all increase the risk."
+  },
+  {
+   "id": "p11-042",
+   "question": "After a database error, an application shows the user a full stack trace with table names. Which of the following is the BEST way to improve error handling?",
+   "options": [
+    "Show the stack trace only to logged-in customers",
+    "Disable error logging on the application server",
+    "Log the details and show the user a generic message",
+    "Move the error messages into the JavaScript code"
+   ],
+   "justification": "With secure error handling, the details go to the logs and the user sees only a generic message. Showing the stack trace to logged-in customers still reveals the database structure. Disabling logging removes data needed for analysis, and JavaScript code is visible to anyone."
+  },
+  {
+   "id": "p11-043",
+   "question": "A team sends thousands of randomly modified files to a parser to see whether the application crashes. Which of the following BEST describes this technique?",
+   "options": [
+    "Static analysis",
+    "Code signing",
+    "Fuzz testing",
+    "Stored procedures"
+   ],
+   "justification": "Fuzz testing looks for vulnerabilities by supplying random input, in mutation-based (changes to existing samples) and generation-based (data created from scratch) variants. Static analysis reads the code without running it. Code signing confirms origin, and stored procedures centralize database logic."
+  },
+  {
+   "id": "p11-044",
+   "question": "A company wants its application to stop running arbitrary SQL queries and only call approved database operations with limited permissions. Which of the following BEST achieves this?",
+   "options": [
+    "Stored procedures",
+    "Client-side validation",
+    "Structured exception handler",
+    "Dead code removal"
+   ],
+   "justification": "Stored procedures centralize reusable database logic and improve security and access control, because the application is granted only the right to call them. Client-side validation is easy to bypass. SEH handles exceptions, and removing dead code does not restrict database queries."
+  },
+  {
+   "id": "p11-045",
+   "question": "Which of the following coding practices BEST prevent buffer overflows? Select TWO.",
+   "options": [
+    "Validation in the browser only",
+    "Showing errors to the user",
+    "Input validation",
+    "Fixed buffer sizes in the code"
+   ],
+   "justification": "Input validation, fixed buffer sizes and control of format strings protect against buffer overflow. Client-side validation can be bypassed, and showing errors discloses information without protecting memory."
+  },
+  {
+   "id": "p11-046",
+   "question": "A developer added a JavaScript check of the national ID number format to a form so users are told about typos sooner. Which of the following is the BEST assessment of this solution?",
+   "options": [
+    "Sufficient, since the browser blocks bad data",
+    "Insecure, so it should be removed entirely",
+    "Unnecessary, since gateway DNS filtering is enough",
+    "Useful, but the server must validate again"
+   ],
+   "justification": "Client-side validation improves usability and performance, but it can be bypassed, so security checks must be performed on the server. The browser guarantees nothing, because a request can be sent directly. Removing convenient validation is not necessary, and DNS filtering does not apply here."
+  },
+  {
+   "id": "p11-047",
+   "question": "A company is moving an application to the public cloud and assumes that the provider is responsible for all of its security. Which of the following shows why this assumption is wrong?",
+   "options": [
+    "Policy-based encryption",
+    "Shared responsibility model",
+    "Sender Policy Framework",
+    "Supported versions extension"
+   ],
+   "justification": "In the shared responsibility model, the provider secures the platform and the customer is responsible for the security of its own applications and their configuration. The other terms relate to email encryption, sender authentication and TLS negotiation."
+  },
+  {
+   "id": "p11-048",
+   "question": "A team wants a tool to analyze source code at commit time, before any working version of the application exists. Which of the following approaches is the BEST fit?",
+   "options": [
+    "DAST",
+    "SAST",
+    "IAST",
+    "Fuzz testing"
+   ],
+   "justification": "SAST analyzes source code before deployment, so it supports the shift-left approach. DAST and fuzz testing require a running application. IAST combines code analysis with runtime testing, so it also needs the application to be running."
+  },
+  {
+   "id": "p11-049",
+   "question": "A penetration tester shows that a script injected into a page can read the session cookie through document.cookie. Which of the following cookie attributes BEST prevents this?",
+   "options": [
+    "Secure",
+    "SameSite",
+    "Expires",
+    "HttpOnly"
+   ],
+   "justification": "The HttpOnly attribute blocks JavaScript access to the cookie, so an injected script cannot read it. Secure makes the browser send the cookie only over HTTPS, SameSite limits sending the cookie in cross-site requests, and Expires shortens the cookie lifetime but does not block reading it."
+  },
+  {
+   "id": "p11-050",
+   "question": "A vendor publishes an update signed with a valid code signing certificate. Which of the following does this signature guarantee?",
+   "options": [
+    "Package integrity and publisher identity",
+    "No bugs or vulnerabilities in any of the code",
+    "Passing SAST and DAST tests before release",
+    "Package compliance with PCI DSS requirements"
+   ],
+   "justification": "Code signing verifies the integrity of the software and the identity of the publisher, but it does not guarantee that the code is secure or free of bugs. The signature says nothing about the tests performed or about regulatory compliance."
+  },
+  {
+   "id": "p11-051",
+   "question": "The \"country\" field on a form accepts any text. Which of the following validation methods is BEST according to good practice?",
+   "options": [
+    "Blocklisting known bad characters",
+    "Validation in the browser only",
+    "Allowlisting permitted values",
+    "No validation when TLS encrypts traffic"
+   ],
+   "justification": "Input validation checks and sanitizes untrusted data, and allowlisting is preferred over blocklisting because lists of forbidden patterns always miss something. Browser validation can be bypassed, and TLS protects the transmission, not the correctness of the data."
+  },
+  {
+   "id": "p11-052",
+   "question": "A penetration tester reports that the application session cookie is set without any attributes and remains valid for a year. Which of the following actions would BEST strengthen the protection of session data? Select TWO.",
+   "options": [
+    "Secure, HttpOnly and SameSite attributes",
+    "Limiting validity through expiration",
+    "Checking the cookie only in the browser",
+    "Showing session errors to the user"
+   ],
+   "justification": "Secure cookies protect session and authentication data, so the Secure, HttpOnly and SameSite attributes should be used and the cookie lifetime should be limited with expiration settings. Checks performed only on the client side can be bypassed, and errors belong in the logs, not in the user interface."
+  },
+  {
+   "id": "p11-053",
+   "question": "A developer asks why all data coming in from application forms should be validated and sanitized. Which of the following classes of attacks does this practice MOST directly protect against?",
+   "options": [
+    "Injection attacks",
+    "Downgrade attacks",
+    "DNS footprinting",
+    "Business Email Compromise"
+   ],
+   "justification": "Input validation checks and sanitizes untrusted input, which helps prevent injection attacks. A downgrade attack forces an older TLS version, DNS footprinting abuses DNS zone transfers, and BEC is email fraud detected by an email gateway."
+  },
+  {
+   "id": "p11-054",
+   "question": "An analyst must run a suspicious attachment to observe its behavior without putting the system or network at risk. Which of the following should the analyst use?",
+   "options": [
+    "Sandbox",
+    "Email DLP",
+    "DNSSEC",
+    "Code signing"
+   ],
+   "justification": "Sandboxing isolates software from the system and network and allows malware to be run safely for analysis. DLP protects against data leaks, DNSSEC validates DNS responses, and code signing confirms the origin of code but does not isolate it."
+  },
+  {
+   "id": "p11-055",
+   "question": "A browser runs each tab in a separate process with no access to operating system functions. Which of the following security mechanisms does this describe?",
+   "options": [
+    "Stored procedures",
+    "DNS filtering",
+    "Fuzz testing",
+    "Software sandboxing"
+   ],
+   "justification": "Sandboxing cuts software off from operating system functions, and it is widely used by browsers and by operating systems themselves. Stored procedures apply to databases, DNS filtering blocks domains, and fuzz testing is a testing method."
+  },
+  {
+   "id": "p11-056",
+   "question": "A salesperson downloads email to a single laptop and wants messages removed from the server after download, over an encrypted connection. Which of the following ports does the email client connect to by default?",
+   "options": [
+    "TCP 993 for IMAPS",
+    "TCP 995 for POP3S",
+    "TCP 465 for SMTPS",
+    "TCP 587 for SMTP"
+   ],
+   "justification": "Downloading mail from the server to one client is POP3, and its encrypted version, POP3S, uses port 995 by default. Port 993 belongs to IMAPS, which synchronizes a mailbox across multiple devices. Ports 465 and 587 are used by SMTP to send mail, not to access a mailbox."
+  },
+  {
+   "id": "p11-057",
+   "question": "An administrator is explaining to management how DNSSEC lets a resolver confirm that a DNS response is authentic. Which of the following is the correct description?",
+   "options": [
+    "The resolver checks the domain against a list of malicious domains",
+    "The server encrypts the client's queries and responses",
+    "The authoritative server signs a set of records with a key",
+    "The server allows zone transfers only to trusted hosts"
+   ],
+   "justification": "DNSSEC adds a validation process for DNS responses. The authoritative server for the zone signs a package of resource records (RRset) with a key, and the resolver verifies that signature. Checking domains against a list of malicious domains is DNS filtering, encrypting DNS traffic protects confidentiality but does not prove a response is authentic, and restricting zone transfers protects against DNS footprinting."
+  },
+  {
+   "id": "p11-058",
+   "question": "Employees connect through hotel Wi-Fi, and the network operator can see which domains they visit by reading their DNS queries. Which of the following would BEST hide the content of these queries?",
+   "options": [
+    "Deploying DNSSEC for the company domain",
+    "Encrypting DNS traffic to a trusted resolver",
+    "Restricting zone transfers to company servers",
+    "Access controls on record changes in the zone"
+   ],
+   "justification": "Encrypting DNS traffic protects the confidentiality of the queries, so the network operator cannot read the domain names. DNSSEC signs responses to protect them from forgery, but it does not encrypt queries. Restricting zone transfers and controlling record changes protect the company DNS server, not client traffic on someone else's network."
+  },
+  {
+   "id": "p11-059",
+   "question": "Which of the following is the code mechanism that catches exceptions and lets an application handle an error in a controlled way instead of crashing?",
+   "options": [
+    "Server-side input validation",
+    "Defined buffer size constant",
+    "Structured exception handler",
+    "Generation-based fuzz testing"
+   ],
+   "justification": "A structured exception handler (SEH) catches exceptions so the application can handle the error safely and write the details to logs instead of showing them to the user. Server-side input validation checks incoming data, a defined buffer size constant protects against buffer overflow, and generation-based fuzz testing is a testing method, not an error-handling mechanism in running code."
+  },
+  {
+   "id": "p11-060",
+   "question": "An application database stores customers' national ID numbers. The team has already enforced access control on the API. Which of the following additional measures BEST limits the impact of data exposure if someone copies the database files from the server?",
+   "options": [
+    "Fuzz testing the application parser",
+    "Encrypting the data at rest",
+    "Signing the application code",
+    "Validating data in the browser"
+   ],
+   "justification": "Data exposure is countered by strong access control and by encrypting data in transit and at rest, so copied database files are useless without the key. Fuzz testing looks for input handling bugs, code signing confirms the publisher, and browser validation does not protect files on the server."
+  },
+  {
+   "id": "p11-061",
+   "question": "A web application logs thousands of failed logins against one account, but the team finds out only a week later during a routine review. Which of the following would BEST reduce the time to detect such events?",
+   "options": [
+    "Moving the application into a sandbox",
+    "Signing the application code with a certificate",
+    "Real-time alerting based on the logs",
+    "Removing unused code from the application"
+   ],
+   "justification": "Enhanced logging with real-time alerting supports threat detection and response, because the team learns about the attack immediately rather than during a review. A sandbox isolates software from the system, code signing confirms integrity and publisher identity, and removing dead code reduces the attack surface. None of these speeds up detection."
+  },
+  {
+   "id": "p11-062",
+   "question": "An application in a public cloud uses a service account with full administrator rights over the entire subscription, although it only reads data from one storage container. Which of the following would BEST improve the security of this application?",
+   "options": [
+    "Limiting the account role to that one container",
+    "Moving data validation to the web browser",
+    "Handing all responsibility to the cloud provider",
+    "Extending the lifetime of session cookies"
+   ],
+   "justification": "Least privilege is a core part of cloud hardening, so the service account should only have rights to read that one container. Browser-side validation can be bypassed, the shared responsibility model does not allow shifting application security to the provider, and longer-lived cookies increase the risk of session hijacking."
+  }
+ ]
+}

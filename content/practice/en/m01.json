@@ -1,0 +1,698 @@
+{
+ "module": "m01",
+ "questions": [
+  {
+   "id": "p01-001",
+   "question": "A salesperson left a company laptop in a taxi. The drive was fully encrypted, so whoever finds it cannot read the files containing customer quotes. Which of the following security properties did full-disk encryption preserve?",
+   "options": [
+    "Confidentiality",
+    "Integrity",
+    "Availability",
+    "Non-repudiation"
+   ],
+   "justification": "Disk encryption ensures that only authorized people can read the data, which is the definition of confidentiality. Integrity concerns unauthorized changes, and none occurred here. Availability was actually affected because the salesperson lost the device, and encryption does not protect it. Non-repudiation means a person cannot deny creating or modifying data."
+  },
+  {
+   "id": "p01-002",
+   "question": "Which of the following security properties means that data is stored and transferred as intended and that any modification is authorized?",
+   "options": [
+    "Availability",
+    "Integrity",
+    "Confidentiality",
+    "Non-repudiation"
+   ],
+   "justification": "Integrity means exactly this: data is stored and transferred as intended, and every change is authorized. Availability means authorized users can access information when they need it. Confidentiality means only authorized people can read it. Non-repudiation means a subject cannot deny creating or modifying data."
+  },
+  {
+   "id": "p01-003",
+   "question": "An attacker gained access to a network share, read a confidential wholesale price list, and raised the prices in it without anyone's approval. The file remained available to employees the entire time. Which of the following security properties did the attacker violate? Select TWO.",
+   "options": [
+    "Integrity",
+    "Availability",
+    "Confidentiality",
+    "Non-repudiation"
+   ],
+   "justification": "An unauthorized person reading the price list violates confidentiality, and the unauthorized price change violates integrity. Availability was not affected because the file was available the whole time. Non-repudiation concerns denying the creation or modification of data, and the scenario does not mention it."
+  },
+  {
+   "id": "p01-004",
+   "question": "Ransomware encrypted a hospital server that stores medical records. The investigation found no data exfiltration, but physicians could not open patient charts for two days. Which of the following security properties was MOST directly violated?",
+   "options": [
+    "Confidentiality",
+    "Non-repudiation",
+    "Availability",
+    "Integrity"
+   ],
+   "justification": "Authorized users could not access information when they needed it, which is a loss of availability. Availability is easy to overlook, yet it matters as much as the other properties. Confidentiality was not affected because no data leaked. Integrity and non-repudiation concern unauthorized changes and denial of authorship, which the scenario does not describe."
+  },
+  {
+   "id": "p01-005",
+   "question": "A passenger on a train looks over an employee's shoulder and reads a confidential contract with a business partner on the screen. The passenger neither changes nor copies anything. Which of the following security properties was violated?",
+   "options": [
+    "Integrity",
+    "Availability",
+    "Non-repudiation",
+    "Confidentiality"
+   ],
+   "justification": "An unauthorized person read the information, and confidentiality means that only authorized people can read it. Integrity was intact because the contract text did not change. Availability was also unaffected because the employee still has access to the document. Non-repudiation concerns denying the creation or modification of data."
+  },
+  {
+   "id": "p01-006",
+   "question": "An audit finds that server administrators can delete entries from the log that records their own actions. Which of the following access control elements is MOST weakened by this?",
+   "options": [
+    "Accounting",
+    "Authentication",
+    "Authorization",
+    "Identification"
+   ],
+   "justification": "Accounting records how privileges are used in a log that users cannot disable or change. If administrators can erase entries about themselves, the record of their actions can no longer be trusted. Authentication confirms identity at logon, authorization decides access to a resource, and identification is creating the account after identity is confirmed. None of them relies on this log."
+  },
+  {
+   "id": "p01-007",
+   "question": "On a factory floor, five operators log in to the machine control panel with one shared account. After a wrong settings change, nobody can determine who made it. Which of the following security properties is missing in this setup?",
+   "options": [
+    "Confidentiality",
+    "Non-repudiation",
+    "Availability",
+    "Integrity"
+   ],
+   "justification": "With a shared account, no change can be tied to a specific person, so anyone can deny making it. That is a lack of non-repudiation. Integrity is about whether changes are authorized, and here an authorized operator changed the settings. Confidentiality and availability were not affected, because no outsider read the data and the panel kept working."
+  },
+  {
+   "id": "p01-008",
+   "question": "An online store runs three application servers behind a load balancer so that the failure of one server does not stop sales. Which of the following security properties does this strengthen?",
+   "options": [
+    "Confidentiality",
+    "Integrity",
+    "Availability",
+    "Non-repudiation"
+   ],
+   "justification": "Redundant servers keep the service accessible to customers even when one of them fails, which is availability. Confidentiality protects data from being read by unauthorized people, and a load balancer encrypts nothing. Integrity is about unauthorized changes, and non-repudiation ties actions to a specific person."
+  },
+  {
+   "id": "p01-009",
+   "question": "A new employee receives an account, signs in with a password, and opens a file the employee has rights to, and the system records the action in a log. In which of the following orders do these access control steps occur?",
+   "options": [
+    "Authentication, identification, accounting, authorization",
+    "Identification, authorization, authentication, accounting",
+    "Authorization, authentication, identification, accounting",
+    "Identification, authentication, authorization, accounting"
+   ],
+   "justification": "Access control follows four steps in order: identification (the system owner verifies identity and creates the account), authentication (the submitted password is compared with the stored hash), authorization (the permission list is checked for each action), and accounting (the action is written to a log). A user can authenticate only to an account that already exists, and permissions are checked after authentication, so the other orders are wrong."
+  },
+  {
+   "id": "p01-010",
+   "question": "A systems administrator wants to detect quickly any unauthorized change to configuration files on the servers. Which of the following BEST protects integrity in this case?",
+   "options": [
+    "Comparing file hashes to a baseline",
+    "Encrypting the entire server drive",
+    "A second server on standby",
+    "A warning banner at logon"
+   ],
+   "justification": "A hash changes with every modification of a file, so comparing it to a stored baseline detects unauthorized changes, which is the core of integrity. Full disk encryption protects the confidentiality of data at rest but does not show that someone changed a file on a running system. A standby server strengthens availability, and a banner only discourages and detects nothing."
+  },
+  {
+   "id": "p01-011",
+   "question": "After a wave of compromised accounts, a company adds a second factor to logon: a code from a phone app. Which of the following access control steps does this change strengthen?",
+   "options": [
+    "Identification",
+    "Authentication",
+    "Authorization",
+    "Accounting"
+   ],
+   "justification": "A second factor gives stronger proof that the account is being used by its owner, which is the job of authentication. Identification is the earlier step of confirming identity and creating the account. Authorization decides what a logged-on user can access, and accounting records what the user did. MFA changes none of those steps."
+  },
+  {
+   "id": "p01-012",
+   "question": "A business owner asks why organizations adopt a framework such as the NIST CSF at all. Which of the following answers BEST reflects the reasons?",
+   "options": [
+    "Only when the company already has its own SOC",
+    "Only after a confirmed incident",
+    "By choice or due to a legal requirement",
+    "Only when the board hires a CISO"
+   ],
+   "justification": "An organization may adopt a framework by its own choice or be required to follow it by a legal or regulatory requirement. Having a SOC, hiring a CISO, or a previous incident is not a prerequisite for using a framework."
+  },
+  {
+   "id": "p01-013",
+   "question": "A company received a gap analysis report prepared against NIS2 requirements. Which of the following is NOT a typical part of such a report?",
+   "options": [
+    "List of missing security controls",
+    "Framework-based compliance score",
+    "Remediation recommendations",
+    "Proof of vulnerability exploitation"
+   ],
+   "justification": "A gap analysis report contains three elements: missing controls, a score against the framework, and remediation recommendations. Exploiting vulnerabilities is the job of a penetration test, and a gap analysis is neither a pentest nor a vulnerability scan. The other three options are normal parts of such a report."
+  },
+  {
+   "id": "p01-014",
+   "question": "In a gap analysis, which of the following are an organization's existing security controls compared against?",
+   "options": [
+    "Framework or regulatory requirements",
+    "Results of the latest penetration test",
+    "Vulnerability list from a network scanner",
+    "Controls used by competing companies"
+   ],
+   "justification": "A gap analysis compares existing controls with the requirements of a framework or regulation. Penetration test and network scanner results are technical findings, and a gap analysis does not look for technical holes. Comparing with competitors is benchmarking, not gap analysis."
+  },
+  {
+   "id": "p01-015",
+   "question": "A manager approved a large order in the purchasing system and, a month later, claims to have never done so. The company wants to ensure that approvers cannot successfully deny their decisions in the future. Which of the following security properties should the company strengthen to BEST meet this goal?",
+   "options": [
+    "Confidentiality",
+    "Non-repudiation",
+    "Availability",
+    "Integrity"
+   ],
+   "justification": "Non-repudiation means a person cannot deny having created or modified data. Integrity protects the order against unauthorized changes but does not tie the decision to a person. Confidentiality concerns who can read the data, and availability concerns access to it when needed."
+  },
+  {
+   "id": "p01-016",
+   "question": "The HR department checks a new employee's government-issued ID, confirms the employee's identity, and only then creates an account in the system. Which of the following access control steps does this process describe?",
+   "options": [
+    "Authentication",
+    "Authorization",
+    "Identification",
+    "Accounting"
+   ],
+   "justification": "Identification means verifying identity (identity proofing) and creating the user account. Authentication happens at every sign-in and proves that the right person is using the account. Authorization checks permissions when resources are accessed, and accounting records the use of those permissions."
+  },
+  {
+   "id": "p01-017",
+   "question": "A user enters a password, and the system computes its hash and compares it with the value stored in the account database. Which of the following access control steps is this?",
+   "options": [
+    "Identification",
+    "Accounting",
+    "Authorization",
+    "Authentication"
+   ],
+   "justification": "Authentication compares the submitted credential with the stored hash, proving that the account owner is the one using it. Identification is the earlier step of creating the account after identity is verified. Authorization checks permissions for a specific action, and accounting records what the user did."
+  },
+  {
+   "id": "p01-018",
+   "question": "A signed-in accountant tries to open the legal department's folder. The system checks the folder's ACL and denies access. Which of the following access control steps took place?",
+   "options": [
+    "Authorization",
+    "Authentication",
+    "Identification",
+    "Accounting"
+   ],
+   "justification": "Checking whether an authenticated user may perform an action, based on a permission list (ACL), is authorization. Authentication already happened at sign-in. Identification concerns account creation, and accounting records the use of permissions, which may have happened as well but did not decide the denial."
+  },
+  {
+   "id": "p01-019",
+   "question": "An auditor wants to know who opened payroll files and when. The system records every access in a log that users cannot disable or edit. Which of the following access control elements provides this?",
+   "options": [
+    "Authentication",
+    "Accounting",
+    "Identification",
+    "Authorization"
+   ],
+   "justification": "Accounting means logging how users exercise their permissions, and users cannot disable that log themselves. Authentication verifies identity at sign-in, identification creates the account, and authorization decides on access. None of them creates a trail for a later audit."
+  },
+  {
+   "id": "p01-020",
+   "question": "IAM is now discussed more often than the older AAA model. Which of the following elements does IAM emphasize that AAA omits?",
+   "options": [
+    "Authentication",
+    "Authorization",
+    "Identification",
+    "Accounting"
+   ],
+   "justification": "The term IAM (Identity and Access Management) emphasizes identification, meaning identity proofing and account creation. The AAA framework lacks this element. AAA consists of authentication, authorization, and accounting, so those three are already part of it."
+  },
+  {
+   "id": "p01-021",
+   "question": "In security control classification, how does a category differ from a functional type?",
+   "options": [
+    "Category describes the goal, type the implementation",
+    "Category describes cost, type the owner",
+    "Category covers hardware, type software",
+    "Category describes implementation, type the goal"
+   ],
+   "justification": "The category describes how a control is implemented, and the functional type describes what it is meant to achieve. Swapping the two is a common mistake. Cost and ownership are not a basis for classification, and a hardware versus software split reflects neither category nor type."
+  },
+  {
+   "id": "p01-022",
+   "question": "A company has a document access policy. Every quarter, an analyst manually checks whether file system permissions match this policy. Which of the following categories does this quarterly check belong to?",
+   "options": [
+    "Operational",
+    "Managerial",
+    "Technical",
+    "Physical"
+   ],
+   "justification": "Manually checking that permissions match the policy is a typical operational control because a person performs it. The access policy itself would be managerial, and the file system permissions would be technical. Physical covers access to buildings and equipment."
+  },
+  {
+   "id": "p01-023",
+   "question": "Management approved a password policy, and an administrator configured the operating system to enforce the minimum password length from that policy. Which of the following categories do these two controls belong to? Select TWO.",
+   "options": [
+    "Physical",
+    "Managerial",
+    "Operational",
+    "Technical"
+   ],
+   "justification": "A single rule yields a managerial control (the policy document, which is oversight) and a technical control (enforcement built into the operating system). Operational would require a person to act, such as manually checking passwords. Physical concerns access to rooms and equipment."
+  },
+  {
+   "id": "p01-024",
+   "question": "All workstations run antivirus software managed centrally from a console. Which of the following control categories does this antivirus belong to?",
+   "options": [
+    "Managerial",
+    "Operational",
+    "Technical",
+    "Physical"
+   ],
+   "justification": "A control built into the operating system or software is technical, and AV is a typical example. Managerial means oversight, such as policies and risk assessments. Operational requires a person, and physical concerns access to buildings and equipment."
+  },
+  {
+   "id": "p01-025",
+   "question": "Every morning, an analyst manually reviews firewall logs and reports unusual connections to a supervisor. Which of the following categories BEST classifies this control?",
+   "options": [
+    "Technical",
+    "Managerial",
+    "Physical",
+    "Operational"
+   ],
+   "justification": "What matters is who carries out the control. Here a person does it, so the control is operational, and log review by an analyst is a typical example. Technical is the trap because the firewall itself is a technical control, but the described activity is the analyst's work. Managerial means oversight and policies, and physical concerns facilities."
+  },
+  {
+   "id": "p01-026",
+   "question": "Why does an organization map its security controls to categories and types even though these classifications partly overlap?",
+   "options": [
+    "To compare its capabilities with frameworks",
+    "To lower its insurance premium",
+    "To identify who is to blame after an incident",
+    "To set the budget for each department"
+   ],
+   "justification": "Classification helps evaluate the organization's capabilities against frameworks and best practices, even when the categories partly overlap. Insurance, assigning blame, and departmental budgets are not its purpose."
+  },
+  {
+   "id": "p01-027",
+   "question": "Steel bollards were installed in front of an office building to physically prevent a car from driving into the lobby. Which of the following BEST describe this control? Select TWO.",
+   "options": [
+    "Physical",
+    "Detective",
+    "Preventive",
+    "Operational"
+   ],
+   "justification": "Bollards control physical access to a facility, so they belong to the physical category. A barrier that stops an attack before it happens is a preventive type. Detective would require detecting an event, and bollards record nothing. Operational would mean a control performed by a person."
+  },
+  {
+   "id": "p01-028",
+   "question": "Which of the following functional control types acts primarily DURING an attack and identifies an attempted or successful intrusion?",
+   "options": [
+    "Preventive",
+    "Detective",
+    "Corrective",
+    "Directive"
+   ],
+   "justification": "A detective control identifies an attempted or successful intrusion and operates during the attack. Preventive works before an attack, and corrective works after it. Directive enforces a rule of behavior and is not tied to the timing of an attack."
+  },
+  {
+   "id": "p01-029",
+   "question": "A FIM (file integrity monitoring) tool notices that a system file on a server was replaced and sends a notification to the administrator. Which of the following functional control types is this?",
+   "options": [
+    "Preventive",
+    "Corrective",
+    "Detective",
+    "Compensating"
+   ],
+   "justification": "File verification is an example of a detective control: it detects the change but neither blocks nor reverses it. A preventive control would have stopped the replacement. A corrective control would restore the original file, and a compensating control substitutes for another, primary control."
+  },
+  {
+   "id": "p01-030",
+   "question": "Until now, the entrance to the company parking lot had only a camera that records incoming cars. The company is now installing a gate arm that opens only with an employee badge. How does the functional type of the entrance control change?",
+   "options": [
+    "From corrective to detective",
+    "From detective to corrective",
+    "From preventive to detective",
+    "From detective to preventive"
+   ],
+   "justification": "A recording camera serves to monitor and detect, so it is detective. The gate arm is a barrier that physically stops unauthorized entry before it happens, which makes it preventive. Neither control is corrective because neither repairs the effects of an incident. A change from preventive to detective would describe replacing the gate arm with a camera."
+  },
+  {
+   "id": "p01-031",
+   "question": "The column holding payment card numbers in a database is encrypted, so even someone with access to the database files cannot read the numbers. Which of the following functional control types is this?",
+   "options": [
+    "Preventive",
+    "Detective",
+    "Corrective",
+    "Deterrent"
+   ],
+   "justification": "Encryption is an example of a preventive control because it logically restricts unauthorized access to data before an attack succeeds. A detective control would only detect the access attempt. A corrective control repairs the effects after an incident, and a deterrent works psychologically without technically blocking anything."
+  },
+  {
+   "id": "p01-032",
+   "question": "Which of the following functional types does CompTIA assign incident response policies to?",
+   "options": [
+    "Directive",
+    "Corrective",
+    "Detective",
+    "Preventive"
+   ],
+   "justification": "Incident response policies, backups, and patch management are examples of corrective controls. They respond to an incident, repair its effects, and can prevent it from happening again. Directive enforces everyday rules of behavior, detective identifies an attack, and preventive acts before it."
+  },
+  {
+   "id": "p01-033",
+   "question": "A dummy camera with no power, which records nothing, hangs above the warehouse entrance. Which of the following functional control types BEST describes it?",
+   "options": [
+    "Detective",
+    "Preventive",
+    "Deterrent",
+    "Compensating"
+   ],
+   "justification": "The dummy camera captures no images, so it cannot detect anything. It works only psychologically by discouraging intrusion, which is the definition of a deterrent. Detective would require actual recording, preventive would require physically blocking the entrance, and compensating would mean substituting for another, primary control."
+  },
+  {
+   "id": "p01-034",
+   "question": "Each time a user signs in to a server, a banner appears: “Authorized users only. By using this system, you accept the security policy, and misuse will be prosecuted.” Which of the following functional types does this banner represent? Select TWO.",
+   "options": [
+    "Corrective",
+    "Deterrent",
+    "Detective",
+    "Directive"
+   ],
+   "justification": "A login banner is a deterrent (it discourages misuse by threatening consequences) and often also directive (it imposes rules for using the system). The banner detects nothing, so it is not detective, and it does not repair the effects of an incident, so it is not corrective."
+  },
+  {
+   "id": "p01-035",
+   "question": "Every new employee signs an acceptable use policy (AUP) that defines what is prohibited on company equipment. Which of the following functional control types is this?",
+   "options": [
+    "Directive",
+    "Preventive",
+    "Detective",
+    "Corrective"
+   ],
+   "justification": "An AUP imposes rules of behavior, which is exactly how a directive control is defined. Policies and codes of conduct are typical examples. A preventive control would have to block the prohibited action technically or physically. Detective controls identify violations, and corrective controls repair the effects after an incident."
+  },
+  {
+   "id": "p01-036",
+   "question": "How does a deterrent control differ from a preventive control?",
+   "options": [
+    "It acts after an attack instead of before",
+    "It discourages but does not block anything",
+    "It detects an attack but does not stop it",
+    "It replaces a control a standard requires"
+   ],
+   "justification": "A deterrent discourages intrusion psychologically but does not physically block anything. A preventive control actually restricts access physically or logically. Acting after an attack describes corrective, detecting without blocking describes detective, and replacing a required control describes compensating."
+  },
+  {
+   "id": "p01-037",
+   "question": "A company installs bright lighting around its parking lot and fence so that a would-be intruder feels exposed and gives up. Which of the following functional types BEST describes this lighting?",
+   "options": [
+    "Directive",
+    "Corrective",
+    "Deterrent",
+    "Detective"
+   ],
+   "justification": "Lighting is an example of a deterrent control because it discourages psychologically rather than blocking. Directive enforces a rule of behavior, such as a code of conduct. Corrective repairs the effects of an incident. Light alone neither detects nor records an intruder, so it is not detective."
+  },
+  {
+   "id": "p01-038",
+   "question": "A hospital ultrasound machine runs an operating system that the vendor no longer patches. An auditor requires the machine to be secured in line with the framework. Which of the following steps is an example of a compensating control?",
+   "options": [
+    "Restoring the device from an image after a failure",
+    "Isolating the device on a separate network",
+    "A warning banner on the device screen",
+    "A device operating manual for staff"
+   ],
+   "justification": "The primary control here would be patch management, which cannot be performed. Isolating the device on a separate network substitutes for that control, and a compensating control is exactly such a substitute tied to framework compliance. Restoring from an image is corrective. The banner is a deterrent, and the staff manual is directive."
+  },
+  {
+   "id": "p01-039",
+   "question": "A framework requires badge locks on the server room doors, but the historic preservation office refuses to allow their installation in the building. Instead, a guard is permanently stationed at the door and admits only people on a list. From a compliance standpoint, how should the guard post BEST be classified?",
+   "options": [
+    "Directive",
+    "Corrective",
+    "Deterrent",
+    "Compensating"
+   ],
+   "justification": "The guard post replaces the primary control required by the framework (badge locks), and a compensating control is exactly such a substitute tied to framework compliance. The guard may also deter, but the question is about the guard's substitute role. Directive enforces a rule of behavior, and corrective repairs the effects of an incident."
+  },
+  {
+   "id": "p01-040",
+   "question": "Which of the following sets contains ONLY examples of corrective controls?",
+   "options": [
+    "Backups, patching, response procedures",
+    "Alarms, monitoring, file verification",
+    "Encryption, firewalls, door locks",
+    "Signs, banners, bright lighting"
+   ],
+   "justification": "Corrective controls act after an attack: they fix the damage and help prevent a repeat, and typical examples are data backups, patch management, and incident response procedures. Alarms, monitoring, and file verification are detective controls. Encryption, firewalls, and locks are preventive, while signs, banners, and lighting are deterrent."
+  },
+  {
+   "id": "p01-041",
+   "question": "A team is listing controls that operate before an attack and physically or logically restrict unauthorized access. Which of the following belong to this group? Select TWO.",
+   "options": [
+    "An alarm on the warehouse door",
+    "Database encryption",
+    "A server backup",
+    "A perimeter firewall"
+   ],
+   "justification": "The description matches preventive controls, and encryption and a firewall are typical examples because they block access before an attack succeeds. A door alarm detects an intrusion, so it is detective. A backup only helps after an incident, so it is corrective."
+  },
+  {
+   "id": "p01-042",
+   "question": "At a small company, the same accountant both prepares and approves payments, although the framework requires two people to do this. The company cannot afford a second position, so the CEO reviews all completed payments every week. Which of the following BEST classifies this review?",
+   "options": [
+    "Directive",
+    "Deterrent",
+    "Compensating",
+    "Corrective"
+   ],
+   "justification": "The weekly review substitutes for the principal control the framework requires, which is splitting the task between two people, and a compensating control is exactly such a substitute. A directive control enforces a rule of behavior, such as a policy. A deterrent only discourages psychologically, and a corrective control fixes the effects of an incident afterward."
+  },
+  {
+   "id": "p01-043",
+   "question": "A SIEM correlates logs from the domain controller and the VPN server and raises an alert after fifty failed logons to one account within a minute. It does not block anything itself. Which of the following control types is this?",
+   "options": [
+    "Preventive",
+    "Corrective",
+    "Directive",
+    "Detective"
+   ],
+   "justification": "The SIEM alert identifies an intrusion attempt in progress, so it operates during the attack, which is the mark of a detective control. A preventive control would have to block the logons before the attack succeeds. A corrective control fixes the effects after an incident, and a directive control enforces a rule of behavior, such as a password policy."
+  },
+  {
+   "id": "p01-044",
+   "question": "A security procedure requires every employee to report a lost access card to reception within one hour. Which of the following control types does this requirement represent?",
+   "options": [
+    "Directive",
+    "Detective",
+    "Preventive",
+    "Compensating"
+   ],
+   "justification": "The procedure enforces a specific behavior from employees, which is how a directive control is defined. A detective control would detect an event itself, such as an alarm. A preventive control would physically or logically block access, and a compensating control would substitute for a principal control that cannot be implemented."
+  },
+  {
+   "id": "p01-045",
+   "question": "A document approved by management defines information classification levels and assigns data owners responsible for overseeing the data. Which of the following control categories does this belong to?",
+   "options": [
+    "Operational",
+    "Managerial",
+    "Technical",
+    "Physical"
+   ],
+   "justification": "Managerial controls provide oversight, and policies and documents that assign responsibility are typical examples. An operational control would rely on a person carrying it out, such as manually labeling documents. A technical control runs in a system or software, and a physical control governs access to buildings and hardware."
+  },
+  {
+   "id": "p01-046",
+   "question": "Before the help desk resets a password, a technician calls back the number on file with HR and asks verification questions. The ticketing system only records the result of the call. Which of the following categories BEST fits this verification?",
+   "options": [
+    "Technical",
+    "Managerial",
+    "Operational",
+    "Physical"
+   ],
+   "justification": "The category depends on who carries out the control, and here a person performs the verification, so it is operational. Technical is the trap, because a ticketing system runs in the background, but it only records the result. Managerial covers oversight and policies, and physical covers access to rooms and hardware."
+  },
+  {
+   "id": "p01-047",
+   "question": "In a data center, one customer's racks stand in a locked steel cage, and only that customer's staff has the key. Which of the following categories does this cage belong to?",
+   "options": [
+    "Technical",
+    "Operational",
+    "Managerial",
+    "Physical"
+   ],
+   "justification": "The physical category covers devices that control access to premises and hardware, and a locked cage around the racks does exactly that. Technical controls run in operating systems, software, or network appliances. Operational controls rely on a person, and managerial controls provide oversight, such as policies."
+  },
+  {
+   "id": "p01-048",
+   "question": "A company needs a team that monitors security system alerts around the clock and responds to suspicious events. The company is also considering buying this service from an external provider. Which of the following units does the company want to build or buy?",
+   "options": [
+    "SOC",
+    "DevSecOps",
+    "ISSO",
+    "SecOps"
+   ],
+   "justification": "A Security Operations Center is a hub for continuous monitoring, usually operating 24/7 and often outsourced as a service. DevSecOps builds security into software development. An ISSO is a single person responsible for a specific system. SecOps describes cooperation between security and IT operations teams, not a monitoring center."
+  },
+  {
+   "id": "p01-049",
+   "question": "A company wants IT administrators and security specialists to stop working in separate silos and to jointly manage changes, patches, and configuration of production systems. Which of the following models BEST describes this approach?",
+   "options": [
+    "DevSecOps",
+    "SecOps",
+    "CSIRT",
+    "SOC"
+   ],
+   "justification": "SecOps means the security team working together with IT operations. DevSecOps concerns building security into the software development life cycle and the CI/CD pipeline, not day-to-day system maintenance. A CSIRT responds to incidents, and a SOC continuously monitors events."
+  },
+  {
+   "id": "p01-050",
+   "question": "A SOC analyst confirmed that an alert is a real intrusion rather than a false positive. Which of the following units typically takes over handling of this incident?",
+   "options": [
+    "DevSecOps",
+    "SecOps",
+    "CSIRT",
+    "ISSO"
+   ],
+   "justification": "Once the SOC confirms an incident, a CIRT or CSIRT, the incident response team, takes over. DevSecOps handles security in the development process. SecOps is the cooperation between security and IT operations, and an ISSO is a role responsible for the security of a single system."
+  },
+  {
+   "id": "p01-051",
+   "question": "A DevSecOps team wants security flaws in code to surface as early as possible instead of just before deployment. Where should the team BEST run automated security tests?",
+   "options": [
+    "Once a year, before an external audit",
+    "Only after the SOC reports an incident",
+    "Manually, after release to production",
+    "In the CI/CD pipeline on every change"
+   ],
+   "justification": "DevSecOps builds security into the entire development life cycle, so tests run automatically in the CI/CD pipeline on every code change. A yearly review before an audit and manual tests after deployment find flaws too late. Waiting for an incident reported by the SOC means the flaw has already reached production."
+  },
+  {
+   "id": "p01-052",
+   "question": "A development team adds a scanner to the CI/CD pipeline that fails the build when it detects a library with a known vulnerability. Which of the following approaches is this team implementing?",
+   "options": [
+    "DevSecOps",
+    "SOC",
+    "CSIRT",
+    "Help desk"
+   ],
+   "justification": "DevSecOps builds security into the entire development life cycle. Controls work from the start, already in the CI/CD pipeline, instead of only before deployment. A SOC monitors events in production, a CSIRT responds to incidents, and a help desk handles user requests and problems."
+  },
+  {
+   "id": "p01-053",
+   "question": "A law firm exchanges contracts with clients by email and wants proof of who sent each version of a document that the sender cannot dispute. Which of the following BEST provides this?",
+   "options": [
+    "Encrypting the email in transit",
+    "A hash of the contract in the email body",
+    "The sender's digital signature",
+    "A backup of the sender's mailbox"
+   ],
+   "justification": "A digital signature is created with a private key that only the sender holds, so it ties the document to a specific person and provides non-repudiation. Encryption in transit protects confidentiality but does not prove who sent the file. A hash on its own detects a change to the content, but anyone can calculate it. A backup protects the availability of the mailbox."
+  },
+  {
+   "id": "p01-054",
+   "question": "A bank adds a digital signature to every wire transfer order a customer sends. Which of the following does this signature NOT provide?",
+   "options": [
+    "Detecting a change to the amount after signing",
+    "Hiding the transfer details from outsiders",
+    "Proof that this customer sent the order",
+    "Protection against denying the order later"
+   ],
+   "justification": "A digital signature does not encrypt the content, so it provides no confidentiality and anyone who intercepts the order can read it. Detecting a changed amount is integrity, which the signature does provide. Proof of the sender and protection against denying the order are non-repudiation, which the signature also provides."
+  },
+  {
+   "id": "p01-055",
+   "question": "A systems administrator downloads an operating system installation image and compares its hash with the value published by the vendor. Which of the following security properties is the administrator verifying?",
+   "options": [
+    "Confidentiality",
+    "Integrity",
+    "Availability",
+    "Non-repudiation"
+   ],
+   "justification": "A matching hash shows the file was not changed in transit, and detecting unauthorized changes is the essence of integrity. Confidentiality is about who can read data, and a hash hides nothing. Availability means authorized users have access when they need it, and non-repudiation requires tying data to a specific person, which a hash alone does not do."
+  },
+  {
+   "id": "p01-056",
+   "question": "Spreadsheets with employee performance review results are stored on a shared network drive. HR wants only managers to be able to open them. Which of the following BEST protects the confidentiality of these files?",
+   "options": [
+    "A daily backup of the share",
+    "A hash of each spreadsheet in a register",
+    "A second file server in a cluster",
+    "Read access only for the managers group"
+   ],
+   "justification": "Confidentiality means that only authorized people can read the data, and limiting read access to the managers group does exactly that. A backup and a second clustered server strengthen availability. A hash helps detect a change to a spreadsheet, so it protects integrity, but it does not stop anyone from reading the file."
+  },
+  {
+   "id": "p01-057",
+   "question": "An IPS sits inline in front of the servers and drops packets that match attack signatures before they reach their target. Which of the following functional control types is this?",
+   "options": [
+    "Detective",
+    "Preventive",
+    "Corrective",
+    "Deterrent"
+   ],
+   "justification": "The IPS blocks traffic before an attack reaches the server, so it restricts unauthorized access and acts as a preventive control. Detective would fit an IDS, which only detects and alerts. Corrective fixes the effects after an incident, and deterrent only discourages psychologically and blocks nothing."
+  },
+  {
+   "id": "p01-058",
+   "question": "NTFS permissions on a file server prevent sales staff from opening the folder with HR contracts. Which of the following BEST describe these permissions? Select TWO.",
+   "options": [
+    "Technical",
+    "Operational",
+    "Preventive",
+    "Detective"
+   ],
+   "justification": "File system permissions are enforced by the operating system, so they are a technical control, and because they deny access before anyone reads the files, they are also preventive. Operational would mean a control carried out by a person, such as a manual permissions review. Detective only identifies an attempted or successful intrusion, while these permissions block access outright."
+  },
+  {
+   "id": "p01-059",
+   "question": "Until now, an analyst manually compared file system permissions with the access policy every quarter. The company replaces this with a script that runs every night, finds noncompliant permissions, and removes them on its own. Which of the following categories does the NEW control belong to?",
+   "options": [
+    "Operational",
+    "Managerial",
+    "Physical",
+    "Technical"
+   ],
+   "justification": "The category depends on who or what carries out the control. The script runs in the system without a person, so the control has become technical. Operational described the earlier manual review by the analyst, managerial is the policy and oversight itself, and physical concerns access to premises and hardware."
+  },
+  {
+   "id": "p01-060",
+   "question": "A company backs up all of its servers every night to isolated media. Which of the following functional types BEST describes this backup?",
+   "options": [
+    "Corrective",
+    "Preventive",
+    "Detective",
+    "Compensating"
+   ],
+   "justification": "Data backup is a classic corrective control because it lets the organization fix the effects of an incident, for example by restoring data after a ransomware attack. Preventive works before an attack and restricts access, but a backup stops no one. Detective identifies an intrusion attempt, and compensating substitutes for a principal control that cannot be implemented."
+  },
+  {
+   "id": "p01-061",
+   "question": "A CCTV camera records the corridor in front of the server room, and security staff review the footage when someone reports a problem. Which of the following BEST describe the camera itself? Select TWO.",
+   "options": [
+    "Physical",
+    "Preventive",
+    "Managerial",
+    "Detective"
+   ],
+   "justification": "Cameras belong to the physical category because they mediate access to premises and hardware, and recording events makes it possible to detect an intrusion, so the camera is a detective control. A preventive control would have to physically stop the intruder, and a camera does not. Managerial means oversight, policies, and risk assessment, not a device in a corridor."
+  },
+  {
+   "id": "p01-062",
+   "question": "Which of the following functional types substitutes for a principal control and is MOST often associated with framework compliance requirements?",
+   "options": [
+    "Directive",
+    "Compensating",
+    "Corrective",
+    "Deterrent"
+   ],
+   "justification": "A compensating control substitutes for a principal control that cannot be implemented and is associated with framework compliance, such as PCI DSS. Directive enforces a rule of behavior, corrective fixes the effects of an incident, and deterrent discourages intrusion psychologically."
+  },
+  {
+   "id": "p01-063",
+   "question": "At reception, a security guard stops anyone without a valid pass and does not let that person into the office area. Which of the following functional control types BEST describes the guard's work?",
+   "options": [
+    "Detective",
+    "Directive",
+    "Preventive",
+    "Corrective"
+   ],
+   "justification": "The guard physically keeps out anyone without a pass, so the control restricts unauthorized access before an incident and works as a preventive control. Detective only identifies an intrusion, for example a door alarm. Directive is a rule of behavior written in a policy, and corrective fixes the effects after an attack."
+  }
+ ]
+}

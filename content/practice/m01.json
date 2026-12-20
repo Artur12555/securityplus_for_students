@@ -1,0 +1,1393 @@
+{
+  "module": "m01",
+  "title": "Moduł 1: Omówienie podstawowych pojęć bezpieczeństwa",
+  "questions": [
+    {
+      "id": "p01-001",
+      "module": "m01",
+      "lesson": "1.1",
+      "domain": 1,
+      "objective": "1.1",
+      "difficulty": 1,
+      "question": "Handlowiec zgubił w taksówce służbowego laptopa. Dysk był w pełni zaszyfrowany, więc znalazca nie odczyta plików z ofertami. Którą właściwość bezpieczeństwa informacji zachowało szyfrowanie dysku?",
+      "options": [
+        "Confidentiality",
+        "Integrity",
+        "Availability",
+        "Non-repudiation"
+      ],
+      "correct": 0,
+      "justification": "Szyfrowanie dysku sprawia, że dane mogą odczytać tylko upoważnione osoby, a to definicja poufności. Integrity dotyczy nieautoryzowanych zmian, których tu nie było. Availability raczej ucierpiała, bo handlowiec stracił sprzęt, a szyfrowanie jej nie chroni. Non-repudiation dotyczy niemożności wyparcia się utworzenia lub zmiany danych.",
+      "tags": [
+        "confidentiality",
+        "CIA triad",
+        "encryption"
+      ]
+    },
+    {
+      "id": "p01-002",
+      "module": "m01",
+      "lesson": "1.1",
+      "domain": 1,
+      "objective": "1.1",
+      "difficulty": 1,
+      "question": "Która właściwość bezpieczeństwa informacji oznacza, że dane są przechowywane i przesyłane zgodnie z zamierzeniem, a każda ich modyfikacja jest autoryzowana?",
+      "options": [
+        "Availability",
+        "Integrity",
+        "Confidentiality",
+        "Non-repudiation"
+      ],
+      "correct": 1,
+      "justification": "Integrity oznacza właśnie to: dane są przechowywane i przesyłane zgodnie z zamierzeniem, a każda zmiana jest autoryzowana. Availability oznacza dostęp dla upoważnionych, gdy go potrzebują. Confidentiality to odczyt tylko przez upoważnione osoby. Non-repudiation to brak możliwości wyparcia się utworzenia lub zmiany danych.",
+      "tags": [
+        "integrity",
+        "CIA triad"
+      ]
+    },
+    {
+      "id": "p01-003",
+      "module": "m01",
+      "lesson": "1.1",
+      "domain": 1,
+      "objective": "1.1",
+      "difficulty": 2,
+      "question": "Napastnik dostał się do udziału sieciowego, przeczytał poufny cennik hurtowy i bez niczyjej zgody podniósł w nim ceny. Plik przez cały czas był dostępny dla pracowników. Które właściwości bezpieczeństwa naruszył? (Wybierz DWIE.)",
+      "options": [
+        "Integrity",
+        "Availability",
+        "Confidentiality",
+        "Non-repudiation"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "justification": "Odczyt cennika przez osobę nieupoważnioną narusza confidentiality, a nieautoryzowana zmiana cen narusza integrity. Availability nie ucierpiała, bo plik był cały czas dostępny. Non-repudiation dotyczy wypierania się utworzenia lub zmiany danych, a scenariusz o tym nie mówi.",
+      "tags": [
+        "confidentiality",
+        "integrity",
+        "CIA triad"
+      ]
+    },
+    {
+      "id": "p01-004",
+      "module": "m01",
+      "lesson": "1.1",
+      "domain": 1,
+      "objective": "1.1",
+      "difficulty": 3,
+      "question": "Ransomware zaszyfrował serwer z dokumentacją medyczną szpitala. Analiza nie wykazała wycieku danych, ale lekarze przez dwa dni nie mogli otworzyć kart pacjentów. Która właściwość bezpieczeństwa została NAJBARDZIEJ bezpośrednio naruszona?",
+      "options": [
+        "Confidentiality",
+        "Non-repudiation",
+        "Availability",
+        "Integrity"
+      ],
+      "correct": 2,
+      "justification": "Upoważnieni użytkownicy nie mieli dostępu do informacji wtedy, gdy jej potrzebowali, a to naruszenie dostępności. O availability łatwo zapomnieć, a jest równie ważna jak pozostałe właściwości. Confidentiality nie ucierpiała, bo dane nie wyciekły. Integrity i non-repudiation dotyczą nieautoryzowanych zmian i wypierania się autorstwa, a scenariusz opisuje inny skutek.",
+      "tags": [
+        "availability",
+        "ransomware",
+        "CIA triad"
+      ]
+    },
+    {
+      "id": "p01-005",
+      "module": "m01",
+      "lesson": "1.1",
+      "domain": 1,
+      "objective": "1.1",
+      "difficulty": 1,
+      "question": "Pasażer w pociągu zagląda przez ramię pracownikowi i czyta na ekranie poufną umowę z kontrahentem. Niczego nie zmienia ani nie kopiuje. Która właściwość bezpieczeństwa została naruszona?",
+      "options": [
+        "Integrity",
+        "Availability",
+        "Non-repudiation",
+        "Confidentiality"
+      ],
+      "correct": 3,
+      "justification": "Informację przeczytała osoba nieupoważniona, a confidentiality oznacza odczyt wyłącznie przez upoważnione osoby. Integrity nie ucierpiała, bo treść umowy się nie zmieniła. Availability też nie, bo pracownik dalej ma dostęp do dokumentu. Non-repudiation dotyczy wypierania się utworzenia lub zmiany danych.",
+      "tags": [
+        "confidentiality",
+        "shoulder surfing"
+      ]
+    },
+    {
+      "id": "p01-006",
+      "module": "m01",
+      "lesson": "1.1",
+      "domain": 1,
+      "objective": "1.1",
+      "difficulty": 2,
+      "question": "Audyt wykazał, że administratorzy serwera mogą usuwać wpisy z dziennika, który rejestruje ich własne działania. Który element kontroli dostępu jest przez to NAJBARDZIEJ osłabiony?",
+      "options": [
+        "Accounting",
+        "Authentication",
+        "Authorization",
+        "Identification"
+      ],
+      "correct": 0,
+      "justification": "Accounting to zapis użycia uprawnień w logu, którego użytkownik nie może wyłączyć ani zmienić. Jeśli administrator kasuje wpisy o sobie, ślad jego działań przestaje być wiarygodny. Authentication potwierdza tożsamość przy logowaniu, authorization decyduje o dostępie do zasobu, a identification to założenie konta po potwierdzeniu tożsamości. Żaden z nich nie opiera się na tym dzienniku.",
+      "tags": [
+        "accounting",
+        "AAA",
+        "audit logs"
+      ]
+    },
+    {
+      "id": "p01-007",
+      "module": "m01",
+      "lesson": "1.1",
+      "domain": 1,
+      "objective": "1.1",
+      "difficulty": 2,
+      "question": "Na hali produkcyjnej pięciu operatorów loguje się do panelu maszyn jednym wspólnym kontem. Po błędnej zmianie ustawień nie da się ustalić, kto ją wprowadził. Której właściwości bezpieczeństwa brakuje w takim modelu?",
+      "options": [
+        "Confidentiality",
+        "Non-repudiation",
+        "Availability",
+        "Integrity"
+      ],
+      "correct": 1,
+      "justification": "Przy wspólnym koncie żadnej zmiany nie da się przypisać konkretnej osobie, więc każdy może się jej wyprzeć, a to brak non-repudiation. Integrity dotyczy tego, czy zmiany są autoryzowane, a tu ustawienia zmienił uprawniony operator. Confidentiality i availability nie ucierpiały, bo nikt obcy nie czytał danych, a panel cały czas działał.",
+      "tags": [
+        "non-repudiation",
+        "shared accounts",
+        "CIA triad"
+      ]
+    },
+    {
+      "id": "p01-008",
+      "module": "m01",
+      "lesson": "1.1",
+      "domain": 1,
+      "objective": "1.1",
+      "difficulty": 1,
+      "question": "Sklep internetowy uruchamia trzy serwery aplikacji za load balancerem, żeby awaria jednego z nich nie zatrzymała sprzedaży. Którą właściwość bezpieczeństwa w ten sposób wzmacnia?",
+      "options": [
+        "Confidentiality",
+        "Integrity",
+        "Availability",
+        "Non-repudiation"
+      ],
+      "correct": 2,
+      "justification": "Nadmiarowe serwery sprawiają, że klienci mają dostęp do usługi także po awarii jednego z nich, a to availability. Confidentiality chroni dane przed odczytem przez nieupoważnionych, a load balancer niczego nie szyfruje. Integrity dotyczy nieautoryzowanych zmian, a non-repudiation powiązania działań z konkretną osobą.",
+      "tags": [
+        "availability",
+        "load balancing",
+        "CIA triad"
+      ]
+    },
+    {
+      "id": "p01-009",
+      "module": "m01",
+      "lesson": "1.1",
+      "domain": 1,
+      "objective": "1.1",
+      "difficulty": 2,
+      "question": "Nowy pracownik dostaje konto, loguje się hasłem, otwiera plik, do którego ma prawo, a system zapisuje to w dzienniku. W jakiej kolejności zachodzą te etapy kontroli dostępu?",
+      "options": [
+        "Authentication, identification, accounting, authorization",
+        "Identification, authorization, authentication, accounting",
+        "Authorization, authentication, identification, accounting",
+        "Identification, authentication, authorization, accounting"
+      ],
+      "correct": 3,
+      "justification": "Schemat kontroli dostępu pokazuje cztery kroki po kolei: identification (właściciel systemu potwierdza tożsamość i zakłada konto), authentication (porównanie podanego hasła z zapisanym hashem), authorization (sprawdzenie listy uprawnień przy każdej akcji) i accounting (zapis w dzienniku). Uwierzytelnić można się dopiero na istniejące konto, a uprawnienia sprawdza się po uwierzytelnieniu, więc pozostałe kolejności są błędne.",
+      "tags": [
+        "IAM",
+        "identification",
+        "authentication",
+        "authorization"
+      ]
+    },
+    {
+      "id": "p01-010",
+      "module": "m01",
+      "lesson": "1.1",
+      "domain": 1,
+      "objective": "1.1",
+      "difficulty": 2,
+      "question": "Administrator chce szybko wykrywać każdą nieautoryzowaną zmianę plików konfiguracyjnych na serwerach. Które rozwiązanie NAJLEPIEJ chroni tu integralność?",
+      "options": [
+        "Porównywanie hashy plików z wzorcem",
+        "Szyfrowanie całego dysku serwera",
+        "Drugi serwer w trybie gotowości",
+        "Baner ostrzegawczy przy logowaniu"
+      ],
+      "correct": 0,
+      "justification": "Hash zmienia się przy każdej modyfikacji pliku, więc porównanie z zapisanym wzorcem wykrywa nieautoryzowane zmiany, a to sedno integrity. Szyfrowanie dysku chroni confidentiality danych w spoczynku, ale nie pokazuje, że ktoś zmienił plik w działającym systemie. Serwer w gotowości wzmacnia availability, a baner tylko zniechęca i niczego nie wykrywa.",
+      "tags": [
+        "integrity",
+        "hashing",
+        "file integrity"
+      ]
+    },
+    {
+      "id": "p01-011",
+      "module": "m01",
+      "lesson": "1.1",
+      "domain": 1,
+      "objective": "1.1",
+      "difficulty": 2,
+      "question": "Po fali przejętych kont firma dodaje do logowania drugi składnik: kod z aplikacji w telefonie. Który etap kontroli dostępu wzmacnia ta zmiana?",
+      "options": [
+        "Identification",
+        "Authentication",
+        "Authorization",
+        "Accounting"
+      ],
+      "correct": 1,
+      "justification": "Drugi składnik mocniej dowodzi, że z konta korzysta jego właściciel, a to zadanie authentication. Identification to wcześniejsze potwierdzenie tożsamości i założenie konta. Authorization decyduje, do czego zalogowany użytkownik ma dostęp, a accounting zapisuje, co zrobił, i MFA żadnego z tych etapów nie zmienia.",
+      "tags": [
+        "authentication",
+        "MFA",
+        "IAM"
+      ]
+    },
+    {
+      "id": "p01-012",
+      "module": "m01",
+      "lesson": "1.1",
+      "domain": 1,
+      "objective": "1.1",
+      "difficulty": 2,
+      "question": "Właściciel firmy pyta, dlaczego organizacje w ogóle sięgają po framework taki jak NIST CSF. Która odpowiedź NAJLEPIEJ oddaje omawiane powody?",
+      "options": [
+        "Tylko gdy firma ma już własny SOC",
+        "Tylko po potwierdzonym incydencie",
+        "Z wyboru albo przez wymóg prawny",
+        "Tylko gdy zarząd zatrudni CISO"
+      ],
+      "correct": 2,
+      "justification": "Firma może być nastawiona na framework z własnego wyboru albo musi go stosować z powodu wymogu prawnego lub regulacyjnego. Posiadanie SOC, zatrudnienie CISO czy wcześniejszy incydent nie są warunkiem korzystania z frameworku.",
+      "tags": [
+        "NIST CSF",
+        "frameworks",
+        "regulatory requirements"
+      ]
+    },
+    {
+      "id": "p01-013",
+      "module": "m01",
+      "lesson": "1.1",
+      "domain": 5,
+      "objective": "5.5",
+      "difficulty": 2,
+      "question": "Firma otrzymała raport z gap analysis przygotowany pod wymagania NIS2. Który element NIE jest typową częścią takiego raportu?",
+      "options": [
+        "Lista brakujących zabezpieczeń",
+        "Punktacja zgodności wg frameworku",
+        "Zalecenia działań naprawczych",
+        "Dowód wykorzystania podatności"
+      ],
+      "correct": 3,
+      "justification": "Raport z gap analysis zawiera trzy elementy: brakujące zabezpieczenia, ocenę punktową według frameworku i zalecenia naprawcze. Wykorzystanie podatności to zadanie testu penetracyjnego, a gap analysis nie jest ani pentestem, ani skanem podatności. Pozostałe trzy opcje to zwykłe elementy takiego raportu.",
+      "tags": [
+        "gap analysis",
+        "assessment",
+        "remediation"
+      ]
+    },
+    {
+      "id": "p01-014",
+      "module": "m01",
+      "lesson": "1.1",
+      "domain": 5,
+      "objective": "5.5",
+      "difficulty": 1,
+      "question": "Z czym w gap analysis porównuje się zabezpieczenia, które organizacja już ma?",
+      "options": [
+        "Z wymaganiami frameworku lub regulacji",
+        "Z wynikami ostatniego testu penetracyjnego",
+        "Z listą podatności ze skanera sieciowego",
+        "Z zabezpieczeniami firm konkurencyjnych"
+      ],
+      "correct": 0,
+      "justification": "Gap analysis to porównanie istniejących zabezpieczeń z wymaganiami frameworku lub regulacji. Wyniki testu penetracyjnego i skanera sieciowego to techniczne znaleziska, a gap analysis nie szuka dziur technicznych. Porównanie z konkurencją to benchmarking, a nie analiza luk.",
+      "tags": [
+        "gap analysis",
+        "frameworks"
+      ]
+    },
+    {
+      "id": "p01-015",
+      "module": "m01",
+      "lesson": "1.1",
+      "domain": 1,
+      "objective": "1.1",
+      "difficulty": 3,
+      "question": "Kierownik zatwierdził w systemie zakupowym duże zamówienie, a po miesiącu twierdzi, że nigdy tego nie zrobił. Firma chce, żeby w przyszłości osoba zatwierdzająca nie mogła skutecznie zaprzeczyć swojej decyzji. Którą właściwość bezpieczeństwa NAJLEPIEJ trzeba wzmocnić?",
+      "options": [
+        "Confidentiality",
+        "Non-repudiation",
+        "Availability",
+        "Integrity"
+      ],
+      "correct": 1,
+      "justification": "Non-repudiation to sytuacja, w której osoba nie może zaprzeczyć, że utworzyła lub zmieniła dane. Integrity chroni przed nieautoryzowaną zmianą zamówienia, ale nie wiąże decyzji z osobą. Confidentiality dotyczy tego, kto może czytać dane, a availability dostępu do nich, gdy są potrzebne.",
+      "tags": [
+        "non-repudiation",
+        "CIA triad"
+      ]
+    },
+    {
+      "id": "p01-016",
+      "module": "m01",
+      "lesson": "1.1",
+      "domain": 1,
+      "objective": "1.1",
+      "difficulty": 2,
+      "question": "Dział kadr sprawdza dowód osobisty nowego pracownika, potwierdza jego tożsamość i dopiero wtedy zakłada mu konto w systemie. Który etap kontroli dostępu opisuje ten proces?",
+      "options": [
+        "Authentication",
+        "Authorization",
+        "Identification",
+        "Accounting"
+      ],
+      "correct": 2,
+      "justification": "Identification to potwierdzenie tożsamości (identity proofing) i założenie konta użytkownika. Authentication następuje przy każdym logowaniu i dowodzi, że z konta korzysta właściwa osoba. Authorization to sprawdzanie uprawnień przy dostępie do zasobów, a accounting to rejestrowanie użycia tych uprawnień.",
+      "tags": [
+        "identification",
+        "IAM",
+        "identity proofing"
+      ]
+    },
+    {
+      "id": "p01-017",
+      "module": "m01",
+      "lesson": "1.1",
+      "domain": 1,
+      "objective": "1.1",
+      "difficulty": 1,
+      "question": "Użytkownik wpisuje hasło, a system liczy jego hash i porównuje go z wartością zapisaną w bazie kont. Jak nazywa się ten etap kontroli dostępu?",
+      "options": [
+        "Identification",
+        "Accounting",
+        "Authorization",
+        "Authentication"
+      ],
+      "correct": 3,
+      "justification": "Authentication to porównanie podanego poświadczenia z zapisanym hashem, co dowodzi, że z konta korzysta jego właściciel. Identification to wcześniejsze założenie konta po potwierdzeniu tożsamości. Authorization sprawdza uprawnienia do konkretnej akcji, a accounting zapisuje, co użytkownik zrobił.",
+      "tags": [
+        "authentication",
+        "IAM",
+        "password hash"
+      ]
+    },
+    {
+      "id": "p01-018",
+      "module": "m01",
+      "lesson": "1.1",
+      "domain": 1,
+      "objective": "1.1",
+      "difficulty": 2,
+      "question": "Zalogowana księgowa próbuje otworzyć folder działu prawnego. System sprawdza listę ACL folderu i odmawia dostępu. Który etap kontroli dostępu zadziałał?",
+      "options": [
+        "Authorization",
+        "Authentication",
+        "Identification",
+        "Accounting"
+      ],
+      "correct": 0,
+      "justification": "Sprawdzenie, czy uwierzytelniony użytkownik ma prawo do danej akcji na podstawie listy uprawnień (ACL), to authorization. Authentication już się odbyło przy logowaniu. Identification dotyczy założenia konta, a accounting to zapis użycia uprawnień, który mógł powstać przy okazji, ale nie decydował o odmowie.",
+      "tags": [
+        "authorization",
+        "ACL",
+        "IAM"
+      ]
+    },
+    {
+      "id": "p01-019",
+      "module": "m01",
+      "lesson": "1.1",
+      "domain": 1,
+      "objective": "1.1",
+      "difficulty": 2,
+      "question": "Audytor chce wiedzieć, kto i kiedy otwierał pliki z danymi płacowymi. System zapisuje każdy dostęp do dziennika, którego użytkownicy nie mogą wyłączyć ani edytować. Który element kontroli dostępu to zapewnia?",
+      "options": [
+        "Authentication",
+        "Accounting",
+        "Identification",
+        "Authorization"
+      ],
+      "correct": 1,
+      "justification": "Accounting to zapisywanie w logu, jak użytkownicy korzystają z uprawnień. Sami nie mogą tego logu wyłączyć. Authentication potwierdza tożsamość przy logowaniu, identification zakłada konto, a authorization decyduje o dostępie. Żaden z nich nie tworzy śladu do późniejszego audytu.",
+      "tags": [
+        "accounting",
+        "audit logs",
+        "IAM"
+      ]
+    },
+    {
+      "id": "p01-020",
+      "module": "m01",
+      "lesson": "1.1",
+      "domain": 1,
+      "objective": "1.1",
+      "difficulty": 3,
+      "question": "Dziś częściej mówi się o IAM niż o starszym modelu AAA. Który element IAM podkreśla, a AAA go pomija?",
+      "options": [
+        "Authentication",
+        "Authorization",
+        "Identification",
+        "Accounting"
+      ],
+      "correct": 2,
+      "justification": "Termin IAM (Identity and Access Management) akcentuje identyfikację, czyli potwierdzenie tożsamości i założenie konta. W frameworku AAA tego elementu brakuje. AAA to właśnie authentication, authorization i accounting, więc te trzy elementy w nim są.",
+      "tags": [
+        "IAM",
+        "AAA",
+        "identification"
+      ]
+    },
+    {
+      "id": "p01-021",
+      "module": "m01",
+      "lesson": "1.2",
+      "domain": 1,
+      "objective": "1.1",
+      "difficulty": 1,
+      "question": "Czym w klasyfikacji zabezpieczeń różni się kategoria (category) od typu funkcjonalnego (functional type)?",
+      "options": [
+        "Kategoria opisuje cel, typ sposób wdrożenia",
+        "Kategoria opisuje koszt, typ właściciela",
+        "Kategoria dotyczy sprzętu, typ programów",
+        "Kategoria opisuje wdrożenie, typ cel działania"
+      ],
+      "correct": 3,
+      "justification": "Kategoria mówi, jak zabezpieczenie jest wdrożone, a typ funkcjonalny, czemu ma służyć. Odwrócenie tych pojęć to typowy błąd. Koszt i właściciel nie są podstawą klasyfikacji, a podział na sprzęt i programy nie oddaje ani kategorii, ani typu.",
+      "tags": [
+        "control categories",
+        "functional types"
+      ]
+    },
+    {
+      "id": "p01-022",
+      "module": "m01",
+      "lesson": "1.2",
+      "domain": 1,
+      "objective": "1.1",
+      "difficulty": 3,
+      "question": "Firma ma politykę dostępu do dokumentów. Co kwartał analityk ręcznie sprawdza, czy uprawnienia w systemie plików są zgodne z tą polityką. Do której kategorii należy ta kontrola kwartalna?",
+      "options": [
+        "Operational",
+        "Managerial",
+        "Technical",
+        "Physical"
+      ],
+      "correct": 0,
+      "justification": "Ręczne sprawdzanie, czy uprawnienia odpowiadają polityce, to typowa kontrola operacyjna, bo wykonuje ją człowiek. Sama polityka dostępu byłaby managerial, a uprawnienia w systemie plików technical. Physical dotyczy dostępu do budynków i sprzętu.",
+      "tags": [
+        "operational",
+        "control categories"
+      ]
+    },
+    {
+      "id": "p01-023",
+      "module": "m01",
+      "lesson": "1.2",
+      "domain": 1,
+      "objective": "1.1",
+      "difficulty": 2,
+      "question": "Zarząd zatwierdził politykę haseł, a administrator ustawił w systemie operacyjnym wymuszenie minimalnej długości hasła z tej polityki. Do których kategorii należą te dwa zabezpieczenia? (Wybierz DWIE.)",
+      "options": [
+        "Physical",
+        "Managerial",
+        "Operational",
+        "Technical"
+      ],
+      "correct": [
+        1,
+        3
+      ],
+      "justification": "Jedna reguła daje tu zabezpieczenie managerial (dokument polityki, czyli nadzór) i technical (wymuszenie wbudowane w system operacyjny). Operational wymagałoby działania człowieka, na przykład ręcznej kontroli haseł. Physical dotyczy dostępu do pomieszczeń i sprzętu.",
+      "tags": [
+        "managerial",
+        "technical",
+        "password policy"
+      ]
+    },
+    {
+      "id": "p01-024",
+      "module": "m01",
+      "lesson": "1.2",
+      "domain": 1,
+      "objective": "1.1",
+      "difficulty": 1,
+      "question": "Na wszystkich stacjach roboczych działa oprogramowanie antywirusowe zarządzane centralnie z konsoli. Do której kategorii zabezpieczeń należy ten antywirus?",
+      "options": [
+        "Managerial",
+        "Operational",
+        "Technical",
+        "Physical"
+      ],
+      "correct": 2,
+      "justification": "Zabezpieczenie wbudowane w system operacyjny lub oprogramowanie należy do kategorii technical, a AV to typowy przykład. Managerial to nadzór, na przykład polityki i ocena ryzyka. Operational wymaga człowieka, a physical dotyczy dostępu do budynków i sprzętu.",
+      "tags": [
+        "technical",
+        "antivirus",
+        "control categories"
+      ]
+    },
+    {
+      "id": "p01-025",
+      "module": "m01",
+      "lesson": "1.2",
+      "domain": 1,
+      "objective": "1.1",
+      "difficulty": 3,
+      "question": "Analityk co rano ręcznie przegląda logi zapory sieciowej i zgłasza przełożonemu nietypowe połączenia. Do której kategorii NAJLEPIEJ zaliczyć tę kontrolę?",
+      "options": [
+        "Technical",
+        "Managerial",
+        "Physical",
+        "Operational"
+      ],
+      "correct": 3,
+      "justification": "Liczy się to, kto wykonuje zabezpieczenie. Tu robi to człowiek, więc kontrola jest operacyjna, a przegląd logów przez analityka to typowy przykład. Pułapką jest technical, bo zapora sama jest kontrolą techniczną, ale opisana czynność to praca analityka. Managerial to nadzór i polityki, a physical dotyczy obiektów.",
+      "tags": [
+        "operational",
+        "log review",
+        "control categories"
+      ]
+    },
+    {
+      "id": "p01-026",
+      "module": "m01",
+      "lesson": "1.2",
+      "domain": 1,
+      "objective": "1.1",
+      "difficulty": 2,
+      "question": "Po co organizacja przypisuje swoje zabezpieczenia do kategorii i typów, skoro te klasyfikacje częściowo się nakładają?",
+      "options": [
+        "Żeby porównać możliwości z frameworkami",
+        "Żeby obniżyć składkę ubezpieczenia",
+        "Żeby wskazać winnego po incydencie",
+        "Żeby wyznaczyć budżet każdego działu"
+      ],
+      "correct": 0,
+      "justification": "Klasyfikacja pomaga ocenić możliwości organizacji na tle frameworków i dobrych praktyk, nawet jeśli kategorie częściowo się nakładają. Ubezpieczenie, szukanie winnych i budżety działów nie są jej celem.",
+      "tags": [
+        "control categories",
+        "frameworks"
+      ]
+    },
+    {
+      "id": "p01-027",
+      "module": "m01",
+      "lesson": "1.2",
+      "domain": 1,
+      "objective": "1.1",
+      "difficulty": 2,
+      "question": "Przed wejściem do biurowca zamontowano stalowe słupki (bollards), które fizycznie uniemożliwiają wjazd samochodu w hol. Które określenia NAJLEPIEJ opisują tę kontrolę? (Wybierz DWIE.)",
+      "options": [
+        "Physical",
+        "Detective",
+        "Preventive",
+        "Operational"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "justification": "Słupki kontrolują fizyczny dostęp do obiektu, więc należą do kategorii physical. Bariera, która zatrzymuje atak, zanim do niego dojdzie, to typ preventive. Detective wymagałoby wykrywania zdarzenia, a słupki niczego nie rejestrują. Operational oznaczałoby kontrolę wykonywaną przez człowieka.",
+      "tags": [
+        "physical",
+        "preventive",
+        "barriers"
+      ]
+    },
+    {
+      "id": "p01-028",
+      "module": "m01",
+      "lesson": "1.2",
+      "domain": 1,
+      "objective": "1.1",
+      "difficulty": 1,
+      "question": "Który typ funkcjonalny zabezpieczeń działa przede wszystkim W TRAKCIE ataku i wykrywa próbę lub udane włamanie?",
+      "options": [
+        "Preventive",
+        "Detective",
+        "Corrective",
+        "Directive"
+      ],
+      "correct": 1,
+      "justification": "Detective to zabezpieczenie, które identyfikuje próbę lub udane włamanie i działa w trakcie ataku. Preventive działa przed atakiem, corrective po nim. Directive wymusza regułę zachowania i nie jest związany z momentem ataku.",
+      "tags": [
+        "detective",
+        "functional types"
+      ]
+    },
+    {
+      "id": "p01-029",
+      "module": "m01",
+      "lesson": "1.2",
+      "domain": 1,
+      "objective": "1.1",
+      "difficulty": 3,
+      "question": "Narzędzie FIM (file integrity monitoring) zauważa, że plik systemowy na serwerze został podmieniony, i wysyła powiadomienie do administratora. Jaki to typ funkcjonalny kontroli?",
+      "options": [
+        "Preventive",
+        "Corrective",
+        "Detective",
+        "Compensating"
+      ],
+      "correct": 2,
+      "justification": "Weryfikacja plików (file verification) to przykład kontroli detective: wykrywa zmianę, ale jej nie blokuje ani nie cofa. Preventive musiałby nie dopuścić do podmiany. Corrective przywróciłby oryginalny plik. Compensating zastępuje inne, główne zabezpieczenie.",
+      "tags": [
+        "detective",
+        "file integrity monitoring"
+      ]
+    },
+    {
+      "id": "p01-030",
+      "module": "m01",
+      "lesson": "1.2",
+      "domain": 1,
+      "objective": "1.1",
+      "difficulty": 3,
+      "question": "Na wjeździe na parking firmy była dotąd tylko kamera, która nagrywa wjeżdżające auta. Teraz firma montuje szlaban, który nie podniesie się bez karty pracownika. Jak zmienia się typ funkcjonalny kontroli na wjeździe?",
+      "options": [
+        "Z corrective na detective",
+        "Z detective na corrective",
+        "Z preventive na detective",
+        "Z detective na preventive"
+      ],
+      "correct": 3,
+      "justification": "Kamera, która nagrywa, służy do monitorowania i wykrywania, więc jest detective. Szlaban to bariera, która fizycznie zatrzymuje nieuprawniony wjazd przed zdarzeniem, czyli preventive. Żadna z tych kontroli nie jest corrective, bo nie naprawia skutków incydentu. Kierunek z preventive na detective opisywałby zamianę szlabanu na kamerę.",
+      "tags": [
+        "detective",
+        "preventive",
+        "barriers"
+      ]
+    },
+    {
+      "id": "p01-031",
+      "module": "m01",
+      "lesson": "1.2",
+      "domain": 1,
+      "objective": "1.1",
+      "difficulty": 2,
+      "question": "Kolumna z numerami kart płatniczych w bazie danych jest szyfrowana, więc nawet osoba z dostępem do plików bazy nie odczyta numerów. Jaki to typ funkcjonalny kontroli?",
+      "options": [
+        "Preventive",
+        "Detective",
+        "Corrective",
+        "Deterrent"
+      ],
+      "correct": 0,
+      "justification": "Szyfrowanie to przykład kontroli preventive, bo logicznie ogranicza nieupoważniony dostęp do danych, zanim atak się powiedzie. Detective tylko wykryłby próbę dostępu. Corrective naprawia skutki po incydencie. Deterrent działa psychologicznie i niczego technicznie nie blokuje.",
+      "tags": [
+        "preventive",
+        "encryption"
+      ]
+    },
+    {
+      "id": "p01-032",
+      "module": "m01",
+      "lesson": "1.2",
+      "domain": 1,
+      "objective": "1.1",
+      "difficulty": 2,
+      "question": "Do którego typu funkcjonalnego CompTIA zalicza procedury reagowania na incydenty (incident response policies)?",
+      "options": [
+        "Directive",
+        "Corrective",
+        "Detective",
+        "Preventive"
+      ],
+      "correct": 1,
+      "justification": "Procedury reagowania na incydenty, backup i zarządzanie poprawkami to przykłady kontroli corrective. Odpowiadają na incydent, naprawiają skutki i mogą zapobiec powtórce. Directive wymusza zasady zachowania na co dzień, detective wykrywa atak, a preventive działa przed nim.",
+      "tags": [
+        "corrective",
+        "incident response"
+      ]
+    },
+    {
+      "id": "p01-033",
+      "module": "m01",
+      "lesson": "1.2",
+      "domain": 1,
+      "objective": "1.1",
+      "difficulty": 3,
+      "question": "Nad wejściem do magazynu wisi atrapa kamery bez zasilania, która niczego nie nagrywa. Jaki typ funkcjonalny kontroli NAJLEPIEJ ją opisuje?",
+      "options": [
+        "Detective",
+        "Preventive",
+        "Deterrent",
+        "Compensating"
+      ],
+      "correct": 2,
+      "justification": "Atrapa nie rejestruje obrazu, więc nie może niczego wykryć. Działa tylko psychologicznie, czyli zniechęca do wtargnięcia, a to definicja deterrent. Detective wymagałoby faktycznego nagrywania, preventive fizycznego zablokowania wejścia, a compensating zastępowania innej, głównej kontroli.",
+      "tags": [
+        "deterrent",
+        "physical security"
+      ]
+    },
+    {
+      "id": "p01-034",
+      "module": "m01",
+      "lesson": "1.2",
+      "domain": 1,
+      "objective": "1.1",
+      "difficulty": 3,
+      "question": "Przy każdym logowaniu do serwera wyświetla się baner: „Dostęp tylko dla upoważnionych. Korzystając z systemu, akceptujesz politykę bezpieczeństwa, a nadużycia będą ścigane.” Które typy funkcjonalne opisuje ten baner? (Wybierz DWIE.)",
+      "options": [
+        "Corrective",
+        "Deterrent",
+        "Detective",
+        "Directive"
+      ],
+      "correct": [
+        1,
+        3
+      ],
+      "justification": "Baner przy logowaniu jest deterrent (zniechęca groźbą konsekwencji) i często także directive (wymusza zasady korzystania z systemu). Baner niczego nie wykrywa, więc nie jest detective, i nie naprawia skutków incydentu, więc nie jest corrective.",
+      "tags": [
+        "deterrent",
+        "directive",
+        "login banner"
+      ]
+    },
+    {
+      "id": "p01-035",
+      "module": "m01",
+      "lesson": "1.2",
+      "domain": 1,
+      "objective": "1.1",
+      "difficulty": 2,
+      "question": "Każdy nowy pracownik podpisuje zasady dopuszczalnego użytkowania (AUP), które określają, czego nie wolno robić na firmowym sprzęcie. Jaki to typ funkcjonalny kontroli?",
+      "options": [
+        "Directive",
+        "Preventive",
+        "Detective",
+        "Corrective"
+      ],
+      "correct": 0,
+      "justification": "AUP wymusza reguły zachowania, a tak właśnie definiuje się directive. Typowe przykłady to polityki i regulaminy. Preventive musiałby technicznie lub fizycznie zablokować zakazane działanie. Detective wykrywa naruszenia, a corrective naprawia skutki po incydencie.",
+      "tags": [
+        "directive",
+        "AUP",
+        "policy"
+      ]
+    },
+    {
+      "id": "p01-036",
+      "module": "m01",
+      "lesson": "1.2",
+      "domain": 1,
+      "objective": "1.1",
+      "difficulty": 2,
+      "question": "Czym kontrola deterrent różni się od kontroli preventive?",
+      "options": [
+        "Działa po ataku zamiast przed nim",
+        "Zniechęca, ale niczego nie blokuje",
+        "Wykrywa atak, ale go nie powstrzymuje",
+        "Zastępuje kontrolę wymaganą normą"
+      ],
+      "correct": 1,
+      "justification": "Deterrent psychologicznie zniechęca do wtargnięcia, ale niczego fizycznie nie blokuje. Preventive faktycznie ogranicza dostęp fizycznie lub logicznie. Działanie po ataku to cecha corrective, wykrywanie bez blokowania to detective, a zastępowanie wymaganej kontroli to compensating.",
+      "tags": [
+        "deterrent",
+        "preventive"
+      ]
+    },
+    {
+      "id": "p01-037",
+      "module": "m01",
+      "lesson": "1.2",
+      "domain": 1,
+      "objective": "1.1",
+      "difficulty": 2,
+      "question": "Firma montuje mocne oświetlenie wokół parkingu i ogrodzenia, żeby potencjalny włamywacz czuł się widoczny i rezygnował z próby. Jaki typ funkcjonalny NAJLEPIEJ opisuje to oświetlenie?",
+      "options": [
+        "Directive",
+        "Corrective",
+        "Deterrent",
+        "Detective"
+      ],
+      "correct": 2,
+      "justification": "Oświetlenie to przykład kontroli deterrent, bo zniechęca psychologicznie, a nie blokuje. Directive wymusza regułę zachowania, na przykład regulamin. Corrective naprawia skutki incydentu. Samo światło nie wykrywa ani nie rejestruje intruza, więc nie jest detective.",
+      "tags": [
+        "deterrent",
+        "lighting",
+        "physical security"
+      ]
+    },
+    {
+      "id": "p01-038",
+      "module": "m01",
+      "lesson": "1.2",
+      "domain": 1,
+      "objective": "1.1",
+      "difficulty": 3,
+      "question": "Aparat USG w szpitalu działa na systemie, dla którego producent nie wydaje już poprawek. Audytor wymaga zabezpieczenia go zgodnie z frameworkiem. Który krok jest przykładem kontroli compensating?",
+      "options": [
+        "Odtworzenie aparatu z obrazu po awarii",
+        "Odizolowanie aparatu w osobnej sieci",
+        "Baner ostrzegawczy na ekranie aparatu",
+        "Instrukcja obsługi aparatu dla personelu"
+      ],
+      "correct": 1,
+      "justification": "Główną kontrolą byłoby tu łatanie (patch management), którego nie da się wykonać. Odizolowanie aparatu w osobnej sieci zastępuje tę kontrolę, a compensating to właśnie substytut kontroli głównej związany ze zgodnością z frameworkiem. Odtworzenie z obrazu to corrective. Baner to deterrent, a instrukcja dla personelu to directive.",
+      "tags": [
+        "compensating",
+        "legacy system",
+        "segmentation"
+      ]
+    },
+    {
+      "id": "p01-039",
+      "module": "m01",
+      "lesson": "1.2",
+      "domain": 1,
+      "objective": "1.1",
+      "difficulty": 3,
+      "question": "Framework wymaga zamków na kartę w drzwiach serwerowni, ale konserwator zabytków nie zgadza się na ich montaż w budynku. W zamian przy drzwiach stale dyżuruje strażnik, który wpuszcza tylko osoby z listy. Jak NAJLEPIEJ sklasyfikować dyżur strażnika z punktu widzenia zgodności?",
+      "options": [
+        "Directive",
+        "Corrective",
+        "Deterrent",
+        "Compensating"
+      ],
+      "correct": 3,
+      "justification": "Dyżur strażnika zastępuje kontrolę główną wymaganą przez framework (zamki na kartę), a compensating to właśnie substytut kontroli głównej związany ze zgodnością z frameworkiem. Strażnik może też odstraszać, ale pytanie dotyczy jego roli zastępczej. Directive wymusza regułę zachowania, a corrective naprawia skutki incydentu.",
+      "tags": [
+        "compensating",
+        "compliance",
+        "frameworks"
+      ]
+    },
+    {
+      "id": "p01-040",
+      "module": "m01",
+      "lesson": "1.2",
+      "domain": 1,
+      "objective": "1.1",
+      "difficulty": 1,
+      "question": "Który zestaw zawiera wyłącznie przykłady kontroli typu corrective?",
+      "options": [
+        "Backup, łatanie, procedury reagowania",
+        "Alarmy, monitoring, weryfikacja plików",
+        "Szyfrowanie, firewall, zamki w drzwiach",
+        "Tabliczki, banery, mocne oświetlenie"
+      ],
+      "correct": 0,
+      "justification": "Corrective działa po ataku: naprawia skutki i zapobiega powtórce, a typowe przykłady to backup danych, zarządzanie poprawkami i procedury reagowania na incydenty. Alarmy, monitoring i weryfikacja plików to kontrole detective. Szyfrowanie, firewall i zamki są preventive, a tabliczki, banery i oświetlenie to deterrent.",
+      "tags": [
+        "corrective",
+        "functional types"
+      ]
+    },
+    {
+      "id": "p01-041",
+      "module": "m01",
+      "lesson": "1.2",
+      "domain": 1,
+      "objective": "1.1",
+      "difficulty": 1,
+      "question": "Zespół spisuje zabezpieczenia, które działają, zanim dojdzie do ataku, i fizycznie lub logicznie ograniczają nieupoważniony dostęp. Które DWA należą do tej grupy? (Wybierz DWIE.)",
+      "options": [
+        "Alarm na drzwiach magazynu",
+        "Szyfrowanie bazy danych",
+        "Kopia zapasowa serwera",
+        "Zapora sieciowa na brzegu"
+      ],
+      "correct": [
+        1,
+        3
+      ],
+      "justification": "Opis pasuje do kontroli preventive, a szyfrowanie i zapora sieciowa to jej typowe przykłady, bo blokują dostęp, zanim atak się powiedzie. Alarm na drzwiach wykrywa wtargnięcie, więc jest detective. Kopia zapasowa przydaje się dopiero po incydencie, więc jest corrective.",
+      "tags": [
+        "preventive",
+        "functional types"
+      ]
+    },
+    {
+      "id": "p01-042",
+      "module": "m01",
+      "lesson": "1.2",
+      "domain": 1,
+      "objective": "1.1",
+      "difficulty": 3,
+      "question": "W małej firmie przelewy przygotowuje i zatwierdza ta sama księgowa, choć framework wymaga, żeby robiły to dwie osoby. Firmy nie stać na drugi etat, więc prezes co tydzień sprawdza wszystkie wykonane przelewy. Jak NAJLEPIEJ sklasyfikować ten przegląd?",
+      "options": [
+        "Directive",
+        "Deterrent",
+        "Compensating",
+        "Corrective"
+      ],
+      "correct": 2,
+      "justification": "Cotygodniowy przegląd zastępuje kontrolę główną wymaganą przez framework, czyli podział zadań między dwie osoby, a compensating to właśnie substytut kontroli głównej. Directive wymusza regułę zachowania, na przykład polityka. Deterrent tylko zniechęca psychologicznie, a corrective naprawia skutki incydentu po fakcie.",
+      "tags": [
+        "compensating",
+        "frameworks",
+        "functional types"
+      ]
+    },
+    {
+      "id": "p01-043",
+      "module": "m01",
+      "lesson": "1.2",
+      "domain": 1,
+      "objective": "1.1",
+      "difficulty": 2,
+      "question": "SIEM łączy logi z kontrolera domeny i serwera VPN, a po pięćdziesięciu nieudanych logowaniach na jedno konto w ciągu minuty podnosi alert. Sam niczego nie blokuje. Jaki to typ funkcjonalny kontroli?",
+      "options": [
+        "Preventive",
+        "Corrective",
+        "Directive",
+        "Detective"
+      ],
+      "correct": 3,
+      "justification": "Alert SIEM identyfikuje trwającą próbę włamania, czyli działa w trakcie ataku, a to cecha kontroli detective. Preventive musiałby zablokować logowania, zanim atak się powiedzie. Corrective naprawia skutki po incydencie, a directive wymusza regułę zachowania, na przykład politykę haseł.",
+      "tags": [
+        "detective",
+        "SIEM",
+        "functional types"
+      ]
+    },
+    {
+      "id": "p01-044",
+      "module": "m01",
+      "lesson": "1.2",
+      "domain": 1,
+      "objective": "1.1",
+      "difficulty": 2,
+      "question": "Procedura bezpieczeństwa nakazuje każdemu pracownikowi zgłosić zgubienie karty dostępu do recepcji w ciągu godziny. Do którego typu funkcjonalnego należy ten zapis?",
+      "options": [
+        "Directive",
+        "Detective",
+        "Preventive",
+        "Compensating"
+      ],
+      "correct": 0,
+      "justification": "Zapis w procedurze wymusza określone zachowanie pracowników, a tak definiuje się kontrolę directive. Detective sam wykrywałby zdarzenie, na przykład alarm. Preventive fizycznie lub logicznie blokowałby dostęp, a compensating zastępowałby kontrolę główną, której nie da się wdrożyć.",
+      "tags": [
+        "directive",
+        "procedures",
+        "functional types"
+      ]
+    },
+    {
+      "id": "p01-045",
+      "module": "m01",
+      "lesson": "1.2",
+      "domain": 1,
+      "objective": "1.1",
+      "difficulty": 2,
+      "question": "Dokument zatwierdzony przez kierownictwo określa poziomy klasyfikacji informacji i wyznacza właścicieli danych odpowiedzialnych za nadzór nad nimi. Do której kategorii należy ta kontrola?",
+      "options": [
+        "Operational",
+        "Managerial",
+        "Technical",
+        "Physical"
+      ],
+      "correct": 1,
+      "justification": "Kontrole managerial zapewniają nadzór, a polityki i dokumenty wyznaczające odpowiedzialność to ich typowe przykłady. Operational wymagałoby działania człowieka, na przykład ręcznego oznaczania dokumentów. Technical działa w systemie lub oprogramowaniu, a physical dotyczy dostępu do budynków i sprzętu.",
+      "tags": [
+        "managerial",
+        "control categories",
+        "data classification"
+      ]
+    },
+    {
+      "id": "p01-046",
+      "module": "m01",
+      "lesson": "1.2",
+      "domain": 1,
+      "objective": "1.1",
+      "difficulty": 3,
+      "question": "Zanim help desk zresetuje hasło, technik oddzwania na numer z kartoteki kadrowej i zadaje pytania weryfikacyjne. System zgłoszeń tylko zapisuje wynik rozmowy. Do której kategorii NAJLEPIEJ zaliczyć tę weryfikację?",
+      "options": [
+        "Technical",
+        "Managerial",
+        "Operational",
+        "Physical"
+      ],
+      "correct": 2,
+      "justification": "O kategorii decyduje, kto realizuje kontrolę, a tu weryfikację wykonuje człowiek, więc jest operational. Pułapką jest technical, bo w tle działa system zgłoszeń, ale on tylko zapisuje wynik. Managerial to nadzór i polityki, a physical dotyczy dostępu do pomieszczeń i sprzętu.",
+      "tags": [
+        "operational",
+        "control categories",
+        "help desk"
+      ]
+    },
+    {
+      "id": "p01-047",
+      "module": "m01",
+      "lesson": "1.2",
+      "domain": 1,
+      "objective": "1.1",
+      "difficulty": 1,
+      "question": "W centrum danych szafy jednego klienta stoją w zamykanej stalowej klatce, do której klucz ma tylko jego personel. Do której kategorii należy ta klatka?",
+      "options": [
+        "Technical",
+        "Operational",
+        "Managerial",
+        "Physical"
+      ],
+      "correct": 3,
+      "justification": "Kategoria physical obejmuje urządzenia, które kontrolują dostęp do pomieszczeń i sprzętu, a zamknięta klatka wokół szaf robi właśnie to. Technical działa w systemie operacyjnym, oprogramowaniu lub urządzeniach sieciowych. Operational wymaga działania człowieka, a managerial to nadzór, na przykład polityki.",
+      "tags": [
+        "physical",
+        "control categories"
+      ]
+    },
+    {
+      "id": "p01-048",
+      "module": "m01",
+      "lesson": "1.2",
+      "domain": 4,
+      "objective": "4.4",
+      "difficulty": 1,
+      "question": "Firma potrzebuje zespołu, który przez całą dobę monitoruje alerty z systemów bezpieczeństwa i reaguje na podejrzane zdarzenia. Rozważa też wykupienie tej usługi od zewnętrznego dostawcy. Którą jednostkę chce zbudować lub kupić?",
+      "options": [
+        "SOC",
+        "DevSecOps",
+        "ISSO",
+        "SecOps"
+      ],
+      "correct": 0,
+      "justification": "Security Operations Center to centrum stałego monitoringu, zwykle działające 24/7 i często zlecane na zewnątrz jako usługa. DevSecOps wbudowuje bezpieczeństwo w wytwarzanie oprogramowania. ISSO to rola jednej osoby odpowiedzialnej za konkretny system. SecOps opisuje współpracę zespołów bezpieczeństwa i operacji IT, a nie centrum monitoringu.",
+      "tags": [
+        "SOC",
+        "business units",
+        "monitoring"
+      ]
+    },
+    {
+      "id": "p01-049",
+      "module": "m01",
+      "lesson": "1.2",
+      "domain": 4,
+      "objective": "4.6",
+      "difficulty": 3,
+      "question": "Firma chce, aby administratorzy IT i specjaliści bezpieczeństwa przestali działać w oddzielnych silosach i wspólnie zarządzali zmianami, łatkami i konfiguracją systemów produkcyjnych. Który model NAJLEPIEJ opisuje to podejście?",
+      "options": [
+        "DevSecOps",
+        "SecOps",
+        "CSIRT",
+        "SOC"
+      ],
+      "correct": 1,
+      "justification": "SecOps oznacza współpracę zespołu bezpieczeństwa z operacjami IT. DevSecOps dotyczy wbudowania bezpieczeństwa w cykl wytwarzania oprogramowania i potok CI/CD, a nie codziennego utrzymania systemów. CSIRT reaguje na incydenty, a SOC stale monitoruje zdarzenia.",
+      "tags": [
+        "SecOps",
+        "business units"
+      ]
+    },
+    {
+      "id": "p01-050",
+      "module": "m01",
+      "lesson": "1.2",
+      "domain": 4,
+      "objective": "4.7",
+      "difficulty": 2,
+      "question": "Analityk SOC potwierdził, że alert to prawdziwe włamanie, a nie fałszywy alarm. Która jednostka zwykle przejmuje dalszą obsługę tego incydentu?",
+      "options": [
+        "DevSecOps",
+        "SecOps",
+        "CSIRT",
+        "ISSO"
+      ],
+      "correct": 2,
+      "justification": "Gdy SOC potwierdzi incydent, sprawę przejmuje CIRT lub CSIRT, czyli zespół reagowania na incydenty. DevSecOps zajmuje się bezpieczeństwem w procesie wytwarzania. SecOps to współpraca bezpieczeństwa z operacjami IT, a ISSO to rola odpowiedzialna za bezpieczeństwo pojedynczego systemu.",
+      "tags": [
+        "CSIRT",
+        "SOC",
+        "incident response"
+      ]
+    },
+    {
+      "id": "p01-051",
+      "module": "m01",
+      "lesson": "1.2",
+      "domain": 4,
+      "objective": "4.6",
+      "difficulty": 2,
+      "question": "Zespół DevSecOps chce, żeby błędy bezpieczeństwa w kodzie wychodziły jak najwcześniej, a nie dopiero przed wdrożeniem. Gdzie NAJLEPIEJ uruchamiać automatyczne testy bezpieczeństwa?",
+      "options": [
+        "Raz w roku, przed audytem zewnętrznym",
+        "Tylko po zgłoszeniu incydentu przez SOC",
+        "Ręcznie, po wdrożeniu na produkcję",
+        "W potoku CI/CD przy każdej zmianie"
+      ],
+      "correct": 3,
+      "justification": "DevSecOps wbudowuje bezpieczeństwo w cały cykl wytwarzania, więc testy działają automatycznie w potoku CI/CD przy każdej zmianie kodu. Coroczny przegląd przed audytem i ręczne testy po wdrożeniu wykrywają błędy za późno. Czekanie na incydent zgłoszony przez SOC oznacza, że luka już trafiła na produkcję.",
+      "tags": [
+        "DevSecOps",
+        "CI/CD"
+      ]
+    },
+    {
+      "id": "p01-052",
+      "module": "m01",
+      "lesson": "1.2",
+      "domain": 4,
+      "objective": "4.6",
+      "difficulty": 2,
+      "question": "Zespół programistów dodaje do potoku CI/CD skaner, który przerywa budowanie aplikacji, gdy wykryje bibliotekę ze znaną podatnością. Które podejście realizuje ten zespół?",
+      "options": [
+        "DevSecOps",
+        "SOC",
+        "CSIRT",
+        "Help desk"
+      ],
+      "correct": 0,
+      "justification": "DevSecOps wbudowuje bezpieczeństwo w cały cykl wytwarzania. Kontrole działają od początku, już w potoku CI/CD, a nie dopiero przed wdrożeniem. SOC monitoruje zdarzenia w środowisku produkcyjnym, CSIRT reaguje na incydenty, a help desk obsługuje zgłoszenia i problemy użytkowników.",
+      "tags": [
+        "DevSecOps",
+        "CI/CD",
+        "business units"
+      ]
+    },
+    {
+      "id": "p01-053",
+      "module": "m01",
+      "lesson": "1.1",
+      "domain": 1,
+      "objective": "1.1",
+      "difficulty": 2,
+      "question": "Kancelaria wymienia z klientami umowy pocztą elektroniczną i chce mieć dowód, kto wysłał daną wersję dokumentu, którego nadawca nie podważy. Które rozwiązanie NAJLEPIEJ to zapewnia?",
+      "options": [
+        "Szyfrowanie treści maila w transmisji",
+        "Hash pliku umowy podany w treści",
+        "Podpis cyfrowy nadawcy pod umową",
+        "Kopia zapasowa skrzynki nadawcy"
+      ],
+      "correct": 2,
+      "justification": "Podpis cyfrowy powstaje kluczem prywatnym, który ma tylko nadawca, więc wiąże dokument z konkretną osobą i daje non-repudiation. Szyfrowanie w transmisji chroni confidentiality, ale nie dowodzi, kto wysłał plik. Sam hash wykrywa zmianę treści, ale może go policzyć każdy. Kopia zapasowa chroni availability skrzynki.",
+      "tags": [
+        "non-repudiation",
+        "digital signature"
+      ]
+    },
+    {
+      "id": "p01-054",
+      "module": "m01",
+      "lesson": "1.1",
+      "domain": 1,
+      "objective": "1.3",
+      "difficulty": 3,
+      "question": "Bank dodaje podpis cyfrowy do każdego zlecenia przelewu wysyłanego przez klienta. Czego ten podpis NIE zapewnia?",
+      "options": [
+        "Wykrycia zmiany kwoty po podpisaniu",
+        "Ukrycia treści przelewu przed obcymi",
+        "Dowodu, że zlecenie wysłał ten klient",
+        "Ochrony przed wyparciem się zlecenia"
+      ],
+      "correct": 1,
+      "justification": "Podpis cyfrowy nie szyfruje treści, więc nie daje poufności i każdy, kto przechwyci zlecenie, może je przeczytać. Wykrycie zmiany kwoty to integralność, którą podpis zapewnia. Dowód nadawcy i ochrona przed wyparciem się zlecenia to non-repudiation, które podpis także daje.",
+      "tags": [
+        "digital signature",
+        "confidentiality",
+        "non-repudiation"
+      ]
+    },
+    {
+      "id": "p01-055",
+      "module": "m01",
+      "lesson": "1.1",
+      "domain": 1,
+      "objective": "1.1",
+      "difficulty": 1,
+      "question": "Administrator pobiera obraz instalacyjny systemu i porównuje jego hash z wartością opublikowaną przez producenta. Którą właściwość bezpieczeństwa w ten sposób sprawdza?",
+      "options": [
+        "Confidentiality",
+        "Integrity",
+        "Availability",
+        "Non-repudiation"
+      ],
+      "correct": 1,
+      "justification": "Zgodny hash pokazuje, że plik nie został po drodze zmieniony, a wykrywanie nieautoryzowanych zmian to istota integralności. Confidentiality dotyczy tego, kto może czytać dane, a hash niczego nie ukrywa. Availability oznacza dostęp dla upoważnionych, gdy go potrzebują, a non-repudiation wymaga powiązania danych z konkretną osobą, czego sam hash nie daje.",
+      "tags": [
+        "integrity",
+        "hashing"
+      ]
+    },
+    {
+      "id": "p01-056",
+      "module": "m01",
+      "lesson": "1.1",
+      "domain": 1,
+      "objective": "1.1",
+      "difficulty": 2,
+      "question": "Na wspólnym udziale sieciowym leżą arkusze z wynikami ocen okresowych pracowników. Kadry chcą, żeby otwierali je tylko kierownicy. Które zabezpieczenie NAJLEPIEJ chroni poufność tych plików?",
+      "options": [
+        "Codzienna kopia zapasowa udziału",
+        "Hash każdego arkusza w rejestrze",
+        "Drugi serwer plików w klastrze",
+        "Odczyt tylko dla grupy kierowników"
+      ],
+      "correct": 3,
+      "justification": "Confidentiality oznacza, że dane czytają tylko upoważnione osoby, a ograniczenie prawa odczytu do grupy kierowników robi to wprost. Kopia zapasowa i drugi serwer w klastrze wzmacniają availability. Hash pozwala wykryć zmianę arkusza, czyli chroni integrity, ale nikogo nie powstrzyma przed odczytem.",
+      "tags": [
+        "confidentiality",
+        "access control",
+        "CIA triad"
+      ]
+    },
+    {
+      "id": "p01-057",
+      "module": "m01",
+      "lesson": "1.2",
+      "domain": 1,
+      "objective": "1.1",
+      "difficulty": 2,
+      "question": "IPS stoi w linii ruchu przed serwerami i odrzuca pakiety pasujące do sygnatur ataku, zanim dotrą do celu. Jaki to typ funkcjonalny kontroli?",
+      "options": [
+        "Detective",
+        "Preventive",
+        "Corrective",
+        "Deterrent"
+      ],
+      "correct": 1,
+      "justification": "IPS blokuje ruch, zanim atak dotrze do serwera, więc ogranicza nieautoryzowany dostęp i działa jak kontrola preventive. Detective pasowałby do IDS, który tylko wykrywa i alarmuje. Corrective naprawia skutki po incydencie, a deterrent jedynie zniechęca psychologicznie i niczego nie blokuje.",
+      "tags": [
+        "IPS",
+        "preventive",
+        "functional types"
+      ]
+    },
+    {
+      "id": "p01-058",
+      "module": "m01",
+      "lesson": "1.2",
+      "domain": 1,
+      "objective": "1.1",
+      "difficulty": 2,
+      "question": "Uprawnienia NTFS na serwerze plików sprawiają, że pracownicy działu sprzedaży nie mogą otworzyć folderu z umowami działu kadr. Które określenia NAJLEPIEJ opisują te uprawnienia? (Wybierz DWIE.)",
+      "options": [
+        "Technical",
+        "Operational",
+        "Preventive",
+        "Detective"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "justification": "Uprawnienia w systemie plików egzekwuje system operacyjny, więc to kontrola techniczna, a ponieważ odmawiają dostępu, zanim ktoś przeczyta pliki, jest też preventive. Operational oznaczałoby kontrolę wykonywaną przez człowieka, np. ręczny przegląd uprawnień. Detective tylko wykrywa próbę lub włamanie, a te uprawnienia od razu blokują dostęp.",
+      "tags": [
+        "technical",
+        "preventive",
+        "file permissions"
+      ]
+    },
+    {
+      "id": "p01-059",
+      "module": "m01",
+      "lesson": "1.2",
+      "domain": 1,
+      "objective": "1.1",
+      "difficulty": 3,
+      "question": "Dotąd analityk co kwartał ręcznie porównywał uprawnienia w systemie plików z polityką dostępu. Firma zastępuje to skryptem, który co noc sam wykrywa niezgodne uprawnienia i je odbiera. Do której kategorii należy NOWA kontrola?",
+      "options": [
+        "Operational",
+        "Managerial",
+        "Physical",
+        "Technical"
+      ],
+      "correct": 3,
+      "justification": "Kategoria zależy od tego, kto lub co wykonuje kontrolę. Skrypt działa w systemie bez udziału człowieka, więc kontrola stała się techniczna. Operational opisywało wcześniejszy ręczny przegląd wykonywany przez analityka, managerial to sama polityka i nadzór, a physical dotyczy dostępu do budynku i sprzętu.",
+      "tags": [
+        "technical",
+        "operational",
+        "automation"
+      ]
+    },
+    {
+      "id": "p01-060",
+      "module": "m01",
+      "lesson": "1.2",
+      "domain": 1,
+      "objective": "1.1",
+      "difficulty": 3,
+      "question": "Firma co noc wykonuje kopię zapasową wszystkich serwerów na odizolowany nośnik. Do którego typu funkcjonalnego NAJLEPIEJ zaliczyć tę kopię?",
+      "options": [
+        "Corrective",
+        "Preventive",
+        "Detective",
+        "Compensating"
+      ],
+      "correct": 0,
+      "justification": "Kopia zapasowa to klasyczny przykład kontroli corrective, bo pozwala naprawić skutki incydentu, np. odtworzyć dane po ataku ransomware. Preventive działa przed atakiem i ogranicza dostęp, a kopia nikogo nie zatrzymuje. Detective wykrywa próbę włamania, a compensating zastępuje główną kontrolę, której nie da się wdrożyć.",
+      "tags": [
+        "corrective",
+        "backup",
+        "functional types"
+      ]
+    },
+    {
+      "id": "p01-061",
+      "module": "m01",
+      "lesson": "1.2",
+      "domain": 1,
+      "objective": "1.1",
+      "difficulty": 2,
+      "question": "Kamera CCTV nagrywa korytarz przed serwerownią, a ochrona przegląda nagrania, gdy ktoś zgłosi problem. Które określenia NAJLEPIEJ opisują samą kamerę? (Wybierz DWIE.)",
+      "options": [
+        "Physical",
+        "Preventive",
+        "Managerial",
+        "Detective"
+      ],
+      "correct": [
+        0,
+        3
+      ],
+      "justification": "Kamery należą do kategorii fizycznej, bo pilnują dostępu do budynku i sprzętu, a zapis zdarzeń pozwala wykryć wtargnięcie, więc to kontrola detective. Preventive musiałaby fizycznie zatrzymać intruza, a kamera tego nie robi. Managerial to nadzór, polityki i ocena ryzyka, a nie urządzenie na korytarzu.",
+      "tags": [
+        "physical",
+        "detective",
+        "CCTV"
+      ]
+    },
+    {
+      "id": "p01-062",
+      "module": "m01",
+      "lesson": "1.2",
+      "domain": 1,
+      "objective": "1.1",
+      "difficulty": 1,
+      "question": "Który typ funkcjonalny zastępuje główną kontrolę (principal control) i najczęściej wiąże się z wymaganiami zgodności z frameworkiem?",
+      "options": [
+        "Directive",
+        "Compensating",
+        "Corrective",
+        "Deterrent"
+      ],
+      "correct": 1,
+      "justification": "Compensating zastępuje główną kontrolę, której nie da się wdrożyć, i jest powiązana ze zgodnością z frameworkiem, np. PCI DSS. Directive wymusza regułę zachowania, corrective naprawia skutki incydentu, a deterrent zniechęca psychologicznie.",
+      "tags": [
+        "compensating",
+        "compliance"
+      ]
+    },
+    {
+      "id": "p01-063",
+      "module": "m01",
+      "lesson": "1.2",
+      "domain": 1,
+      "objective": "1.1",
+      "difficulty": 2,
+      "question": "Na recepcji ochroniarz zatrzymuje każdego, kto nie ma ważnej przepustki, i nie wpuszcza go do strefy biurowej. Jaki typ funkcjonalny kontroli NAJLEPIEJ opisuje jego pracę?",
+      "options": [
+        "Detective",
+        "Directive",
+        "Preventive",
+        "Corrective"
+      ],
+      "correct": 2,
+      "justification": "Ochroniarz fizycznie nie dopuszcza osoby bez przepustki, więc ogranicza nieautoryzowany dostęp jeszcze przed incydentem i działa jak kontrola preventive. Detective tylko wykrywa wtargnięcie, np. alarm na drzwiach. Directive to reguła zachowania zapisana w polityce, a corrective naprawia skutki już po ataku.",
+      "tags": [
+        "preventive",
+        "security guard",
+        "functional types"
+      ]
+    }
+  ]
+}

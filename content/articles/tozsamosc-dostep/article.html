@@ -1,0 +1,600 @@
+<p class="lead">Każdy atak, który kończy się wyciekiem danych, w którymś momencie przechodzi przez czyjeś konto. Dlatego moduł 4 Security+ w całości dotyczy tożsamości: jak sprawdzić, że ktoś jest tym, za kogo się podaje, i ile wolno mu potem zrobić. To też moduł, w którym grupa miała najwięcej kłopotów z pojęciami SAML, SSO, MAC, biometrią i narastaniem uprawnień. Ten tekst tłumaczy je po kolei na przykładzie jednej fikcyjnej firmy, <strong>Firma SA</strong>, i jej księgowej Anny. Nie trzeba nic wcześniej wiedzieć o systemach logowania.</p>
+
+<div class="tldr">
+<p><strong>W skrócie, zanim zaczniesz</strong></p>
+<ul>
+<li><em>Uwierzytelnienie</em> odpowiada na pytanie „kim jesteś?”, <em>autoryzacja</em> na pytanie „co ci wolno?”.</li>
+<li><em>MFA</em> wymaga czynników z różnych kategorii: coś, co wiesz, coś, co masz, coś, czym jesteś. Hasło i PIN to wciąż jeden czynnik.</li>
+<li>Biometria myli się na dwa sposoby: wpuszcza obcego (<em>FAR</em>) albo nie wpuszcza swojego (<em>FRR</em>). Punkt, w którym oba błędy są równe, to <em>CER</em>.</li>
+<li>Modele dostępu: <em>DAC</em> decyduje właściciel, <em>MAC</em> decydują etykiety nadane przez system, <em>RBAC</em> decyduje rola, <em>ABAC</em> decydują atrybuty.</li>
+<li>Uprawnienia zbierane przy kolejnych zmianach stanowiska to <em>privilege creep</em>. Leczy go przegląd uprawnień.</li>
+<li><em>SSO</em> to jedno logowanie do wielu systemów. <em>SAML</em> robi to w firmach (XML), <em>OAuth</em> daje aplikacji dostęp do danych, <em>OpenID Connect</em> dodaje do OAuth logowanie.</li>
+</ul>
+</div>
+
+<h2>1. Kim jesteś i co ci wolno</h2>
+
+<p>Wyobraź sobie hotel. Na recepcji podajesz nazwisko. Recepcjonistka prosi o dowód i porównuje zdjęcie z twarzą. Dostajesz kartę, która otwiera tylko twój pokój i siłownię, ale nie biuro dyrektora. A zamek w drzwiach zapisuje, kiedy wchodziłeś. Te cztery kroki mają w bezpieczeństwie swoje nazwy i razem tworzą skrót <strong>IAAA</strong>:</p>
+
+<figure>
+<svg viewBox="0 0 900 300" role="img" aria-labelledby="t1t" xmlns="http://www.w3.org/2000/svg">
+<title id="t1t">Cztery kroki dostępu na przykładzie hotelu i firmy: identyfikacja, uwierzytelnienie, autoryzacja, rozliczalność</title>
+<defs><marker id="t1a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker></defs>
+<g text-anchor="middle">
+<rect x="15" y="20" width="200" height="56" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+<text x="115" y="44" font-size="14" font-weight="800" fill="#1e3a8a">1. Identyfikacja</text><text x="115" y="64" font-size="11.5" fill="#1e3a8a">identification</text>
+<rect x="240" y="20" width="200" height="56" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="340" y="44" font-size="14" font-weight="800" fill="#14532d">2. Uwierzytelnienie</text><text x="340" y="64" font-size="11.5" fill="#14532d">authentication</text>
+<rect x="465" y="20" width="200" height="56" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="565" y="44" font-size="14" font-weight="800" fill="#78350f">3. Autoryzacja</text><text x="565" y="64" font-size="11.5" fill="#78350f">authorization</text>
+<rect x="690" y="20" width="195" height="56" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+<text x="787" y="44" font-size="14" font-weight="800" fill="#5b21b6">4. Rozliczalność</text><text x="787" y="64" font-size="11.5" fill="#5b21b6">accounting</text>
+</g>
+<g stroke="#64748b" stroke-width="2"><line x1="217" y1="48" x2="236" y2="48" marker-end="url(#t1a)"/><line x1="442" y1="48" x2="461" y2="48" marker-end="url(#t1a)"/><line x1="667" y1="48" x2="686" y2="48" marker-end="url(#t1a)"/></g>
+<text x="15" y="108" font-size="12" font-weight="700" fill="#475569">W HOTELU</text>
+<text x="15" y="190" font-size="12" font-weight="700" fill="#475569">W FIRMIE SA</text>
+<g font-size="12.5" fill="#0f172a">
+<rect x="15" y="116" width="200" height="56" rx="8" fill="#f8fafc" stroke="#cbd5e1"/><text x="28" y="139">podajesz nazwisko</text><text x="28" y="159">na recepcji</text>
+<rect x="240" y="116" width="200" height="56" rx="8" fill="#f8fafc" stroke="#cbd5e1"/><text x="253" y="139">pokazujesz dowód</text><text x="253" y="159">ze zdjęciem</text>
+<rect x="465" y="116" width="200" height="56" rx="8" fill="#f8fafc" stroke="#cbd5e1"/><text x="478" y="139">karta otwiera twój pokój,</text><text x="478" y="159">nie biuro dyrektora</text>
+<rect x="690" y="116" width="195" height="56" rx="8" fill="#f8fafc" stroke="#cbd5e1"/><text x="703" y="139">zamek zapisuje,</text><text x="703" y="159">kiedy wchodziłeś</text>
+<rect x="15" y="198" width="200" height="56" rx="8" fill="#ffffff" stroke="#cbd5e1"/><text x="28" y="221">Anna wpisuje login</text><text x="28" y="241" font-family="ui-monospace, Consolas, monospace" font-size="12">anna.nowak</text>
+<rect x="240" y="198" width="200" height="56" rx="8" fill="#ffffff" stroke="#cbd5e1"/><text x="253" y="221">hasło + kod z telefonu</text><text x="253" y="241">(dowód, że to ona)</text>
+<rect x="465" y="198" width="200" height="56" rx="8" fill="#ffffff" stroke="#cbd5e1"/><text x="478" y="221">może otworzyć faktury,</text><text x="478" y="241">nie może list płac</text>
+<rect x="690" y="198" width="195" height="56" rx="8" fill="#ffffff" stroke="#cbd5e1"/><text x="703" y="221">logi: kto, co, kiedy</text><text x="703" y="241">trafiają do SIEM</text>
+</g>
+<text x="450" y="285" font-size="12.5" text-anchor="middle" fill="#0f172a">Uwierzytelnienie bez autoryzacji wpuszcza do budynku, ale nie mówi, do których drzwi. Autoryzacja bez logów nie zostawia śladu.</text>
+</svg>
+<figcaption>Rys. 1. Identyfikacja, uwierzytelnienie, autoryzacja i rozliczalność. Egzamin często pyta, który z tych kroków zawiódł w opisanym scenariuszu.</figcaption>
+</figure>
+
+<p>Najczęstsza pomyłka to mieszanie <strong>uwierzytelnienia (authentication)</strong> z <strong>autoryzacją (authorization)</strong>. Uwierzytelnienie sprawdza tożsamość. Autoryzacja decyduje o uprawnieniach osoby, której tożsamość już sprawdzono. Całość, czyli zakładanie kont, logowanie, uprawnienia i ich odbieranie, nazywa się <strong>zarządzaniem tożsamością i dostępem (Identity and Access Management, IAM)</strong>.</p>
+
+<p>Dobre uwierzytelnianie spełnia też triadę CIA. Chroni hasła przed ujawnieniem (poufność), nie da się go obejść ani podrobić (integralność) i nie blokuje ludzi przy każdym logowaniu (dostępność). Ten ostatni punkt łatwo przeoczyć: system tak uciążliwy, że ludzie zapisują hasła na karteczkach, jest w praktyce słabszy od prostszego.</p>
+
+<h2>2. Hasła, menedżery haseł i passkeys</h2>
+
+<p>Hasło to <strong>coś, co wiesz (something you know)</strong>, czyli czynnik wiedzy. Ma jedną zasadniczą wadę: da się je podejrzeć, wyłudzić albo zgadnąć, a kto je pozna, jest dla systemu tobą. Zalecenia NIST (amerykańskiego instytutu norm, na który powołuje się kurs) zmieniły się w ostatnich latach i warto znać ich kierunek:</p>
+<ul>
+<li><strong>długość jest ważniejsza niż złożoność</strong>. Długie zdanie łatwiej zapamiętać i trudniej złamać niż krótkie „P@ssw0rd!”,</li>
+<li><strong>bez wymuszonej okresowej zmiany</strong> hasła, chyba że jest podejrzenie wycieku. Częste zmiany kończą się hasłami „Zima2026!”, „Wiosna2026!”,</li>
+<li><strong>sprawdzanie nowych haseł z listą wyciekłych i popularnych</strong>,</li>
+<li><strong>bez podpowiedzi do hasła</strong> (password hints), bo podpowiadają też napastnikowi,</li>
+<li>historia haseł blokuje powrót do starych, a <strong>menedżer haseł (password manager)</strong> pozwala mieć inne, losowe hasło w każdym serwisie i sam wpisuje je tylko na właściwej stronie.</li>
+</ul>
+
+<h3>Passkeys: logowanie bez hasła</h3>
+
+<p><strong>Passkey</strong> zastępuje hasło parą kluczy z kryptografii klucza publicznego, opisanej w artykule o kryptografii. Przy rejestracji urządzenie Anny tworzy parę kluczy dla konkretnej strony. Klucz publiczny trafia do serwisu, prywatny nigdy nie opuszcza telefonu ani laptopa. Przy logowaniu serwis wysyła losowe wyzwanie, a urządzenie podpisuje je kluczem prywatnym, gdy Anna potwierdzi to odciskiem palca albo PIN-em. Passkeys opierają się na standardach <strong>FIDO2</strong> i <strong>WebAuthn</strong> i wspierają je Apple, Google i Microsoft.</p>
+
+<figure>
+<svg viewBox="0 0 900 340" role="img" aria-labelledby="t2t" xmlns="http://www.w3.org/2000/svg">
+<title id="t2t">Logowanie passkey: serwis wysyła wyzwanie, telefon podpisuje je kluczem prywatnym po potwierdzeniu odciskiem palca, serwis sprawdza podpis kluczem publicznym, fałszywa strona nie dostaje podpisu</title>
+<defs><marker id="t2b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1e3a8a"/></marker>
+<marker id="t2g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#15803d"/></marker></defs>
+<g text-anchor="middle">
+<rect x="20" y="30" width="230" height="120" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="135" y="56" font-size="14" font-weight="700" fill="#14532d">telefon Anny</text>
+<text x="135" y="80" font-size="12" fill="#b91c1c" font-weight="700">klucz prywatny dla portal.firma.pl</text>
+<text x="135" y="100" font-size="12" fill="#0f172a">nigdy nie opuszcza telefonu</text>
+<text x="135" y="128" font-size="12" fill="#14532d">odblokowanie: odcisk palca lub PIN</text>
+<rect x="650" y="30" width="230" height="120" rx="12" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+<text x="765" y="56" font-size="14" font-weight="700" fill="#5b21b6">portal.firma.pl</text>
+<text x="765" y="80" font-size="12" fill="#15803d" font-weight="700">zna tylko klucz publiczny Anny</text>
+<text x="765" y="100" font-size="12" fill="#0f172a">brak hasła do wykradzenia</text>
+<text x="765" y="128" font-size="12" fill="#5b21b6">sprawdza podpis</text>
+</g>
+<g font-size="12.5" text-anchor="middle" fill="#0f172a">
+<line x1="646" y1="62" x2="254" y2="62" stroke="#1e3a8a" stroke-width="2.2" marker-end="url(#t2b)"/>
+<text x="450" y="54"><tspan font-weight="700">1.</tspan> wyzwanie: losowa liczba 7f2c…</text>
+<line x1="254" y1="118" x2="646" y2="118" stroke="#15803d" stroke-width="2.2" marker-end="url(#t2g)"/>
+<text x="450" y="110"><tspan font-weight="700">2.</tspan> wyzwanie podpisane kluczem prywatnym</text>
+<text x="450" y="140" fill="#475569">przez sieć nie idzie żaden sekret</text>
+</g>
+<rect x="20" y="175" width="860" height="80" rx="12" fill="#fef2f2" stroke="#fca5a5"/>
+<text x="40" y="200" font-size="13" font-weight="700" fill="#7f1d1d">A jeśli Anna kliknie link do fałszywej strony portal-firma.pl?</text>
+<text x="40" y="222" font-size="12.5" fill="#0f172a">Telefon ma klucz zapisany dla portal.firma.pl, nie dla portal-firma.pl. Nie podpisze niczego dla obcej domeny.</text>
+<text x="40" y="243" font-size="12.5" fill="#0f172a">Nie ma też hasła, które Anna mogłaby wpisać na fałszywej stronie. Dlatego passkey jest <tspan font-weight="700">odporny na phishing</tspan>.</text>
+<rect x="20" y="270" width="860" height="60" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="40" y="295" font-size="12.5" fill="#0f172a"><tspan font-weight="700">Standardy:</tspan> FIDO2 i WebAuthn. Ten sam mechanizm działa w kluczu sprzętowym (security key) noszonym przy kluczach.</text>
+<text x="40" y="316" font-size="12.5" fill="#0f172a"><tspan font-weight="700">Wyciek bazy serwisu</tspan> ujawnia tylko klucze publiczne, z którymi napastnik nic nie zrobi.</text>
+</svg>
+<figcaption>Rys. 2. Passkey w działaniu. Serwis sprawdza podpis, a nie porównuje sekret. Klucz jest przypisany do domeny, więc fałszywa strona nic nie dostanie.</figcaption>
+</figure>
+
+<p>Logowanie, w którym zamiast hasła używa się urządzenia uwierzytelniającego (telefonu, klucza sprzętowego), to <strong>uwierzytelnianie bezhasłowe (passwordless authentication)</strong>. Urządzenie potwierdza też lokalnie, że trzyma je właściciel (odcisk palca, PIN). Serwis może dodatkowo sprawdzić, czy samo urządzenie jest zaufanego typu. To <strong>atestacja (attestation)</strong>.</p>
+
+<h2>3. Uwierzytelnianie wieloskładnikowe (MFA)</h2>
+
+<p><strong>Uwierzytelnianie wieloskładnikowe (Multifactor Authentication, MFA)</strong> wymaga dowodów z co najmniej dwóch <em>różnych kategorii</em>. Tu leży najczęstsza pułapka egzaminacyjna: hasło i PIN to dwa dowody, ale z tej samej kategorii, więc to wciąż jeden czynnik.</p>
+
+<figure>
+<svg viewBox="0 0 900 330" role="img" aria-labelledby="t3t" xmlns="http://www.w3.org/2000/svg">
+<title id="t3t">Kategorie czynników uwierzytelniania z przykładami oraz przykłady prawdziwego MFA i fałszywego MFA</title>
+<g text-anchor="middle">
+<rect x="15" y="20" width="205" height="170" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+<text x="117" y="46" font-size="14" font-weight="800" fill="#1e3a8a">coś, co wiesz</text><text x="117" y="64" font-size="11.5" fill="#1e3a8a">something you know</text>
+<rect x="235" y="20" width="205" height="170" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="337" y="46" font-size="14" font-weight="800" fill="#14532d">coś, co masz</text><text x="337" y="64" font-size="11.5" fill="#14532d">something you have</text>
+<rect x="455" y="20" width="205" height="170" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="557" y="46" font-size="14" font-weight="800" fill="#78350f">coś, czym jesteś</text><text x="557" y="64" font-size="11.5" fill="#78350f">something you are / do</text>
+<rect x="675" y="20" width="210" height="170" rx="12" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+<text x="780" y="46" font-size="14" font-weight="800" fill="#5b21b6">gdzie jesteś</text><text x="780" y="64" font-size="11.5" fill="#5b21b6">somewhere you are</text>
+</g>
+<g font-size="12.5" fill="#0f172a">
+<text x="30" y="96">hasło</text><text x="30" y="118">PIN</text><text x="30" y="140">odpowiedź na pytanie</text><text x="30" y="162">pomocnicze</text>
+<text x="250" y="96">telefon z aplikacją</text><text x="250" y="118">klucz sprzętowy FIDO2</text><text x="250" y="140">karta inteligentna</text><text x="250" y="162">token z kodem</text>
+<text x="470" y="96">odcisk palca</text><text x="470" y="118">twarz, tęczówka</text><text x="470" y="140">głos</text><text x="470" y="162">sposób pisania</text>
+<text x="690" y="96">lokalizacja GPS</text><text x="690" y="118">adres IP, sieć firmy</text><text x="690" y="140">zwykle czynnik</text><text x="690" y="162">dodatkowy, nie główny</text>
+</g>
+<rect x="15" y="208" width="430" height="110" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+<text x="35" y="234" font-size="13.5" font-weight="800" fill="#14532d">To jest MFA (różne kategorie)</text>
+<g font-size="12.5" fill="#0f172a"><text x="35" y="258">hasło + kod z aplikacji w telefonie</text><text x="35" y="280">karta + PIN (bankomat)</text><text x="35" y="302">passkey: telefon + odcisk palca</text></g>
+<rect x="455" y="208" width="430" height="110" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+<text x="475" y="234" font-size="13.5" font-weight="800" fill="#7f1d1d">To NIE jest MFA (jedna kategoria)</text>
+<g font-size="12.5" fill="#0f172a"><text x="475" y="258">hasło + PIN</text><text x="475" y="280">hasło + pytanie o imię psa</text><text x="475" y="302">odcisk palca + skan twarzy</text></g>
+</svg>
+<figcaption>Rys. 3. Kategorie czynników. MFA liczy się według kategorii, nie według liczby kroków. Dwa sekrety, które oba „wiesz”, to wciąż jeden czynnik.</figcaption>
+</figure>
+
+<h3>Tokeny sprzętowe i programowe</h3>
+
+<p>Czynnik „coś, co masz” występuje w dwóch postaciach. <strong>Token sprzętowy (hard token)</strong> to fizyczne urządzenie: karta inteligentna z certyfikatem (wymaga PKI), breloczek wyświetlający kody, klucz bezpieczeństwa FIDO2 na USB lub NFC. <strong>Token programowy (soft token)</strong> to kod przesłany innym kanałem (<em>out-of-band</em>): SMS, e-mail, połączenie, powiadomienie push albo aplikacja uwierzytelniająca.</p>
+
+<p>Kody jednorazowe (<strong>One-Time Password, OTP</strong>) generuje się na dwa sposoby. <strong>TOTP</strong> (Time-based OTP) liczy kod z aktualnego czasu, zwykle co 30 sekund, jak aplikacje Google Authenticator czy Microsoft Authenticator. <strong>HOTP</strong> (HMAC-based OTP) liczy kod z licznika, który rośnie przy każdym użyciu, więc kod jest ważny do momentu użycia.</p>
+
+<p>Nie każde MFA jest równie mocne. Kod z SMS-a można przechwycić, na przykład przez przejęcie numeru telefonu u operatora (<em>SIM swapping</em>). Powiadomienia push mają inną słabość: napastnik, który zna hasło, wysyła dziesiątki próśb o zatwierdzenie, licząc, że zmęczona ofiara w końcu kliknie „zatwierdź”. To <strong>zmęczenie MFA (MFA fatigue, push bombing)</strong>. Obroną jest dopasowanie liczb (<em>number matching</em>), w którym trzeba przepisać liczbę widoczną na ekranie logowania.</p>
+
+<figure>
+<svg viewBox="0 0 900 290" role="img" aria-labelledby="t4t" xmlns="http://www.w3.org/2000/svg">
+<title id="t4t">Drabina siły MFA od SMS przez aplikację z kodem i push z dopasowaniem liczb do FIDO2 i passkey odpornych na phishing</title>
+<defs><marker id="t4a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#15803d"/></marker></defs>
+<line x1="30" y1="250" x2="870" y2="250" stroke="#15803d" stroke-width="3" marker-end="url(#t4a)"/>
+<text x="30" y="276" font-size="12.5" fill="#475569">słabsze</text><text x="870" y="276" font-size="12.5" text-anchor="end" font-weight="700" fill="#15803d">mocniejsze, odporne na phishing</text>
+<g text-anchor="middle">
+<rect x="30" y="160" width="190" height="78" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+<text x="125" y="184" font-size="13.5" font-weight="800" fill="#7f1d1d">kod SMS lub e-mail</text>
+<text x="125" y="205" font-size="12" fill="#0f172a">przechwycenie, SIM swap,</text><text x="125" y="223" font-size="12" fill="#0f172a">wpisany na fałszywej stronie</text>
+<rect x="240" y="120" width="190" height="118" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+<text x="335" y="144" font-size="13.5" font-weight="800" fill="#78350f">aplikacja z kodem</text><text x="335" y="162" font-size="12" fill="#78350f">TOTP</text>
+<text x="335" y="190" font-size="12" fill="#0f172a">nie da się przechwycić</text><text x="335" y="208" font-size="12" fill="#0f172a">SMS-em, ale kod da się</text><text x="335" y="226" font-size="12" fill="#0f172a">wpisać na fałszywej stronie</text>
+<rect x="450" y="80" width="190" height="158" rx="10" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.5"/>
+<text x="545" y="104" font-size="13.5" font-weight="800" fill="#713f12">push z dopasowaniem</text><text x="545" y="122" font-size="13.5" font-weight="800" fill="#713f12">liczb</text>
+<text x="545" y="152" font-size="12" fill="#0f172a">sam push: podatny na</text><text x="545" y="170" font-size="12" fill="#0f172a">MFA fatigue. Przepisanie</text><text x="545" y="188" font-size="12" fill="#0f172a">liczby z ekranu utrudnia</text><text x="545" y="206" font-size="12" fill="#0f172a">bezmyślne zatwierdzenie</text>
+<rect x="660" y="40" width="210" height="198" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="765" y="64" font-size="13.5" font-weight="800" fill="#14532d">klucz FIDO2, passkey,</text><text x="765" y="82" font-size="13.5" font-weight="800" fill="#14532d">karta z certyfikatem</text>
+<text x="765" y="114" font-size="12" fill="#0f172a">podpis kryptograficzny</text><text x="765" y="132" font-size="12" fill="#0f172a">przypisany do domeny</text><text x="765" y="150" font-size="12" fill="#0f172a">nie ma czego wpisać</text><text x="765" y="168" font-size="12" fill="#0f172a">na fałszywej stronie</text>
+<text x="765" y="204" font-size="12" font-weight="700" fill="#15803d">zalecane dla kont</text><text x="765" y="222" font-size="12" font-weight="700" fill="#15803d">administratorów</text>
+</g>
+</svg>
+<figcaption>Rys. 4. Nie każde MFA chroni tak samo. Każdy szczebel jest lepszy niż samo hasło, ale tylko metody kryptograficzne przypisane do domeny zatrzymują phishing.</figcaption>
+</figure>
+
+<div class="tldr">
+<p><strong>W skrócie:</strong> MFA = czynniki z różnych kategorii (wiesz, masz, jesteś, gdzie jesteś). TOTP liczy kod z czasu, HOTP z licznika. SMS jest najsłabszy, push grozi zmęczeniem MFA, FIDO2 i passkeys są odporne na phishing.</p>
+</div>
+
+<h2>4. Biometria: dwa rodzaje pomyłek</h2>
+
+<p><strong>Biometria (biometric authentication)</strong> to „coś, czym jesteś”: odcisk palca, twarz, tęczówka, głos, a nawet sposób pisania na klawiaturze. Najpierw trzeba się zarejestrować (<strong>enrollment</strong>). Czujnik robi kilka odczytów, a system wyciąga z nich cechy charakterystyczne i zapisuje wzorzec. Przy logowaniu nowy odczyt nigdy nie jest identyczny z wzorcem, więc system liczy, jak bardzo są podobne, i porównuje to z progiem.</p>
+
+<p>Pomyśl o bramkarzu w klubie, który porównuje twarz z listą gości. Może pomylić się na dwa sposoby: wpuścić kogoś, kogo nie ma na liście, albo odprawić prawdziwego gościa, bo ma nową fryzurę. Tak samo myli się czytnik biometryczny:</p>
+<ul>
+<li><strong>FAR (False Acceptance Rate), współczynnik fałszywych akceptacji</strong>: jak często system wpuszcza obcego. To błąd typu II. Jest groźniejszy dla bezpieczeństwa.</li>
+<li><strong>FRR (False Rejection Rate), współczynnik fałszywych odrzuceń</strong>: jak często system odrzuca uprawnioną osobę. To błąd typu I. Jest uciążliwy dla ludzi.</li>
+</ul>
+
+<figure>
+<svg viewBox="0 0 900 380" role="img" aria-labelledby="t5t" xmlns="http://www.w3.org/2000/svg">
+<title id="t5t">Wykres FAR i FRR w zależności od czułości czytnika, krzywe przecinają się w punkcie CER</title>
+<line x1="90" y1="310" x2="600" y2="310" stroke="#334155" stroke-width="2"/>
+<line x1="90" y1="310" x2="90" y2="30" stroke="#334155" stroke-width="2"/>
+<text x="345" y="340" font-size="12.5" text-anchor="middle" fill="#334155">czułość czytnika (próg dopasowania) →</text>
+<text x="100" y="328" font-size="11.5" fill="#64748b">łagodny</text><text x="590" y="328" font-size="11.5" text-anchor="end" fill="#64748b">surowy</text>
+<text x="40" y="170" font-size="12.5" text-anchor="middle" fill="#334155" transform="rotate(-90 40 170)">odsetek błędów</text>
+<path d="M95,45 C200,140 300,250 595,300" fill="none" stroke="#dc2626" stroke-width="3.5"/>
+<path d="M95,300 C390,250 490,140 595,45" fill="none" stroke="#1d4ed8" stroke-width="3.5"/>
+<circle cx="345" cy="234" r="8" fill="#0f172a"/>
+<line x1="345" y1="242" x2="345" y2="310" stroke="#0f172a" stroke-width="1.5" stroke-dasharray="4 4"/>
+<rect x="290" y="186" width="110" height="26" rx="6" fill="#0f172a"/>
+<text x="345" y="204" font-size="13" font-weight="800" text-anchor="middle" fill="#ffffff">CER</text>
+<text x="105" y="200" font-size="13" font-weight="700" fill="#b91c1c">FAR</text>
+<text x="105" y="218" font-size="12" fill="#b91c1c">wpuszcza obcych</text>
+<text x="590" y="200" font-size="13" font-weight="700" text-anchor="end" fill="#1d4ed8">FRR</text>
+<text x="590" y="218" font-size="12" text-anchor="end" fill="#1d4ed8">odrzuca swoich</text>
+<rect x="630" y="30" width="255" height="330" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+<g font-size="12.5" fill="#0f172a">
+<text x="648" y="56" font-weight="700" fill="#b91c1c">FAR, błąd typu II</text>
+<text x="648" y="76">obcy wpuszczony</text><text x="648" y="94">ryzyko dla bezpieczeństwa</text>
+<text x="648" y="128" font-weight="700" fill="#1d4ed8">FRR, błąd typu I</text>
+<text x="648" y="148">swój odrzucony</text><text x="648" y="166">ryzyko dla wygody i pracy</text>
+<text x="648" y="200" font-weight="700">CER (crossover error rate)</text>
+<text x="648" y="220">punkt, w którym FAR = FRR</text>
+<text x="648" y="246" font-weight="700" fill="#15803d">Im niższy CER,</text>
+<text x="648" y="266" font-weight="700" fill="#15803d">tym lepszy czytnik.</text>
+<text x="648" y="300">Serwerownia: próg surowy,</text><text x="648" y="318">niski FAR. Telefon: łagodniejszy,</text><text x="648" y="336">niski FRR.</text>
+</g>
+</svg>
+<figcaption>Rys. 5. FAR i FRR zależą od progu. Surowszy próg zmniejsza FAR i zwiększa FRR, łagodniejszy odwrotnie. CER służy do porównywania czytników różnych producentów.</figcaption>
+</figure>
+
+<p>Zapamiętaj kierunek zależności. Podniesienie czułości czytnika zmniejsza FAR, ale zwiększa FRR, i odwrotnie. Nie da się zmniejszyć obu naraz samym progiem, można tylko kupić lepszy czytnik, czyli taki z niższym <strong>CER (Crossover Error Rate)</strong>, nazywanym też EER (Equal Error Rate). Przy wyborze liczą się też <strong>przepustowość (throughput)</strong>, czyli ile osób na minutę przejdzie przez bramkę, koszt i dostępność dla osób, których cechy czytnik słabo odczytuje.</p>
+
+<blockquote><p><strong>Nie myl:</strong> w FAR litera A to <em>acceptance</em>: system akceptuje obcego, czyli dziura w bezpieczeństwie. W FRR litera R to <em>rejection</em>: system odrzuca swojego i irytuje ludzi. W scenariuszu „do serwerowni wszedł nieuprawniony” rośnie FAR. W scenariuszu „pracownicy skarżą się, że czytnik ich nie wpuszcza” rośnie FRR.</p></blockquote>
+
+<h2>5. Modele kontroli dostępu: kto decyduje o uprawnieniach</h2>
+
+<p>Kiedy wiadomo już, kim jest Anna, system musi zdecydować, co jej wolno. Model kontroli dostępu odpowiada na pytanie, <em>kto i na jakiej podstawie</em> nadaje uprawnienia. To kolejny temat, na którym grupa traciła punkty, szczególnie przy MAC.</p>
+
+<ul>
+<li><strong>DAC (Discretionary Access Control), uznaniowa kontrola dostępu</strong>: o dostępie decyduje <strong>właściciel zasobu</strong>. Anna utworzyła folder i sama dopisuje kolegów do jego listy ACL. Tak działają uprawnienia NTFS w Windows. Model elastyczny, ale słaby: przejęte konto właściciela albo administratora może rozdać dostęp komukolwiek.</li>
+<li><strong>MAC (Mandatory Access Control), obowiązkowa kontrola dostępu</strong>: o dostępie decyduje <strong>system według etykiet</strong>. Każdy zasób ma <strong>etykietę klasyfikacji (label)</strong>, każdy użytkownik ma <strong>poświadczenie bezpieczeństwa (clearance)</strong>. Użytkownik nie może sam zmienić ani etykiety, ani uprawnień, nawet do pliku, który utworzył. Tak działają systemy wojskowe i rządowe, a w Linuksie SELinux.</li>
+<li><strong>RBAC (Role-Based Access Control), kontrola dostępu oparta na rolach</strong>: uprawnienia przypisuje się <strong>rolom</strong>, a ludzi do ról. W praktyce role to grupy zabezpieczeń, jak w modelu AGDLP z artykułu o Active Directory.</li>
+<li><strong>ABAC (Attribute-Based Access Control), kontrola dostępu oparta na atrybutach</strong>: decyzja zależy od <strong>kombinacji atrybutów</strong> osoby, zasobu i otoczenia: działu, klasyfikacji pliku, godziny, kraju, stanu urządzenia. Najbardziej szczegółowy model.</li>
+<li><strong>Kontrola oparta na regułach (rule-based access control)</strong>: decydują <strong>reguły ustawione przez system</strong>, a nie użytkownicy, na przykład reguły firewalla albo dostęp tylko w godzinach pracy. Materiały kursu traktują ją jako szerszą rodzinę modeli „nieuznaniowych”, do której należą też MAC, RBAC i ABAC.</li>
+</ul>
+
+<figure>
+<svg viewBox="0 0 900 362" role="img" aria-labelledby="t6t" xmlns="http://www.w3.org/2000/svg">
+<title id="t6t">Model MAC: dokumenty z etykietami klasyfikacji i użytkownicy z poświadczeniami, dostęp tylko do poziomu poświadczenia</title>
+<g font-size="13">
+<rect x="20" y="20" width="420" height="60" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+<text x="40" y="46" font-weight="800" fill="#7f1d1d">ŚCIŚLE TAJNE</text><text x="40" y="66" font-size="12" fill="#7f1d1d">plan przejęcia spółki</text>
+<rect x="20" y="90" width="420" height="60" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+<text x="40" y="116" font-weight="800" fill="#7c2d12">TAJNE</text><text x="40" y="136" font-size="12" fill="#7c2d12">wyniki finansowe przed publikacją</text>
+<rect x="20" y="160" width="420" height="60" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="40" y="186" font-weight="800" fill="#78350f">POUFNE</text><text x="40" y="206" font-size="12" fill="#78350f">faktury, umowy z dostawcami</text>
+<rect x="20" y="230" width="420" height="60" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="40" y="256" font-weight="800" fill="#14532d">PUBLICZNE</text><text x="40" y="276" font-size="12" fill="#14532d">cennik, oferta na stronie</text>
+</g>
+<g text-anchor="middle">
+<rect x="520" y="160" width="160" height="60" rx="10" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+<text x="600" y="185" font-size="13" font-weight="700" fill="#0f172a">Anna</text><text x="600" y="205" font-size="12" fill="#0f172a">clearance: POUFNE</text>
+<rect x="720" y="90" width="160" height="60" rx="10" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+<text x="800" y="115" font-size="13" font-weight="700" fill="#0f172a">dyrektor finansowy</text><text x="800" y="135" font-size="12" fill="#0f172a">clearance: TAJNE</text>
+</g>
+<g stroke-width="2.5">
+<line x1="518" y1="190" x2="444" y2="190" stroke="#15803d"/><line x1="518" y1="200" x2="444" y2="258" stroke="#15803d"/>
+<line x1="518" y1="178" x2="444" y2="122" stroke="#dc2626" stroke-dasharray="6 4"/>
+</g>
+<circle cx="482" cy="150" r="11" fill="#dc2626"/><path d="M476,144 L488,156 M488,144 L476,156" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round"/>
+<g stroke="#15803d" stroke-width="2"><line x1="718" y1="120" x2="444" y2="120"/></g>
+<rect x="460" y="246" width="420" height="108" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+<g font-size="12.5" fill="#0f172a">
+<text x="478" y="266"><tspan font-weight="700">Etykieta (label)</tspan> ma zasób, <tspan font-weight="700">clearance</tspan> ma osoba.</text>
+<text x="478" y="287">Dostęp tylko do swojego poziomu i niższych,</text>
+<text x="478" y="304">a często też tylko w swoim obszarze (need to know).</text>
+<text x="478" y="326" font-weight="700" fill="#b91c1c">Etykiety nadaje system i administrator.</text>
+<text x="478" y="344" fill="#b91c1c">Anna nie może sama udostępnić faktury koledze.</text>
+</g>
+<text x="20" y="318" font-size="12.5" fill="#0f172a">Zielona linia: dostęp dozwolony. Czerwona: system odmawia,</text>
+<text x="20" y="338" font-size="12.5" fill="#0f172a">mimo że Anna mogłaby kliknąć „udostępnij” w DAC.</text>
+</svg>
+<figcaption>Rys. 6. MAC na przykładzie Firmy SA. Anna z poświadczeniem POUFNE czyta faktury i dokumenty publiczne, ale nie wyniki finansowe oznaczone jako TAJNE. Decyzja należy do systemu, nie do niej.</figcaption>
+</figure>
+
+<p>W MAC egzamin może też wspomnieć zasadę modelu Bell-LaPadula, który pilnuje poufności: <em>nie czytaj w górę</em> (nie czytasz dokumentów wyżej niż twoje poświadczenie) i <em>nie zapisuj w dół</em> (nie przepiszesz tajnych danych do pliku niższego poziomu, z którego mogłyby wyciec).</p>
+
+<figure>
+<svg viewBox="0 0 900 360" role="img" aria-labelledby="t7t" xmlns="http://www.w3.org/2000/svg">
+<title id="t7t">Porównanie modeli DAC, MAC, RBAC i ABAC: kto decyduje, przykład z Firmy SA i słowo klucz w pytaniu</title>
+<g font-size="12" font-weight="700" fill="#475569"><text x="140" y="28">kto decyduje</text><text x="370" y="28">przykład z Firmy SA</text><text x="700" y="28">słowo klucz w pytaniu</text></g>
+<g font-size="12.5">
+<rect x="15" y="40" width="110" height="70" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/><text x="70" y="81" text-anchor="middle" font-size="18" font-weight="800" fill="#1e3a8a">DAC</text>
+<rect x="135" y="40" width="220" height="70" rx="8" fill="#f8fafc" stroke="#cbd5e1"/><text x="150" y="70" fill="#0f172a">właściciel zasobu</text><text x="150" y="90" fill="#475569">według uznania</text>
+<rect x="365" y="40" width="320" height="70" rx="8" fill="#f8fafc" stroke="#cbd5e1"/><text x="380" y="70" fill="#0f172a">Anna sama dopisuje Kasię</text><text x="380" y="90" fill="#0f172a">do ACL swojego folderu</text>
+<rect x="695" y="40" width="190" height="70" rx="8" fill="#ffffff" stroke="#cbd5e1"/><text x="710" y="70" fill="#0f172a">owner, ACL, NTFS</text>
+
+<rect x="15" y="120" width="110" height="70" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/><text x="70" y="161" text-anchor="middle" font-size="18" font-weight="800" fill="#7f1d1d">MAC</text>
+<rect x="135" y="120" width="220" height="70" rx="8" fill="#f8fafc" stroke="#cbd5e1"/><text x="150" y="150" fill="#0f172a">system, według etykiet</text><text x="150" y="170" fill="#475569">użytkownik nic nie zmieni</text>
+<rect x="365" y="120" width="320" height="70" rx="8" fill="#f8fafc" stroke="#cbd5e1"/><text x="380" y="150" fill="#0f172a">clearance POUFNE nie otworzy</text><text x="380" y="170" fill="#0f172a">pliku TAJNE (rys. 6)</text>
+<rect x="695" y="120" width="190" height="70" rx="8" fill="#ffffff" stroke="#cbd5e1"/><text x="710" y="150" fill="#0f172a">labels, clearance,</text><text x="710" y="170" fill="#0f172a">classification, SELinux</text>
+
+<rect x="15" y="200" width="110" height="70" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="70" y="241" text-anchor="middle" font-size="18" font-weight="800" fill="#14532d">RBAC</text>
+<rect x="135" y="200" width="220" height="70" rx="8" fill="#f8fafc" stroke="#cbd5e1"/><text x="150" y="230" fill="#0f172a">administrator,</text><text x="150" y="250" fill="#475569">przez przypisanie do roli</text>
+<rect x="365" y="200" width="320" height="70" rx="8" fill="#f8fafc" stroke="#cbd5e1"/><text x="380" y="230" fill="#0f172a">rola „Księgowość” daje dostęp</text><text x="380" y="250" fill="#0f172a">do systemu faktur</text>
+<rect x="695" y="200" width="190" height="70" rx="8" fill="#ffffff" stroke="#cbd5e1"/><text x="710" y="230" fill="#0f172a">role, job function,</text><text x="710" y="250" fill="#0f172a">security groups</text>
+
+<rect x="15" y="280" width="110" height="70" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/><text x="70" y="321" text-anchor="middle" font-size="18" font-weight="800" fill="#5b21b6">ABAC</text>
+<rect x="135" y="280" width="220" height="70" rx="8" fill="#f8fafc" stroke="#cbd5e1"/><text x="150" y="310" fill="#0f172a">polityka łącząca</text><text x="150" y="330" fill="#475569">wiele atrybutów naraz</text>
+<rect x="365" y="280" width="320" height="70" rx="8" fill="#f8fafc" stroke="#cbd5e1"/><text x="380" y="310" fill="#0f172a">księgowość + laptop firmowy</text><text x="380" y="330" fill="#0f172a">+ Polska + 7:00 do 19:00</text>
+<rect x="695" y="280" width="190" height="70" rx="8" fill="#ffffff" stroke="#cbd5e1"/><text x="710" y="310" fill="#0f172a">attributes, context,</text><text x="710" y="330" fill="#0f172a">conditional access</text>
+</g>
+</svg>
+<figcaption>Rys. 7. Cztery modele w jednej tabeli. Na egzaminie najszybciej rozpoznasz model po słowach z ostatniej kolumny.</figcaption>
+</figure>
+
+<h3>Ograniczenia czasu i miejsca</h3>
+
+<p>Do każdego modelu można dołożyć ograniczenia. <strong>Ograniczenia czasowe (time-based restrictions)</strong> pozwalają logować się tylko w godzinach pracy albo nadają uprawnienie na określony czas. <strong>Ograniczenia lokalizacji (location-based policies)</strong> sprawdzają adres IP, sieć albo położenie z usług lokalizacji. Jeśli konto Anny loguje się o 9:00 z Warszawy i o 9:20 z Singapuru, system powinien to uznać za <strong>niemożliwą podróż (impossible travel)</strong> i zablokować logowanie albo poprosić o dodatkowy dowód. Takie decyzje na podstawie kontekstu to <strong>dostęp warunkowy (conditional access)</strong>, a ponowne sprawdzanie tożsamości po zmianie kontekstu to <strong>ciągłe uwierzytelnianie (continual authentication)</strong>.</p>
+
+<div class="tldr">
+<p><strong>W skrócie:</strong> DAC = właściciel decyduje (ACL). MAC = system decyduje według etykiet i clearance, użytkownik nic nie zmieni. RBAC = rola, czyli grupa. ABAC = kombinacja atrybutów, także czasu i miejsca. Rule-based = reguły systemu, np. firewall albo godziny pracy.</p>
+</div>
+
+<h2>6. Konto od zatrudnienia do odejścia</h2>
+
+<h3>Najmniejsze uprawnienia</h3>
+
+<p><strong>Zasada najmniejszych uprawnień (principle of least privilege)</strong> mówi, że konto dostaje tylko tyle uprawnień, ile potrzeba do pracy, i nic więcej. Za mało uprawnień blokuje pracę i kończy się telefonami do helpdesku. Za dużo zwiększa szkody, gdy konto zostanie przejęte albo gdy pracownik popełni błąd. Kluczowe słowo to „wystarczające” (<em>sufficient</em>).</p>
+
+<h3>Cykl życia konta</h3>
+
+<p><strong>Nadawanie konta (provisioning)</strong> to więcej niż kliknięcie „utwórz użytkownika”. Według kursu obejmuje: <strong>potwierdzenie tożsamości (identity proofing)</strong>, czyli sprawdzenie dokumentów nowej osoby, wydanie poświadczeń, przydział sprzętu, zapoznanie z zasadami bezpieczeństwa i nadanie uprawnień. <strong>Odbieranie dostępu (deprovisioning)</strong> dzieje się przy odejściu z firmy, z projektu, albo przy zmianie stanowiska. Najlepiej, gdy jest powiązane z procesem kadrowym, żeby nie zależało od pamięci jednej osoby.</p>
+
+<h3>Narastanie uprawnień (privilege creep)</h3>
+
+<p>To najczęstszy problem z uprawnieniami w prawdziwych firmach i temat, który grupa rozpoznała tylko w co czwartym przypadku. Anna pracuje w Firmie SA od pięciu lat. Przy każdej zmianie stanowiska dostawała nowe uprawnienia, ale nikt nie odbierał starych.</p>
+
+<figure>
+<svg viewBox="0 0 900 360" role="img" aria-labelledby="t8t" xmlns="http://www.w3.org/2000/svg">
+<title id="t8t">Narastanie uprawnień: Anna zmienia działy i zbiera uprawnienia z każdego, przegląd uprawnień zostawia tylko potrzebne</title>
+<defs><marker id="t8a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+<line x1="30" y1="300" x2="640" y2="300" stroke="#475569" stroke-width="2" marker-end="url(#t8a)"/>
+<g font-size="12" text-anchor="middle" fill="#334155"><text x="100" y="322">2022: sprzedaż</text><text x="250" y="322">2023: marketing</text><text x="400" y="322">2025: kadry</text><text x="555" y="322">2026: księgowość</text></g>
+<g font-size="11.5" text-anchor="middle">
+<rect x="45" y="262" width="110" height="30" rx="6" fill="#dbeafe" stroke="#1d4ed8"/><text x="100" y="282" fill="#1e3a8a">CRM klientów</text>
+<rect x="195" y="262" width="110" height="30" rx="6" fill="#dbeafe" stroke="#1d4ed8"/><text x="250" y="282" fill="#1e3a8a">CRM klientów</text>
+<rect x="195" y="226" width="110" height="30" rx="6" fill="#fef3c7" stroke="#d97706"/><text x="250" y="246" fill="#78350f">strona WWW</text>
+<rect x="345" y="262" width="110" height="30" rx="6" fill="#dbeafe" stroke="#1d4ed8"/><text x="400" y="282" fill="#1e3a8a">CRM klientów</text>
+<rect x="345" y="226" width="110" height="30" rx="6" fill="#fef3c7" stroke="#d97706"/><text x="400" y="246" fill="#78350f">strona WWW</text>
+<rect x="345" y="190" width="110" height="30" rx="6" fill="#ede9fe" stroke="#7c3aed"/><text x="400" y="210" fill="#5b21b6">dane kadrowe</text>
+<rect x="500" y="262" width="110" height="30" rx="6" fill="#dbeafe" stroke="#1d4ed8"/><text x="555" y="282" fill="#1e3a8a">CRM klientów</text>
+<rect x="500" y="226" width="110" height="30" rx="6" fill="#fef3c7" stroke="#d97706"/><text x="555" y="246" fill="#78350f">strona WWW</text>
+<rect x="500" y="190" width="110" height="30" rx="6" fill="#ede9fe" stroke="#7c3aed"/><text x="555" y="210" fill="#5b21b6">dane kadrowe</text>
+<rect x="500" y="154" width="110" height="30" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="555" y="174" fill="#14532d" font-weight="700">faktury</text>
+</g>
+<text x="555" y="130" font-size="12.5" font-weight="700" text-anchor="middle" fill="#b91c1c">4 systemy, potrzebny 1</text>
+<text x="210" y="150" font-size="12.5" font-weight="700" fill="#b91c1c">privilege creep</text>
+<text x="210" y="168" font-size="12" fill="#b91c1c">(authorization creep)</text>
+<rect x="670" y="30" width="215" height="300" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+<text x="688" y="56" font-size="13.5" font-weight="800" fill="#14532d">Po przeglądzie</text>
+<text x="688" y="74" font-size="12" fill="#14532d">(access review, audyt)</text>
+<rect x="722" y="96" width="110" height="30" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="777" y="116" font-size="11.5" text-anchor="middle" font-weight="700" fill="#14532d">faktury</text>
+<g font-size="12" fill="#0f172a">
+<text x="688" y="156">Kierownik co kwartał</text><text x="688" y="174">potwierdza, czego jego</text><text x="688" y="192">ludzie naprawdę potrzebują.</text>
+<text x="688" y="222">Reszta jest odbierana.</text>
+<text x="688" y="252" font-weight="700">Lepiej: zmiana stanowiska</text><text x="688" y="270" font-weight="700">w kadrach automatycznie</text><text x="688" y="288" font-weight="700">zmienia role w IAM.</text>
+</g>
+<text x="30" y="40" font-size="12.5" fill="#0f172a">Każda zmiana stanowiska dokłada nowe uprawnienia,</text>
+<text x="30" y="58" font-size="12.5" fill="#0f172a">a stare zostają, „bo może się przydadzą”.</text>
+<text x="30" y="84" font-size="12.5" fill="#b91c1c">Przejęte konto Anny otwiera dziś dane kadrowe</text>
+<text x="30" y="102" font-size="12.5" fill="#b91c1c">całej firmy, choć Anna od roku pracuje w księgowości.</text>
+</svg>
+<figcaption>Rys. 8. Privilege creep. Uprawnienia rosną z każdą zmianą stanowiska. Lekarstwem jest okresowy przegląd uprawnień i deprovisioning przy każdej zmianie roli, nie tylko przy odejściu.</figcaption>
+</figure>
+
+<p>Na egzaminie rozpoznasz privilege creep po opisie „pracownik zmieniał działy i ma dostęp do systemów, których nie potrzebuje”. Właściwa odpowiedź to zwykle <strong>przegląd uprawnień (access review, audit)</strong> albo poprawa procesu deprovisioningu. Szkolenie użytkowników czy silniejsze hasła nie rozwiążą tego problemu.</p>
+
+<h2>7. Konta uprzywilejowane i PAM</h2>
+
+<p>Konto administratora domeny może zmienić wszystko, więc jest pierwszym celem napastnika. <strong>Zarządzanie dostępem uprzywilejowanym (Privileged Access Management, PAM)</strong> to zasady, procedury i narzędzia, które ograniczają, kiedy i jak takich kont się używa. Kurs wymienia:</p>
+<ul>
+<li><strong>bezpieczne stacje administracyjne (Secure Administrative Workstations, SAW)</strong>: osobne komputery tylko do administracji, bez poczty i internetu,</li>
+<li><strong>brak stałych uprawnień (zero standing privileges)</strong>: administrator na co dzień nie ma praw administratora,</li>
+<li><strong>dostęp na żądanie (Just-in-Time, JIT)</strong>: uprawnienia nadawane na czas jednego zadania i automatycznie odbierane,</li>
+<li><strong>sejf haseł (password vaulting, brokering)</strong>: hasła kont uprzywilejowanych zna tylko sejf, który je wydaje albo sam wstawia do sesji i potem zmienia,</li>
+<li><strong>poświadczenia jednorazowe (ephemeral credentials)</strong>: konto albo token, które istnieją tylko na czas sesji.</li>
+</ul>
+
+<figure>
+<svg viewBox="0 0 900 300" role="img" aria-labelledby="t9t" xmlns="http://www.w3.org/2000/svg">
+<title id="t9t">Dostęp na żądanie: prośba administratora, zatwierdzenie, uprawnienia na dwie godziny przez sejf haseł, automatyczne odebranie i zmiana hasła</title>
+<defs><marker id="t9a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+<g text-anchor="middle" font-size="12">
+<rect x="15" y="40" width="150" height="110" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="90" y="64" font-size="13" font-weight="700" fill="#14532d">1. Prośba</text><text x="90" y="88" fill="#0f172a">Marek z IT chce</text><text x="90" y="106" fill="#0f172a">zaktualizować FS01,</text><text x="90" y="124" fill="#0f172a">podaje numer zgłoszenia</text>
+<rect x="195" y="40" width="150" height="110" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="270" y="64" font-size="13" font-weight="700" fill="#78350f">2. Zatwierdzenie</text><text x="270" y="88" fill="#0f172a">kierownik albo</text><text x="270" y="106" fill="#0f172a">reguła automatyczna</text><text x="270" y="124" fill="#0f172a">(MFA ponownie)</text>
+<rect x="375" y="40" width="170" height="110" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+<text x="460" y="64" font-size="13" font-weight="700" fill="#1e3a8a">3. Dostęp na 2 godziny</text><text x="460" y="88" fill="#0f172a">sejf otwiera sesję na</text><text x="460" y="106" fill="#0f172a">FS01, Marek nie widzi</text><text x="460" y="124" fill="#0f172a">hasła, sesja jest nagrywana</text>
+<rect x="575" y="40" width="150" height="110" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+<text x="650" y="64" font-size="13" font-weight="700" fill="#5b21b6">4. Koniec czasu</text><text x="650" y="88" fill="#0f172a">uprawnienia odebrane</text><text x="650" y="106" fill="#0f172a">automatycznie, sejf</text><text x="650" y="124" fill="#0f172a">zmienia hasło konta</text>
+<rect x="755" y="40" width="130" height="110" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="820" y="64" font-size="13" font-weight="700" fill="#0f172a">5. Ślad</text><text x="820" y="88" fill="#0f172a">kto, kiedy,</text><text x="820" y="106" fill="#0f172a">po co i co</text><text x="820" y="124" fill="#0f172a">zrobił</text>
+</g>
+<g stroke="#475569" stroke-width="2"><line x1="167" y1="95" x2="191" y2="95" marker-end="url(#t9a)"/><line x1="347" y1="95" x2="371" y2="95" marker-end="url(#t9a)"/><line x1="547" y1="95" x2="571" y2="95" marker-end="url(#t9a)"/><line x1="727" y1="95" x2="751" y2="95" marker-end="url(#t9a)"/></g>
+<rect x="15" y="176" width="870" height="110" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+<g font-size="12.5" fill="#0f172a">
+<text x="35" y="202"><tspan font-weight="700">Bez PAM:</tspan> Marek ma stałe prawa admina i hasło zapisane w notatniku. Phishing na jego konto = cała firma.</text>
+<text x="35" y="228"><tspan font-weight="700">Z PAM:</tspan> poza oknem 2 godzin konto Marka nic nie może, a hasła do serwera nie zna nikt poza sejfem.</text>
+<text x="35" y="254"><tspan font-weight="700">To samo w małej skali:</tspan> UAC w Windows i sudo w Linuksie podnoszą uprawnienia na jedno polecenie,</text>
+<text x="35" y="274">po potwierdzeniu, zamiast pracować cały dzień jako administrator.</text>
+</g>
+</svg>
+<figcaption>Rys. 9. Dostęp na żądanie (JIT) z sejfem haseł. Uprawnienia istnieją tylko wtedy, gdy są potrzebne, a każde ich użycie zostawia ślad.</figcaption>
+</figure>
+
+<h2>8. Jedno logowanie do wielu systemów: SSO i federacja</h2>
+
+<p><strong>Jednokrotne logowanie (Single Sign-On, SSO)</strong> oznacza, że Anna loguje się raz rano, a potem otwiera pocztę, system faktur, intranet i dysk w chmurze bez wpisywania hasła. Dla bezpieczeństwa to dobra wiadomość: jedno silne hasło z MFA zamiast dwudziestu słabych, jedno miejsce do zablokowania konta przy odejściu pracownika. Złą stroną jest to, że przejęcie tego jednego logowania otwiera wszystko, więc konto SSO wymaga najlepszego MFA.</p>
+
+<p>Wewnątrz sieci firmowej z Windows SSO zapewnia <strong>Kerberos</strong> z biletami TGT i biletami usług. Opisuje go szczegółowo artykuł „Wprowadzenie do Active Directory”, rozdział 4. Kerberos ma jednak ograniczenie: działa w obrębie jednej organizacji i jej domen. Co z aplikacjami w chmurze i u partnerów?</p>
+
+<h3>Federacja</h3>
+
+<p><strong>Federacja (federation)</strong> to umowa, w której systemy pod osobnym zarządem ufają cudzemu logowaniu. Działa jak paszport. Polski urząd potwierdza twoją tożsamość, a straż graniczna w Japonii ufa temu dokumentowi, choć sama cię nie sprawdzała. W federacji występują dwie role:</p>
+<ul>
+<li><strong>dostawca tożsamości (Identity Provider, IdP)</strong>: system, który loguje użytkownika i poświadcza jego tożsamość, na przykład firmowe Entra ID, Okta albo Google Workspace,</li>
+<li><strong>dostawca usługi (Service Provider, SP)</strong>: aplikacja, która nie loguje sama, tylko ufa poświadczeniu od IdP, na przykład system faktur w chmurze.</li>
+</ul>
+<p>Poświadczenie zawiera <strong>twierdzenia (claims)</strong> o użytkowniku: kim jest, z jakiego działu, do jakich grup należy. Na ich podstawie SP decyduje o uprawnieniach.</p>
+
+<h3>SAML</h3>
+
+<p><strong>SAML (Security Assertion Markup Language)</strong> to otwarty standard federacji, najczęściej spotykany w firmach. IdP wystawia <strong>asercję (assertion)</strong>, czyli dokument w formacie <strong>XML</strong> z twierdzeniami o użytkowniku, podpisany cyfrowo (XML Signature). Asercja wędruje przez przeglądarkę użytkownika po HTTPS, czasem też przez SOAP.</p>
+
+<figure>
+<svg viewBox="0 0 900 420" role="img" aria-labelledby="t10t" xmlns="http://www.w3.org/2000/svg">
+<title id="t10t">Logowanie SAML: Anna otwiera system faktur, zostaje przekierowana do IdP firmy, loguje się z MFA, IdP odsyła podpisaną asercję XML, system faktur ją sprawdza i wpuszcza Annę</title>
+<defs><marker id="t10b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1e3a8a"/></marker>
+<marker id="t10g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#15803d"/></marker></defs>
+<g text-anchor="middle" font-size="13" font-weight="700">
+<rect x="20" y="16" width="200" height="56" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="120" y="40" fill="#14532d">przeglądarka Anny</text><text x="120" y="60" font-size="11.5" font-weight="400" fill="#14532d">użytkownik</text>
+<rect x="350" y="16" width="200" height="56" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/><text x="450" y="40" fill="#5b21b6">system faktur w chmurze</text><text x="450" y="60" font-size="11.5" font-weight="400" fill="#5b21b6">Service Provider (SP)</text>
+<rect x="680" y="16" width="200" height="56" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/><text x="780" y="40" fill="#1e3a8a">logowanie Firmy SA</text><text x="780" y="60" font-size="11.5" font-weight="400" fill="#1e3a8a">Identity Provider (IdP)</text>
+</g>
+<g stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 5"><line x1="120" y1="72" x2="120" y2="318"/><line x1="450" y1="72" x2="450" y2="318"/><line x1="780" y1="72" x2="780" y2="318"/></g>
+<g font-size="12.5" text-anchor="middle" fill="#0f172a">
+<line x1="122" y1="108" x2="446" y2="108" stroke="#1e3a8a" stroke-width="2.2" marker-end="url(#t10b)"/><text x="285" y="100"><tspan font-weight="700">1.</tspan> otwiera faktury.firma-chmura</text>
+<line x1="448" y1="148" x2="124" y2="148" stroke="#15803d" stroke-width="2.2" marker-end="url(#t10g)"/><text x="285" y="140"><tspan font-weight="700">2.</tspan> „nie znam cię, idź do swojego IdP”</text>
+<line x1="122" y1="188" x2="776" y2="188" stroke="#1e3a8a" stroke-width="2.2" marker-end="url(#t10b)"/><text x="450" y="180"><tspan font-weight="700">3.</tspan> przekierowanie z prośbą SP o uwierzytelnienie</text>
+<rect x="590" y="200" width="290" height="40" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+<text x="735" y="225" font-weight="700" fill="#1e3a8a">4. Anna loguje się: hasło + MFA</text>
+<line x1="776" y1="262" x2="124" y2="262" stroke="#15803d" stroke-width="2.2" marker-end="url(#t10g)"/><text x="450" y="254"><tspan font-weight="700">5.</tspan> podpisana asercja SAML (XML), przeglądarka ją przenosi</text>
+<line x1="122" y1="300" x2="446" y2="300" stroke="#1e3a8a" stroke-width="2.2" marker-end="url(#t10b)"/><text x="285" y="292"><tspan font-weight="700">6.</tspan> przekazuje asercję do SP</text>
+<rect x="455" y="280" width="200" height="40" rx="8" fill="#16a34a"/><text x="555" y="305" font-weight="700" fill="#ffffff">7. podpis OK, wpuszczam</text>
+</g>
+<rect x="20" y="334" width="860" height="78" rx="12" fill="#fffbeb" stroke="#f59e0b"/>
+<text x="40" y="358" font-size="12.5" fill="#0f172a"><tspan font-weight="700">W asercji:</tspan> kto (anna.nowak@firma.pl), kiedy się zalogowała, dział = Księgowość, grupy, termin ważności, podpis IdP.</text>
+<text x="40" y="380" font-size="12.5" fill="#0f172a"><tspan font-weight="700">SP nigdy nie widzi hasła Anny.</tspan> Ufa tylko podpisowi IdP, którego certyfikat dostał przy zawarciu federacji.</text>
+<text x="40" y="402" font-size="12.5" fill="#0f172a"><tspan font-weight="700">Odejście Anny:</tspan> wyłączenie konta w IdP odcina ją od wszystkich aplikacji naraz.</text>
+</svg>
+<figcaption>Rys. 10. SAML krok po kroku. Aplikacja (SP) odsyła Annę do firmowego IdP, ten ją loguje i wystawia podpisaną asercję XML. To jest SSO między organizacjami.</figcaption>
+</figure>
+
+<h2>9. OAuth i OpenID Connect: „Zaloguj przez…”</h2>
+
+<h3>OAuth: klucz parkingowego</h3>
+
+<p><strong>OAuth 2.0</strong> służy do czegoś innego niż SAML. Pozwala aplikacji uzyskać <strong>ograniczony dostęp do twoich danych w innym serwisie</strong>, bez podawania jej hasła. Dobra analogia to kluczyk parkingowy (<em>valet key</em>) w niektórych samochodach. Parkingowy może nim uruchomić auto i przejechać kawałek, ale nie otworzy bagażnika ani schowka. Ty dalej masz swój pełny klucz.</p>
+
+<p>Przykład z Firmy SA: Anna instaluje aplikację do planowania spotkań, która chce czytać jej kalendarz w Microsoft 365. Zamiast podawać aplikacji hasło, Anna widzi ekran zgody (<em>consent</em>) „Aplikacja Planer chce: czytać twój kalendarz”. Po zgodzie serwer autoryzacji wydaje aplikacji <strong>token dostępu (access token)</strong>, który pozwala tylko na czytanie kalendarza i wygasa po godzinie. Zakres uprawnień nazywa się <strong>scope</strong>.</p>
+
+<figure>
+<svg viewBox="0 0 900 400" role="img" aria-labelledby="t11t" xmlns="http://www.w3.org/2000/svg">
+<title id="t11t">OAuth: aplikacja Planer prosi o dostęp do kalendarza, Anna loguje się i wyraża zgodę na serwerze autoryzacji, aplikacja dostaje token dostępu z zakresem tylko do odczytu kalendarza i pobiera dane z serwera zasobów</title>
+<defs><marker id="t11b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1e3a8a"/></marker>
+<marker id="t11g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#15803d"/></marker></defs>
+<g text-anchor="middle">
+<rect x="20" y="150" width="190" height="90" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="115" y="176" font-size="13.5" font-weight="700" fill="#14532d">Anna</text><text x="115" y="196" font-size="12" fill="#14532d">właściciel danych</text><text x="115" y="214" font-size="11.5" fill="#475569">(resource owner)</text>
+<rect x="355" y="20" width="190" height="90" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="450" y="46" font-size="13.5" font-weight="700" fill="#78350f">aplikacja Planer</text><text x="450" y="66" font-size="12" fill="#78350f">chce czytać kalendarz</text><text x="450" y="84" font-size="11.5" fill="#475569">(client)</text>
+<rect x="690" y="150" width="190" height="90" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+<text x="785" y="176" font-size="13.5" font-weight="700" fill="#1e3a8a">serwer autoryzacji</text><text x="785" y="196" font-size="12" fill="#1e3a8a">logowanie Microsoft</text><text x="785" y="214" font-size="11.5" fill="#475569">(authorization server)</text>
+<rect x="355" y="280" width="190" height="90" rx="12" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+<text x="450" y="306" font-size="13.5" font-weight="700" fill="#5b21b6">kalendarz Anny</text><text x="450" y="326" font-size="12" fill="#5b21b6">API Microsoft 365</text><text x="450" y="344" font-size="11.5" fill="#475569">(resource server)</text>
+</g>
+<g stroke-width="2.2">
+<line x1="353" y1="80" x2="214" y2="160" stroke="#1e3a8a" marker-end="url(#t11b)"/>
+<line x1="212" y1="195" x2="686" y2="195" stroke="#1e3a8a" marker-end="url(#t11b)"/>
+<line x1="740" y1="148" x2="548" y2="80" stroke="#15803d" marker-end="url(#t11g)"/>
+<line x1="450" y1="112" x2="450" y2="276" stroke="#7c3aed" marker-end="url(#t11b)"/>
+</g>
+<g font-size="12.5" fill="#0f172a">
+<text x="110" y="108" font-weight="700">1.</text><text x="126" y="108">„połącz z kalendarzem”</text>
+<text x="230" y="216"><tspan font-weight="700">2.</tspan> Anna loguje się u Microsoft</text>
+<text x="246" y="234">i zgadza się: „czytać kalendarz”</text>
+<text x="610" y="88" font-weight="700">3.</text><text x="626" y="88">token dostępu</text><text x="626" y="106">scope: Calendars.Read</text>
+<text x="462" y="242"><tspan font-weight="700">4.</tspan> zapytanie z tokenem</text>
+</g>
+<rect x="580" y="262" width="300" height="128" rx="12" fill="#fffbeb" stroke="#f59e0b"/>
+<g font-size="12.5" fill="#0f172a">
+<text x="598" y="286" font-weight="700">Co dostała aplikacja?</text>
+<text x="598" y="308">Token na jedną rzecz, na krótko.</text>
+<text x="598" y="330" font-weight="700" fill="#b91c1c">Nie dostała hasła Anny.</text>
+<text x="598" y="352">Nie przeczyta poczty ani plików.</text>
+<text x="598" y="374">Anna może cofnąć zgodę w każdej chwili.</text>
+</g>
+<text x="20" y="290" font-size="12.5" fill="#0f172a">OAuth mówi aplikacji,</text><text x="20" y="310" font-size="12.5" fill="#0f172a"><tspan font-weight="700">co jej wolno</tspan> (autoryzacja),</text><text x="20" y="330" font-size="12.5" fill="#0f172a">a nie <tspan font-weight="700">kim jest Anna</tspan>.</text>
+</svg>
+<figcaption>Rys. 11. OAuth na przykładzie aplikacji kalendarza. Aplikacja dostaje token z wąskim zakresem zamiast hasła. Pełny przepływ ma jeszcze krok z kodem autoryzacyjnym, tu pominięty dla czytelności.</figcaption>
+</figure>
+
+<p>Materiały kursu podkreślają, że OAuth to <strong>szkielet (framework), a nie gotowy protokół</strong>, i że służy do przekazywania <strong>autoryzacji, a nie uwierzytelnienia</strong>. Działa przez interfejsy REST, a tokeny mają zwykle postać <strong>JWT (JSON Web Token)</strong>: krótkiego, podpisanego cyfrowo zapisu w formacie JSON.</p>
+
+<h3>OpenID Connect: logowanie na OAuth</h3>
+
+<p>Skoro OAuth nie mówi, kim jest użytkownik, skąd biorą się przyciski „Zaloguj przez Google” albo „Zaloguj przez Microsoft”? Z <strong>OpenID Connect (OIDC)</strong>. To warstwa tożsamości zbudowana na OAuth 2.0. Oprócz tokenu dostępu serwer wydaje <strong>token tożsamości (ID token)</strong> w formacie JWT, który mówi: to jest Anna Nowak, zalogowała się o 8:02, z MFA. OIDC jest dziś najczęstszym sposobem logowania w aplikacjach mobilnych i nowych aplikacjach webowych.</p>
+
+<table>
+<thead><tr><th></th><th>SAML</th><th>OAuth 2.0</th><th>OpenID Connect</th></tr></thead>
+<tbody>
+<tr><td>do czego</td><td>uwierzytelnienie i SSO (federacja)</td><td><strong>autoryzacja</strong>: dostęp aplikacji do danych</td><td>uwierzytelnienie na bazie OAuth</td></tr>
+<tr><td>format</td><td>asercja <strong>XML</strong>, podpis XML</td><td>tokeny, zwykle JWT (JSON)</td><td>ID token JWT (JSON)</td></tr>
+<tr><td>typowe miejsce</td><td>firmowe aplikacje webowe, SSO pracowników</td><td>API, „aplikacja chce dostępu do kalendarza”</td><td>„Zaloguj przez Google”, aplikacje mobilne</td></tr>
+<tr><td>role</td><td>IdP, SP</td><td>authorization server, resource server, client</td><td>OpenID provider, relying party</td></tr>
+</tbody>
+</table>
+
+<div class="tldr">
+<p><strong>W skrócie:</strong> SSO = jedno logowanie, wiele systemów. W sieci Windows robi to Kerberos. Federacja = ufasz cudzemu IdP. SAML = asercje XML, typowo SSO pracowników. OAuth = autoryzacja, token z zakresem zamiast hasła. OIDC = OAuth + ID token, czyli logowanie.</p>
+</div>
+
+<h2>10. Tożsamość w Security+: ataki i pułapki</h2>
+
+<h3>Ataki na tożsamość</h3>
+
+<ul>
+<li><strong>Password spraying</strong>: jedno popularne hasło próbowane na wielu kontach, żeby ominąć blokadę po kilku błędach. Obrona: MFA, lista zakazanych haseł, wykrywanie wielu nieudanych logowań z jednego źródła.</li>
+<li><strong>Credential stuffing</strong>: pary login i hasło z cudzych wycieków próbowane w twoim serwisie. Działa, bo ludzie używają tych samych haseł. Obrona: MFA, menedżer haseł, sprawdzanie haseł z listą wycieków.</li>
+<li><strong>MFA fatigue</strong>: zasypywanie ofiary powiadomieniami push. Obrona: dopasowanie liczb, FIDO2.</li>
+<li><strong>Phishing z pośrednikiem (adversary-in-the-middle)</strong>: fałszywa strona przekazuje hasło i kod MFA do prawdziwej w czasie rzeczywistym i kradnie sesję. Zatrzymują go tylko metody odporne na phishing: passkeys, klucze FIDO2, karty z certyfikatem.</li>
+<li><strong>Nadużycie uprawnień</strong>: privilege creep, osierocone konta byłych pracowników, wspólne konta bez rozliczalności. Obrona: przeglądy uprawnień, deprovisioning, osobne konta imienne.</li>
+<li><strong>Kradzież poświadczeń z pamięci</strong> (pass the hash, kradzież biletów Kerberosa): opisane w artykule o Active Directory. Obrona: osobne konta administratorów, PAM, ochrona LSASS.</li>
+</ul>
+
+<h3>Typowe pułapki w pytaniach</h3>
+
+<ul>
+<li><strong>Hasło + PIN to nie MFA.</strong> Dwa czynniki muszą pochodzić z różnych kategorii.</li>
+<li><strong>Uwierzytelnienie ≠ autoryzacja.</strong> „Zalogował się, ale nie otworzy folderu” to problem autoryzacji.</li>
+<li><strong>OAuth to autoryzacja, OIDC to uwierzytelnienie.</strong> Jeśli pytanie mówi o tokenie tożsamości albo „logowaniu przez Google”, odpowiedzią jest OpenID Connect.</li>
+<li><strong>SAML = XML i asercje.</strong> Jeśli w pytaniu jest XML, asercja albo IdP i SP w firmowym SSO, to SAML.</li>
+<li><strong>FAR = obcy wpuszczony (typ II), FRR = swój odrzucony (typ I).</strong> Niższy CER = lepszy czytnik.</li>
+<li><strong>MAC = etykiety i clearance nadawane przez system.</strong> Użytkownik nie może zmienić uprawnień do własnego pliku. Jeśli może, to DAC.</li>
+<li><strong>RBAC opiera się na stanowisku, ABAC na wielu cechach naraz.</strong> „Dostęp tylko dla księgowych z laptopa firmowego w godzinach pracy” to ABAC.</li>
+<li><strong>Privilege creep leczy przegląd uprawnień</strong>, a nie silniejsze hasła ani szkolenie.</li>
+<li><strong>JIT to uprawnienie na czas zadania</strong>, a sejf haseł to sposób przechowywania i wydawania haseł. Oba należą do PAM.</li>
+<li>Protokoły <strong>RADIUS i TACACS+</strong> (centralne uwierzytelnianie dostępu do sieci i urządzeń) pojawią się w module 9 razem z 802.1X.</li>
+</ul>
+
+<blockquote><p><strong>Na egzaminie:</strong> jedno logowanie, wiele aplikacji = SSO. Asercja XML między IdP a SP = SAML. Aplikacja dostaje dostęp do danych bez hasła użytkownika = OAuth. ID token w JWT, „Zaloguj przez…” = OpenID Connect. Obcy wpuszczony przez czytnik = FAR. Etykiety i clearance = MAC. Właściciel nadaje prawa = DAC. Uprawnienia zebrane przy zmianach działów = privilege creep, rozwiązanie: przegląd uprawnień. Uprawnienia admina tylko na czas zadania = JIT.</p></blockquote>
+
+<h2>11. Słowniczek PL / EN</h2>
+
+<table>
+<thead><tr><th>Polski</th><th>English</th><th>W jednym zdaniu</th></tr></thead>
+<tbody>
+<tr><td>zarządzanie tożsamością i dostępem</td><td>Identity and Access Management (IAM)</td><td>konta, logowanie, uprawnienia i ich odbieranie</td></tr>
+<tr><td>identyfikacja, uwierzytelnienie</td><td>identification, authentication</td><td>podanie tożsamości i jej udowodnienie</td></tr>
+<tr><td>autoryzacja, rozliczalność</td><td>authorization, accounting</td><td>decyzja o uprawnieniach i zapis, kto co zrobił</td></tr>
+<tr><td>uwierzytelnianie wieloskładnikowe</td><td>Multifactor Authentication (MFA)</td><td>dowody z co najmniej dwóch różnych kategorii</td></tr>
+<tr><td>coś, co wiesz, masz, czym jesteś</td><td>something you know, have, are</td><td>kategorie czynników uwierzytelniania</td></tr>
+<tr><td>hasło jednorazowe</td><td>One-Time Password (OTP), TOTP, HOTP</td><td>kod liczony z czasu (TOTP) albo z licznika (HOTP)</td></tr>
+<tr><td>token sprzętowy / programowy</td><td>hard / soft token</td><td>fizyczne urządzenie / kod przesłany innym kanałem</td></tr>
+<tr><td>zmęczenie MFA</td><td>MFA fatigue, push bombing</td><td>zasypywanie ofiary prośbami o zatwierdzenie</td></tr>
+<tr><td>klucz dostępu</td><td>passkey (FIDO2, WebAuthn)</td><td>logowanie parą kluczy, odporne na phishing</td></tr>
+<tr><td>uwierzytelnianie bezhasłowe</td><td>passwordless authentication</td><td>logowanie urządzeniem zamiast hasłem</td></tr>
+<tr><td>menedżer haseł</td><td>password manager</td><td>sejf z różnymi, losowymi hasłami do każdego serwisu</td></tr>
+<tr><td>rejestracja biometryczna</td><td>enrollment</td><td>zapisanie wzorca cechy biometrycznej</td></tr>
+<tr><td>współczynnik fałszywych akceptacji</td><td>False Acceptance Rate (FAR)</td><td>jak często czytnik wpuszcza obcego, błąd typu II</td></tr>
+<tr><td>współczynnik fałszywych odrzuceń</td><td>False Rejection Rate (FRR)</td><td>jak często czytnik odrzuca swojego, błąd typu I</td></tr>
+<tr><td>punkt równego błędu</td><td>Crossover Error Rate (CER)</td><td>punkt, w którym FAR = FRR, niższy znaczy lepszy</td></tr>
+<tr><td>uznaniowa kontrola dostępu</td><td>Discretionary Access Control (DAC)</td><td>o dostępie decyduje właściciel zasobu</td></tr>
+<tr><td>obowiązkowa kontrola dostępu</td><td>Mandatory Access Control (MAC)</td><td>system decyduje według etykiet i clearance</td></tr>
+<tr><td>etykieta, poświadczenie</td><td>label, clearance</td><td>klasyfikacja zasobu i poziom dopuszczenia osoby</td></tr>
+<tr><td>kontrola dostępu oparta na rolach</td><td>Role-Based Access Control (RBAC)</td><td>uprawnienia przez role, czyli grupy</td></tr>
+<tr><td>kontrola dostępu oparta na atrybutach</td><td>Attribute-Based Access Control (ABAC)</td><td>decyzja z kombinacji cech osoby, zasobu i otoczenia</td></tr>
+<tr><td>kontrola oparta na regułach</td><td>rule-based access control</td><td>reguły systemu, np. firewall, godziny pracy</td></tr>
+<tr><td>dostęp warunkowy</td><td>conditional access</td><td>decyzja zależna od kontekstu logowania</td></tr>
+<tr><td>niemożliwa podróż</td><td>impossible travel</td><td>logowania z miejsc zbyt odległych w krótkim czasie</td></tr>
+<tr><td>zasada najmniejszych uprawnień</td><td>principle of least privilege</td><td>tylko tyle uprawnień, ile potrzeba</td></tr>
+<tr><td>nadawanie / odbieranie dostępu</td><td>provisioning / deprovisioning</td><td>zakładanie konta i odbieranie uprawnień</td></tr>
+<tr><td>potwierdzenie tożsamości</td><td>identity proofing</td><td>sprawdzenie dokumentów przed założeniem konta</td></tr>
+<tr><td>narastanie uprawnień</td><td>privilege creep, authorization creep</td><td>uprawnienia zbierane przy kolejnych zmianach ról</td></tr>
+<tr><td>przegląd uprawnień</td><td>access review, audit</td><td>okresowe potwierdzanie, kto czego potrzebuje</td></tr>
+<tr><td>zarządzanie dostępem uprzywilejowanym</td><td>Privileged Access Management (PAM)</td><td>ochrona i kontrola kont administratorów</td></tr>
+<tr><td>dostęp na żądanie</td><td>Just-in-Time (JIT)</td><td>uprawnienia na czas jednego zadania</td></tr>
+<tr><td>sejf haseł</td><td>password vaulting</td><td>hasła kont uprzywilejowanych zna tylko sejf</td></tr>
+<tr><td>poświadczenia jednorazowe</td><td>ephemeral credentials</td><td>konto lub token ważne tylko na czas sesji</td></tr>
+<tr><td>jednokrotne logowanie</td><td>Single Sign-On (SSO)</td><td>jedno logowanie, wiele systemów</td></tr>
+<tr><td>federacja</td><td>federation</td><td>zaufanie do logowania wykonanego przez inną organizację</td></tr>
+<tr><td>dostawca tożsamości / usługi</td><td>Identity Provider (IdP) / Service Provider (SP)</td><td>kto loguje / kto ufa temu logowaniu</td></tr>
+<tr><td>twierdzenia, asercja</td><td>claims, assertion</td><td>podpisane informacje o użytkowniku od IdP</td></tr>
+<tr><td>SAML</td><td>Security Assertion Markup Language</td><td>federacja i SSO na asercjach XML</td></tr>
+<tr><td>OAuth, token dostępu, zakres</td><td>OAuth 2.0, access token, scope</td><td>dostęp aplikacji do danych bez hasła użytkownika</td></tr>
+<tr><td>OpenID Connect, token tożsamości</td><td>OIDC, ID token, JWT</td><td>logowanie zbudowane na OAuth</td></tr>
+</tbody>
+</table>

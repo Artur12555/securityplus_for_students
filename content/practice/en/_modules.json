@@ -1,0 +1,18 @@
+{
+ "m01": "Summarize Fundamental Security Concepts",
+ "m02": "Compare Threat Types",
+ "m03": "Explain Cryptographic Solutions",
+ "m04": "Implement Identity and Access Management",
+ "m05": "Secure Enterprise Network Architecture",
+ "m06": "Secure Cloud Network Architecture",
+ "m07": "Explain Resiliency and Site Security Concepts",
+ "m08": "Explain Vulnerability Management",
+ "m09": "Evaluate Network Security Capabilities",
+ "m10": "Assess Endpoint Security Capabilities",
+ "m11": "Enhance Application Security Capabilities",
+ "m12": "Explain Alerting and Monitoring Concepts",
+ "m13": "Analyze Indicators of Malicious Activity",
+ "m14": "Summarize Security Governance Concepts",
+ "m15": "Explain Risk Management Processes",
+ "m16": "Summarize Data Protection and Compliance Concepts"
+}

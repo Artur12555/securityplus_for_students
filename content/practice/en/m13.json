@@ -1,0 +1,687 @@
+{
+ "module": "m13",
+ "questions": [
+  {
+   "id": "p13-001",
+   "question": "An analyst is describing a malware sample. It reaches the victim as an email attachment, and after execution it encrypts the user's files. In this classification, which of the following describes the file encryption itself?",
+   "options": [
+    "Vector",
+    "Indicator of compromise",
+    "Payload",
+    "Tactic"
+   ],
+   "justification": "The payload is the action that malware performs to achieve the attacker's goal, which here is encrypting the files. The vector is how the malware is delivered and executed, here the email attachment. An indicator of compromise is evidence of a successful attack, and a tactic is a general description of attacker behavior."
+  },
+  {
+   "id": "p13-002",
+   "question": "A user opens a spreadsheet from an email attachment and enables active content. Code embedded in the document copies itself to other spreadsheets on the drive. Which of the following types of virus is this?",
+   "options": [
+    "Script/macro virus",
+    "Boot virus",
+    "Memory resident virus",
+    "Non-resident file infector"
+   ],
+   "justification": "A script/macro virus lives inside a macro-enabled document and runs within the office application. A boot virus infects the boot sector of a disk. A memory resident virus stays in memory as a process after the host program runs. A non-resident file infector attaches itself to executable files rather than to macro-enabled documents."
+  },
+  {
+   "id": "p13-003",
+   "question": "Overnight, dozens of servers start scanning the network one after another and infecting each other through network shares without any user action. Links are saturated and processes are crashing. Which of the following is MOST likely running on the network?",
+   "options": [
+    "Trojan",
+    "Logic bomb",
+    "Macro virus",
+    "Worm"
+   ],
+   "justification": "A worm replicates on its own in memory and over the network without user involvement, consuming bandwidth and crashing processes. A trojan requires the user to run a seemingly legitimate program. A logic bomb waits for a trigger event and does not spread by itself. A macro virus needs a document that the user opens."
+  },
+  {
+   "id": "p13-004",
+   "question": "Which of the following terms describes an attacker using built-in system scripting tools, such as PowerShell or WMI, instead of their own executable files?",
+   "options": [
+    "Typosquatting",
+    "Living off the land",
+    "Credential stuffing",
+    "Sheep dip"
+   ],
+   "justification": "Living off the land means working with the system's built-in scripting tools, which is typical of fileless malware. Typosquatting is registering domains that look like real ones. Credential stuffing reuses stolen login credentials. A sheep dip is an isolated computer used to scan suspicious media."
+  },
+  {
+   "id": "p13-005",
+   "question": "After a user installs a free PDF converter, the browser has a new home page and a different search engine, and it keeps redirecting to advertising sites. Which of the following threats is this?",
+   "options": [
+    "Keylogger",
+    "Adware",
+    "Rootkit",
+    "Ransomware"
+   ],
+   "justification": "Adware changes browser settings and redirects the user to advertisements. A keylogger silently records keystrokes and does not change browser settings. A rootkit runs with high privileges and hides the attacker's presence. Ransomware locks the system or encrypts data for a ransom."
+  },
+  {
+   "id": "p13-006",
+   "question": "The day after a terminated administrator's account was removed from the directory, a script on a server deletes the customer database. The code had been waiting in a scheduled task for months, checking whether that account still existed. Which of the following BEST describes this code?",
+   "options": [
+    "Computer worm",
+    "Trojan horse",
+    "Spyware",
+    "Logic bomb"
+   ],
+   "justification": "A logic bomb is malicious code that lies dormant until an event occurs, here the removal of an account, and only then performs its harmful action. A computer worm spreads across the network by itself, while this code stayed in one place. A trojan horse poses as a useful program to trick the victim into installing it. Spyware quietly collects information about the user and does not destroy data."
+  },
+  {
+   "id": "p13-007",
+   "question": "During a physical audit, a small USB adapter is found between the keyboard and a computer in the finance department. An EDR scan of that computer detected nothing. Which of the following was MOST likely found?",
+   "options": [
+    "Hardware keylogger",
+    "Kernel-level keylogger",
+    "Software keylogger",
+    "Firmware rootkit"
+   ],
+   "justification": "A hardware keylogger is a physical device plugged in between the keyboard and the computer, so host-based security software cannot see it. Kernel-level and software keyloggers are code on the system that EDR can detect, not an adapter. A firmware rootkit resides in firmware, not in a separate device on the cable."
+  },
+  {
+   "id": "p13-008",
+   "question": "The SIEM shows that 40 workstations connect every 60 seconds to the same rarely seen external domain and download short commands to execute. Which of the following BEST describes this behavior?",
+   "options": [
+    "A worm scanning the local network",
+    "A logic bomb waiting for a set date",
+    "A botnet controlled by a C2 server",
+    "Adware redirecting the web browser"
+   ],
+   "justification": "Regular beacons from many hosts to a single server that hands out commands are the picture of a botnet with a command and control (C2) channel. A worm scans and infects new hosts rather than periodically polling one domain. A logic bomb waits for an event and does not receive commands. Adware redirects the browser to advertisements."
+  },
+  {
+   "id": "p13-009",
+   "question": "An employee installed an unauthorized remote desktop tool with a default password on a work computer to connect from home. Which of the following BEST classifies this security issue?",
+   "options": [
+    "Rootkit",
+    "Logic bomb",
+    "Spyware",
+    "Backdoor"
+   ],
+   "justification": "A backdoor is any means of access that bypasses normal authorization, including one created by misconfiguration or unauthorized software. A rootkit hides the attacker's presence with SYSTEM or root privileges. A logic bomb activates after a trigger event. Spyware monitors and records user activity."
+  },
+  {
+   "id": "p13-010",
+   "question": "On a Linux server, the ps and netstat utilities do not show a process that the firewall reports as connecting to an external address. It turns out that the binaries of these utilities were replaced and the logs from the night of the intrusion were wiped. The code ran with root privileges. Which of the following was MOST likely installed?",
+   "options": [
+    "Remote access trojan",
+    "Logic bomb",
+    "Rootkit",
+    "Keylogger"
+   ],
+   "justification": "Rootkits have distinctive traits: they run with SYSTEM or root privileges, replace key system files and utilities, and wipe logs to hide their presence. A remote access trojan gives the attacker remote access, but that alone does not explain the replaced utilities. A logic bomb waits for a trigger event. A keylogger records keystrokes."
+  },
+  {
+   "id": "p13-011",
+   "question": "After logging in, a user sees only a full-screen payment demand instead of the desktop. A technician boots the computer from rescue media, and all the files are readable. Which of the following types of ransomware is this?",
+   "options": [
+    "Crypto-ransomware",
+    "Nuisance ransomware",
+    "Cryptojacking",
+    "Logic bomb"
+   ],
+   "justification": "Nuisance ransomware blocks access, for example by replacing the system shell, but does not encrypt data, which is why the files are readable. Crypto-ransomware encrypts files or entire drives. Cryptojacking mines cryptocurrency on someone else's resources. A logic bomb is a triggering method, not a ransom demand."
+  },
+  {
+   "id": "p13-012",
+   "question": "A threat intelligence report describes how a group gains initial access: in phishing emails it sends an ISO file with a hidden LNK shortcut that runs a rundll32 command. Which of the following TTP elements BEST describes this account of the ISO file, the LNK shortcut, and the rundll32 command?",
+   "options": [
+    "Procedure",
+    "Technique",
+    "Tactic",
+    "Indicator of compromise"
+   ],
+   "justification": "A procedure describes exactly how a technique is carried out, meaning the specific file and command. A technique describes how the attacker makes progress, such as phishing with an attachment. A tactic is a general description of behavior, such as initial access. An indicator of compromise is evidence of a successful attack, not a description of how the attacker operates."
+  },
+  {
+   "id": "p13-013",
+   "question": "A SOC team receives from a partner a list of file hashes, IP addresses, and domains associated with successful intrusions by a single campaign. Which of the following BEST describes this data set?",
+   "options": [
+    "Indicators of compromise",
+    "Tactics, techniques, procedures",
+    "Plaintext strings",
+    "Attack vectors"
+   ],
+   "justification": "Indicators of compromise are evidence of a successful attack on an asset or network, such as hashes, IP addresses, and domains. TTPs describe attacker behavior and methods, not specific artifacts. Plaintext strings are character sequences extracted from a sample or memory dump, and an attack vector is how malware is delivered."
+  },
+  {
+   "id": "p13-014",
+   "question": "An analyst received a suspicious executable from a USB drive found in the parking lot. The analyst wants to run it in an isolated environment and observe which files it creates and which addresses it contacts, without putting the company network at risk. Which of the following should the analyst use?",
+   "options": [
+    "Jump server",
+    "Sandbox",
+    "Honeypot",
+    "Proxy server"
+   ],
+   "justification": "A sandbox is an isolated environment in which a suspicious sample can be run safely while its behavior is observed. A jump server provides controlled administrative access to other systems. A honeypot is a decoy meant to lure attackers, not a place to analyze a sample. A proxy server relays network traffic and does not isolate the file being executed."
+  },
+  {
+   "id": "p13-015",
+   "question": "In the proxy logs, an analyst sees workstations connecting to the domain rnicrosoft-update.com, and the company uses only the official update servers. Which of the following indicators BEST describes this event?",
+   "options": [
+    "Impossible travel",
+    "Unusual resource usage",
+    "Typosquatted domain",
+    "Account lockout"
+   ],
+   "justification": "A domain that imitates a well-known name with look-alike characters (rn instead of m) is a typosquatted domain, a network indicator of malicious activity. Impossible travel refers to logins from distant locations within too short a time. Unusual resource usage is a host indicator, and account lockout is an account indicator."
+  },
+  {
+   "id": "p13-016",
+   "question": "On a domain controller, the Security log is missing all events from a three-hour window during the night, while the other logs are continuous. Which of the following is the BEST way to treat this gap?",
+   "options": [
+    "As routine log rotation",
+    "As a symptom of a DNS DoS attack",
+    "As a result of clipboard hijacking",
+    "As a possible attempt to cover tracks"
+   ],
+   "justification": "Missing logs can mean that an attacker is covering their tracks by editing or clearing logs. Log rotation does not selectively cut a few hours out of a single log. A DoS attack on DNS does not remove entries from the Security log. Clipboard hijacking replaces clipboard contents and has nothing to do with logs."
+  },
+  {
+   "id": "p13-017",
+   "question": "An analyst has an unknown executable and wants to quickly find the C2 server URLs and commands hidden in the sample without running it. Which of the following methods should the analyst use FIRST?",
+   "options": [
+    "Detonate the sample in a sandbox",
+    "Compare the hash with a known-good copy",
+    "Search the file for plaintext strings",
+    "Monitor traffic to known malicious IPs"
+   ],
+   "justification": "Plaintext strings extracted from the file reveal addresses, commands, and other strings that expose the malware's behavior and C2 communication, without running the sample. A sandbox requires running the sample. Comparing hashes confirms the integrity or identity of a file but does not show its contents. Network traffic appears only once the malware is already running."
+  },
+  {
+   "id": "p13-018",
+   "question": "Next to a cash deposit machine in the company lobby, security staff found a phone with its camera on, positioned so that the PIN pad is visible. Which of the following physical attacks was being prepared?",
+   "options": [
+    "Shoulder surfing",
+    "Tailgating",
+    "Forced entry",
+    "RFID card cloning"
+   ],
+   "justification": "Shoulder surfing is observing screens or typed data, including through a camera or a phone left nearby. Tailgating is following an authorized person into a secure area. Forced entry is breaking in by force. RFID cloning is copying access cards."
+  },
+  {
+   "id": "p13-019",
+   "question": "Security staff find an extra overlay with electronics on the card reader at the parking gate, and it reads the data from every card presented. Which of the following attacks is this?",
+   "options": [
+    "Tailgating",
+    "Shoulder surfing",
+    "Forced entry",
+    "Skimming"
+   ],
+   "justification": "Skimming is capturing card data, for example with an overlay on a reader. Tailgating is entering behind someone without using your own card. Shoulder surfing is watching a screen or keypad. Forced entry is physically defeating security controls by force."
+  },
+  {
+   "id": "p13-020",
+   "question": "An attacker connected a laptop to a switch SPAN port and reads FTP passwords sent in cleartext without altering any of the traffic. Which of the following attacks does this describe?",
+   "options": [
+    "Active sniffing",
+    "Passive sniffing",
+    "ARP spoofing",
+    "DNS poisoning"
+   ],
+   "justification": "Passive sniffing is simply capturing and reading cleartext traffic without interfering with it. Active sniffing manipulates traffic in order to capture it. ARP spoofing alters the MAC to IP address mapping, which actively interferes with the network. DNS poisoning falsifies DNS records."
+  },
+  {
+   "id": "p13-021",
+   "question": "A web server is rejecting new connections. The connection table holds thousands of entries in the SYN_RECV state from random addresses, and no ACK replies arrive. Link bandwidth utilization is at 30%. Which of the following attacks is MOST likely in progress?",
+   "options": [
+    "HTTP flood",
+    "SYN flood",
+    "Slowloris",
+    "DNS amplification"
+   ],
+   "justification": "A SYN flood is a protocol DDoS that exhausts the connection table, and half-open connections (SYN_RECV without ACK) are one of the indicators of DDoS. HTTP flood and Slowloris are application DDoS attacks against a web server that flood it with requests or exhaust open connections. DNS amplification is a volumetric attack that saturates bandwidth, but here bandwidth has headroom."
+  },
+  {
+   "id": "p13-022",
+   "question": "An online store slows down because thousands of botnet addresses send valid, complete GET requests to an expensive search page. Link bandwidth still has plenty of headroom. Which of the following attacks is this?",
+   "options": [
+    "SYN flood",
+    "DRDoS",
+    "ARP poisoning",
+    "HTTP flood"
+   ],
+   "justification": "An HTTP flood is an application DDoS that floods a web server with valid requests, so bandwidth does not have to be exhausted. A SYN flood attacks the transport layer with half-open connections. DRDoS is a volumetric attack using reflected traffic that saturates the link. ARP poisoning is used to intercept traffic on the local network."
+  },
+  {
+   "id": "p13-023",
+   "question": "A company's public API is flooded with requests from about a dozen addresses, each sending thousands of requests per minute. The team wants to limit how many requests a single source can send in a given time period. Which of the following actions achieves this?",
+   "options": [
+    "Rate limiting",
+    "Blackholing",
+    "Load balancing",
+    "Traffic scrubbing"
+   ],
+   "justification": "In DDoS mitigation, rate limiting caps the number of requests, which is exactly what the team wants. Blackholing drops traffic sent to the target, so it also cuts off legitimate clients. Load balancing and redundancy spread the load but do not limit requests from one source. Traffic scrubbing cleans attack traffic but is not a per-source request limit."
+  },
+  {
+   "id": "p13-024",
+   "question": "An analyst is investigating suspected ARP poisoning on the office network. Which of the following symptoms would MOST strongly confirm it? Select TWO.",
+   "options": [
+    "Many failed DNS queries",
+    "Unsolicited ARP replies in traffic",
+    "Account lockouts after bad passwords",
+    "Frequent changes to ARP table entries"
+   ],
+   "justification": "Unsolicited ARP replies and frequent changes to the ARP cache are direct indicators of ARP poisoning. A large number of failed DNS queries points instead to DNS problems or DNS attacks. Account lockouts indicate password attacks, not layer 2 traffic interception."
+  },
+  {
+   "id": "p13-025",
+   "question": "A company cannot replace its switches that lack DAI support this quarter. It wants data sent between users and applications to remain confidential even if someone carries out a successful on-path attack on the local network. Which of the following would BEST ensure this?",
+   "options": [
+    "Static entries in the DNS tables",
+    "Disabling DHCP on the network",
+    "Encrypting traffic with TLS or a VPN",
+    "Clearing ARP caches more often"
+   ],
+   "justification": "Encryption with HTTPS, TLS, SSH, or a VPN protects data confidentiality even when an attacker intercepts the traffic. Static DNS entries do not address layer 2 redirection. Disabling DHCP will not stop ARP poisoning. Clearing ARP caches gives only temporary relief, because the attacker will poison them again."
+  },
+  {
+   "id": "p13-026",
+   "question": "Several new laptops on the network receive an IP address from an unknown server that assigns them the attacker's machine as their DNS resolver. Which of the following switch controls would BEST prevent this problem?",
+   "options": [
+    "DNSSEC",
+    "Dynamic ARP inspection",
+    "802.11w",
+    "DHCP snooping"
+   ],
+   "justification": "A rogue DHCP server redirects DNS traffic, and DHCP snooping on switches protects against rogue DHCP servers. DNSSEC validates DNS responses but will not stop a rogue DHCP server. Dynamic ARP inspection protects against ARP poisoning. 802.11w protects Wi-Fi management frames, not the wired network."
+  },
+  {
+   "id": "p13-027",
+   "question": "Only one workstation in the company opens a fake bank website. Other workstations that use the same DNS server reach the correct site, and an nslookup query from that workstation returns the correct address. Which of the following is the MOST likely cause?",
+   "options": [
+    "A poisoned DNS server cache",
+    "A rogue DHCP server on the network",
+    "A fake entry in the HOSTS file",
+    "Disabled DNSSEC validation"
+   ],
+   "justification": "Most systems check the HOSTS file before other name resolution methods, and nslookup queries the DNS server directly, so the fake mapping affects only one workstation. A poisoned DNS server cache would redirect many users. A rogue DHCP server would affect more hosts on the network. The lack of DNSSEC does not explain why the server returns the correct address."
+  },
+  {
+   "id": "p13-028",
+   "question": "A marketing employee plugged a personal Wi-Fi router broadcasting the network “Marketing-Fast” into a wall jack in the conference room to get better coverage. Which of the following BEST classifies this device?",
+   "options": [
+    "Evil twin",
+    "Rogue access point",
+    "Jamming device",
+    "Disassociation tool"
+   ],
+   "justification": "A rogue access point is an unauthorized access point on the corporate network, and it can be a non-malicious backdoor set up for convenience. An evil twin impersonates the real corporate network, but here the name is different. Jamming and disassociation are attacks on Wi-Fi availability, not an additional access point."
+  },
+  {
+   "id": "p13-029",
+   "question": "In the lobby of an office building, a network appears with the same name as the corporate Wi-Fi and a stronger signal. Laptops that connect to it receive certificate warnings. Which of the following is MOST likely happening?",
+   "options": [
+    "Evil twin",
+    "KRACK",
+    "Jamming",
+    "Disassociation"
+   ],
+   "justification": "An evil twin impersonates a legitimate access point to carry out an on-path attack, which the certificate warnings give away. KRACK attacks the WPA and WPA2 4-way handshake and does not create a new network. Jamming floods the band and prevents connectivity. Disassociation disconnects clients but does not offer them a network."
+  },
+  {
+   "id": "p13-030",
+   "question": "Wi-Fi clients in a warehouse lose their connection every few minutes. The WIDS records large numbers of spoofed disconnection frames. Which of the following solutions would BEST mitigate this problem?",
+   "options": [
+    "802.11w management frame protection",
+    "MAC address filtering for clients",
+    "Hiding the SSID broadcast",
+    "Changing the access point channel"
+   ],
+   "justification": "Disassociation uses spoofed management frames, and 802.11w authenticates them, so the client ignores fake disconnections. MAC filtering and hiding the SSID are easy to bypass and do not protect management frames. Changing the channel does not help, because the attacker will simply retune the device."
+  },
+  {
+   "id": "p13-031",
+   "question": "A login form displays “No such user” for nonexistent accounts and “Incorrect password” for existing ones. Which of the following attacks does this form behavior make easier?",
+   "options": [
+    "Pass the hash",
+    "User enumeration",
+    "Downgrade attack",
+    "Session prediction"
+   ],
+   "justification": "Different error messages reveal which accounts exist, which enables user enumeration before a password attack. Pass the hash uses a captured NTLM hash. A downgrade attack forces weaker encryption. Session prediction guesses session IDs, not account names."
+  },
+  {
+   "id": "p13-032",
+   "question": "An attacker stole a copy of a database with password hashes from a server and is cracking them on their own GPU. Which of the following explains why an account lockout policy after five failed attempts does NOT help here?",
+   "options": [
+    "It is a password spraying attack",
+    "The accounts have MFA enabled",
+    "It is an offline attack outside the service",
+    "The hashes are protected by salting"
+   ],
+   "justification": "An offline attack works on stolen hashes outside the authentication system, so account lockouts do not apply to it. Password spraying is an online attack that avoids lockouts with few attempts per account. MFA does not explain why lockouts are ineffective. Salting makes cracking harder, but it is not the reason lockout fails to work."
+  },
+  {
+   "id": "p13-033",
+   "question": "A password cracking tool takes words from a list, such as “April”, and appends digits, capital letters, and substitutions such as “e” to “3”. Which of the following describes this method?",
+   "options": [
+    "Brute force attack",
+    "Dictionary attack",
+    "Password spraying",
+    "Hybrid attack"
+   ],
+   "justification": "A hybrid attack combines a word list with variations such as appended digits and character substitutions. A dictionary attack uses only the words from the list without modification. Brute force tries every combination of characters. Password spraying tries a few common passwords against many accounts."
+  },
+  {
+   "id": "p13-034",
+   "question": "Within one hour, a customer portal records thousands of logins from different addresses, and several hundred succeed on the initial attempt. The username and password pairs come from a recent breach of another service. Which of the following attacks is this?",
+   "options": [
+    "Password spraying",
+    "Brute force attack",
+    "Credential stuffing",
+    "User enumeration"
+   ],
+   "justification": "Credential stuffing uses username and password pairs stolen from other services, which is why some attempts succeed on the first try. Password spraying tries a few common passwords against many accounts. Brute force tests all combinations, so it does not succeed immediately. User enumeration only determines which accounts exist."
+  },
+  {
+   "id": "p13-035",
+   "question": "After a series of MFA fatigue attacks and phishing pages that capture one-time codes, a company wants to change the second factor for administrators. Which of the following solutions BEST addresses both threats?",
+   "options": [
+    "Hardware security key",
+    "One-time codes sent by SMS",
+    "Push notifications in an app",
+    "TOTP codes from a phone app"
+   ],
+   "justification": "A hardware security key requires physical presence and does not display a code that could be retyped on a fake site. It also cannot be approved remotely like push notifications. SMS and TOTP codes can be phished on a fake site. Push notifications are exactly what MFA fatigue targets."
+  },
+  {
+   "id": "p13-036",
+   "question": "An attacker dumped an administrator's NTLM hash from a workstation's memory. The attacker has no knowledge of the password and makes no attempt to crack it, but simply presents the hash when logging on to other servers and gains access. Which of the following attacks is this?",
+   "options": [
+    "Password spraying",
+    "Brute force attack",
+    "Birthday attack",
+    "Pass the hash"
+   ],
+   "justification": "Pass the hash is a credential replay attack: the captured hash is used to authenticate without knowing the plaintext password. Password spraying tries one common password against many accounts. A brute force attack tests password combinations one after another, while here nobody guesses the password. A birthday attack looks for hash function collisions and has nothing to do with logging on."
+  },
+  {
+   "id": "p13-037",
+   "question": "In the identity provider logs, an analyst sees that dozens of cloud addresses made one logon attempt against almost every account in the directory, all with the same common seasonal password. The pace of the attempts is tuned to stay below the account lockout threshold. Which of the following attacks is MOST likely in progress?",
+   "options": [
+    "Brute force attack",
+    "Password spraying",
+    "Credential stuffing",
+    "Dictionary attack"
+   ],
+   "justification": "Password spraying tries one common password against a very large number of accounts, one attempt per account, so that lockout is not triggered. A brute force attack tries many combinations against one account and would quickly cause a lockout. Credential stuffing uses different username and password pairs from a breach. A dictionary attack tries many dictionary passwords against the same account."
+  },
+  {
+   "id": "p13-038",
+   "question": "Since this morning, several hundred employees who use the company resolver have been landing on a fake email sign-in page. A query sent directly to that resolver returns the attacker's IP address, and the HOSTS files on the workstations are clean. Which of the following is the MOST likely cause?",
+   "options": [
+    "Fake entries in HOSTS files",
+    "Poisoned DNS server cache",
+    "Rogue access point in the office",
+    "Typosquatted domain in an email"
+   ],
+   "justification": "DNS server cache poisoning inserts false records into the server cache, so all of its clients are redirected and the resolver itself returns the attacker's address. A fake HOSTS file entry affects individual workstations, and the files are clean. A rogue access point does not change the answers of the resolver itself. A typosquatted domain requires a different, similar name to be entered, while here the correct name returns a wrong address."
+  },
+  {
+   "id": "p13-039",
+   "question": "The company's internet link is saturated by huge DNS responses coming from thousands of open resolvers on the internet, although the company's servers sent no queries. Each response is many times larger than a typical query. Which of the following attacks is MOST likely in progress?",
+   "options": [
+    "TCP SYN flood",
+    "HTTP GET flood",
+    "ARP cache poisoning",
+    "DNS amplification"
+   ],
+   "justification": "DNS amplification is a type of reflected DDoS (DRDoS): the attacker sends small queries with the victim's spoofed address, and the resolvers send much larger responses to the victim. A TCP SYN flood exhausts the connection table with half-open TCP sessions. An HTTP GET flood overwhelms a web server with valid application requests. ARP cache poisoning works on the local network to intercept traffic, not to saturate a link."
+  },
+  {
+   "id": "p13-040",
+   "question": "An IDS detects that, during connection negotiation, someone on the network strips newer TLS versions from the client's messages, so the server agrees to an old protocol with a weak cipher. Which of the following attacks is this?",
+   "options": [
+    "Downgrade attack",
+    "Birthday attack",
+    "Collision attack",
+    "Replay attack"
+   ],
+   "justification": "A downgrade attack forces an older version of an encryption protocol or weak cipher suites. Birthday and collision attacks are about finding hash collisions, for example to forge a signature. A replay attack resends captured authentication data or a session."
+  },
+  {
+   "id": "p13-041",
+   "question": "An attacker prepares two versions of a contract, an honest one and a fraudulent one, with identical digests from a weak hash function. The victim signs the honest version, and the signature also matches the fraudulent one. Which of the following attacks finds such a pair MOST efficiently?",
+   "options": [
+    "Downgrade attack",
+    "Rainbow table attack",
+    "Birthday attack",
+    "Pass-the-hash attack"
+   ],
+   "justification": "A birthday attack finds a collision faster, meaning two inputs with the same digest, and that is enough to forge a digital signature. A downgrade attack forces weaker connection encryption. A rainbow table reverses unsalted password hashes. Pass the hash uses the hash itself to log in."
+  },
+  {
+   "id": "p13-042",
+   "question": "Malware on an accounting workstation encodes stolen data in DNS queries to a single external domain, bypassing a proxy that inspects only web traffic. Which of the following indicators BEST describes this traffic?",
+   "options": [
+    "A poisoned DNS server cache",
+    "A fake entry in the HOSTS file",
+    "A rogue DHCP server changing the resolver",
+    "A covert channel via DNS tunneling"
+   ],
+   "justification": "Hiding data in DNS queries is DNS tunneling, a covert channel and one of the network attack indicators, along with traffic spikes and traffic to suspicious addresses. A poisoned DNS server cache and a fake HOSTS file entry redirect users to the wrong address rather than exfiltrate data. A rogue DHCP server hands clients a fake DNS server."
+  },
+  {
+   "id": "p13-043",
+   "question": "A banking customer changes the URL parameter accountId=1001 to 1002 and sees the account history of another customer with the same privileges. Which of the following terms BEST describes this attack?",
+   "options": [
+    "Vertical privilege escalation",
+    "Server-side request forgery",
+    "Horizontal privilege escalation",
+    "Buffer overflow"
+   ],
+   "justification": "Horizontal privilege escalation gives access to the data or functions of another user at the same privilege level. Vertical privilege escalation raises privileges, for example to administrator. SSRF forces the server to send requests. A buffer overflow overwrites adjacent memory."
+  },
+  {
+   "id": "p13-044",
+   "question": "A network service crashes every time the username field receives a string of several thousand “A” characters. A memory dump shows an overwritten return address. Which of the following attacks is MOST likely in progress?",
+   "options": [
+    "SQL injection",
+    "Buffer overflow",
+    "Command injection",
+    "Directory traversal"
+   ],
+   "justification": "A buffer overflow sends data larger than the buffer, which overwrites adjacent memory, including the return address. SQL injection inserts commands into database queries. Command injection runs shell commands. Directory traversal reaches files outside the web root."
+  },
+  {
+   "id": "p13-045",
+   "question": "A tester notices that an application assigns session IDs as sequential numbers: 50211, 50212, 50213. Which of the following attacks does this make MOST feasible?",
+   "options": [
+    "Session prediction",
+    "XML injection",
+    "Directory traversal",
+    "Server-side request forgery"
+   ],
+   "justification": "Predictable session IDs enable session prediction, meaning guessing another user's session ID and taking over the session. XML injection targets XML documents. Directory traversal reaches files outside the web root. SSRF forces the server to send requests."
+  },
+  {
+   "id": "p13-046",
+   "question": "A user who is logged in to online banking opens a forum page that hides a link to a transfer URL at her bank. The browser sends the request along with her active session, and the transfer is executed. Which of the following attacks does this describe?",
+   "options": [
+    "CSRF",
+    "SSRF",
+    "Persistent XSS",
+    "Session prediction"
+   ],
+   "justification": "CSRF passes a URL to another site where the user has an authenticated session, so the victim's browser executes the attacker's request as a confused deputy. SSRF makes the server, not the browser, send the request. Persistent XSS stores a script in the target application. Session prediction relies on guessing a session ID."
+  },
+  {
+   "id": "p13-047",
+   "question": "An analyst finds a document in an API request that begins with <!DOCTYPE foo [<!ENTITY bar SYSTEM \"file:///etc/passwd\">]>. Which of the following attacks was attempted?",
+   "options": [
+    "LDAP injection",
+    "XML External Entity",
+    "Command injection",
+    "Cross-site scripting"
+   ],
+   "justification": "XML External Entity (XXE) defines an entity that references a local file and in this way pulls data from the server. LDAP injection modifies directory queries. Command injection runs shell commands. Cross-site scripting injects a script that runs in the browser."
+  },
+  {
+   "id": "p13-048",
+   "question": "Someone posted a comment on a forum containing hidden JavaScript code. Everyone who opens the thread sends their session cookie to an external server. Which of the following attacks does this describe?",
+   "options": [
+    "CSRF",
+    "SQL injection",
+    "Persistent XSS",
+    "SSRF"
+   ],
+   "justification": "With persistent XSS, the malicious script is stored on the server and runs in the browser of everyone who opens the page, so the attacker collects cookies. CSRF sends requests on behalf of a logged-in user but does not store a script on the page. SQL injection targets the database. SSRF forces the server to send requests."
+  },
+  {
+   "id": "p13-049",
+   "question": "In a web server log, an analyst sees the request GET /tools/ping?ip=10.0.0.1|cat%20/etc/shadow. Which of the following attacks was MOST likely attempted?",
+   "options": [
+    "LDAP injection",
+    "XML External Entity",
+    "Session prediction",
+    "Command injection"
+   ],
+   "justification": "Command injection forces the server to run operating system shell commands, here appended to the parameter with a pipe character. LDAP injection modifies directory query filters. XXE uses entities in an XML document. Session prediction guesses session IDs."
+  },
+  {
+   "id": "p13-050",
+   "question": "In a web server log, an analyst sees the request GET /download?file=../../../../etc/passwd with response code 200. Which of the following attacks MOST likely succeeded?",
+   "options": [
+    "Server-side request forgery",
+    "Session prediction",
+    "Directory traversal",
+    "XML External Entity"
+   ],
+   "justification": "Directory traversal uses ../ sequences in a parameter to escape the website directory and read system files, here /etc/passwd. Server-side request forgery makes the server send a request to an address the attacker chooses. Session prediction means guessing session identifiers. An XML External Entity attack requires an XML document with an entity definition, while this is an ordinary URL parameter."
+  },
+  {
+   "id": "p13-051",
+   "question": "In the traffic log of an online store application, an analyst sees the string ' OR 1=1-- in the search parameter, followed immediately in the error log by database query syntax errors. Which of the following attacks was MOST likely attempted?",
+   "options": [
+    "SQL injection",
+    "LDAP injection",
+    "XML External Entity",
+    "Directory traversal"
+   ],
+   "justification": "The string ' OR 1=1-- closes the quote and appends an always-true condition, and the database query syntax errors confirm an SQL injection attempt. LDAP injection uses directory filter syntax with parentheses and asterisks. An XML External Entity attack requires an XML document with an entity definition. Directory traversal uses ../ sequences to read files outside the website directory."
+  },
+  {
+   "id": "p13-052",
+   "question": "An audit shows that a password reset form sends the new password as a query parameter in the URL of a GET request, so it ends up in server logs and browser history. Which of the following changes BEST solves the problem?",
+   "options": [
+    "Percent-encoding the password value",
+    "Changing the request method to HEAD",
+    "Shortening the reset form URL",
+    "Sending the data in a POST request body"
+   ],
+   "justification": "URLs end up in logs and browser history, so query parameters expose sensitive data, while the body of a POST request does not. Percent encoding only encodes characters and does not hide the value. HEAD carries no body, so the form would not work. Shortening the URL does not remove the parameter."
+  },
+  {
+   "id": "p13-053",
+   "question": "An analyst wants to check whether SQL injection attempts caused query syntax errors in the application's database calls. Which of the following web server data sources should the analyst review FIRST?",
+   "options": [
+    "Traffic log",
+    "Error log",
+    "HTTP headers",
+    "DNS query log"
+   ],
+   "justification": "The error log records errors raised by the server and the application, including messages about malformed queries caused by injected input. The traffic log shows only requests and status codes, without the error content. HTTP headers describe the request, not the result of processing it. The DNS log is unrelated to how the application processes requests."
+  },
+  {
+   "id": "p13-054",
+   "question": "An attacker captured the session cookie of a logged-in user and sends it in their own requests to use that user's session without knowing the password. Which of the following attacks is this?",
+   "options": [
+    "Downgrade attack",
+    "Replay attack",
+    "Birthday attack",
+    "Buffer overflow"
+   ],
+   "justification": "A replay attack resends a captured session cookie and gives access to an authenticated session without the password. A downgrade attack forces weaker connection encryption. A birthday attack looks for hash function collisions. A buffer overflow overwrites memory adjacent to a buffer."
+  },
+  {
+   "id": "p13-055",
+   "question": "A server keeps getting the same malicious code back after every OS reinstall, even after the hard drive was replaced with a new one. Analysis finds modified code in the motherboard UEFI memory. Which of the following MOST likely infected the server?",
+   "options": [
+    "Bootkit in the boot sector",
+    "Firmware rootkit",
+    "User-mode rootkit",
+    "Fileless malware in RAM"
+   ],
+   "justification": "A firmware rootkit lives in firmware, here the motherboard UEFI, so it survives an OS reinstall and a disk replacement. A bootkit infects the boot code on the disk, and that disk was replaced. A user-mode rootkit runs inside the operating system and disappears with it. Fileless malware lives in memory and the registry, so it would not return after a clean install on a new disk."
+  },
+  {
+   "id": "p13-056",
+   "question": "An employee reports that her ex-partner knows her location and the content of her text messages. On her personal phone, a technician finds a hidden app that silently sends her location, messages, and call recordings to an external server. Which of the following BEST classifies this software?",
+   "options": [
+    "Stalkerware",
+    "Adware",
+    "Cryptojacking",
+    "Nuisance ransomware"
+   ],
+   "justification": "Stalkerware is a type of spyware that secretly tracks a specific person, including location, messages, and calls. Adware changes browser settings and displays ads. Cryptojacking uses device resources to mine cryptocurrency. Nuisance ransomware locks the user out and demands payment rather than quietly collecting data."
+  },
+  {
+   "id": "p13-057",
+   "question": "A threat intelligence team is mapping a report about an APT group to MITRE ATT&CK. One entry only states that at this stage the group wants to keep access to the network after hosts reboot, without describing the method. Which TTP element is this entry?",
+   "options": [
+    "Technique",
+    "Procedure",
+    "Tactic",
+    "Indicator of compromise"
+   ],
+   "justification": "A tactic describes the threat actor's behavior and goal at a given stage, such as persistence, without saying how it is achieved. A technique would describe how the group reaches that goal, and a procedure would describe exactly how the technique is performed. An indicator of compromise is evidence of a successful attack, such as a file hash or an IP address, not a statement of intent."
+  },
+  {
+   "id": "p13-058",
+   "question": "Wireless scanners in a warehouse keep losing connectivity. The WIDS records no disconnection frames and no unknown access points, but a spectrum analyzer shows strong, continuous radio noise across the whole channel. Which of the following attacks is MOST likely in progress?",
+   "options": [
+    "Evil twin",
+    "Disassociation",
+    "Rogue access point",
+    "Jamming"
+   ],
+   "justification": "Jamming floods the radio channel with strong noise so devices cannot communicate, which is what the spectrum analyzer shows. A disassociation attack sends spoofed disconnection frames, and the WIDS sees none. An evil twin and a rogue access point are additional access points, and the WIDS detected no unknown access point."
+  },
+  {
+   "id": "p13-059",
+   "question": "A company is the target of an 80 Gbps volumetric DDoS attack. Its 10 Gbps internet link is completely saturated before the traffic reaches the perimeter firewall. Which of the following would BEST restore the availability of the services?",
+   "options": [
+    "Rate limiting on the company web servers",
+    "New ACL rules on the perimeter firewall",
+    "Traffic scrubbing at the upstream provider",
+    "More servers behind the load balancer"
+   ],
+   "justification": "A volumetric DDoS fills the bandwidth itself, so the traffic must be filtered before it reaches the company link, for example by traffic scrubbing at the provider or in the cloud. Rate limiting and ACL rules run on company equipment, which legitimate traffic cannot reach through the saturated link anyway. More servers behind the load balancer add computing power but do not widen the saturated link."
+  },
+  {
+   "id": "p13-060",
+   "question": "An attacker with a reader hidden in a bag stands in an elevator next to an employee carrying a proximity card. The next day, the attacker opens the office door with a card that the system recognizes as that employee's card. Which of the following attacks was performed?",
+   "options": [
+    "RFID cloning",
+    "Tailgating",
+    "Shoulder surfing",
+    "Forced entry"
+   ],
+   "justification": "RFID cloning means reading a proximity card at close range and making a duplicate, which the attacker then uses to open doors as the employee. Tailgating is following an authorized person into a secure area without a card of one's own. Shoulder surfing is watching a screen or the data someone types. Forced entry is physically breaking in, but here the door was opened with a card."
+  },
+  {
+   "id": "p13-061",
+   "question": "An application has a webhook test feature: the server sends a request to a URL entered by the user and displays the response. An attacker enters the address of an internal database, http://10.0.5.20:9200/_cat/indices, which requires no login, and sees a list of its indices. Which of the following attacks did the attacker perform?",
+   "options": [
+    "Cross-site request forgery",
+    "Directory traversal",
+    "XML External Entity",
+    "Server-side request forgery"
+   ],
+   "justification": "Server-side request forgery makes the server send an HTTP request with parameters chosen by the attacker, and weak authentication between internal services lets the attacker read the data. Cross-site request forgery abuses the victim's browser and session, not the server. Directory traversal reaches files outside the web root on the same server. XML External Entity needs an XML document with an external entity, but here a plain URL was supplied."
+  },
+  {
+   "id": "p13-062",
+   "question": "In the logs of an intranet address book, an analyst sees that the string *)(|(objectClass=*) was entered in the employee search field, and the application returned every object in the directory, including service accounts. Which of the following attacks was MOST likely performed?",
+   "options": [
+    "SQL injection",
+    "LDAP injection",
+    "XML injection",
+    "Command injection"
+   ],
+   "justification": "Parentheses, the | operator, and the objectClass=* condition are LDAP filter syntax, so the attacker changed the directory query so that it matched every object. SQL injection would use SQL syntax, such as a quote and OR 1=1. XML injection works with the tags of an XML document. Command injection smuggles in operating system shell commands."
+  }
+ ]
+}

@@ -1,0 +1,687 @@
+{
+ "module": "m15",
+ "questions": [
+  {
+   "id": "p15-001",
+   "question": "A security team is building a list of risk sources that arise from threats and vulnerabilities, without estimating their levels yet. Which of the following BEST describes this process?",
+   "options": [
+    "Risk assessment",
+    "Risk reporting",
+    "Risk threshold",
+    "Risk identification"
+   ],
+   "justification": "Risk identification is the process of listing the sources of risk that arise from threats and vulnerabilities. Risk assessment estimates risk levels and their significance, and risk reporting communicates the risk profile. A risk threshold is a limit of acceptable risk, not a process."
+  },
+  {
+   "id": "p15-002",
+   "question": "A committee rates risks as low, medium, or high based on expert opinion, without assigning monetary values. Which of the following is the GREATEST weakness of this method?",
+   "options": [
+    "The need to calculate ALE",
+    "Biased and inconsistent ratings",
+    "No ability to use a heat map",
+    "A requirement to provide SLE values"
+   ],
+   "justification": "Qualitative risk analysis relies on subjective judgment, so it is prone to bias and inconsistency. Calculating ALE and SLE belongs to quantitative analysis. Heat maps are well suited to presenting qualitative ratings."
+  },
+  {
+   "id": "p15-003",
+   "question": "The board considers low, medium, and high risk ratings too subjective. It wants a monetary value for each risk that it can compare with the cost of controls. Which of the following should the analyst prepare?",
+   "options": [
+    "Annualized Loss Expectancy (ALE)",
+    "Traffic light impact grid",
+    "Formal risk appetite statement",
+    "Inherent risk heat map"
+   ],
+   "justification": "Quantitative risk analysis assigns each risk a measurable value, and SLE and ALE are its metrics. A traffic light impact grid and a heat map show risks by impact level (low, moderate, high), not as amounts of money. A risk appetite statement describes the acceptable level of risk and does not put a price on individual risks."
+  },
+  {
+   "id": "p15-004",
+   "question": "Before any controls are implemented, a team evaluates the risk of a new mobile application. Which of the following risk levels is the team determining?",
+   "options": [
+    "Residual risk",
+    "Risk appetite",
+    "Inherent risk",
+    "Risk threshold"
+   ],
+   "justification": "Inherent risk is the level of risk before any mitigation. Residual risk remains only after mitigation is in place. Risk appetite and risk threshold describe how much risk the organization accepts, not how much risk exists."
+  },
+  {
+   "id": "p15-005",
+   "question": "The board wants to see all risks on a single graphic, arranged by likelihood and impact and colored green, yellow, and red. Which of the following would BEST present this?",
+   "options": [
+    "Key risk indicator",
+    "Gap analysis",
+    "Benchmarking",
+    "Heat map"
+   ],
+   "justification": "A heat map is a grid in traffic light colors that shows risks by impact and likelihood. A key risk indicator is a single predictive metric. Gap analysis compares controls with a standard, and benchmarking compares the company with other companies."
+  },
+  {
+   "id": "p15-006",
+   "question": "The risk of a billing system outage is marked as high impact on a heat map. Which of the following BEST describes what this impact rating means?",
+   "options": [
+    "Severe damage or loss of critical functions",
+    "Minor damage with no effect on critical functions",
+    "Significant damage, but critical functions still work",
+    "Only a formal violation of an internal policy"
+   ],
+   "justification": "High impact means severe damage or the loss of the ability to perform critical functions. Minor damage is low impact, and significant damage while critical functions keep working corresponds to moderate impact. A formal policy violation on its own is not an impact level on a heat map."
+  },
+  {
+   "id": "p15-007",
+   "question": "A company decides against launching a payment service in a sanctioned country because the risk outweighs the expected benefits. Which of the following risk responses did the company choose?",
+   "options": [
+    "Transfer",
+    "Avoid",
+    "Accept",
+    "Mitigate"
+   ],
+   "justification": "Avoidance means ceasing the activity that carries the risk. Transfer shifts the financial consequences to another party, such as an insurer. Acceptance means knowingly leaving the risk in place, and mitigation reduces it with controls without abandoning the activity."
+  },
+  {
+   "id": "p15-008",
+   "question": "Securing an old test server that holds no production data would cost more than the potential loss. A manager formally decides to change nothing. Which of the following risk responses is this?",
+   "options": [
+    "Avoid",
+    "Transfer",
+    "Accept",
+    "Mitigate"
+   ],
+   "justification": "Acceptance is a deliberate decision to leave the risk in place, typical when the cost of a control exceeds the potential loss. Avoidance would require shutting down the server, transfer would shift the consequences to another party, and mitigation would require implementing controls."
+  },
+  {
+   "id": "p15-009",
+   "question": "After MFA and EDR are deployed, the risk of account takeover still exceeds the level the board set in the risk appetite statement. Which of the following is the BEST course of action?",
+   "options": [
+    "Add controls or change the risk response",
+    "Consider the risk to be completely eliminated",
+    "Raise the inherent risk rating in the register",
+    "Remove this risk from the risk register"
+   ],
+   "justification": "Residual risk above the risk appetite requires further action, either additional mitigation or a different response such as transfer. Risk can never be completely eliminated. Changing the inherent risk rating reduces nothing, and deleting the entry from the register only hides the problem."
+  },
+  {
+   "id": "p15-010",
+   "question": "A bank aims for minimal risk, even at the cost of slower growth and giving up some innovation. Which of the following types of risk appetite has the bank adopted?",
+   "options": [
+    "Expansionary",
+    "Conservative",
+    "Neutral",
+    "Inherent"
+   ],
+   "justification": "A conservative risk appetite means a low willingness to take on risk. Expansionary is the opposite, accepting high risk for the sake of growth. Neutral is a middle approach, and inherent refers to risk before mitigation rather than to appetite."
+  },
+  {
+   "id": "p15-011",
+   "question": "A company is building a risk management program from scratch. As part of risk identification, which of the following should the company do FIRST?",
+   "options": [
+    "Select risk response strategies",
+    "Calculate the ALE for each threat",
+    "Identify key company assets and functions",
+    "Set a risk threshold for management decisions"
+   ],
+   "justification": "Risk identification starts with asset identification, that is, identifying the assets and mission essential functions, because they determine what must be protected. Calculating the ALE requires assets and threats that are already known, and the risk threshold and risk response are set only after assessment and analysis."
+  },
+  {
+   "id": "p15-012",
+   "question": "A policy states that every risk scored above 15 points must be escalated to the board for a decision. Which of the following does this value define?",
+   "options": [
+    "Key risk indicator",
+    "Inherent risk",
+    "Risk register",
+    "Risk threshold"
+   ],
+   "justification": "A risk threshold sets the limit of acceptable risk, and exceeding it requires a response. A key risk indicator is a predictive metric used for monitoring, inherent risk is the level before mitigation, and a risk register is the document that records assessment results."
+  },
+  {
+   "id": "p15-013",
+   "question": "The sales director estimates that after eight hours of online store downtime, customers will permanently move to competitors. Which of the following BIA values has the director identified?",
+   "options": [
+    "MTD",
+    "RTO",
+    "RPO",
+    "MTBF"
+   ],
+   "justification": "MTD is the longest period a function can be unavailable before the damage becomes unacceptable. RTO is the time to restore the system, and together with WRT it must fit within the MTD. RPO concerns acceptable data loss, and MTBF concerns hardware reliability."
+  },
+  {
+   "id": "p15-014",
+   "question": "Backups of the order database are taken every four hours. Management has agreed that after a failure the company can lose no more than four hours of transactions. Which of the following metrics describes this limit?",
+   "options": [
+    "Mean Time to Repair (MTTR)",
+    "Recovery Time Objective (RTO)",
+    "Mean Time Between Failures (MTBF)",
+    "Recovery Point Objective (RPO)"
+   ],
+   "justification": "The RPO defines the maximum acceptable data loss measured in time, so it determines how often backups must be taken. The RTO is the time within which the system must be running again, not the amount of lost data. MTTR is the average repair time, and MTBF is the average operating time between failures."
+  },
+  {
+   "id": "p15-015",
+   "question": "An infrastructure team is comparing two storage array models and chooses the one that, on average, runs longer without failing. Which of the following metrics is the team using?",
+   "options": [
+    "MTTR",
+    "MTBF",
+    "RTO",
+    "WRT"
+   ],
+   "justification": "MTBF (Mean Time Between Failures) measures the average operating time between failures, which reflects reliability. MTTR measures repair time, and RTO and WRT relate to recovery after a failure rather than how often failures occur."
+  },
+  {
+   "id": "p15-016",
+   "question": "The owner of an HR system requires that after a failure the system must be running again within six hours and that data loss must not exceed one hour. Which of the following BEST records these requirements?",
+   "options": [
+    "RPO of 6 hours and RTO of 1 hour",
+    "MTTR of 6 hours and MTBF of 1 hour",
+    "RTO of 6 hours and RPO of 1 hour",
+    "MTBF of 6 hours and RTO of 1 hour"
+   ],
+   "justification": "The RTO is the time within which the system must be running again, which is six hours, and the RPO is the acceptable data loss, which is one hour. The reversed assignment confuses restoration time with data loss. MTTR and MTBF are averages taken from the history of hardware failures and repairs, not recovery targets set by the owner."
+  },
+  {
+   "id": "p15-017",
+   "question": "Before signing a contract with a SaaS provider, a company verifies the provider's security controls, regulatory compliance, and financial stability. Which of the following BEST describes this process?",
+   "options": [
+    "Benchmarking",
+    "Due diligence",
+    "Risk acceptance",
+    "Scoping"
+   ],
+   "justification": "Due diligence is the assessment of a vendor's risk, security, compliance, and reliability before entering into a relationship. Benchmarking compares maturity with other companies, risk acceptance is a risk response, and scoping sets the boundaries of an assessment."
+  },
+  {
+   "id": "p15-018",
+   "question": "A company wants to switch CRM providers, but it discovers that its data is stored in a proprietary format and migration would be very expensive. Which of the following third-party risks has materialized?",
+   "options": [
+    "Vendor lock-in",
+    "Conflict of interest",
+    "Insider information",
+    "Weak assurance"
+   ],
+   "justification": "Vendor lock-in is a dependency on a vendor that makes switching difficult or impossible. A conflict of interest involves bias during selection, insider information involves misuse of confidential information, and weak assurance is a lack of credible guarantees about the vendor's controls rather than a data migration problem."
+  },
+  {
+   "id": "p15-019",
+   "question": "A member of the committee evaluating vendor bids owns shares in one of the companies competing in the tender. Which of the following should be done FIRST?",
+   "options": [
+    "Ask that company for a compliance attestation",
+    "Add a right-to-audit clause to the contract",
+    "Report the conflict and recuse the member",
+    "Send all bidders a new questionnaire"
+   ],
+   "justification": "This is a conflict of interest, which must be identified and resolved during vendor assessment before it influences the decision. An attestation, a right-to-audit clause, and a questionnaire all evaluate the vendor, but none of them removes the bias on the evaluator's side."
+  },
+  {
+   "id": "p15-020",
+   "question": "A company is still unfamiliar with the DLP solutions market and wants to collect general product information from many vendors. Which of the following documents should the company send?",
+   "options": [
+    "Request for Proposal (RFP)",
+    "Request for Quote (RFQ)",
+    "Request for Tender (RFT)",
+    "Request for Information (RFI)"
+   ],
+   "justification": "An RFI gathers information about vendors and the market at an early stage. An RFP asks for detailed solution proposals, an RFQ compares prices, and an RFT starts a formal competitive tender."
+  },
+  {
+   "id": "p15-021",
+   "question": "A company has clearly defined its identity management problem and wants vendors to present detailed solutions, including architecture and an implementation schedule. Which of the following documents will the company send?",
+   "options": [
+    "Request for Information (RFI)",
+    "Request for Quote (RFQ)",
+    "Request for Proposal (RFP)",
+    "Expression of Interest (EOI)"
+   ],
+   "justification": "An RFP asks vendors for detailed solutions and proposals. An RFI and an EOI only gather general information about vendors and the market, and an RFQ focuses on pricing and purchase terms."
+  },
+  {
+   "id": "p15-022",
+   "question": "A company plans to outsource its SOC next year. For now, it only wants to find out which vendors are interested in taking part in such a procurement at all. Which of the following documents BEST serves this purpose?",
+   "options": [
+    "Expression of Interest (EOI)",
+    "Request for Quote (RFQ)",
+    "Request for Proposal (RFP)",
+    "Memorandum of Understanding (MOU)"
+   ],
+   "justification": "An EOI lets the company check at an early stage which vendors are interested in a future contract. An RFQ compares prices and purchasing terms, an RFP already asks for a detailed solution, and an MOU describes the shared goals of two parties rather than serving as a vendor selection tool."
+  },
+  {
+   "id": "p15-023",
+   "question": "The compliance department cannot say how many external vendors have access to customer data. Which of the following would BEST solve this problem?",
+   "options": [
+    "Non-disclosure agreement",
+    "Vendor registry",
+    "Benchmarking",
+    "Penetration testing"
+   ],
+   "justification": "A vendor registry is a central inventory of vendors and service providers that supports risk management and monitoring. An NDA protects confidentiality, benchmarking compares maturity with others, and a penetration test looks for vulnerabilities, but none of them provides a list of vendors."
+  },
+  {
+   "id": "p15-024",
+   "question": "A company evaluates not only a software vendor but also the vendor's subcontractors and the open-source components it uses. Which of the following activities is the company performing?",
+   "options": [
+    "Gap analysis",
+    "Self-assessment",
+    "Vendor pre-qualification",
+    "Supply chain analysis"
+   ],
+   "justification": "Supply chain analysis detects third-party risks across the entire supply chain. Gap analysis compares controls with a standard, a self-assessment is the company's own evaluation of itself, and vendor pre-qualification screens qualified vendors before a purchase."
+  },
+  {
+   "id": "p15-025",
+   "question": "A vendor sends a report from a security audit performed by an independent audit firm. Which of the following vendor assessment methods was used?",
+   "options": [
+    "Evidence of internal audits",
+    "Right-to-audit clause",
+    "Vendor registry",
+    "Independent assessment"
+   ],
+   "justification": "An independent assessment is an evaluation performed by an independent third party. Evidence of internal audits comes from the vendor itself, a right-to-audit clause gives the customer the right to run its own audit, and a vendor registry is an inventory of vendors."
+  },
+  {
+   "id": "p15-026",
+   "question": "Two companies want to document their shared goals and intent to cooperate in writing before they agree on detailed, binding terms. Which of the following documents will they choose?",
+   "options": [
+    "Memorandum of Agreement (MOA)",
+    "Memorandum of Understanding (MOU)",
+    "Business Partnership Agreement (BPA)",
+    "Statement of Work (SOW)"
+   ],
+   "justification": "An MOU describes the shared goals and intentions of the parties. An MOA already defines specific terms and obligations, a BPA governs a long-term strategic partnership, and an SOW defines the scope of work and deliverables."
+  },
+  {
+   "id": "p15-027",
+   "question": "Before showing network diagrams and firewall configurations to an integrator, a company wants to legally protect the confidentiality of this information. Which of the following agreements should the company sign?",
+   "options": [
+    "Non-disclosure agreement (NDA)",
+    "Memorandum of Understanding (MOU)",
+    "Service-level objective (SLO)",
+    "Business Partnership Agreement (BPA)"
+   ],
+   "justification": "An NDA protects confidential information shared with the other party. An MOU describes shared goals, an SLO defines the expected level of service, and a BPA governs a strategic partnership."
+  },
+  {
+   "id": "p15-028",
+   "question": "A company wants an inexpensive way to compare the security practices of twenty smaller vendors using a single template. Which of the following methods would be BEST suited for this?",
+   "options": [
+    "Penetration testing",
+    "Right-to-audit clause",
+    "Questionnaires",
+    "Integrated testing"
+   ],
+   "justification": "Questionnaires check vendor security, compliance, and risk management, and uniform answers are easy to compare. Penetration testing and integrated testing are costly across twenty companies, and a right-to-audit clause is a contractual right rather than a method of comparison."
+  },
+  {
+   "id": "p15-029",
+   "question": "A company is organizing its agreements with a vendor. Which of the following are detailed agreements? Select TWO.",
+   "options": [
+    "MOU",
+    "SLA",
+    "NDA",
+    "SOW"
+   ],
+   "justification": "An SLA with its SLOs defines the expected level of service, and an SOW or WO defines the scope of work, deliverables, and responsibilities, so both are detailed agreements. An MOU and an NDA are initial agreements."
+  },
+  {
+   "id": "p15-030",
+   "question": "Instead of reviewing all 5,000 accounts in a system, an auditor evaluates the control based on a randomly selected set of one hundred. Which of the following data collection techniques did the auditor use?",
+   "options": [
+    "Sampling",
+    "Assertions",
+    "Benchmarking",
+    "Scoping"
+   ],
+   "justification": "Sampling is the examination of a selected sample instead of the entire population. Assertions are statements made by management, benchmarking compares the company with others, and scoping sets the boundaries of an assessment before it begins."
+  },
+  {
+   "id": "p15-031",
+   "question": "A team planning an assessment wants to map specific attacker behaviors to tactics and techniques in order to select test scenarios. Which of the following reference sources is the BEST fit?",
+   "options": [
+    "Cyber Kill Chain",
+    "Diamond Model",
+    "MITRE ATT&CK",
+    "ISO 27002"
+   ],
+   "justification": "MITRE ATT&CK maps attacker behaviors to tactics and techniques. The Cyber Kill Chain describes general attack phases without a catalog of techniques, the Diamond Model analyzes the relationships between adversary, capability, infrastructure, and victim, and ISO 27002 is a catalog of controls."
+  },
+  {
+   "id": "p15-032",
+   "question": "A team is planning a security assessment program for the coming years. Which of the following is the BEST basis for deciding how often each area should be assessed?",
+   "options": [
+    "Once a year for every area",
+    "Risk and applicable requirements",
+    "Only after a major incident",
+    "The vendor audit calendar"
+   ],
+   "justification": "In assessment planning, frequency is driven by risk and requirements, such as regulatory ones. A fixed annual cycle for everything ignores differences in risk, assessing only after an incident comes too late, and a vendor audit calendar says nothing about the risk of the company's own areas."
+  },
+  {
+   "id": "p15-033",
+   "question": "Before a security assessment, a company determines which locations, network segments, and systems are included in the review and which are excluded. Which of the following BEST describes this activity?",
+   "options": [
+    "Benchmarking",
+    "Scoping",
+    "Gap analysis",
+    "Attestation"
+   ],
+   "justification": "Scoping sets the boundaries of an assessment. Benchmarking compares maturity with other companies, gap analysis looks for shortfalls against a standard, and attestation confirms the effectiveness of controls to stakeholders."
+  },
+  {
+   "id": "p15-034",
+   "question": "A compliance team is organizing the list of frameworks the company uses. To which of the following categories do PCI DSS and HIPAA belong?",
+   "options": [
+    "Industry-based standards",
+    "International standards",
+    "Region-specific standards",
+    "Reference sources"
+   ],
+   "justification": "PCI DSS and HIPAA are industry-based standards. ISO 27001 and ISO 27002 are international standards, region-specific standards apply in a particular region, and reference sources such as MITRE ATT&CK describe attacker behavior rather than requirements."
+  },
+  {
+   "id": "p15-035",
+   "question": "A customer requires a vendor to formally confirm that its security controls work and meet requirements. The customer wants this assurance before signing the contract. Which of the following is the customer expecting?",
+   "options": [
+    "Benchmarking",
+    "Gap analysis",
+    "Attestation",
+    "Scoping"
+   ],
+   "justification": "Attestation is a formal confirmation to stakeholders that controls are working and comply with requirements. Benchmarking compares maturity with the market, gap analysis identifies shortfalls against standards, and scoping defines the extent of an assessment."
+  },
+  {
+   "id": "p15-036",
+   "question": "A bank's board wants to know how the company's security maturity compares with that of other banks in the region. Which of the following activities should be performed?",
+   "options": [
+    "Gap analysis",
+    "Attestation",
+    "Self-assessment",
+    "Benchmarking"
+   ],
+   "justification": "Benchmarking compares security maturity with companies in the same industry. Gap analysis compares controls with a standard rather than with competitors. Attestation confirms that controls work, and a self-assessment is an internal evaluation with no market reference."
+  },
+  {
+   "id": "p15-037",
+   "question": "Every quarter, the IT team works through a compliance checklist on its own, without an auditor, and records any gaps it finds. Which of the following types of assessment is this?",
+   "options": [
+    "Third-party audit",
+    "Regulatory review",
+    "External examination",
+    "Self-assessment"
+   ],
+   "justification": "A self-assessment is an evaluation that the organization performs itself for the purpose of continuous improvement. A third-party audit, a regulatory review, and an external examination are all external assessments."
+  },
+  {
+   "id": "p15-038",
+   "question": "A financial supervisory authority inspects a bank for compliance with data security regulations. Which of the following types of assessment is this?",
+   "options": [
+    "Self-assessment",
+    "Audit committee",
+    "Regulatory review",
+    "Benchmarking"
+   ],
+   "justification": "A regulatory review is an external assessment conducted by a regulator. A self-assessment and an audit committee are internal assessments. Benchmarking compares the company with others and does not check legal compliance."
+  },
+  {
+   "id": "p15-039",
+   "question": "A manager asks how a penetration test differs from a vulnerability assessment. Which of the following is the BEST answer?",
+   "options": [
+    "A pentest only lists known vulnerabilities",
+    "A pentest actively exploits vulnerabilities",
+    "A pentest is based on questionnaires",
+    "A pentest compares a firm with competitors"
+   ],
+   "justification": "A penetration test uses authorized attack techniques to bypass controls and exploit vulnerabilities. Merely listing known vulnerabilities is a vulnerability assessment. Questionnaires are used for vendor assessment, and comparison with competitors is benchmarking."
+  },
+  {
+   "id": "p15-040",
+   "question": "A company has a small testing budget and gives the testers full documentation, source code, and administrative accounts. Which of the following penetration test types did the company choose?",
+   "options": [
+    "Known environment",
+    "Partially known environment",
+    "Unknown environment",
+    "Passive reconnaissance"
+   ],
+   "justification": "A known environment test provides detailed knowledge of the target and requires fewer resources. A partially known environment provides limited knowledge, an unknown environment provides almost none, and passive reconnaissance is an information gathering technique, not a test type."
+  },
+  {
+   "id": "p15-041",
+   "question": "Testers were given only an IP address range and one standard user account, with no network diagrams or documentation. Which of the following penetration test types is this?",
+   "options": [
+    "Known environment",
+    "Unknown environment",
+    "Integrated penetration testing",
+    "Partially known environment"
+   ],
+   "justification": "A partially known environment test is performed with limited knowledge of the target. A known environment provides detailed knowledge, an unknown environment provides almost none, and integrated penetration testing combines different types of tests rather than describing a level of knowledge."
+  },
+  {
+   "id": "p15-042",
+   "question": "A penetration tester needs to gather information about a client's network while giving the IDS the smallest possible chance of detecting the activity. Which of the following techniques BEST meets this requirement?",
+   "options": [
+    "Port scanning",
+    "Service enumeration",
+    "Packet sniffing",
+    "Web application crawling"
+   ],
+   "justification": "Packet sniffing is passive reconnaissance with no direct interaction with the target, so it is the hardest to detect. Port scanning, service enumeration, and web application crawling are active techniques that send traffic to the target systems."
+  },
+  {
+   "id": "p15-043",
+   "question": "After a port scan, a penetration tester knows that ports 22 and 443 are open on a server. The tester now wants to learn the exact versions and configuration of the running services. Which of the following techniques will the tester use?",
+   "options": [
+    "Port scanning",
+    "Service enumeration",
+    "DNS enumeration",
+    "OS fingerprinting"
+   ],
+   "justification": "Service enumeration gathers details about service versions and configuration. The tester has already performed port scanning, DNS enumeration collects data about domain infrastructure, and OS fingerprinting identifies the operating system rather than the services."
+  },
+  {
+   "id": "p15-044",
+   "question": "A penetration tester collects employee email addresses and the client's subdomains only from search engines, domain registries, and public websites. The tester sends no packets to the client's systems. Which of the following techniques is the tester using?",
+   "options": [
+    "OSINT gathering",
+    "Service enumeration",
+    "Port scanning",
+    "OS fingerprinting"
+   ],
+   "justification": "OSINT gathering is passive reconnaissance from publicly available sources, without direct contact with the target. Service enumeration, port scanning, and OS fingerprinting are active techniques that require sending traffic to the client's systems."
+  },
+  {
+   "id": "p15-045",
+   "question": "A penetration tester sends specially crafted packets to a server and, based on how its TCP/IP stack responds, determines whether it runs Windows or Linux. Which of the following BEST describes this technique?",
+   "options": [
+    "Packet sniffing",
+    "Port scanning",
+    "OS fingerprinting",
+    "Dumpster diving"
+   ],
+   "justification": "OS fingerprinting is an active reconnaissance technique that identifies the target's operating system from its responses. Port scanning finds open ports, not the operating system. Packet sniffing and dumpster diving are passive techniques that do not send packets to the target."
+  },
+  {
+   "id": "p15-046",
+   "question": "An administrator wants to check servers regularly and automatically for known vulnerabilities and weak configurations, without attempting to exploit them. Which of the following tools is BEST suited for this?",
+   "options": [
+    "Packet analyzer",
+    "Vulnerability scanner",
+    "Network mapper",
+    "NetFlow analyzer"
+   ],
+   "justification": "A vulnerability scanner compares systems with a database of known vulnerabilities and misconfigurations, but it does not exploit them. A packet analyzer captures and analyzes traffic, a network mapper discovers hosts and open ports, and a NetFlow analyzer shows network flow statistics."
+  },
+  {
+   "id": "p15-047",
+   "question": "A company wants attackers and defenders to work together in a single exercise and share results in real time to improve detection faster. Which of the following team types is this?",
+   "options": [
+    "Purple Team",
+    "Red Team",
+    "Blue Team",
+    "White Team"
+   ],
+   "justification": "A Purple Team combines offensive and defensive techniques. A Red Team only simulates attacks, a Blue Team defends and evaluates detection, and a White Team coordinates the exercise and evaluates the results."
+  },
+  {
+   "id": "p15-048",
+   "question": "A tester wearing a high-visibility vest follows an employee into a building and then checks whether cameras cover the entrance to the server room. Which of the following types of testing is being performed?",
+   "options": [
+    "Integrated penetration testing",
+    "Functional testing",
+    "Behavioral testing",
+    "Physical penetration testing"
+   ],
+   "justification": "Physical penetration testing evaluates physical controls such as access control, surveillance, and perimeter security. Integrated testing combines several approaches at once, functional testing checks whether a control works as intended, and behavioral testing examines how a system behaves under unusual conditions."
+  },
+  {
+   "id": "p15-049",
+   "question": "A company orders a single test that will cover the network, web applications, social engineering, and an attempted physical entry to get a complete picture of its security. Which of the following BEST describes this approach?",
+   "options": [
+    "Physical penetration testing",
+    "Integrated penetration testing",
+    "Functional testing",
+    "Unknown environment testing"
+   ],
+   "justification": "Integrated penetration testing combines different approaches into one comprehensive assessment. Physical testing covers only physical controls, functional testing checks how controls work, and an unknown environment describes the testers' level of knowledge rather than the scope of the test."
+  },
+  {
+   "id": "p15-050",
+   "question": "A requirement states that an account locks after five failed password attempts. The team checks whether the lockout actually works as described. Which of the following types of testing is this?",
+   "options": [
+    "Behavioral testing",
+    "Chaos engineering",
+    "Functional testing",
+    "Adversarial testing"
+   ],
+   "justification": "Functional testing verifies whether a control works as intended. Behavioral testing examines behavior under unusual or malicious conditions, chaos engineering deliberately introduces failures, and adversarial testing simulates an adversary."
+  },
+  {
+   "id": "p15-051",
+   "question": "A team sends malformed and malicious data to an API and then observes how the system behaves and whether it discloses errors. Which of the following types of testing is this?",
+   "options": [
+    "Behavioral testing",
+    "Functional testing",
+    "Security regression testing",
+    "Benchmarking"
+   ],
+   "justification": "Behavioral testing evaluates how a system behaves under unusual or malicious conditions. Functional testing verifies operation against a requirement, security regression testing checks whether old flaws have returned after changes, and benchmarking compares companies."
+  },
+  {
+   "id": "p15-052",
+   "question": "After collecting information from public sources, a penetration tester starts probing the client's systems directly to build a network map and choose targets for further testing. Which of the following phases is the tester starting?",
+   "options": [
+    "Passive reconnaissance",
+    "Gap analysis",
+    "Self-assessment",
+    "Active reconnaissance"
+   ],
+   "justification": "Active reconnaissance probes the target's systems directly, and its goals include building a network map and selecting targets for further testing. Passive reconnaissance gathers data without contact with the target, which is the phase the tester has just finished. A gap analysis and a self-assessment are types of assessment, not phases of a penetration test."
+  },
+  {
+   "id": "p15-053",
+   "question": "A penetration tester is preparing reconnaissance of a company. Which of the following techniques are passive? Select TWO.",
+   "options": [
+    "Port scanning",
+    "Dumpster diving",
+    "DNS enumeration",
+    "OSINT gathering"
+   ],
+   "justification": "Dumpster diving and OSINT gather information without direct interaction with the target systems, so they are passive reconnaissance. Port scanning and DNS enumeration query the target infrastructure directly, so they are active."
+  },
+  {
+   "id": "p15-054",
+   "question": "After a risk analysis of a breach of its online store, a company deploys a WAF and regular patching to reduce the likelihood and impact of an attack. Which of the following risk responses did the company choose?",
+   "options": [
+    "Transfer",
+    "Avoid",
+    "Accept",
+    "Mitigate"
+   ],
+   "justification": "Mitigation means implementing controls that lower the likelihood or impact of a risk, and a WAF plus patching do exactly that. Transfer shifts the risk to another party, such as an insurer. Avoid means stopping the activity that creates the risk, and accept means knowingly leaving the risk as it is."
+  },
+  {
+   "id": "p15-055",
+   "question": "Help desk records show that technicians restore a failed access switch to service in three hours on average. Which of the following BIA metrics does this value represent?",
+   "options": [
+    "Mean Time to Repair (MTTR)",
+    "Mean Time Between Failures (MTBF)",
+    "Recovery Time Objective (RTO)",
+    "Work Recovery Time (WRT)"
+   ],
+   "justification": "MTTR is the average time needed to repair a device and return it to service, measured from real failures. MTBF describes how long a device runs on average between failures. RTO is the target restoration time set in the BIA, not a historical average, and WRT is the time needed to verify data after a system is restored."
+  },
+  {
+   "id": "p15-056",
+   "question": "Every quarter, the CISO presents the company's current risk profile to the board, along with an assessment of how effective the risk management program is. Which of the following BEST describes this activity?",
+   "options": [
+    "Key risk indicators",
+    "Risk reporting",
+    "Risk register",
+    "Risk threshold"
+   ],
+   "justification": "Risk reporting communicates an organization's risk profile and the effectiveness of its risk management program. Key risk indicators are predictive metrics that signal rising risk, but they are not the communication to the board itself. A risk register is the document that holds risk assessment results, and a risk threshold sets the limit of acceptable risk."
+  },
+  {
+   "id": "p15-057",
+   "question": "A university and a company have already signed a general statement of shared goals. They now want to document the specific terms and responsibilities of each party for a single research project. Which of the following documents BEST fits this need?",
+   "options": [
+    "Memorandum of Understanding (MOU)",
+    "Business Partnership Agreement (BPA)",
+    "Memorandum of Agreement (MOA)",
+    "Non-disclosure agreement (NDA)"
+   ],
+   "justification": "An MOA defines the specific terms and responsibilities of the parties, so it fits the step after a general agreement. An MOU only outlines shared goals and intent, which the parties already have. A BPA governs a long-term strategic partnership rather than one project, and an NDA only protects confidential information."
+  },
+  {
+   "id": "p15-058",
+   "question": "A company has already chosen a specific firewall model and knows how many licenses it needs. Now it wants to compare prices and purchasing terms from three resellers. Which of the following documents should the company send?",
+   "options": [
+    "Request for Information (RFI)",
+    "Expression of Interest (EOI)",
+    "Request for Proposal (RFP)",
+    "Request for Quote (RFQ)"
+   ],
+   "justification": "An RFQ is used to compare prices and purchasing terms when the company already knows exactly what it is buying. An RFI and an EOI gather general information about the market and vendor interest at an earlier stage. An RFP asks vendors to design a solution, but here the product has already been chosen."
+  },
+  {
+   "id": "p15-059",
+   "question": "A payroll service provider passed due diligence three years ago. Since then, it has changed owners and data centers, and the company was not aware of either change. Which of the following was MOST likely missing?",
+   "options": [
+    "Continuous vendor monitoring",
+    "Vendor pre-qualification",
+    "Request for Information (RFI)",
+    "Non-disclosure agreement"
+   ],
+   "justification": "Vendor assessment does not end when the contract is signed, and continuous vendor monitoring detects changes in third-party risk during the relationship. Vendor pre-qualification and an RFI happen before a vendor is selected, so they would not catch changes years later. An NDA protects confidential information but does not track changes at the vendor."
+  },
+  {
+   "id": "p15-060",
+   "question": "A penetration tester runs a tool that automatically follows the links on a client's website to learn its structure, pages, and forms. Which of the following active reconnaissance techniques is the tester using?",
+   "options": [
+    "DNS enumeration",
+    "Web application crawling",
+    "Operating system fingerprinting",
+    "Service enumeration"
+   ],
+   "justification": "Web application crawling discovers an application's content and structure by following its pages. DNS enumeration gathers infrastructure details from DNS, operating system fingerprinting identifies the target's operating system, and service enumeration gathers version and configuration details of services on known ports."
+  },
+  {
+   "id": "p15-061",
+   "question": "An audit committee set up under the company's supervisory board reviews the results of security controls and oversees the remediation of identified gaps. Which of the following categories of assessment does this BEST represent?",
+   "options": [
+    "External assessment",
+    "Regulatory review",
+    "Internal assessment",
+    "Third-party audit"
+   ],
+   "justification": "Audit committees are one type of internal assessment, alongside compliance assessments and self-assessments, and they support continuous monitoring and timely remediation. An external assessment, a regulatory review, and a third-party audit are performed by parties outside the organization, such as a regulator or an independent auditor."
+  },
+  {
+   "id": "p15-062",
+   "question": "An external team simulates attacks, but the engagement mainly measures whether the SOC detects this activity and responds according to its playbooks. Which of the following types of testing BEST describes this engagement?",
+   "options": [
+    "Offensive penetration testing",
+    "Physical penetration testing",
+    "Functional testing",
+    "Defensive penetration testing"
+   ],
+   "justification": "Defensive penetration testing evaluates the defenders' ability to detect and respond and the effectiveness of security controls. Offensive penetration testing focuses on finding vulnerabilities and attack paths, not on assessing the SOC. Physical penetration testing checks physical security controls, and functional testing confirms that a single control works as specified."
+  }
+ ]
+}

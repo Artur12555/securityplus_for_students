@@ -1,0 +1,698 @@
+{
+ "module": "m08",
+ "questions": [
+  {
+   "id": "p08-001",
+   "question": "A ransomware worm spreads across a company network through a Windows vulnerability for which the vendor released a patch two months earlier. Only the servers on which the patch was not installed are infected. Which of the following BEST describes the vulnerability type?",
+   "options": [
+    "Unpatched systems",
+    "Zero-day vulnerability",
+    "Misconfiguration",
+    "Rogue devices"
+   ],
+   "justification": "The patch had been available for two months and only the servers without it were infected, so these are unpatched systems, which timely patching prevents. A zero-day is a vulnerability for which no patch exists at the time of the attack. A misconfiguration is an incorrect setting, such as a default password, and rogue devices are unauthorized hardware on the network."
+  },
+  {
+   "id": "p08-002",
+   "question": "A factory still uses a warehouse application that was written more than 20 years ago with outdated technology. The vendor still releases occasional patches for it. Which of the following BEST describes this system?",
+   "options": [
+    "Rogue device",
+    "End-of-life system",
+    "Shadow IT",
+    "Legacy system"
+   ],
+   "justification": "A legacy system is outdated technology or an application that is still in use, even if the vendor still supports it. End-of-life means the vendor has stopped supporting the product, but here patches are still being released. A rogue device is unauthorized hardware on the network, and shadow IT is services used without the approval of the IT department."
+  },
+  {
+   "id": "p08-003",
+   "question": "An IaaS cloud customer launches a new virtual machine and reads fragments of the previous tenant's data that were never wiped from the allocated disk. Which of the following vulnerabilities does this describe?",
+   "options": [
+    "VM escape",
+    "Resource reuse",
+    "Firmware vulnerability",
+    "Race condition"
+   ],
+   "justification": "Resource reuse is a virtualization vulnerability in which resources such as memory or disk are handed to the next customer without being cleared and expose the previous tenant's data. VM escape is breaking out of a virtual machine to the hypervisor. A firmware vulnerability affects the low-level software embedded in hardware, and a race condition depends on the order and timing of events."
+  },
+  {
+   "id": "p08-004",
+   "question": "Malicious code has written itself into the software embedded in a laptop's motherboard. After the disk is formatted and the operating system is reinstalled, the infection returns. Which of the following types of vulnerabilities was exploited?",
+   "options": [
+    "Cryptographic vulnerability",
+    "VM escape vulnerability",
+    "Firmware vulnerability",
+    "Misconfiguration vulnerability"
+   ],
+   "justification": "Software embedded in hardware is firmware, so the flaw sits below the operating system and survives a reinstall. VM escape is breaking out of a virtual machine to the hypervisor, and there is no VM here. A cryptographic vulnerability involves outdated methods, weak keys, or misconfigured cipher suites, and a misconfiguration such as default settings would be reset by the reinstall."
+  },
+  {
+   "id": "p08-005",
+   "question": "A law firm that handles large mergers was hit by an exploit that neither the antivirus nor the firewall detected. The vendor of the targeted software did not know about the flaw beforehand. Which of the following BEST explains why the security controls failed?",
+   "options": [
+    "The firewall was configured to fail open",
+    "The flaw affected a system that was end-of-life",
+    "No signatures or patches existed for the flaw",
+    "The vulnerability scanner ran without credentials"
+   ],
+   "justification": "This is a zero-day: a flaw unknown to the vendor, so no antivirus signatures or patches exist for it, and traditional controls are often ineffective against it. Such flaws are expensive, so attackers use them against high-value targets such as a law firm that handles mergers. A fail-open firewall and an end-of-life system are not supported by the scenario, and how the scanner runs does not affect whether the exploit is blocked."
+  },
+  {
+   "id": "p08-006",
+   "question": "A technician connected a new IP camera to the network and left the factory admin account with the password admin. Which of the following types of vulnerabilities was created?",
+   "options": [
+    "Misconfiguration",
+    "Zero-day vulnerability",
+    "Firmware vulnerability",
+    "Resource reuse"
+   ],
+   "justification": "Leaving the default configuration in place, including factory credentials, is a classic misconfiguration and one of the most common causes of hardware and software vulnerabilities. A firmware vulnerability is a flaw in the firmware itself. A zero-day is a flaw unknown to the vendor, and resource reuse involves uncleared resources in virtualization."
+  },
+  {
+   "id": "p08-007",
+   "question": "A TLS audit found that, in addition to modern ciphers, a web server still accepts cipher suites based on methods that are now considered insecure. Which of the following would BEST remove this vulnerability?",
+   "options": [
+    "Extending the validity of the server certificate",
+    "Moving HTTPS to a nonstandard port",
+    "Hiding the server version in the headers",
+    "Disabling weak cipher suites in the configuration"
+   ],
+   "justification": "Misconfigured cipher suites and methods already considered insecure are cryptographic vulnerabilities, and the fix is to disable the weak ciphers. A longer certificate validity period improves nothing and even extends the exposure of the key. Changing the port and hiding the version are only obfuscation, and the weak ciphers would still be negotiated."
+  },
+  {
+   "id": "p08-008",
+   "question": "An employee installed an app on a company Android phone from an APK file downloaded from F-Droid instead of from the Google Play store. Which of the following BEST describes this practice?",
+   "options": [
+    "Rooting",
+    "Sideloading",
+    "Jailbreaking",
+    "Resource reuse"
+   ],
+   "justification": "Sideloading is installing apps from outside the official store, for example from F-Droid or from an APK file. Rooting is gaining root privileges on Android, and jailbreaking is gaining full access to iOS. Neither is needed just to install an APK. Resource reuse is a virtualization vulnerability."
+  },
+  {
+   "id": "p08-009",
+   "question": "Without approval from the IT department, a development team stores production logs in a personal account on a free SaaS log analysis service. Which of the following risks are MOST likely to result from this situation? Select TWO.",
+   "options": [
+    "VM escape at the service provider",
+    "No monitoring of this data by IT",
+    "Jailbreaking of developer phones",
+    "Fines for compliance violations"
+   ],
+   "justification": "This is shadow IT, and its typical risks include a lack of monitoring, because IT cannot see where the data is or who has access, and fines for noncompliance, because production data leaves the controlled environment. VM escape is a virtualization vulnerability that has nothing to do with whether a service is approved. Jailbreaking applies to iOS devices, not to the use of an unapproved SaaS service."
+  },
+  {
+   "id": "p08-010",
+   "question": "Two withdrawal requests from the same account arrive in the same millisecond. Both check the balance before either one reduces it, so the customer withdraws twice as much as is available. Which of the following vulnerabilities does this describe?",
+   "options": [
+    "Race condition",
+    "Malicious update",
+    "Memory injection",
+    "Buffer overflow"
+   ],
+   "justification": "A race condition occurs when the outcome of an application depends on the order and timing of events, here two parallel operations on the same balance. A buffer overflow is writing past the boundary of a buffer. Memory injection is injecting code into the memory of a process, and a malicious update is a harmful software update."
+  },
+  {
+   "id": "p08-011",
+   "question": "An attacker passes crafted data to a function in a network service, overflows the stack, and runs arbitrary code to obtain a shell on the server. Which of the following application vulnerabilities did the attacker exploit?",
+   "options": [
+    "Race condition",
+    "Malicious update",
+    "Hardcoded secrets",
+    "Buffer overflow"
+   ],
+   "justification": "In a buffer overflow, the attacker passes malicious data to a function, overflows the stack, and runs arbitrary code, such as a shell on the server. A race condition depends on the order and timing of events, a malicious update is a harmful update, and hardcoded secrets are credentials stored in the code."
+  },
+  {
+   "id": "p08-012",
+   "question": "The official update server of a network monitoring software vendor sent customers a correctly signed version that contained a backdoor. Which of the following BEST describes this vulnerability?",
+   "options": [
+    "Race condition",
+    "Malicious update",
+    "Resource reuse",
+    "Memory injection"
+   ],
+   "justification": "A malicious update delivers harmful code through the vendor's trusted channel, so the signature and the source appear legitimate. Memory injection is injecting code into the memory of a process. A race condition involves the order of events, and resource reuse involves uncleared virtualization resources."
+  },
+  {
+   "id": "p08-013",
+   "question": "Over six years, an employee moved through four departments. Each time, the employee received new permissions, but no one removed the old ones. Which of the following BEST describes this problem?",
+   "options": [
+    "Orphaned account",
+    "Token replay",
+    "Privilege creep",
+    "Credential leakage"
+   ],
+   "justification": "Privilege creep is the gradual accumulation of permissions that a user no longer needs. An orphaned account is an account without an owner, for example after an employee leaves, but this employee still works there. Credential leakage is the exposure of credentials, and token replay is the reuse of a captured token."
+  },
+  {
+   "id": "p08-014",
+   "question": "A new CISO learns that service account passwords have not been changed in years, and no one can say how many such accounts exist or where they are used. Which of the following should the CISO do FIRST?",
+   "options": [
+    "Replace all of the passwords with short-lived tokens",
+    "Enforce MFA for all of the service accounts",
+    "Enable automatic rotation of all of the passwords",
+    "Perform credential discovery and an inventory"
+   ],
+   "justification": "You cannot rotate or protect credentials you do not know about, so the first step is credential discovery and inventory. Automatic rotation, MFA, and short-lived tokens are good strategies, but first you must know which accounts exist and what depends on them. Otherwise, rotation could break services."
+  },
+  {
+   "id": "p08-015",
+   "question": "An outage of Microsoft Entra ID prevented employees from signing in to forty SaaS applications at the same time. Which of the following identity provider vulnerabilities did this incident reveal?",
+   "options": [
+    "Single point of failure",
+    "Role mapping errors",
+    "Overly broad trust relationships",
+    "Weak session management"
+   ],
+   "justification": "An IdP handles authentication for many applications at once, so when it stops working, all of them stop together. This is a classic single point of failure. Role mapping errors lead to privilege escalation. Weak session management makes session hijacking easier, and overly broad trust relationships give access to too many parties, but none of these describes an availability outage."
+  },
+  {
+   "id": "p08-016",
+   "question": "An attacker steals a session token issued by the IdP from a victim's browser and uses it on the attacker's own computer. The attacker gains access to the application without entering a password and without MFA. Which of the following vulnerabilities does this describe?",
+   "options": [
+    "Third-party integration risk",
+    "Misconfigured authentication policy",
+    "Token theft and replay attacks",
+    "Insufficient logging and monitoring"
+   ],
+   "justification": "After authentication, the application trusts the signed token, so a stolen and replayed token lets the attacker bypass both the password and MFA. Third-party integration risk involves connected services. Insufficient logging makes detection harder but is not the attack mechanism itself. A misconfigured authentication policy would be, for example, not requiring MFA, but here MFA was required."
+  },
+  {
+   "id": "p08-017",
+   "question": "A code review found a catch(Exception) block that catches all errors and silently continues without writing anything to the logs. Which of the following would BEST improve this code?",
+   "options": [
+    "Showing the user the full error message text",
+    "Catching specific exceptions and logging them",
+    "Moving the passwords to a configuration file",
+    "Removing exception handling from the module"
+   ],
+   "justification": "Secure exception handling means catching specific exceptions, logging errors securely, and monitoring centrally, while the user sees only a generic message. Showing the full error reveals details to an attacker. Removing exception handling will make the application crash. Moving passwords addresses hardcoded secrets, not error handling."
+  },
+  {
+   "id": "p08-018",
+   "question": "A team wants to prevent a .env file that contains database passwords from accidentally being added to the Git repository in the next commit. Which of the following would BEST ensure this?",
+   "options": [
+    "Rename the file to something less obvious to an attacker",
+    "Move the passwords into comments in the source code",
+    "Exclude the file from the repo and keep passwords in a vault",
+    "Rotate the database passwords after every commit"
+   ],
+   "justification": "Defenses against hardcoded secrets include excluding sensitive files from version control and storing secrets securely. Rotating passwords limits the impact of a leak but does not stop the file from being committed. Renaming the file is only obfuscation, and passwords in comments are still secrets stored in the code."
+  },
+  {
+   "id": "p08-019",
+   "question": "An attacker publishes a package in the public npm registry with a name that is deceptively similar to a popular library. Several company projects install it because of a typo in the dependency file. Which of the following code repository vulnerabilities does this describe?",
+   "options": [
+    "Hardcoded secrets",
+    "Race condition",
+    "Resource reuse",
+    "Dependency attack"
+   ],
+   "justification": "A dependency attack introduces malicious code through the dependencies a project uses, for example through a package with a similar name. Hardcoded secrets are credentials stored in the code. A race condition involves the order of events, and resource reuse involves uncleared virtualization resources."
+  },
+  {
+   "id": "p08-020",
+   "question": "An auditor needs to download a single report from a private cloud object storage bucket for 24 hours. Which of the following would BEST allow this without weakening security?",
+   "options": [
+    "Disabling encryption for the selected object",
+    "A presigned URL that is valid for 24 hours",
+    "Enabling public access to the whole bucket",
+    "Sharing the root account access keys"
+   ],
+   "justification": "A presigned URL grants time-limited access to one specific object without opening the whole bucket and is designed for exactly this kind of temporary sharing. Public access is the main vulnerability of public object storage. Root account keys violate least privilege, and disabling encryption only weakens data protection."
+  },
+  {
+   "id": "p08-021",
+   "question": "Before an audit, a team compares the settings of firewalls, servers, and cloud services against approved baseline configurations. Which of the following assessment practices is the team performing?",
+   "options": [
+    "Configuration assessment",
+    "Cryptographic analysis",
+    "Documentation review",
+    "Source code analysis"
+   ],
+   "justification": "A configuration assessment compares the settings of systems and services against a baseline. Source code analysis examines application code. Cryptographic analysis checks algorithms, keys, and ciphers. A documentation review analyzes documentation, not the actual configuration of devices."
+  },
+  {
+   "id": "p08-022",
+   "question": "A customer who is logged in to online banking opens an attacker's web page. In the background, the page sends a transfer request to the bank, and the browser attaches the customer's session cookie to it. Which of the following attacks does this describe?",
+   "options": [
+    "Memory injection attack",
+    "Cross-site request forgery",
+    "SQL injection attack",
+    "Cross-site scripting attack"
+   ],
+   "justification": "CSRF sends a specific request to an application from the victim's browser and takes advantage of the browser automatically attaching cookies. XSS runs an arbitrary script in the context of a trusted site, but here no script reaches the bank's site. SQLi injects queries into a database, and memory injection injects code into the memory of a process."
+  },
+  {
+   "id": "p08-023",
+   "question": "A company wants visibility into which SaaS applications employees use and wants to enforce security policies between users and cloud services. Which of the following solutions would BEST provide this?",
+   "options": [
+    "Security Content Automation Protocol",
+    "Software bill of materials (SBOM)",
+    "Information Sharing and Analysis Center",
+    "Cloud access security broker (CASB)"
+   ],
+   "justification": "A CASB sits between users and cloud services, as a forward proxy, a reverse proxy, or through APIs, and enforces policies. An SBOM is an inventory of software components. SCAP is a NIST framework for vulnerability scanning, and an ISAC is an organization for sharing threat information."
+  },
+  {
+   "id": "p08-024",
+   "question": "Switches bought from a subcontractor arrived with firmware that was modified at the factory and sends copies of traffic to an external server. The hardware was ordered according to the procurement procedure. Which of the following BEST describes this threat?",
+   "options": [
+    "Supply chain compromise",
+    "Shadow IT",
+    "Resource reuse vulnerability",
+    "Rogue device"
+   ],
+   "justification": "Risk introduced into a product during manufacturing or distribution, here at the hardware supplier, is a supply chain vulnerability. A rogue device is unauthorized hardware, but these switches were purchased legitimately. Shadow IT is the use of hardware and services without IT approval. Resource reuse involves uncleared virtualization resources."
+  },
+  {
+   "id": "p08-025",
+   "question": "A company wants to find out which vulnerabilities an external attacker who has no account on any of its systems would see. Which of the following scans would BEST simulate this?",
+   "options": [
+    "Software composition analysis",
+    "Source code review",
+    "Non-credentialed scan",
+    "Credentialed scan"
+   ],
+   "justification": "A non-credentialed scan shows systems the way an external attacker without privileges sees them. A credentialed scan shows the view of an insider or a compromised account. A source code review and SCA focus on the application and its components, not on the view from the network."
+  },
+  {
+   "id": "p08-026",
+   "question": "A company application uses more than three hundred open-source libraries. The team wants to automatically detect known vulnerabilities in this third-party code on every build. Which of the following tools would BEST accomplish this?",
+   "options": [
+    "Software composition analysis",
+    "Network vulnerability scanner",
+    "Manual source code review",
+    "Unknown environment pentest"
+   ],
+   "justification": "SCA tools are part of package monitoring and detect known vulnerabilities in third-party components. A network scanner such as Nessus or OpenVAS examines hosts and services, not dependencies in code. A manual code review does not scale to hundreds of libraries on every build, and a penetration test is a periodic assessment, not an automated pipeline step."
+  },
+  {
+   "id": "p08-027",
+   "question": "Before deployment, a team wants to find business logic flaws and insecure coding practices in its own custom payment module. Which of the following methods is BEST suited for this?",
+   "options": [
+    "Software composition analysis",
+    "Non-credentialed scan",
+    "Threat feed subscription",
+    "Source code review"
+   ],
+   "justification": "A source code review examines application code for vulnerabilities, insecure practices, and logic flaws. SCA examines third-party components, not custom code. A non-credentialed scan cannot see business logic, and threat feeds provide information about external threats."
+  },
+  {
+   "id": "p08-028",
+   "question": "A hospital wants to regularly exchange information about new threats and vulnerabilities with other healthcare organizations. Which of the following types of organizations should the hospital join?",
+   "options": [
+    "Responsible disclosure program",
+    "Security Content Automation Protocol (SCAP)",
+    "Information Sharing and Analysis Center",
+    "Cloud access security broker"
+   ],
+   "justification": "An ISAC is a sector-based information-sharing organization in which entities from one industry share threat data. A responsible disclosure program is about reporting flaws to a vendor. SCAP is a NIST framework for scanning, and a CASB controls access to cloud services."
+  },
+  {
+   "id": "p08-029",
+   "question": "Before a risk assessment, a security analyst gathers publicly available information about the company from employees' social media posts, industry forums, and job postings. Which of the following describes this method?",
+   "options": [
+    "Proprietary threat feed",
+    "Open-source intelligence",
+    "Credentialed scan",
+    "Penetration testing"
+   ],
+   "justification": "Open-source intelligence (OSINT) is the collection and analysis of publicly available information, for example from social media, forums, and blogs. A proprietary threat feed is a paid source of threat information from a vendor, not data about a specific company. A credentialed scan and penetration testing actively probe systems instead of public sources."
+  },
+  {
+   "id": "p08-030",
+   "question": "A threat intelligence analyst finds a data trading forum that is accessible only through the Tor Browser at a .onion address. Which of the following BEST describes this forum?",
+   "options": [
+    "Deep web",
+    "Dark web",
+    "Dark net",
+    "Surface web"
+   ],
+   "justification": "The dark web is the sites, content, and services that are accessible only through a dark net, here a forum reached through Tor. A dark net is the overlay network itself (Tor, Freenet, I2P), not the content on it. The deep web is any part of the web that search engines do not index, including ordinary pages behind a login. The surface web is indexed and reachable with a normal browser."
+  },
+  {
+   "id": "p08-031",
+   "question": "A company commissions a penetration test in which the testers receive only the company name, with no IP addresses, accounts, or documentation. Which of the following types of tests is this?",
+   "options": [
+    "Credentialed scan",
+    "Partially known environment",
+    "Known environment",
+    "Unknown environment"
+   ],
+   "justification": "An unknown environment test, formerly called black box, is performed with no information about the environment, as an external attacker would have. A known environment test gives the testers full knowledge, and a partially known environment test gives them some information. A credentialed scan is a vulnerability scan with an account, not a type of penetration test."
+  },
+  {
+   "id": "p08-032",
+   "question": "A software vendor wants to encourage independent researchers to report the flaws they find in exchange for cash rewards. Which of the following methods should the vendor implement?",
+   "options": [
+    "Known environment test",
+    "Security audit",
+    "Bug bounty program",
+    "Threat feed subscription"
+   ],
+   "justification": "A bug bounty is a program in which an organization rewards people for discovering and reporting vulnerabilities. An audit compares the organization's security posture against standards. A known environment test is performed by a contracted team with full knowledge, and a threat feed provides threat information, not vulnerability reports."
+  },
+  {
+   "id": "p08-033",
+   "question": "Which of the following NIST frameworks defines accepted practices for vulnerability scanning?",
+   "options": [
+    "Security Content Automation Protocol",
+    "Common Vulnerabilities and Exposures (CVE)",
+    "National Vulnerability Database (NVD)",
+    "Common Vulnerability Scoring System (CVSS)"
+   ],
+   "justification": "SCAP is the NIST framework that defines accepted practices for vulnerability scanning. CVSS is a system for rating the severity of flaws, CVE is a dictionary of vulnerabilities in published systems and applications, and the NVD is the national vulnerability database."
+  },
+  {
+   "id": "p08-034",
+   "question": "In a report for the server team, an analyst wants to unambiguously identify a specific, publicly known flaw in OpenSSH. Which of the following should the analyst use?",
+   "options": [
+    "A SCAP scan profile",
+    "A CVE identifier",
+    "A CVSS base score",
+    "A vulnerability severity category"
+   ],
+   "justification": "CVE is a dictionary of vulnerabilities with unique identifiers, so it identifies a flaw unambiguously. A CVSS score describes severity, but many flaws share the same score and the same severity category. SCAP is a framework of scanning practices, not a flaw identifier."
+  },
+  {
+   "id": "p08-035",
+   "question": "A scanner reports a flaw with a CVSS base score of 4.0. To which of the following severity categories should it be assigned?",
+   "options": [
+    "Low",
+    "High",
+    "Critical",
+    "Medium"
+   ],
+   "justification": "On the CVSS scale, scores from 4.0 are Medium, from 0.1 are Low, from 7.0 are High, and from 9.0 are Critical. A score of exactly 4.0 is therefore at the lower boundary of the Medium category."
+  },
+  {
+   "id": "p08-036",
+   "question": "A scanner did not report a vulnerability on a server that an attacker exploited a month later. Which of the following BEST describes this scan result?",
+   "options": [
+    "True positive",
+    "True negative",
+    "False negative",
+    "False positive"
+   ],
+   "justification": "A false negative is a vulnerability that exists but that the scan did not detect. A false positive is an incorrect report of a flaw that does not exist. A true positive is a correctly detected flaw, and a true negative is a correct absence of a report when there is no flaw."
+  },
+  {
+   "id": "p08-037",
+   "question": "A scanner found the same flaw with a CVSS score of 8.1 on two hosts: a web server that is reachable from the internet and a workstation in an isolated lab with no network connection. Which of the following hosts should be remediated FIRST?",
+   "options": [
+    "The internet-facing web server",
+    "The isolated lab workstation",
+    "Both hosts have the same priority",
+    "The host the scanner found first"
+   ],
+   "justification": "Vulnerability analysis considers exposure factors and environmental variables, not just the base score. A server reachable from the internet is far more exposed than an isolated workstation. The same CVSS score does not mean the same priority, and the order of detection says nothing about risk."
+  },
+  {
+   "id": "p08-038",
+   "question": "A patch for a test system would require rebuilding the entire application, and the risk is low. Management signs a document that formally accepts leaving the flaw unremediated for one year. Which of the following practices is management using?",
+   "options": [
+    "Segmentation",
+    "Compensating control",
+    "Cybersecurity insurance",
+    "Exception"
+   ],
+   "justification": "Exceptions and exemptions are a formally documented approval to leave a flaw in place, usually for a set period. A compensating control and segmentation are additional safeguards that reduce risk, but no new control was implemented here. Insurance transfers the financial impact and does not document a deviation from remediation."
+  },
+  {
+   "id": "p08-039",
+   "question": "A systems administrator has finished deploying a patch to the application servers. Which of the following actions are part of validating this remediation? Select TWO.",
+   "options": [
+    "Rescanning for vulnerabilities",
+    "Buying cybersecurity insurance",
+    "Auditing the server configuration",
+    "Segmenting the server network"
+   ],
+   "justification": "Validation of remediation confirms that the flaw is really gone: rescanning, auditing, and verification. Insurance and segmentation are separate remediation practices that manage risk, but they do not confirm that the patch worked."
+  },
+  {
+   "id": "p08-040",
+   "question": "During a test, a company's penetration tester found an unknown flaw in software from an external vendor. Which of the following is the BEST course of action according to good reporting practices?",
+   "options": [
+    "Report it to the vendor as responsible disclosure",
+    "Immediately publish an exploit on an industry forum",
+    "Sell the information about the flaw to an exploit broker",
+    "Record it only in the team's own internal notes"
+   ],
+   "justification": "Responsible disclosure means reporting the flaw confidentially to the vendor so it can be fixed before it is made public. All users benefit from this. Publishing an exploit immediately gives attackers an advantage. Selling it to a broker is unethical, and hiding the flaw leaves other customers unprotected."
+  },
+  {
+   "id": "p08-041",
+   "question": "An attacker appends large sections of harmless code to a malware file until the ML classifier in the EDR decides that the file is safe. The model's training set remained unchanged. Which of the following attacks does this describe?",
+   "options": [
+    "Training data poisoning",
+    "Prompt injection",
+    "AI evasion attack",
+    "Jailbreaking"
+   ],
+   "justification": "AI evasion modifies the input data so that the model misclassifies a malicious file as safe. Poisoning changes the training data, but here the training set is untouched. Prompt injection and jailbreaking involve prompts sent to language models, not file classifiers."
+  },
+  {
+   "id": "p08-042",
+   "question": "A user of a corporate AI assistant asks it to role-play a character with no restrictions in order to get instructions that the tool's policy explicitly forbids. Which of the following BEST describes this technique?",
+   "options": [
+    "Data poisoning",
+    "Jailbreaking",
+    "AI evasion attack",
+    "Session hijacking"
+   ],
+   "justification": "Jailbreaking is an attempt to bypass the security policies of an AI tool with prompts to force a forbidden answer, for example through role-play. Session hijacking is stealing another person's session credentials. AI evasion changes input data so that a model misclassifies something, and poisoning targets the training data."
+  },
+  {
+   "id": "p08-043",
+   "question": "An AI model that scores the risk of alerts consistently inflates the scores for sign-ins from one country because its training data came mainly from incidents in that region. Which of the following BEST describes this problem?",
+   "options": [
+    "Prompt injection",
+    "Algorithmic bias",
+    "Hallucination",
+    "Baseline drift"
+   ],
+   "justification": "Algorithmic bias is skewed AI decision-making caused by flawed or unrepresentative training data, and it also applies to alert scoring. Hallucination is making up false information. Baseline drift is a shift in the pattern of normal behavior, and prompt injection is manipulating prompts."
+  },
+  {
+   "id": "p08-044",
+   "question": "A bank must explain to a customer and to the regulator why an AI model rejected the customer's loan application. Which of the following characteristics of an AI system does this require?",
+   "options": [
+    "Data minimization",
+    "Adversarial testing",
+    "AI explainability",
+    "Human out of the loop"
+   ],
+   "justification": "AI explainability is the ability to understand how and why an AI system made a decision, which is especially important for financial, legal, and medical decisions. Human out of the loop means no oversight, which is the opposite. Data minimization concerns privacy, and adversarial testing concerns model robustness."
+  },
+  {
+   "id": "p08-045",
+   "question": "An ML team is concerned that someone will insert manipulated records into the dataset used to train a fraud detection model. Which of the following actions would BEST reduce this risk? Select TWO.",
+   "options": [
+    "Shorter session tokens for bank customers",
+    "Disabling logging of model predictions",
+    "Validating the data before training",
+    "Access control for the training datasets"
+   ],
+   "justification": "Defenses against poisoning include data validation and access controls, because they limit who can change the data and what gets into it. Shorter customer session tokens address session hijacking, not training data. Disabling logging makes anomalies harder to detect, so it increases the risk."
+  },
+  {
+   "id": "p08-046",
+   "question": "Legal department staff paste the text of client contracts into a public AI chatbot to summarize them. Which of the following would BEST reduce the risk of this data leaking?",
+   "options": [
+    "DLP for data that is sent to AI services",
+    "Switching to a human out of the loop model",
+    "Adversarial testing of the public chatbot",
+    "More frequent retraining of the vendor model"
+   ],
+   "justification": "Data that users enter can expose confidential information. DLP, data classification, and limiting the exposure of sensitive data help here. Retraining and adversarial testing concern model quality, not what an employee sends to it. Human out of the loop only removes oversight."
+  },
+  {
+   "id": "p08-047",
+   "question": "A CFO is on a video call with the CEO, who urgently demands a wire transfer. It later turns out that the CEO's face and voice were generated by AI. Which of the following attacks does this describe?",
+   "options": [
+    "Training data poisoning",
+    "AI-assisted malware development",
+    "Automated vulnerability discovery",
+    "Deepfake impersonation"
+   ],
+   "justification": "Deepfake impersonation is posing as a specific person by using AI-generated video or voice. Automated vulnerability discovery and AI-assisted malware development are other malicious uses of AI. Poisoning is an attack on a model's training data."
+  },
+  {
+   "id": "p08-048",
+   "question": "Before deploying a new version of a fraud detection model, a team wants to verify that criminals cannot fool it with crafted transactions. Which of the following would BEST verify this?",
+   "options": [
+    "Increasing the permissions of the model account",
+    "Moving to human out of the loop oversight",
+    "Accuracy testing on an adversarial dataset",
+    "Disabling logging of the model predictions"
+   ],
+   "justification": "Predictive systems are tested for accuracy on isolated and adversarial datasets, that is, data crafted to fool the model. Broader permissions violate least privilege. Disabling logging and removing human oversight reduce the chance of catching errors."
+  },
+  {
+   "id": "p08-049",
+   "question": "Over several weeks, an attacker gradually increases the amount of data sent from a compromised server, so the AI anomaly detection system starts treating it as normal. Which of the following risks is the attacker exploiting?",
+   "options": [
+    "Baseline drift",
+    "Jailbreaking",
+    "Resource reuse",
+    "Hallucination"
+   ],
+   "justification": "Baseline drift is a shift in the learned pattern of normal behavior, and attackers deliberately change behavior gradually to avoid detection. Hallucination is an AI making up facts. Jailbreaking bypasses the policies of an AI tool, and resource reuse involves virtualization."
+  },
+  {
+   "id": "p08-050",
+   "question": "A company HR chatbot tells any employee how much their coworkers earn because it has access to the entire payroll database. Which of the following would BEST fix this problem?",
+   "options": [
+    "Adding data from a range of diverse sources",
+    "Regular retraining of the chatbot model",
+    "Adversarial tests on the training dataset",
+    "Access restrictions based on RBAC"
+   ],
+   "justification": "The chatbot should operate under RBAC restrictions and give a user only the data that the user's role allows. Retraining, diverse data sources, and adversarial tests improve the quality and robustness of the model, but they do not change which data the chatbot can access."
+  },
+  {
+   "id": "p08-051",
+   "question": "An AI assistant summarizes incoming email. An attacker hid an instruction in one message telling the assistant to send them the latest invoices, and the assistant carried it out instead of following its own instructions. Which of the following attacks is this?",
+   "options": [
+    "Data poisoning",
+    "Prompt injection",
+    "AI evasion attack",
+    "Session hijacking"
+   ],
+   "justification": "Prompt injection crafts the content that reaches a model so that the AI system follows the attacker's instructions instead of its own, here through text hidden in an email. Data poisoning changes the training data, not the content processed at run time. An AI evasion attack aims at misclassification, such as a malicious file being labeled safe, and session hijacking is the theft of a user's session credentials."
+  },
+  {
+   "id": "p08-052",
+   "question": "In a customer service center, a human agent reads and approves every response prepared by AI before it reaches the customer. Which of the following oversight models is this?",
+   "options": [
+    "Human in the loop",
+    "Human on the loop",
+    "Agentic AI",
+    "Human out of the loop"
+   ],
+   "justification": "Human in the loop means a person reviews and approves, corrects, or rejects every AI action. In human on the loop, the AI acts on its own within set boundaries while a person continuously supervises it. Human out of the loop means no oversight, and agentic AI is a type of system, not an oversight model."
+  },
+  {
+   "id": "p08-053",
+   "question": "An online store chatbot accepts payment card numbers from customers to complete orders. Which of the following industry standards must the company address in this deployment?",
+   "options": [
+    "HIPAA",
+    "EU GDPR",
+    "SCAP",
+    "PCI DSS"
+   ],
+   "justification": "PCI DSS protects payment card data worldwide, so it applies to every system that processes that data, including AI. HIPAA covers health data in the US. GDPR protects the personal data of EU residents, but payment cards are specifically governed by PCI DSS. SCAP is a vulnerability scanning framework."
+  },
+  {
+   "id": "p08-054",
+   "question": "After a poisoning incident, a team removes the malicious records, restores a trusted version of the model, and tests its responses. Which of the following AI incident response phases is in progress?",
+   "options": [
+    "Lessons learned",
+    "Return to service",
+    "Eradication",
+    "Containment"
+   ],
+   "justification": "Eradication includes removing malicious prompts, retraining or restoring a trusted model, validating data, and testing responses. Containment is disabling tools and revoking credentials. Return to service is bringing the system back online with its integrations, and lessons learned is updating policies, guardrails, and training."
+  },
+  {
+   "id": "p08-055",
+   "question": "An AI assistant in the SOC advises an analyst to skip the host isolation step and immediately reconnect the host to the network, even though company procedure forbids this. Which of the following BEST describes this behavior?",
+   "options": [
+    "Baseline drift",
+    "Hallucination",
+    "Data poisoning",
+    "Jailbreaking"
+   ],
+   "justification": "Hallucination is an AI generating false or unfounded content, including recommending nonstandard procedures and skipping steps. Poisoning requires manipulated training data, and nothing indicates that here. Baseline drift involves a behavior pattern, and jailbreaking is a deliberate bypass of policies by a user."
+  },
+  {
+   "id": "p08-056",
+   "question": "An employee exploited a flaw to gain administrator privileges on a company Android phone and then removed the MDM app from it. Which of the following describes this device modification?",
+   "options": [
+    "Jailbreaking",
+    "Sideloading",
+    "Rooting",
+    "Shadow IT"
+   ],
+   "justification": "Rooting is gaining root, or administrator, privileges on an Android device. Jailbreaking means the same thing for iOS devices such as an iPhone or iPad. Sideloading is installing apps from outside the official store, and shadow IT is the use of apps and services without IT approval."
+  },
+  {
+   "id": "p08-057",
+   "question": "An audit found that a VPN server has used the same 1024-bit RSA key for eight years. Which of the following would BEST remediate this cryptographic vulnerability?",
+   "options": [
+    "Encrypting the VPN server logs",
+    "Generating a longer key and rotating it",
+    "Adding MFA for all VPN users",
+    "Extending the certificate validity"
+   ],
+   "justification": "A short key is a weak key, and keeping it for years increases the impact if it is ever compromised, so a longer key must be generated following best practices and rotated periodically. Encrypting the logs protects the records, not the VPN connections. MFA strengthens user authentication, but the weak server key still weakens the encryption, and a longer certificate validity only extends the use of the same key."
+  },
+  {
+   "id": "p08-058",
+   "question": "A team is writing a new network service and wants to reduce the risk of buffer overflow errors caused by manual memory management from the start. Which of the following would BEST achieve this?",
+   "options": [
+    "SCA analysis of libraries",
+    "Rotating secrets in the code",
+    "Presigned URLs for files",
+    "Using a type-safe language"
+   ],
+   "justification": "Type-safe languages enforce type and memory access checks, so a developer cannot accidentally write data beyond an allocated buffer. SCA detects known vulnerabilities in third-party libraries, not memory errors in the team's own code. Rotating secrets limits the impact of leaked passwords, and presigned URLs provide temporary access to cloud objects."
+  },
+  {
+   "id": "p08-059",
+   "question": "In the login field of a web application, an attacker enters ' OR '1'='1' -- instead of a username and logs in without a password. Which of the following attacks did the attacker perform?",
+   "options": [
+    "SQL injection (SQLi)",
+    "Cross-site scripting",
+    "Cross-site request forgery",
+    "Buffer overflow"
+   ],
+   "justification": "SQL injection inserts a fragment of a database query into the input data of an application, here an always-true condition that bypasses the password check. Cross-site scripting injects a script that runs in other users' browsers, and cross-site request forgery sends a forged request on behalf of a logged-in victim. A buffer overflow overruns program memory and does not change an SQL query."
+  },
+  {
+   "id": "p08-060",
+   "question": "A company's internal HR portal works in an ordinary browser after login, but no search engine indexes it. Which of the following categories does this content belong to?",
+   "options": [
+    "Dark web",
+    "Deep web",
+    "Dark net",
+    "Shadow IT"
+   ],
+   "justification": "The deep web is any part of the World Wide Web that search engines do not index, such as pages available only after login. A dark net is an overlay on Internet infrastructure, such as TOR, Freenet, or I2P, that anonymizes traffic, and the dark web is content reachable only through such a network. Shadow IT means services used without IT approval, while the portal is an official company system."
+  },
+  {
+   "id": "p08-061",
+   "question": "The SOC wants continuously updated information about new threats and indicators of compromise to feed into the SIEM. The company has no budget for paid services. Which of the following sources would BEST meet these requirements?",
+   "options": [
+    "Bug bounty program",
+    "Credentialed scan",
+    "Open-source threat feed",
+    "Responsible disclosure policy"
+   ],
+   "justification": "Threat feeds are continuously updated, real-time sources of information about threats and vulnerabilities, and open-source feeds such as MISP are available at no cost. A bug bounty program and a responsible disclosure policy are about researchers reporting flaws in the company's products, not about delivering threat information. A credentialed scan finds vulnerabilities in the company's own systems but does not report new attacker campaigns."
+  },
+  {
+   "id": "p08-062",
+   "question": "After a vulnerability analysis, management concludes that some risk cannot be fully removed and wants to transfer the financial impact of a possible data breach to another party. Which of the following remediation practices should management choose?",
+   "options": [
+    "Network segmentation",
+    "Compensating controls",
+    "Exceptions and exemptions",
+    "Cybersecurity insurance"
+   ],
+   "justification": "Cybersecurity insurance transfers the financial impact of an incident, such as the cost of handling a breach, to the insurer. Network segmentation and compensating controls reduce the likelihood or reach of an attack, but the company still bears the cost of an incident. Exceptions and exemptions are formal approval to leave a vulnerability unpatched and transfer nothing to another party."
+  },
+  {
+   "id": "p08-063",
+   "question": "Two subsidiaries in the same group have identically configured servers, equally exposed to the internet, with the same vulnerability rated CVSS 6.5. Both confirmed the vulnerability. The first patches it within 24 hours, while the second plans the fix in 30 days because its management knowingly accepts a higher level of risk. Which of the following aspects of vulnerability analysis BEST explains this difference?",
+   "options": [
+    "Risk tolerance",
+    "Exposure factor",
+    "Environmental variables",
+    "False positive"
+   ],
+   "justification": "Risk tolerance defines the level of risk an organization is willing to accept, so two companies with the same vulnerability can set different remediation deadlines. The exposure factor and environmental variables are the same here because the servers are identically configured and equally exposed. A false positive would mean the vulnerability does not exist, but both companies confirmed it."
+  }
+ ]
+}

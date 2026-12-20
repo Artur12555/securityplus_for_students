@@ -1,0 +1,1306 @@
+{
+  "module": "m09",
+  "title": "Moduł 9: Ocena możliwości zabezpieczeń sieci",
+  "questions": [
+    {
+      "id": "p09-001",
+      "module": "m09",
+      "lesson": "9.1",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 1,
+      "question": "Który termin opisuje zbiór standardowych konfiguracji i ustawień, względem którego ocenia się bezpieczeństwo systemów w organizacji?",
+      "options": [
+        "Secure baseline",
+        "Reference architecture",
+        "Site survey",
+        "Captive portal"
+      ],
+      "correct": 0,
+      "justification": "Secure baseline to zbiór standardowych konfiguracji i ustawień, z którym porównuje się systemy. Reference architecture to wzorcowy projekt całego rozwiązania, site survey to pomiar zasięgu Wi-Fi, a captive portal to strona rejestracji gości w sieci.",
+      "tags": [
+        "secure baseline"
+      ]
+    },
+    {
+      "id": "p09-002",
+      "module": "m09",
+      "lesson": "9.1",
+      "domain": 5,
+      "objective": "5.1",
+      "difficulty": 1,
+      "question": "Firma uruchamia nowe serwery i chce je utwardzić według uznanych, niezależnych zaleceń konfiguracji, zamiast tworzyć własne od zera. Z czego NAJLEPIEJ skorzystać?",
+      "options": [
+        "Wyniki site survey",
+        "CIS Benchmarks",
+        "Dynamic VLAN assignment",
+        "Content categorization"
+      ],
+      "correct": 1,
+      "justification": "CIS Benchmarks to gotowe, uznane zalecenia bezpiecznej konfiguracji systemów, na których firma może oprzeć własny secure baseline. Site survey mierzy zasięg Wi-Fi, dynamic VLAN assignment przydziela VLAN w NAC, a content categorization blokuje kategorie stron w filtrze WWW.",
+      "tags": [
+        "CIS Benchmarks",
+        "benchmarks",
+        "secure baseline"
+      ]
+    },
+    {
+      "id": "p09-003",
+      "module": "m09",
+      "lesson": "9.1",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 1,
+      "question": "Jaki jest główny cel hardeningu systemu lub urządzenia sieciowego?",
+      "options": [
+        "Zwiększenie przepustowości łącza",
+        "Przyspieszenie wdrożeń aplikacji",
+        "Zmniejszenie powierzchni ataku",
+        "Obniżenie kosztów licencji"
+      ],
+      "correct": 2,
+      "justification": "Hardening to zabezpieczenie ustawień domyślnych, least privilege i regularne przeglądy. Chodzi w nim o mniejszą powierzchnię ataku. Przepustowość, tempo wdrożeń i koszty licencji to inne cele.",
+      "tags": [
+        "hardening",
+        "attack surface"
+      ]
+    },
+    {
+      "id": "p09-004",
+      "module": "m09",
+      "lesson": "9.1",
+      "domain": 4,
+      "objective": "4.6",
+      "difficulty": 2,
+      "question": "Zespół IT musi wdrożyć tę samą bezpieczną konfigurację na 500 serwerach Linux i automatycznie korygować odstępstwa. Które rozwiązanie NAJLEPIEJ spełni ten cel?",
+      "options": [
+        "Platforma CSPM dla kont chmurowych",
+        "System SIEM z korelacją logów",
+        "Czujnik WIPS w serwerowni",
+        "Configuration management, np. Ansible"
+      ],
+      "correct": 3,
+      "justification": "Narzędzia configuration management, takie jak Puppet, Chef czy Ansible, wdrażają i egzekwują secure baseline na wielu hostach. CSPM ocenia konfigurację usług chmurowych, SIEM koreluje logi i alerty, a WIPS wykrywa zagrożenia w sieci bezprzewodowej.",
+      "tags": [
+        "configuration management",
+        "Ansible"
+      ]
+    },
+    {
+      "id": "p09-005",
+      "module": "m09",
+      "lesson": "9.1",
+      "domain": 4,
+      "objective": "4.3",
+      "difficulty": 2,
+      "question": "Firma korzysta z dwóch dostawców IaaS. Po incydencie z publicznie dostępnym kontenerem danych chce stale wykrywać błędne konfiguracje zasobów w chmurze. Co NAJLEPIEJ do tego służy?",
+      "options": [
+        "Skaner OpenSCAP",
+        "Sensor Snort",
+        "Narzędzie CSPM",
+        "Serwer RADIUS"
+      ],
+      "correct": 2,
+      "justification": "Cloud Security Posture Management (CSPM) stale ocenia konfigurację zasobów chmurowych względem baseline i wykrywa błędy, takie jak publiczne zasoby. OpenSCAP skanuje systemy operacyjne, Snort analizuje ruch sieciowy, a RADIUS uwierzytelnia użytkowników.",
+      "tags": [
+        "CSPM"
+      ]
+    },
+    {
+      "id": "p09-006",
+      "module": "m09",
+      "lesson": "9.1",
+      "domain": 4,
+      "objective": "4.4",
+      "difficulty": 1,
+      "question": "Który standard pozwala zapisywać wymagania konfiguracji we wspólnym formacie i automatycznie sprawdzać zgodność systemów, a korzystają z niego m.in. OpenSCAP i SCC?",
+      "options": [
+        "SCAP",
+        "SNMP",
+        "EAPoL",
+        "CSPM"
+      ],
+      "correct": 0,
+      "justification": "Security Content Automation Protocol (SCAP) to standard automatyzacji sprawdzania zgodności, na którym opierają się OpenSCAP i SCAP Compliance Checker. SNMP służy do zarządzania urządzeniami, EAPoL przenosi EAP w sieci lokalnej, a CSPM to kategoria narzędzi chmurowych.",
+      "tags": [
+        "SCAP",
+        "OpenSCAP"
+      ]
+    },
+    {
+      "id": "p09-007",
+      "module": "m09",
+      "lesson": "9.1",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 2,
+      "question": "Audyt wykazał, że routery w oddziałach są zarządzane przez Telnet i HTTP, które przesyłają hasła administratorów otwartym tekstem. Która zmiana NAJLEPIEJ usunie to ryzyko?",
+      "options": [
+        "Włączenie port security na portach dostępowych",
+        "Dodanie ACL blokującej ruch HTTP użytkowników",
+        "Przeniesienie routerów do zamykanej szafy",
+        "Przejście na SSH i HTTPS do zarządzania"
+      ],
+      "correct": 3,
+      "justification": "Zalecenie „use secure management protocols” dla przełączników i routerów oznacza zastąpienie protokołów bez szyfrowania, takich jak Telnet i HTTP, bezpiecznymi, czyli SSH i HTTPS. Port security ogranicza urządzenia na portach, ACL dla ruchu użytkowników nie szyfruje sesji administracyjnych, a zabezpieczenie fizyczne nie chroni ruchu w sieci.",
+      "tags": [
+        "secure management protocols",
+        "SSH"
+      ]
+    },
+    {
+      "id": "p09-008",
+      "module": "m09",
+      "lesson": "9.1",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 2,
+      "question": "Do biura dostarczono nowe przełączniki z fabrycznym kontem admin i hasłem admin. Co administrator powinien zrobić NAJPIERW po ich podłączeniu do sieci?",
+      "options": [
+        "Włączyć wysyłanie logów do SIEM",
+        "Zmienić domyślne dane logowania",
+        "Skonfigurować port security",
+        "Zdefiniować listy ACL"
+      ],
+      "correct": 1,
+      "justification": "Domyślne dane logowania są publicznie znane, więc ich zmiana na silne hasło to pierwszy krok hardeningu przełącznika. Logowanie, port security i ACL też są potrzebne, ale dopóki działa admin/admin, każdy może przejąć urządzenie i zmienić resztę ustawień.",
+      "tags": [
+        "default credentials",
+        "hardening"
+      ]
+    },
+    {
+      "id": "p09-009",
+      "module": "m09",
+      "lesson": "9.1",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 2,
+      "question": "Administrator przygotowuje nowy serwer WWW. Które DWA działania NAJLEPIEJ zmniejszą jego powierzchnię ataku? (Wybierz DWIE.)",
+      "options": [
+        "Prawa administratora dla konta usługi",
+        "Wyłączenie niepotrzebnych usług",
+        "Pozostawienie domyślnych haseł",
+        "Regularne instalowanie poprawek"
+      ],
+      "correct": [
+        1,
+        3
+      ],
+      "justification": "Wyłączenie niepotrzebnych usług i regularne łatanie systemu to zalecenia hardeningu serwerów, które usuwają podatne elementy. Prawa administratora dla konta usługi łamią least privilege, a pozostawienie domyślnych haseł to klasyczny wektor ataku, dlatego zalecenia każą je zmienić.",
+      "tags": [
+        "hardening",
+        "patching"
+      ]
+    },
+    {
+      "id": "p09-010",
+      "module": "m09",
+      "lesson": "9.1",
+      "domain": 1,
+      "objective": "1.1",
+      "difficulty": 1,
+      "question": "Konto aplikacji na serwerze ma uprawnienia administratora domeny, choć potrzebuje tylko odczytu jednego katalogu. Którą zasadę naruszono?",
+      "options": [
+        "Least privilege",
+        "Separation of duties",
+        "Non-repudiation",
+        "Defense in depth"
+      ],
+      "correct": 0,
+      "justification": "Least privilege to nadawanie tylko uprawnień niezbędnych do zadania. Tu konto ma ich znacznie więcej. Separation of duties dotyczy podziału zadań między osoby, non-repudiation niezaprzeczalności działań, a defense in depth warstwowania zabezpieczeń.",
+      "tags": [
+        "least privilege"
+      ]
+    },
+    {
+      "id": "p09-011",
+      "module": "m09",
+      "lesson": "9.1",
+      "domain": 2,
+      "objective": "2.5",
+      "difficulty": 2,
+      "question": "W części magazynu firmowe Wi-Fi ma martwą strefę i skanery łączą się tam z innymi sieciami w zasięgu. Jakie ryzyko NAJBARDZIEJ rośnie przez tę lukę w pokryciu?",
+      "options": [
+        "Brute force PIN-u WPS w routerze",
+        "Połączenie z rogue lub evil twin AP",
+        "Obejście rejestracji w captive portal",
+        "Downgrade klientów do słabszego WPA2"
+      ],
+      "correct": 1,
+      "justification": "Luki w pokryciu sprzyjają rogue i evil twin AP, bo urządzenia bez sygnału firmowego szukają innych sieci, dlatego WAP rozmieszcza się tak, by nie zostawiać martwych stref. Brute force PIN-u dotyczy włączonego WPS, captive portal rejestruje gości, a downgrade do WPA2 wynika z WPA3 Transition Mode, a nie z zasięgu.",
+      "tags": [
+        "WAP placement",
+        "rogue AP",
+        "evil twin"
+      ]
+    },
+    {
+      "id": "p09-012",
+      "module": "m09",
+      "lesson": "9.1",
+      "domain": 3,
+      "objective": "3.2",
+      "difficulty": 3,
+      "question": "Site survey wykazał silny sygnał firmowej sieci Wi-Fi na publicznym parkingu przed budynkiem, gdzie nie przebywają pracownicy. Co NAJLEPIEJ powinien zrobić administrator?",
+      "options": [
+        "Dodać kolejne AP przy oknach budynku",
+        "Włączyć WPS dla szybszej obsługi gości",
+        "Zmienić rozmieszczenie AP w budynku",
+        "Przełączyć sieć w WPA3 Transition Mode"
+      ],
+      "correct": 2,
+      "justification": "Site survey ma wskazać słabe strefy, ale też niewłaściwy zasięg, np. silny sygnał na zewnątrz, gdzie pracownicy nie bywają. Odpowiedzią jest optymalizacja rozmieszczenia WAP (WAP placement). Dodatkowe AP przy oknach jeszcze wzmocnią sygnał na zewnątrz, WPS jest podatny na brute force PIN-u, a WPA3 Transition Mode jest odradzany i nie zmienia zasięgu.",
+      "tags": [
+        "site survey",
+        "WAP placement"
+      ]
+    },
+    {
+      "id": "p09-013",
+      "module": "m09",
+      "lesson": "9.1",
+      "domain": 3,
+      "objective": "3.2",
+      "difficulty": 2,
+      "question": "Użytkownicy w kantynie zgłaszają zrywanie połączeń Wi-Fi w porze obiadu. Co NAJLEPIEJ pomoże ustalić przyczynę problemu?",
+      "options": [
+        "Przegląd logów serwera RADIUS z tego dnia",
+        "Wdrożenie captive portal dla kantyny",
+        "Skan zgodności serwerów narzędziem OpenSCAP",
+        "Pomiar Wi-Fi analyzerem w ramach site survey"
+      ],
+      "correct": 3,
+      "justification": "Site survey z Wi-Fi analyzerem mierzy siłę sygnału, użycie kanałów i zakłócenia, np. od kuchenek mikrofalowych. Logi RADIUS pokażą uwierzytelnienia, a nie zakłócenia radiowe, captive portal służy rejestracji gości, a OpenSCAP sprawdza konfigurację systemów.",
+      "tags": [
+        "site survey",
+        "interference"
+      ]
+    },
+    {
+      "id": "p09-014",
+      "module": "m09",
+      "lesson": "9.1",
+      "domain": 1,
+      "objective": "1.3",
+      "difficulty": 1,
+      "question": "Jaki mechanizm szyfrowania wprowadził WPA2 w miejsce RC4/TKIP?",
+      "options": [
+        "WPA3-SAE",
+        "WEP",
+        "AES-CCMP",
+        "AES-GCMP"
+      ],
+      "correct": 2,
+      "justification": "WPA2 zastąpił RC4/TKIP szyfrowaniem AES-CCMP. SAE to mechanizm wymiany klucza w WPA3, a nie szyfr. WEP to najstarszy i złamany standard. AES w trybie GCM (GCMP) wprowadza dopiero WPA3.",
+      "tags": [
+        "WPA2",
+        "AES-CCMP"
+      ]
+    },
+    {
+      "id": "p09-015",
+      "module": "m09",
+      "lesson": "9.1",
+      "domain": 2,
+      "objective": "2.4",
+      "difficulty": 3,
+      "question": "Kilka starszych AP w magazynie ma znaną podatność w obsłudze WPA2, a producent zakończył wsparcie i nie wyda poprawki. Co firma powinna zrobić NAJLEPIEJ?",
+      "options": [
+        "Wycofać te urządzenia z użycia",
+        "Wydzielić je w osobnym SSID",
+        "Zmienić hasło PSK na dłuższe",
+        "Wyłączyć na nich rozgłaszanie SSID"
+      ],
+      "correct": 0,
+      "justification": "Sprzętu, którego producent już nie wspiera i którego nie da się załatać, nie da się zabezpieczyć konfiguracją, więc trzeba go wycofać i wymienić. Osobny SSID, dłuższe hasło czy ukrycie SSID nie usuwają podatności samego urządzenia.",
+      "tags": [
+        "end-of-life",
+        "WPA2"
+      ]
+    },
+    {
+      "id": "p09-016",
+      "module": "m09",
+      "lesson": "9.1",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 2,
+      "question": "Administrator konfiguruje firmową sieć WPA2, bo część sprzętu nie obsługuje jeszcze WPA3. Które ustawienia są zalecane?",
+      "options": [
+        "TKIP z uwierzytelnianiem PSK",
+        "AES-CCMP z włączonym WPS",
+        "TKIP z uwierzytelnianiem 802.1X",
+        "AES-CCMP z uwierzytelnianiem 802.1X"
+      ],
+      "correct": 3,
+      "justification": "Przy szyfrowaniu sieci bezprzewodowych dla WPA2 zaleca się szyfrowanie AES-CCMP i, gdy to możliwe, uwierzytelnianie 802.1X. TKIP jest przestarzały niezależnie od sposobu uwierzytelniania, a WPS z PIN-em jest podatny na ataki brute force.",
+      "tags": [
+        "WPA2",
+        "AES-CCMP",
+        "802.1X"
+      ]
+    },
+    {
+      "id": "p09-017",
+      "module": "m09",
+      "lesson": "9.1",
+      "domain": 1,
+      "objective": "1.3",
+      "difficulty": 1,
+      "question": "Który mechanizm wprowadzony w WPA3 zastępuje wymianę klucza PSK znaną z WPA2?",
+      "options": [
+        "AES-CCMP",
+        "SAE",
+        "TKIP",
+        "WPS"
+      ],
+      "correct": 1,
+      "justification": "W WPA3 Simultaneous Authentication of Equals (SAE) zastępuje wymianę klucza PSK z WPA2 i utrudnia łamanie hasła offline. AES-CCMP to szyfrowanie wprowadzone w WPA2, TKIP to przestarzały mechanizm z pierwszego WPA, a WPS służy do łatwego dołączania urządzeń i ma podatny PIN.",
+      "tags": [
+        "WPA3",
+        "SAE",
+        "key exchange"
+      ]
+    },
+    {
+      "id": "p09-018",
+      "module": "m09",
+      "lesson": "9.1",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 2,
+      "question": "Pentester przechwycił handshake sieci WPA2-PSK i łamie hasło offline atakiem słownikowym. Która zmiana NAJLEPIEJ ograniczy to ryzyko w małej firmie?",
+      "options": [
+        "WPA3-SAE z długim, losowym hasłem",
+        "WPA3 Transition Mode z obecnym hasłem",
+        "Włączenie WPS z metodą PBC",
+        "Powrót do WPA z TKIP"
+      ],
+      "correct": 0,
+      "justification": "Słabe hasła WPA2 są podatne na offline dictionary i brute force, dlatego zaleca się WPA3-SAE z długim, losowym hasłem. Transition Mode nadal dopuszcza WPA2, WPS dodaje własne podatności, a TKIP jest przestarzały.",
+      "tags": [
+        "WPA3",
+        "SAE"
+      ]
+    },
+    {
+      "id": "p09-019",
+      "module": "m09",
+      "lesson": "9.1",
+      "domain": 2,
+      "objective": "2.4",
+      "difficulty": 2,
+      "question": "Audyt wykazał, że router w oddziale ma włączony Wi-Fi Protected Setup z 8-cyfrowym PIN-em. Jakie ryzyko NAJBARDZIEJ to stwarza?",
+      "options": [
+        "Przechwycenie shared secret serwera RADIUS",
+        "Odgadnięcie PIN-u atakiem brute force",
+        "Obejście rejestracji w captive portal",
+        "Błędne przypisanie dynamicznego VLAN-u"
+      ],
+      "correct": 1,
+      "justification": "W WPS proces uwierzytelniania PIN-em jest podatny na ataki brute force, dlatego WPS należy wyłączyć, a urządzenie, w którym się nie da, wycofać. Shared secret RADIUS, captive portal i dynamic VLAN assignment to mechanizmy, z którymi WPS nie ma związku.",
+      "tags": [
+        "WPS",
+        "brute force"
+      ]
+    },
+    {
+      "id": "p09-020",
+      "module": "m09",
+      "lesson": "9.1",
+      "domain": 1,
+      "objective": "1.3",
+      "difficulty": 2,
+      "question": "Audyt wykazał, że stara sieć Wi-Fi w magazynie nadal działa w trybie WPA z TKIP. Co NAJLEPIEJ powinien zrobić administrator?",
+      "options": [
+        "Zostawić TKIP z dłuższym hasłem",
+        "Ukryć SSID tej sieci w AP",
+        "Przejść na WPA3 lub WPA2 z AES",
+        "Włączyć WPS dla nowych skanerów"
+      ],
+      "correct": 2,
+      "justification": "WPA z TKIP jest przestarzały, dlatego sieć trzeba przenieść na WPA2 z AES-CCMP albo na WPA3. Dłuższe hasło nie usuwa słabości samego TKIP, ukrycie SSID nie zmienia szyfrowania, a WPS dodaje PIN podatny na brute force.",
+      "tags": [
+        "TKIP",
+        "WPA2",
+        "WPA3"
+      ]
+    },
+    {
+      "id": "p09-021",
+      "module": "m09",
+      "lesson": "9.1",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 3,
+      "question": "W firmie wszyscy używają jednego hasła Wi-Fi. Po odejściu pracownika trzeba było zmienić je na setkach urządzeń. Co NAJLEPIEJ rozwiąże ten problem?",
+      "options": [
+        "WPA3-SAE z dłuższym hasłem",
+        "Enhanced Open dla pracowników",
+        "Wi-Fi Easy Connect z kodami QR",
+        "WPA3-Enterprise z 802.1X"
+      ],
+      "correct": 3,
+      "justification": "Tryb Enterprise z 802.1X daje każdemu użytkownikowi unikalne poświadczenia i dynamiczne klucze, więc wystarczy zablokować jedno konto. SAE nadal opiera się na wspólnym haśle, Enhanced Open nie uwierzytelnia użytkowników, a Easy Connect służy do wdrażania urządzeń.",
+      "tags": [
+        "WPA3-Enterprise",
+        "802.1X"
+      ]
+    },
+    {
+      "id": "p09-022",
+      "module": "m09",
+      "lesson": "9.1",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 2,
+      "question": "Którą metodę EAP uważa się za najlepszą praktykę w sieci WPA2/WPA3-Enterprise?",
+      "options": [
+        "EAP-MD5",
+        "LEAP",
+        "EAP-TLS",
+        "PEAP-MSCHAPv2"
+      ],
+      "correct": 2,
+      "justification": "EAP-TLS z certyfikatami po obu stronach jest najlepszą praktyką uwierzytelniania w trybie Enterprise. EAP-MD5 i LEAP są przestarzałe i podatne, a PEAP-MSCHAPv2 opiera się na hasłach i jest słabszy od wzajemnego uwierzytelnienia certyfikatami.",
+      "tags": [
+        "EAP-TLS",
+        "802.1X"
+      ]
+    },
+    {
+      "id": "p09-023",
+      "module": "m09",
+      "lesson": "9.1",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 2,
+      "question": "Firma chce, aby NAC przed wpuszczeniem laptopa do sieci sprawdzał, czy ma on aktualne poprawki i działający antywirus, a braki uzupełniał automatycznie. Które podejście NAJLEPIEJ to zapewni?",
+      "options": [
+        "Agent-based NAC z remediacją",
+        "Agentless NAC ze skanem sieci",
+        "Captive portal z akceptacją AUP",
+        "Dynamic VLAN assignment"
+      ],
+      "correct": 0,
+      "justification": "Agent-based NAC instaluje na urządzeniu agenta, który sprawdza jego stan zgodności i może automatycznie uzupełnić braki, na przykład zainstalować aktualizacje lub zmienić ustawienia. Agentless NAC działa na każdym urządzeniu, ale bez agenta nie naprawi niczego na hoście. Captive portal rejestruje gości i wymusza akceptację AUP, a dynamic VLAN assignment tylko przydziela VLAN.",
+      "tags": [
+        "NAC",
+        "agent-based",
+        "endpoint posture"
+      ]
+    },
+    {
+      "id": "p09-024",
+      "module": "m09",
+      "lesson": "9.1",
+      "domain": 1,
+      "objective": "1.1",
+      "difficulty": 3,
+      "question": "Serwer AAA po uwierzytelnieniu użytkownika Wi-Fi zapisuje, kiedy się połączył, jak długo był w sieci i ile danych przesłał. Który element AAA to realizuje?",
+      "options": [
+        "Authentication",
+        "Authorization",
+        "Non-repudiation",
+        "Accounting"
+      ],
+      "correct": 3,
+      "justification": "Accounting to rejestrowanie aktywności użytkownika, takiej jak czas sesji i ilość przesłanych danych. Authentication potwierdza tożsamość, authorization decyduje, do czego użytkownik ma dostęp, a non-repudiation to niezaprzeczalność działań, która nie jest elementem AAA.",
+      "tags": [
+        "AAA",
+        "accounting"
+      ]
+    },
+    {
+      "id": "p09-025",
+      "module": "m09",
+      "lesson": "9.1",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 2,
+      "question": "Laptop nie ma jeszcze dostępu do sieci, a przełącznik wymaga 802.1X. W jakiej postaci laptop przesyła poświadczenia EAP do przełącznika?",
+      "options": [
+        "RADIUS",
+        "EAPoL",
+        "SNMP",
+        "SCAP"
+      ],
+      "correct": 1,
+      "justification": "Przed uzyskaniem dostępu suplikant przesyła poświadczenia jako dane EAP over LAN (EAPoL). RADIUS przenosi je dalej między NAS a serwerem AAA, SNMP służy do zarządzania urządzeniami, a SCAP do sprawdzania zgodności.",
+      "tags": [
+        "EAPoL",
+        "802.1X"
+      ]
+    },
+    {
+      "id": "p09-026",
+      "module": "m09",
+      "lesson": "9.1",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 2,
+      "question": "NAC po uwierzytelnieniu kieruje laptopy podwykonawców do ograniczonego VLAN-u, a laptopy pracowników do VLAN-u biurowego. Jak nazywa się ten mechanizm?",
+      "options": [
+        "Dynamic VLAN assignment",
+        "MAC-based port security",
+        "Screened subnet (DMZ)",
+        "Captive portal dla gości"
+      ],
+      "correct": 0,
+      "justification": "Dynamic VLAN assignment przypisuje VLAN na podstawie atrybutów użytkownika i urządzenia. Port security oparte na adresach MAC ogranicza urządzenia na porcie, screened subnet oddziela serwery publiczne, a captive portal rejestruje urządzenia gości.",
+      "tags": [
+        "NAC",
+        "dynamic VLAN"
+      ]
+    },
+    {
+      "id": "p09-027",
+      "module": "m09",
+      "lesson": "9.1",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 2,
+      "question": "Szpital chce objąć kontrolą NAC drukarki, aparaturę medyczną i kamery, na których nie da się zainstalować oprogramowania. Które podejście NAJLEPIEJ pasuje?",
+      "options": [
+        "Agent-based NAC",
+        "Agentless NAC",
+        "Agent-based web filtering",
+        "Host-based IPS"
+      ],
+      "correct": 1,
+      "justification": "Agentless NAC obejmuje każde urządzenie, bo opiera się na port-based NAC albo na skanach sieci. Agent-based NAC i filtr oparty na agencie wymagają instalacji oprogramowania, a HIPS to również agent instalowany na hoście.",
+      "tags": [
+        "NAC",
+        "agentless"
+      ]
+    },
+    {
+      "id": "p09-028",
+      "module": "m09",
+      "lesson": "9.1",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 1,
+      "question": "Hotel chce, by goście przed dostępem do Internetu rejestrowali urządzenie i akceptowali regulamin korzystania. Co NAJLEPIEJ to zapewni?",
+      "options": [
+        "802.1X z EAP-TLS",
+        "Agent-based NAC",
+        "Captive portal",
+        "WPA3-Enterprise"
+      ],
+      "correct": 2,
+      "justification": "Captive portal egzekwuje zasady dostępu dla gości i BYOD, wymaga rejestracji urządzenia i może wymagać akceptacji AUP. 802.1X z EAP-TLS i WPA3-Enterprise wymagają poświadczeń lub certyfikatów, których goście nie mają, a agent NAC wymaga instalacji oprogramowania.",
+      "tags": [
+        "captive portal",
+        "AUP"
+      ]
+    },
+    {
+      "id": "p09-029",
+      "module": "m09",
+      "lesson": "9.1",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 1,
+      "question": "Który termin opisuje protokoły, polityki i sprzęt uwierzytelniające i autoryzujące dostęp do sieci na poziomie urządzenia?",
+      "options": [
+        "Access Control List",
+        "Intrusion Prevention System",
+        "Web filtering",
+        "Network Access Control"
+      ],
+      "correct": 3,
+      "justification": "Network Access Control (NAC) uwierzytelnia i autoryzuje dostęp do sieci na poziomie urządzenia. ACL filtruje ruch na interfejsie, IPS wykrywa i blokuje zagrożenia, a web filtering kontroluje dostęp do treści w Internecie.",
+      "tags": [
+        "NAC"
+      ]
+    },
+    {
+      "id": "p09-030",
+      "module": "m09",
+      "lesson": "9.1",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 2,
+      "question": "Przełączniki rdzeniowe stoją w otwartej wnęce na korytarzu, do której ma dostęp każdy pracownik i gość. Które zalecenie hardeningu jest tu NAJBARDZIEJ potrzebne?",
+      "options": [
+        "Use secure management protocols",
+        "Enable logging and monitoring",
+        "Physically secure equipment",
+        "Configure port security"
+      ],
+      "correct": 2,
+      "justification": "Wśród zmian na przełącznikach i routerach jest fizyczne zabezpieczenie sprzętu (physically secure equipment). Urządzenie dostępne dla każdego przechodnia można odłączyć, zresetować albo podłączyć się do konsoli. Bezpieczne protokoły zarządzania chronią sesje sieciowe, logowanie tylko rejestruje zdarzenia, a port security ogranicza urządzenia na portach dostępowych, ale żadne z nich nie chroni samego sprzętu.",
+      "tags": [
+        "physical security",
+        "hardening"
+      ]
+    },
+    {
+      "id": "p09-031",
+      "module": "m09",
+      "lesson": "9.1",
+      "domain": 4,
+      "objective": "4.4",
+      "difficulty": 2,
+      "question": "Pół roku po wdrożeniu baseline część serwerów ma zmienione ustawienia. Co NAJLEPIEJ pozwoli wykrywać takie odstępstwa?",
+      "options": [
+        "Cykliczne skany zgodności narzędziem SCAP",
+        "Wdrożenie captive portal dla serwerów",
+        "Przeniesienie serwerów do screened subnet",
+        "Włączenie WIPS w serwerowni"
+      ],
+      "correct": 0,
+      "justification": "Hardening obejmuje regularne przeglądy i kontrole zgodności, a narzędzia SCAP, np. OpenSCAP czy SCC, automatycznie porównują systemy z baseline. Captive portal, screened subnet i WIPS nie sprawdzają konfiguracji serwerów.",
+      "tags": [
+        "SCAP",
+        "compliance"
+      ]
+    },
+    {
+      "id": "p09-032",
+      "module": "m09",
+      "lesson": "9.1",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 2,
+      "question": "Zespół bezpieczeństwa chce wiedzieć, kiedy ktoś zmienia konfigurację routerów albo bezskutecznie próbuje się na nie zalogować. Co NAJLEPIEJ wdrożyć?",
+      "options": [
+        "Port security na portach dostępowych",
+        "Zmianę domyślnych danych logowania",
+        "Fizyczne zamknięcie szaf sieciowych",
+        "Logowanie i monitoring z wysyłką do SIEM"
+      ],
+      "correct": 3,
+      "justification": "Zalecenie „enable logging and monitoring” pozwala rejestrować zmiany konfiguracji i próby logowania, a SIEM je analizuje. Port security, zmiana domyślnych haseł i zabezpieczenie fizyczne utrudniają atak, ale nie dają wglądu w zdarzenia.",
+      "tags": [
+        "logging",
+        "monitoring"
+      ]
+    },
+    {
+      "id": "p09-033",
+      "module": "m09",
+      "lesson": "9.2",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 1,
+      "question": "Który termin opisuje listę uprawnień na urządzeniu sieciowym, która steruje ruchem na interfejsie?",
+      "options": [
+        "Screened subnet",
+        "Access Control List",
+        "Captive portal",
+        "Secure baseline"
+      ],
+      "correct": 1,
+      "justification": "ACL to lista uprawnień urządzenia sieciowego sterująca ruchem na interfejsie. Screened subnet to strefa oddzielająca serwery publiczne, captive portal rejestruje gości, a secure baseline to standard konfiguracji.",
+      "tags": [
+        "ACL"
+      ]
+    },
+    {
+      "id": "p09-034",
+      "module": "m09",
+      "lesson": "9.2",
+      "domain": 3,
+      "objective": "3.2",
+      "difficulty": 2,
+      "question": "Firmowy serwer WWW musi być dostępny z Internetu, ale nie może stać w tej samej sieci co wewnętrzna baza kadrowa. Gdzie NAJLEPIEJ go umieścić?",
+      "options": [
+        "W screened subnet",
+        "W dynamicznym VLAN-ie NAC",
+        "Za captive portal",
+        "W sieci gości Wi-Fi"
+      ],
+      "correct": 0,
+      "justification": "Screened subnet to neutralna strefa oddzielająca serwery publiczne od wrażliwych zasobów wewnętrznych. Dynamic VLAN służy klientom NAC, captive portal gościom, a sieć gości Wi-Fi nie jest miejscem na serwery produkcyjne.",
+      "tags": [
+        "screened subnet"
+      ]
+    },
+    {
+      "id": "p09-035",
+      "module": "m09",
+      "lesson": "9.2",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 2,
+      "question": "Filtr WWW poprawnie blokuje strony po adresach, ale nie widzi plików pobieranych z wielu serwisów, bo cały ten ruch jest szyfrowany. Jaki znany problem filtrowania tu występuje?",
+      "options": [
+        "Overblocking legalnych serwisów",
+        "Trudność inspekcji ruchu HTTPS",
+        "Niska reputacja pobieranych stron",
+        "Błędna kategoryzacja treści stron"
+      ],
+      "correct": 1,
+      "justification": "Jednym z problemów filtrowania WWW jest trudność inspekcji ruchu szyfrowanego (HTTPS). Filtr widzi adres, ale nie treść połączenia. Overblocking to blokowanie legalnych stron, a tu nic nie jest blokowane. Reputacja i kategoryzacja dotyczą oceny stron, a nie tego, czy filtr może zajrzeć do zaszyfrowanej treści.",
+      "tags": [
+        "web filtering",
+        "HTTPS inspection"
+      ]
+    },
+    {
+      "id": "p09-036",
+      "module": "m09",
+      "lesson": "9.2",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 2,
+      "question": "Administrator chce, by do interfejsu zarządzania routera dało się łączyć przez SSH wyłącznie z podsieci działu IT. Co NAJLEPIEJ zastosować?",
+      "options": [
+        "Reputation-based web filtering",
+        "Captive portal z akceptacją AUP",
+        "ACL na interfejsie zarządzania",
+        "Wireless IPS w biurze działu IT"
+      ],
+      "correct": 2,
+      "justification": "ACL ogranicza ruch na interfejsie do dozwolonych źródeł, tu do podsieci IT. Filtrowanie reputacyjne dotyczy stron WWW, captive portal rejestruje gości, a WIPS chroni sieć bezprzewodową.",
+      "tags": [
+        "ACL",
+        "secure management"
+      ]
+    },
+    {
+      "id": "p09-037",
+      "module": "m09",
+      "lesson": "9.2",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 1,
+      "question": "Firma chce, aby urządzenie nie tylko wykrywało atak w ruchu sieciowym, ale też automatycznie go blokowało. Które rozwiązanie wybrać?",
+      "options": [
+        "IDS",
+        "SIEM",
+        "CSPM",
+        "IPS"
+      ],
+      "correct": 3,
+      "justification": "IPS jest proaktywny: wykrywa zagrożenie i podejmuje działanie, np. blokuje ruch. IDS jest pasywny i tylko alarmuje, SIEM koreluje zdarzenia, a CSPM ocenia konfigurację chmury.",
+      "tags": [
+        "IPS",
+        "IDS"
+      ]
+    },
+    {
+      "id": "p09-038",
+      "module": "m09",
+      "lesson": "9.2",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 2,
+      "question": "Firma chce wykrywać i ograniczać ataki DDoS kierowane na cały segment serwerów. Które rozwiązanie NAJLEPIEJ do tego pasuje?",
+      "options": [
+        "Host-based IDS",
+        "Host-based IPS",
+        "Network-based IPS",
+        "Wireless IPS"
+      ],
+      "correct": 2,
+      "justification": "Rozwiązania sieciowe widzą ruch całego segmentu, więc dobrze wychwytują ataki DDoS, a IPS potrafi je ograniczać. HIDS i HIPS widzą tylko jeden host i sprawdzają się przy zagrożeniach wewnętrznych i zmianach plików. WIPS chroni sieć radiową.",
+      "tags": [
+        "NIPS",
+        "DDoS"
+      ]
+    },
+    {
+      "id": "p09-039",
+      "module": "m09",
+      "lesson": "9.2",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 2,
+      "question": "Ktoś podłączył w budynku nieautoryzowany punkt dostępowy. Które rozwiązanie NAJLEPIEJ takie zdarzenie wykryje i zablokuje?",
+      "options": [
+        "Wireless IPS",
+        "Network-based IDS",
+        "Host-based IPS",
+        "Reputation-based filtering"
+      ],
+      "correct": 0,
+      "justification": "WIPS to wersja IPS dla sieci bezprzewodowej: wykrywa zagrożenia i podejmuje działanie, a nieautoryzowane (rogue) AP to zagrożenie właśnie w sieci radiowej. NIDS jest pasywny i tylko alarmuje, HIPS działa na pojedynczym hoście, a filtrowanie reputacyjne dotyczy stron WWW.",
+      "tags": [
+        "WIPS",
+        "rogue AP"
+      ]
+    },
+    {
+      "id": "p09-040",
+      "module": "m09",
+      "lesson": "9.2",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 1,
+      "question": "Firma chce wykrywać nieautoryzowane zmiany plików systemowych na pojedynczym serwerze bazy danych, także te wprowadzone przez zalogowanego administratora. Które rozwiązanie NAJLEPIEJ do tego pasuje?",
+      "options": [
+        "Network-based IDS",
+        "Wireless IPS",
+        "Network-based IPS",
+        "Host-based IDS"
+      ],
+      "correct": 3,
+      "justification": "Rozwiązania host-based działają na samym serwerze, a ich mocne strony to wykrywanie zmian w plikach systemowych i zagrożeń wewnętrznych. NIDS i NIPS analizują ruch w sieci i nie widzą zmian plików na dysku, a WIPS chroni sieć bezprzewodową.",
+      "tags": [
+        "HIDS",
+        "insider threat"
+      ]
+    },
+    {
+      "id": "p09-041",
+      "module": "m09",
+      "lesson": "9.2",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 2,
+      "question": "Firma chce, aby laptopy handlowców podlegały tym samym zasadom filtrowania WWW również poza biurem, na przykład w hotelu albo w domu. Co NAJLEPIEJ wdrożyć?",
+      "options": [
+        "Centralny proxy w siedzibie firmy",
+        "Agent-based web filtering",
+        "Network-based IPS w DMZ",
+        "Captive portal dla gości"
+      ],
+      "correct": 1,
+      "justification": "Przy agent-based filtering agent pobiera polityki z serwera zarządzającego i stosuje je na urządzeniu, więc działają także po wyjściu z sieci firmowej. Centralny proxy filtruje tylko ruch, który przez niego przechodzi, NIPS w DMZ chroni segment sieci firmy, a captive portal rejestruje gości.",
+      "tags": [
+        "agent-based filtering",
+        "web filtering"
+      ]
+    },
+    {
+      "id": "p09-042",
+      "module": "m09",
+      "lesson": "9.2",
+      "domain": 4,
+      "objective": "4.4",
+      "difficulty": 2,
+      "question": "IPS zablokował ruch nowej aplikacji płacowej, uznając go za atak, choć był w pełni legalny. Jak nazywa się takie zdarzenie?",
+      "options": [
+        "False positive",
+        "False negative",
+        "True positive",
+        "True negative"
+      ],
+      "correct": 0,
+      "justification": "False positive to błędne oznaczenie legalnej aktywności jako złośliwej. Taki przypadek wymaga strojenia alertów (alert tuning). False negative to przeoczenie ataku, true positive to trafne wykrycie ataku, a true negative to prawidłowe zignorowanie legalnego ruchu.",
+      "tags": [
+        "false positive",
+        "alert tuning"
+      ]
+    },
+    {
+      "id": "p09-043",
+      "module": "m09",
+      "lesson": "9.2",
+      "domain": 4,
+      "objective": "4.4",
+      "difficulty": 2,
+      "question": "Przez cały dzień pracownicy normalnie korzystali z poczty, a IDS nie zgłosił żadnego alertu dla tego ruchu. Jak sklasyfikować wynik IDS?",
+      "options": [
+        "False negative",
+        "True negative",
+        "True positive",
+        "False positive"
+      ],
+      "correct": 1,
+      "justification": "True negative oznacza, że system prawidłowo zignorował legalną, niezłośliwą aktywność. False negative wymagałby faktycznego ataku, który został przeoczony, a oba wyniki pozytywne wymagają alertu.",
+      "tags": [
+        "true negative"
+      ]
+    },
+    {
+      "id": "p09-044",
+      "module": "m09",
+      "lesson": "9.2",
+      "domain": 4,
+      "objective": "4.4",
+      "difficulty": 3,
+      "question": "Analityk dostaje tysiące alertów z IDS/IPS i nie potrafi odróżnić realnych zagrożeń od szumu. Co NAJLEPIEJ mu pomoże?",
+      "options": [
+        "Drugi sensor IDS w tym samym segmencie",
+        "Wyłączenie reguł o niskim priorytecie",
+        "SIEM korelujący alerty z logami",
+        "Przełączenie IPS w tryb tylko IDS"
+      ],
+      "correct": 2,
+      "justification": "SIEM przyjmuje alerty IDS/IPS i koreluje je z logami, co pomaga odróżnić realne zagrożenia. Drugi sensor doda kolejne alerty, masowe wyłączanie reguł grozi false negative, a tryb IDS nie zmniejsza liczby alertów.",
+      "tags": [
+        "SIEM",
+        "alert tuning"
+      ]
+    },
+    {
+      "id": "p09-045",
+      "module": "m09",
+      "lesson": "9.2",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 1,
+      "question": "IDS wykrywa znany exploit, dopasowując ruch do wzorców z bazy aktualizowanej przez producenta. Jaka to metoda wykrywania?",
+      "options": [
+        "Anomaly-based detection",
+        "Stateful protocol analysis",
+        "Trend analysis",
+        "Signature-based detection"
+      ],
+      "correct": 3,
+      "justification": "Signature-based porównuje ruch z bazą znanych wzorców ataków. Anomaly-based szuka odchyleń od baseline, stateful protocol analysis sprawdza zgodność ze standardem protokołu, a trend analysis bada ruch w długim okresie.",
+      "tags": [
+        "signature-based"
+      ]
+    },
+    {
+      "id": "p09-046",
+      "module": "m09",
+      "lesson": "9.2",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 3,
+      "question": "Na porcie 80 pojawia się ruch, który nie jest zgodny ze specyfikacją HTTP, choć nie pasuje do żadnej znanej sygnatury. Która metoda wykrywania go wychwyci?",
+      "options": [
+        "Signature-based detection",
+        "Reputation-based filtering",
+        "Stateful protocol analysis",
+        "Trend analysis"
+      ],
+      "correct": 2,
+      "justification": "Stateful protocol analysis sprawdza ruch względem zdefiniowanych standardów protokołów, więc wykryje niezgodny z HTTP ruch. Sygnatura z założenia nie pasuje, reputacja ocenia strony WWW, a trend analysis bada wzorce w czasie, nie pojedyncze sesje.",
+      "tags": [
+        "stateful protocol analysis"
+      ]
+    },
+    {
+      "id": "p09-047",
+      "module": "m09",
+      "lesson": "9.2",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 2,
+      "question": "Zespół SOC chce ustalić, które systemy były najczęściej atakowane w ostatnim kwartale i jakie zagrożenia się powtarzały. Która metoda NAJLEPIEJ to pokaże?",
+      "options": [
+        "Trend analysis",
+        "Signature matching",
+        "Protocol analysis",
+        "Content filtering"
+      ],
+      "correct": 0,
+      "justification": "Trend analysis bada ruch w dłuższym czasie, wskazując częste zagrożenia i najczęściej atakowane systemy. Dopasowanie sygnatur i stateful protocol analysis oceniają bieżący ruch, a content filtering (content categorization) dotyczy blokowania kategorii stron WWW.",
+      "tags": [
+        "trend analysis"
+      ]
+    },
+    {
+      "id": "p09-048",
+      "module": "m09",
+      "lesson": "9.2",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 2,
+      "question": "Analityk konfiguruje wykrywanie, które ma tworzyć incydent, gdy ruch odbiega od wyuczonego wzorca normalnego zachowania. Do jakiej metody należą rozwiązania UEBA i NTA?",
+      "options": [
+        "Signature-based detection",
+        "Stateful protocol analysis",
+        "Trend analysis",
+        "Anomaly-based detection"
+      ],
+      "correct": 3,
+      "justification": "Wśród metod wykrywania IDS/IPS anomaly-based detection tworzy incydent dla ruchu odbiegającego od baseline normalnego zachowania, a jej dwa typy to UEBA i NTA. Signature-based porównuje ruch z bazą znanych wzorców, stateful protocol analysis sprawdza zgodność ze standardem protokołu, a trend analysis bada ruch w dłuższym czasie.",
+      "tags": [
+        "anomaly-based",
+        "UEBA",
+        "NTA"
+      ]
+    },
+    {
+      "id": "p09-049",
+      "module": "m09",
+      "lesson": "9.2",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 2,
+      "question": "Firma chce zablokować pracownikom dostęp do całej grupy serwisów społecznościowych bez wpisywania każdego adresu osobno. Która funkcja filtra NAJLEPIEJ to umożliwi?",
+      "options": [
+        "URL scanning",
+        "Content categorization",
+        "Block rules",
+        "Agent-based filtering"
+      ],
+      "correct": 1,
+      "justification": "Content categorization blokuje całe kategorie stron, np. social media. URL scanning blokuje konkretne adresy, block rules dotyczą zachowań, np. pobierania plików .exe, a agent-based filtering opisuje sposób wdrożenia, nie metodę klasyfikacji.",
+      "tags": [
+        "content categorization",
+        "web filtering"
+      ]
+    },
+    {
+      "id": "p09-050",
+      "module": "m09",
+      "lesson": "9.2",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 2,
+      "question": "Firma chce, by pracownicy mogli przeglądać strony, ale nie pobierali z nich plików wykonywalnych .exe. Co NAJLEPIEJ skonfigurować w filtrze WWW?",
+      "options": [
+        "Block rules",
+        "Content categorization",
+        "URL scanning",
+        "Captive portal"
+      ],
+      "correct": 0,
+      "justification": "Block rules blokują konkretne zachowania, np. pobieranie plików .exe, niezależnie od strony. Kategoryzacja i URL scanning blokują całe strony, a captive portal służy rejestracji gości w sieci.",
+      "tags": [
+        "block rules",
+        "web filtering"
+      ]
+    },
+    {
+      "id": "p09-051",
+      "module": "m09",
+      "lesson": "9.2",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 2,
+      "question": "Proxy zablokowało stronę zarejestrowaną wczoraj, bo baza ocen nadała jej niski wynik na podstawie zaobserwowanego zachowania. Jak nazywa się ta metoda?",
+      "options": [
+        "Content categorization",
+        "Reputation-based filtering",
+        "Signature-based detection",
+        "URL scanning"
+      ],
+      "correct": 1,
+      "justification": "Reputation-based filtering korzysta ze stale aktualizowanych baz, które oceniają strony na podstawie zaobserwowanego zachowania. Kategoryzacja klasyfikuje treść, sygnatury dotyczą IDS, a URL scanning blokuje konkretne, wskazane adresy.",
+      "tags": [
+        "reputation-based filtering"
+      ]
+    },
+    {
+      "id": "p09-052",
+      "module": "m09",
+      "lesson": "9.2",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 2,
+      "question": "Lekarze w szpitalu nie mogą otworzyć rzetelnego serwisu o zdrowiu seksualnym, bo filtr uznał go za treści dla dorosłych. Jaki problem filtrowania tu wystąpił?",
+      "options": [
+        "Underblocking",
+        "False negative",
+        "Overblocking",
+        "Trend analysis"
+      ],
+      "correct": 2,
+      "justification": "Overblocking to blokowanie dostępu do legalnych i przydatnych stron. Underblocking oznacza przepuszczanie szkodliwych treści, false negative to przeoczenie zagrożenia, a trend analysis jest metodą wykrywania IDS.",
+      "tags": [
+        "overblocking",
+        "web filtering"
+      ]
+    },
+    {
+      "id": "p09-053",
+      "module": "m09",
+      "lesson": "9.2",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 3,
+      "question": "Firma planuje deszyfrowanie i inspekcję całego ruchu HTTPS pracowników na proxy. Co NAJLEPIEJ rozważyć przed wdrożeniem?",
+      "options": [
+        "Zakup dodatkowych licencji Snort",
+        "Wyłączenie reputacji stron WWW",
+        "Przejście z IPS na pasywny IDS",
+        "Wymogi prywatności i przepisy prawa"
+      ],
+      "correct": 3,
+      "justification": "Deszyfrowanie HTTPS rodzi obawy o prywatność i musi być zgodne z przepisami o ochronie prywatności. Licencje Snort, wyłączenie reputacji czy zmiana IPS na IDS nie rozwiążą problemu prawnego, który stwarza inspekcja ruchu.",
+      "tags": [
+        "HTTPS inspection",
+        "privacy"
+      ]
+    },
+    {
+      "id": "p09-054",
+      "module": "m09",
+      "lesson": "9.2",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 3,
+      "question": "Filtr WWW przepuścił stronę phishingową, bo nie zdążyła trafić do żadnej kategorii ani bazy reputacji. Jaki problem filtrowania tu wystąpił?",
+      "options": [
+        "Overblocking",
+        "True positive",
+        "Underblocking",
+        "Implicit deny"
+      ],
+      "correct": 2,
+      "justification": "Underblocking to dopuszczenie dostępu do szkodliwych lub nieodpowiednich stron. Overblocking to blokowanie legalnych stron, true positive oznaczałby trafne zablokowanie, a implicit deny to zasada odrzucania ruchu niepasującego do reguł.",
+      "tags": [
+        "underblocking"
+      ]
+    },
+    {
+      "id": "p09-055",
+      "module": "m09",
+      "lesson": "9.1",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 3,
+      "question": "Kawiarnia chce udostępniać gościom sieć Wi-Fi bez żadnego hasła, ale tak, aby ruch każdego klienta był szyfrowany i nie dał się łatwo podsłuchać. Które rozwiązanie NAJLEPIEJ to zapewni?",
+      "options": [
+        "WPA3 Enhanced Open",
+        "WPA3-SAE z hasłem",
+        "Captive portal z AUP",
+        "WPS w trybie push-button"
+      ],
+      "correct": 0,
+      "justification": "Enhanced Open z rodziny WPA3 szyfruje ruch w sieci otwartej, więc klient nie musi znać żadnego hasła. WPA3-SAE wymaga wspólnego hasła, którego kawiarnia nie chce rozdawać. Captive portal wymusza akceptację regulaminu, ale nie szyfruje ruchu, a WPS służy do łatwego dołączania urządzeń i ma podatny PIN.",
+      "tags": [
+        "Enhanced Open",
+        "WPA3"
+      ]
+    },
+    {
+      "id": "p09-056",
+      "module": "m09",
+      "lesson": "9.1",
+      "domain": 2,
+      "objective": "2.5",
+      "difficulty": 3,
+      "question": "Firmowa sieć Wi-Fi działa w WPA3 Transition Mode, aby obsłużyć kilka starszych skanerów magazynowych. Audytor zaleca wyłączenie tego trybu po ich wymianie. Jakie ryzyko NAJBARDZIEJ uzasadnia to zalecenie?",
+      "options": [
+        "Klienci WPA3 tracą szyfrowanie AES",
+        "Klienci mogą zejść do słabszego WPA2",
+        "Każdy klient musi mieć serwer RADIUS",
+        "Sieć przestaje rozgłaszać swój SSID"
+      ],
+      "correct": 1,
+      "justification": "Transition Mode pozwala urządzeniom łączyć się także przez WPA2-PSK, więc atakujący może wymusić słabszy tryb i łamać hasło offline. Dlatego zaleca się unikać tego trybu i przejść na czyste WPA3-SAE. Klienci WPA3 nie tracą szyfrowania AES, tryb ten nie wymaga serwera RADIUS i nie ma związku z rozgłaszaniem SSID.",
+      "tags": [
+        "WPA3 Transition Mode",
+        "WPA2-PSK"
+      ]
+    },
+    {
+      "id": "p09-057",
+      "module": "m09",
+      "lesson": "9.1",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 3,
+      "question": "Administrator wyłączył Wi-Fi Protected Setup w panelu routera, ale skan sieci nadal pokazuje aktywną usługę WPS na tym urządzeniu. Co NAJLEPIEJ powinien zrobić?",
+      "options": [
+        "Zmienić 8-cyfrowy PIN WPS na losowy",
+        "Przełączyć WPS z PIN-u na push-button",
+        "Wymienić router na model bez aktywnego WPS",
+        "Ukryć SSID sieci w panelu routera"
+      ],
+      "correct": 2,
+      "justification": "Na niektórych urządzeniach wyłączenie WPS w panelu go nie wyłącza, a jeśli nie da się tego zrobić sprzętowo, urządzenie trzeba zastąpić takim, w którym WPS da się wyłączyć na stałe. Nowy PIN nadal można odgadnąć atakiem brute force. Tryb push-button pozostawia WPS włączone, a ukrycie SSID nie usuwa podatnej usługi.",
+      "tags": [
+        "WPS",
+        "hardening"
+      ]
+    },
+    {
+      "id": "p09-058",
+      "module": "m09",
+      "lesson": "9.1",
+      "domain": 2,
+      "objective": "2.5",
+      "difficulty": 2,
+      "question": "Podczas site survey Wi-Fi analyzer pokazał w biurze sieć o tej samej nazwie co firmowa, ale nadawaną z urządzenia spoza inwentarza AP i bez wymogu 802.1X, który firmowa sieć stosuje. Co to NAJBARDZIEJ prawdopodobnie jest?",
+      "options": [
+        "Zapasowy firmowy AP z inwentarza",
+        "Sieć gości z captive portal",
+        "Sąsiednia sieć w paśmie 6 GHz",
+        "Evil twin podszywający się pod firmę"
+      ],
+      "correct": 3,
+      "justification": "Evil twin to fałszywy AP z nazwą prawdziwej sieci, a site survey z Wi-Fi analyzerem pomaga wykrywać takie nieautoryzowane urządzenia. Zapasowy firmowy AP byłby w inwentarzu i wymagałby 802.1X, sieć gości z captive portal nie podszywa się pod firmowy SSID, a pasmo radiowe nie wyjaśnia, skąd urządzenie spoza inwentarza używa nazwy firmy.",
+      "tags": [
+        "evil twin",
+        "rogue AP",
+        "site survey"
+      ]
+    },
+    {
+      "id": "p09-059",
+      "module": "m09",
+      "lesson": "9.2",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 1,
+      "question": "Administrator chce, aby zapora blokowała wszystkie wychodzące połączenia SMB z sieci wewnętrznej do Internetu. Co powinien skonfigurować?",
+      "options": [
+        "Screened subnet",
+        "Content categorization",
+        "Firewall rule",
+        "Wireless IPS"
+      ],
+      "correct": 2,
+      "justification": "Firewall rule określa, jak zapora ma traktować ruch przychodzący lub wychodzący, na przykład blokować SMB do Internetu. Screened subnet to strefa oddzielająca serwery publiczne od sieci wewnętrznej. Content categorization blokuje kategorie stron w filtrze WWW, a WIPS chroni sieć bezprzewodową.",
+      "tags": [
+        "firewall rule"
+      ]
+    },
+    {
+      "id": "p09-060",
+      "module": "m09",
+      "lesson": "9.2",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 3,
+      "question": "Zakład produkcyjny chce widzieć ataki w ruchu sieci sterowania, ale obawia się, że urządzenie automatycznie blokujące ruch przy fałszywym alarmie zatrzyma linię produkcyjną. Które rozwiązanie NAJLEPIEJ tu pasuje?",
+      "options": [
+        "Network-based IDS",
+        "Network-based IPS",
+        "Host-based IPS",
+        "Web filter z block rules"
+      ],
+      "correct": 0,
+      "justification": "IDS jest pasywny, monitoruje ruch i zgłasza zagrożenia, ale sam ich nie blokuje, więc fałszywy alarm nie przerwie produkcji. NIPS i HIPS aktywnie blokują ruch, czyli niosą dokładnie to ryzyko, którego zakład chce uniknąć. Web filter dotyczy dostępu użytkowników do stron WWW, nie ruchu sterowania.",
+      "tags": [
+        "IDS",
+        "IPS"
+      ]
+    },
+    {
+      "id": "p09-061",
+      "module": "m09",
+      "lesson": "9.2",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 2,
+      "question": "Firma chce zablokować dostęp do jednego konkretnego serwisu wymiany plików, a pozostałe serwisy z tej samej kategorii mają działać. Którą funkcję filtra WWW NAJLEPIEJ wykorzystać?",
+      "options": [
+        "Content categorization",
+        "Reputation-based filtering",
+        "Agent-based filtering",
+        "URL scanning"
+      ],
+      "correct": 3,
+      "justification": "URL scanning pozwala zablokować konkretne adresy, więc jeden serwis zostanie odcięty bez wpływu na resztę kategorii. Content categorization zablokowałaby całą kategorię, a reputation-based filtering opiera się na ocenie zachowania strony, nie na decyzji firmy. Agent-based filtering określa, gdzie polityka jest egzekwowana, a nie co blokuje.",
+      "tags": [
+        "URL scanning",
+        "web filtering"
+      ]
+    },
+    {
+      "id": "p09-062",
+      "module": "m09",
+      "lesson": "9.2",
+      "domain": 4,
+      "objective": "4.4",
+      "difficulty": 3,
+      "question": "Po agresywnym strojeniu reguł IDS liczba alertów spadła o 90%. Kolejny test penetracyjny pokazał, że znany atak przeszedł przez sieć bez żadnego alertu. Którego rodzaju wyników przybyło NAJBARDZIEJ przez to strojenie?",
+      "options": [
+        "True negative",
+        "False negative",
+        "False positive",
+        "True positive"
+      ],
+      "correct": 1,
+      "justification": "False negative to sytuacja, w której system nie wykrywa rzeczywistej złośliwej aktywności, a zbyt agresywne strojenie właśnie to powoduje. True negative to poprawne pominięcie legalnego ruchu, false positive to błędne oznaczenie legalnego ruchu jako ataku, a true positive to trafne wykrycie ataku, którego tu zabrakło.",
+      "tags": [
+        "false negative",
+        "alert tuning"
+      ]
+    }
+  ]
+}

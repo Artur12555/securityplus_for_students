@@ -1,0 +1,776 @@
+<p class="lead">SQL injection, XSS, CSRF, SSRF, przepełnienie bufora. Na egzaminie Security+ te ataki pojawiają się najczęściej jako fragment kodu, adres URL albo kilka linijek logu i trzeba poznać, co się stało. Ten tekst tłumaczy je od zera na przykładzie sklepu internetowego fikcyjnej <strong>Firmy SA</strong> pod adresem <code>sklep.example.com</code>. Najpierw pokazuje, jak w ogóle działa strona WWW, potem każdy atak z osobna, a na koniec obronę i ślady w logach. To materiał do modułów 8, 11 i 13. Nie trzeba umieć programować. Wystarczy wiedzieć, czym jest adres IP i port (artykuł <a href="/artykuly/siec-od-podstaw">„Sieć od podstaw”</a>).</p>
+
+<div class="tldr">
+<p><strong>W skrócie, zanim zaczniesz</strong></p>
+<ul>
+<li>Przeglądarka i serwer rozmawiają protokołem <em>HTTP</em>: żądanie, odpowiedź, kod statusu. Wszystko, co przychodzi od klienta, mogło zostać zmienione po drodze.</li>
+<li>Większość ataków to <em>wstrzyknięcie (injection)</em>: dane od użytkownika zostają potraktowane jak polecenie. SQLi celuje w bazę, XSS w przeglądarkę innych użytkowników.</li>
+<li><em>CSRF</em> oszukuje przeglądarkę zalogowanej ofiary, <em>SSRF</em> oszukuje serwer, żeby sam sięgnął do sieci wewnętrznej.</li>
+<li>Kto ma ciasteczko sesji, ten jest zalogowany, nawet bez hasła i MFA.</li>
+<li><em>Buffer overflow</em> nadpisuje pamięć programu, <em>race condition</em> wykorzystuje chwilę między sprawdzeniem a użyciem.</li>
+<li>Obrona: walidacja po stronie serwera z allowlistą, zapytania parametryzowane, kodowanie danych na wyjściu, bezpieczne ciasteczka, WAF i testy kodu.</li>
+</ul>
+</div>
+
+<h2>1. Jak działa aplikacja webowa</h2>
+
+<p>Sklep internetowy przypomina restaurację. <strong>Przeglądarka</strong> to gość, który składa zamówienie. <strong>Serwer WWW</strong> to kelner, który przyjmuje zamówienie i przynosi danie. <strong>Aplikacja</strong> to kuchnia, w której zapada decyzja, co przygotować. <strong>Baza danych</strong> to spiżarnia z produktami, czyli kontami klientów, zamówieniami i cenami. Gość nigdy nie wchodzi do kuchni. Może tylko mówić do kelnera.</p>
+
+<p>Haczyk w tym, że gość może powiedzieć cokolwiek. Może zamówić „zupę i przy okazji klucze do spiżarni”. Dobra kuchnia rozumie, że to żart. Zła wykona polecenie dosłownie. Prawie każdy atak z tego artykułu polega na tym, że aplikacja zbyt dosłownie potraktowała to, co przysłał klient.</p>
+
+<figure>
+<svg viewBox="0 0 900 340" role="img" aria-labelledby="w1t" xmlns="http://www.w3.org/2000/svg">
+<title id="w1t">Elementy aplikacji webowej: przeglądarka, WAF, serwer WWW, aplikacja i baza danych, z granicą zaufania między klientem a serwerem</title>
+<defs><marker id="w1a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker>
+<marker id="w1r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker></defs>
+<line x1="215" y1="28" x2="215" y2="232" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="8 5"/>
+<text x="225" y="34" font-size="12" font-weight="700" fill="#b91c1c">granica zaufania</text>
+<text x="205" y="34" font-size="12" text-anchor="end" fill="#b91c1c">tu rządzi klient</text>
+<g text-anchor="middle">
+<rect x="20" y="70" width="160" height="80" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="100" y="104" font-size="14" font-weight="800" fill="#14532d">Przeglądarka</text>
+<text x="100" y="124" font-size="11.5" fill="#14532d">klient, HTML, JavaScript</text>
+<rect x="245" y="78" width="100" height="64" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.5" stroke-dasharray="5 3"/>
+<text x="295" y="106" font-size="13" font-weight="700" fill="#78350f">WAF</text>
+<text x="295" y="124" font-size="11" fill="#78350f">filtr ataków</text>
+<rect x="380" y="70" width="140" height="80" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+<text x="450" y="104" font-size="14" font-weight="800" fill="#1e3a8a">Serwer WWW</text>
+<text x="450" y="124" font-size="11.5" fill="#1e3a8a">przyjmuje żądania</text>
+<rect x="555" y="70" width="150" height="80" rx="12" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+<text x="630" y="104" font-size="14" font-weight="800" fill="#5b21b6">Aplikacja</text>
+<text x="630" y="124" font-size="11.5" fill="#5b21b6">kod sklepu, logika</text>
+<rect x="740" y="70" width="140" height="80" rx="12" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+<text x="810" y="104" font-size="14" font-weight="800" fill="#9a3412">Baza danych</text>
+<text x="810" y="124" font-size="11.5" fill="#9a3412">konta, zamówienia</text>
+</g>
+<g stroke="#334155" stroke-width="2"><line x1="182" y1="110" x2="241" y2="110" marker-start="url(#w1a)" marker-end="url(#w1a)"/><line x1="347" y1="110" x2="376" y2="110" marker-start="url(#w1a)" marker-end="url(#w1a)"/><line x1="522" y1="110" x2="551" y2="110" marker-start="url(#w1a)" marker-end="url(#w1a)"/><line x1="707" y1="110" x2="736" y2="110" marker-start="url(#w1a)" marker-end="url(#w1a)"/></g>
+<text x="222" y="66" font-size="11" fill="#334155">HTTPS</text>
+<g text-anchor="middle" font-size="12.5" fill="#475569">
+<text x="100" y="178" font-weight="700" fill="#0f172a">gość</text><text x="100" y="196">składa zamówienie</text>
+<text x="450" y="178" font-weight="700" fill="#0f172a">kelner</text><text x="450" y="196">przyjmuje i podaje</text>
+<text x="630" y="178" font-weight="700" fill="#0f172a">kuchnia</text><text x="630" y="196">decyduje, co zrobić</text>
+<text x="810" y="178" font-weight="700" fill="#0f172a">spiżarnia</text><text x="810" y="196">przechowuje zapasy</text>
+</g>
+<rect x="20" y="246" width="330" height="72" rx="12" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+<text x="38" y="272" font-size="13" font-weight="700" fill="#7f1d1d">Atakujący z proxy (np. Burp)</text>
+<text x="38" y="292" font-size="12" fill="#7f1d1d">zmienia żądanie już po wyjściu z przeglądarki,</text>
+<text x="38" y="309" font-size="12" fill="#7f1d1d">więc sprawdzanie w JavaScript nic nie daje</text>
+<path d="M300,244 C330,200 300,150 224,122" fill="none" stroke="#dc2626" stroke-width="2" marker-end="url(#w1r)"/>
+<rect x="380" y="246" width="500" height="72" rx="12" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.5"/>
+<text x="398" y="272" font-size="13" font-weight="700" fill="#14532d">Zasada numer jeden</text>
+<text x="398" y="292" font-size="12" fill="#14532d">Wszystko, co przychodzi zza granicy zaufania, sprawdza serwer.</text>
+<text x="398" y="309" font-size="12" fill="#14532d">Sprawdzanie w przeglądarce służy wygodzie, nie bezpieczeństwu.</text>
+</svg>
+<figcaption>Rys. 1. Elementy sklepu internetowego. Na lewo od czerwonej linii wszystko kontroluje klient, a więc także atakujący. Serwer musi zakładać, że każde żądanie mogło zostać spreparowane.</figcaption>
+</figure>
+
+<p>Na rysunku jest jeszcze <strong>zapora aplikacji WWW (Web Application Firewall, WAF)</strong>. To filtr, który stoi przed serwerem i odrzuca żądania wyglądające na znane ataki. Pomaga, ale nie naprawia błędów w kodzie. Wrócimy do niego w rozdziale 9.</p>
+
+<h2>2. HTTP: żądanie, odpowiedź i kod statusu</h2>
+
+<p>Przeglądarka i serwer rozmawiają protokołem <strong>HTTP (Hypertext Transfer Protocol)</strong>, a w wersji szyfrowanej <strong>HTTPS</strong>, czyli HTTP wewnątrz TLS. Rozmowa składa się z par: przeglądarka wysyła <strong>żądanie (request)</strong>, serwer odsyła <strong>odpowiedź (response)</strong>. Oba są zwykłym tekstem, który da się przeczytać, a więc i zmienić.</p>
+
+<figure>
+<svg viewBox="0 0 900 430" role="img" aria-labelledby="w2t" xmlns="http://www.w3.org/2000/svg">
+<title id="w2t">Budowa żądania i odpowiedzi HTTP przy logowaniu do sklepu oraz najważniejsze kody statusu</title>
+<rect x="15" y="12" width="430" height="300" rx="12" fill="#f8fafc" stroke="#1d4ed8" stroke-width="2"/>
+<text x="35" y="38" font-size="14" font-weight="800" fill="#1e3a8a">Żądanie przeglądarki (request)</text>
+<rect x="455" y="12" width="430" height="300" rx="12" fill="#f8fafc" stroke="#16a34a" stroke-width="2"/>
+<text x="475" y="38" font-size="14" font-weight="800" fill="#14532d">Odpowiedź serwera (response)</text>
+<g font-size="11" font-weight="700">
+<text x="35" y="64" fill="#7c3aed">LINIA ŻĄDANIA: metoda, zasób, wersja</text>
+<text x="35" y="118" fill="#d97706">NAGŁÓWKI (headers)</text>
+<text x="35" y="226" fill="#dc2626">TREŚĆ (body): dane formularza</text>
+<text x="475" y="64" fill="#7c3aed">LINIA STATUSU: wersja, kod, opis</text>
+<text x="475" y="118" fill="#d97706">NAGŁÓWKI (headers)</text>
+<text x="475" y="226" fill="#dc2626">TREŚĆ (body)</text>
+</g>
+<g font-family="ui-monospace, Consolas, monospace" font-size="12.5" fill="#0f172a">
+<rect x="30" y="72" width="400" height="28" rx="5" fill="#ede9fe"/>
+<text x="40" y="91">POST /logowanie HTTP/1.1</text>
+<rect x="30" y="126" width="400" height="84" rx="5" fill="#fef3c7"/>
+<text x="40" y="145">Host: sklep.example.com</text>
+<text x="40" y="165">User-Agent: Mozilla/5.0 ...</text>
+<text x="40" y="185">Content-Type: application/</text>
+<text x="40" y="202">  x-www-form-urlencoded</text>
+<rect x="30" y="234" width="400" height="28" rx="5" fill="#fee2e2"/>
+<text x="40" y="253">login=anna&amp;haslo=Zima2026</text>
+<rect x="470" y="72" width="400" height="28" rx="5" fill="#ede9fe"/>
+<text x="480" y="91">HTTP/1.1 302 Found</text>
+<rect x="470" y="126" width="400" height="84" rx="5" fill="#fef3c7"/>
+<text x="480" y="145">Location: /moje-konto</text>
+<text x="480" y="165">Set-Cookie: sesja=7d1c9a;</text>
+<text x="480" y="185">  Secure; HttpOnly;</text>
+<text x="480" y="202">  SameSite=Lax</text>
+<rect x="470" y="234" width="400" height="28" rx="5" fill="#fee2e2"/>
+<text x="480" y="253">(pusta, przekierowanie)</text>
+</g>
+<text x="35" y="292" font-size="12" fill="#334155">Hasło jest w treści, dlatego musi lecieć przez HTTPS.</text>
+<text x="475" y="292" font-size="12" fill="#334155">Serwer wydaje ciasteczko sesji (rozdział 3).</text>
+<text x="15" y="342" font-size="13" font-weight="700" fill="#0f172a">Kody statusu, które trzeba znać</text>
+<g font-size="12" text-anchor="middle">
+<rect x="15" y="356" width="160" height="58" rx="10" fill="#dcfce7" stroke="#16a34a"/><text x="95" y="380" font-weight="800" fill="#14532d">200 OK</text><text x="95" y="400" fill="#14532d">udało się</text>
+<rect x="193" y="356" width="160" height="58" rx="10" fill="#e0f2fe" stroke="#0284c7"/><text x="273" y="380" font-weight="800" fill="#075985">301 / 302</text><text x="273" y="400" fill="#075985">przekierowanie</text>
+<rect x="371" y="356" width="160" height="58" rx="10" fill="#fef3c7" stroke="#d97706"/><text x="451" y="380" font-weight="800" fill="#78350f">403 Forbidden</text><text x="451" y="400" fill="#78350f">brak uprawnień</text>
+<rect x="549" y="356" width="160" height="58" rx="10" fill="#fef3c7" stroke="#d97706"/><text x="629" y="380" font-weight="800" fill="#78350f">404 Not Found</text><text x="629" y="400" fill="#78350f">nie ma takiego zasobu</text>
+<rect x="727" y="356" width="158" height="58" rx="10" fill="#fee2e2" stroke="#dc2626"/><text x="806" y="380" font-weight="800" fill="#7f1d1d">500</text><text x="806" y="400" fill="#7f1d1d">błąd serwera</text>
+</g>
+</svg>
+<figcaption>Rys. 2. Logowanie do sklepu w HTTP. Żądanie ma linię z metodą, nagłówki i treść. Odpowiedź ma kod statusu, nagłówki (tu z ciasteczkiem sesji) i treść.</figcaption>
+</figure>
+
+<p>Najważniejsze <strong>metody (methods)</strong> z materiałów kursu:</p>
+<ul>
+<li><strong>GET</strong> pobiera zasób. Parametry są w adresie, więc trafiają do logów serwera, historii przeglądarki i nagłówka Referer. Nie wolno nimi przesyłać haseł.</li>
+<li><strong>POST</strong> wysyła dane do przetworzenia, na przykład formularz logowania. Dane są w treści żądania.</li>
+<li><strong>PUT</strong> tworzy albo zastępuje zasób, często w interfejsach API.</li>
+</ul>
+
+<h3>Jak czytać adres URL</h3>
+
+<p>Adres URL ma stałe części. W pytaniach egzaminacyjnych najciekawsze są parametry po znaku zapytania, bo tam atakujący wpisuje swoje dane. Do tego dochodzi <strong>kodowanie procentowe (percent encoding)</strong>. Znaki, których nie wolno wpisać wprost w adres, zapisuje się jako znak procentu i kod szesnastkowy. To zupełnie legalne (spacja to <code>%20</code>), ale atakujący używa tego do ukrywania złośliwych znaków przed prostymi filtrami.</p>
+
+<figure>
+<svg viewBox="0 0 900 360" role="img" aria-labelledby="w3t" xmlns="http://www.w3.org/2000/svg">
+<title id="w3t">Części adresu URL oraz tabela kodowania procentowego znaków używanych w atakach</title>
+<g font-family="ui-monospace, Consolas, monospace" font-size="17" text-anchor="middle">
+<rect x="30" y="30" width="110" height="46" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/><text x="85" y="59" fill="#075985">https://</text>
+<rect x="146" y="30" width="230" height="46" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/><text x="261" y="59" fill="#14532d">sklep.example.com</text>
+<rect x="382" y="30" width="140" height="46" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/><text x="452" y="59" fill="#5b21b6">/produkty</text>
+<rect x="528" y="30" width="230" height="46" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/><text x="643" y="59" fill="#7f1d1d">?id=42&amp;sort=cena</text>
+</g>
+<g font-size="12.5" text-anchor="middle">
+<text x="85" y="100" font-weight="700" fill="#075985">protokół</text>
+<text x="261" y="100" font-weight="700" fill="#14532d">host (domena)</text>
+<text x="452" y="100" font-weight="700" fill="#5b21b6">ścieżka (zasób)</text>
+<text x="643" y="100" font-weight="700" fill="#7f1d1d">parametry zapytania</text>
+<text x="643" y="118" font-size="11.5" fill="#7f1d1d">tu atakujący wpisuje dane</text>
+</g>
+<text x="30" y="162" font-size="13" font-weight="700" fill="#0f172a">Kodowanie procentowe: co oznaczają podejrzane ciągi</text>
+<g font-size="13">
+<rect x="30" y="174" width="840" height="30" rx="6" fill="#f1f5f9"/>
+<text x="45" y="194" font-weight="700" fill="#0f172a">kod</text><text x="150" y="194" font-weight="700" fill="#0f172a">znak</text><text x="260" y="194" font-weight="700" fill="#0f172a">w jakim ataku się pojawia</text>
+<g font-family="ui-monospace, Consolas, monospace" fill="#b91c1c">
+<text x="45" y="226">%27</text><text x="45" y="250">%3C %3E</text><text x="45" y="274">%2E %2F</text><text x="45" y="298">%20</text>
+<text x="150" y="226">'</text><text x="150" y="250">&lt; &gt;</text><text x="150" y="274">. /</text><text x="150" y="298" fill="#475569">spacja</text>
+</g>
+<g fill="#0f172a">
+<text x="260" y="226">apostrof: zamyka napis w SQL, typowy początek SQL injection</text>
+<text x="260" y="250">nawiasy ostre: znaczniki HTML, np. &lt;script&gt; w XSS</text>
+<text x="260" y="274">kropka i ukośnik: ../ w directory traversal</text>
+<text x="260" y="298" fill="#475569">zwykła spacja, nic podejrzanego</text>
+</g>
+</g>
+<rect x="30" y="314" width="840" height="36" rx="8" fill="#fef3c7" stroke="#d97706"/>
+<text x="48" y="337" font-size="12.5" fill="#78350f"><tspan font-family="ui-monospace, Consolas, monospace">?plik=..%2F..%2Fetc%2Fpasswd</tspan> po zdekodowaniu to <tspan font-family="ui-monospace, Consolas, monospace" font-weight="700">?plik=../../etc/passwd</tspan></text>
+</svg>
+<figcaption>Rys. 3. Adres URL rozłożony na części i najczęstsze zakodowane znaki. Kiedy w parametrze widzisz %27, %3C albo %2E%2E%2F, ktoś najpewniej próbuje ataku.</figcaption>
+</figure>
+
+<h2>3. Sesja i ciasteczka: dlaczego kradzież ciasteczka wystarcza</h2>
+
+<p>HTTP nie pamięta niczego między żądaniami. Każde żądanie jest dla serwera nowe. Żeby nie pytać o hasło przy każdym kliknięciu, serwer po zalogowaniu wydaje przeglądarce <strong>identyfikator sesji (session ID)</strong> w <strong>ciasteczku (cookie)</strong>. Przeglądarka dołącza je do każdego kolejnego żądania. Działa to jak opaska na festiwalu: raz pokazujesz dowód, potem już tylko opaskę.</p>
+
+<p>Z tego wynika rzecz bardzo ważna dla bezpieczeństwa: <strong>kto ma ciasteczko sesji, ten jest zalogowany</strong>. Hasło i MFA sprawdzono przy logowaniu, a później liczy się już tylko opaska. Atak, w którym przechwycone ciasteczko (albo inny token) służy do wejścia na cudzą sesję, to <strong>replay</strong>, czyli powtórzenie, nazywany też przejęciem sesji (session hijacking). Według materiałów kursu ciasteczko można zdobyć przez podsłuch ruchu bez HTTPS, atak on-path, złośliwe oprogramowanie (infostealery kradną właśnie ciasteczka z przeglądarek), odgadnięcie słabego identyfikatora (session prediction) albo XSS.</p>
+
+<figure>
+<svg viewBox="0 0 900 400" role="img" aria-labelledby="w4t" xmlns="http://www.w3.org/2000/svg">
+<title id="w4t">Ciasteczko sesji: logowanie z MFA, kolejne żądania z ciasteczkiem i atakujący, który wysyła skradzione ciasteczko</title>
+<defs>
+<marker id="w4a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1e3a8a"/></marker>
+<marker id="w4g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#15803d"/></marker>
+<marker id="w4r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+</defs>
+<rect x="20" y="20" width="170" height="70" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="105" y="50" font-size="14" font-weight="800" text-anchor="middle" fill="#14532d">Anna</text>
+<text x="105" y="70" font-size="11.5" text-anchor="middle" fill="#14532d">przeglądarka</text>
+<rect x="710" y="20" width="170" height="70" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+<text x="795" y="50" font-size="14" font-weight="800" text-anchor="middle" fill="#1e3a8a">Sklep</text>
+<text x="795" y="70" font-size="11.5" text-anchor="middle" fill="#1e3a8a">sklep.example.com</text>
+<g stroke-dasharray="4 5" stroke="#94a3b8" stroke-width="1.5"><line x1="105" y1="92" x2="105" y2="236"/><line x1="795" y1="92" x2="795" y2="380"/></g>
+<g font-size="12.5" fill="#0f172a" text-anchor="middle">
+<line x1="107" y1="122" x2="791" y2="122" stroke="#1e3a8a" stroke-width="2.2" marker-end="url(#w4a)"/>
+<text x="450" y="114"><tspan font-weight="700">1.</tspan> login, hasło i kod MFA</text>
+<line x1="793" y1="164" x2="109" y2="164" stroke="#15803d" stroke-width="2.2" marker-end="url(#w4g)"/>
+<text x="450" y="156"><tspan font-weight="700">2.</tspan> Set-Cookie: sesja=7d1c9a (opaska)</text>
+<line x1="107" y1="210" x2="791" y2="210" stroke="#1e3a8a" stroke-width="2.2" marker-end="url(#w4a)"/>
+<text x="450" y="202"><tspan font-weight="700">3.</tspan> każde kolejne kliknięcie: Cookie: sesja=7d1c9a</text>
+</g>
+<rect x="20" y="250" width="170" height="70" rx="12" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+<text x="105" y="280" font-size="14" font-weight="800" text-anchor="middle" fill="#7f1d1d">Atakujący</text>
+<text x="105" y="300" font-size="11.5" text-anchor="middle" fill="#7f1d1d">ma skradzione ciasteczko</text>
+<path d="M105,236 L105,248" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="4 3"/>
+<text x="118" y="244" font-size="11.5" fill="#b91c1c">kradzież: XSS, malware, podsłuch bez HTTPS</text>
+<line x1="192" y1="292" x2="791" y2="292" stroke="#dc2626" stroke-width="2.5" marker-end="url(#w4r)"/>
+<text x="490" y="284" font-size="12.5" text-anchor="middle" fill="#7f1d1d"><tspan font-weight="700">4.</tspan> Cookie: sesja=7d1c9a, bez hasła i bez MFA</text>
+<text x="490" y="314" font-size="12" text-anchor="middle" fill="#b91c1c">serwer widzi „Annę” i wpuszcza</text>
+<rect x="20" y="338" width="760" height="50" rx="10" fill="#ecfdf5" stroke="#16a34a"/>
+<text x="38" y="359" font-size="12.5" fill="#14532d"><tspan font-weight="700">Obrona:</tspan> Secure (tylko HTTPS), HttpOnly (JavaScript nie przeczyta ciasteczka),</text>
+<text x="38" y="378" font-size="12.5" fill="#14532d">SameSite (nie leci z obcych stron), krótki czas życia sesji, unieważnienie przy wylogowaniu.</text>
+</svg>
+<figcaption>Rys. 4. Ciasteczko sesji działa jak opaska festiwalowa. Kto ją zdobędzie, wchodzi bez hasła, a MFA w ogóle się nie odzywa, bo już raz zostało sprawdzone.</figcaption>
+</figure>
+
+<p>Trzy atrybuty ciasteczka z modułu 11 trzeba znać na pamięć:</p>
+<ul>
+<li><strong>Secure</strong>: przeglądarka wyśle ciasteczko tylko przez HTTPS, więc nie da się go podsłuchać w otwartej sieci,</li>
+<li><strong>HttpOnly</strong>: skrypt na stronie nie może odczytać ciasteczka, więc XSS go nie ukradnie,</li>
+<li><strong>SameSite</strong>: przeglądarka nie dołącza ciasteczka do żądań wysyłanych z obcych stron, co utrudnia CSRF.</li>
+</ul>
+
+<div class="tldr">
+<p><strong>W skrócie:</strong> HTTP to żądanie i odpowiedź. GET trzyma dane w adresie, POST w treści. 200 to sukces, 403 zakaz, 404 brak zasobu, 500 błąd serwera. Ciasteczko sesji zastępuje hasło, dlatego chronią je Secure, HttpOnly i SameSite.</p>
+</div>
+
+<h2>4. Wstrzykiwanie (injection) i SQL injection</h2>
+
+<p>Notatka prowadzącego ujmuje to jednym zdaniem: <strong>injection zawsze oznacza, że dane zostały potraktowane jak kod</strong>. Aplikacja skleja polecenie z tekstu programisty i tekstu od użytkownika. Jeśli użytkownik przyśle znaki, które w tym języku coś znaczą, zmieni sens polecenia.</p>
+
+<p>Najbardziej znany przykład to <strong>SQL injection (SQLi)</strong>. SQL to język, którym aplikacja rozmawia z bazą danych. Sklep Firmy SA sprawdza logowanie zapytaniem w rodzaju „znajdź klienta o tym loginie i tym haśle”. Programista wkleił to, co wpisał użytkownik, prosto w środek zapytania.</p>
+
+<figure>
+<svg viewBox="0 0 900 430" role="img" aria-labelledby="w5t" xmlns="http://www.w3.org/2000/svg">
+<title id="w5t">SQL injection: jak wpisany tekst zmienia zapytanie logowania i jak zapytanie parametryzowane temu zapobiega</title>
+<rect x="20" y="14" width="300" height="96" rx="12" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
+<text x="38" y="40" font-size="13" font-weight="700" fill="#0f172a">Formularz logowania</text>
+<text x="38" y="66" font-size="12" fill="#475569">Login:</text>
+<rect x="88" y="50" width="210" height="26" rx="5" fill="#ffffff" stroke="#dc2626" stroke-width="2"/>
+<text x="98" y="68" font-family="ui-monospace, Consolas, monospace" font-size="13" fill="#b91c1c">' OR 1=1--</text>
+<text x="38" y="98" font-size="12" fill="#475569">Hasło:</text>
+<rect x="88" y="82" width="210" height="22" rx="5" fill="#ffffff" stroke="#94a3b8"/>
+<text x="98" y="98" font-family="ui-monospace, Consolas, monospace" font-size="13" fill="#64748b">cokolwiek</text>
+<text x="350" y="40" font-size="13" font-weight="700" fill="#0f172a">Szablon zapytania w kodzie sklepu</text>
+<rect x="350" y="50" width="530" height="54" rx="8" fill="#0f172a"/>
+<g font-family="ui-monospace, Consolas, monospace" font-size="13" fill="#e2e8f0">
+<text x="362" y="72">SELECT * FROM klienci WHERE login = '<tspan fill="#fbbf24">[login]</tspan>'</text>
+<text x="362" y="94">  AND haslo = '<tspan fill="#fbbf24">[hasło]</tspan>'</text>
+</g>
+<text x="20" y="146" font-size="13" font-weight="700" fill="#b91c1c">Po wklejeniu tekstu od użytkownika (podatny kod)</text>
+<rect x="20" y="156" width="860" height="54" rx="8" fill="#0f172a"/>
+<g font-family="ui-monospace, Consolas, monospace" font-size="13" fill="#e2e8f0">
+<text x="32" y="178">SELECT * FROM klienci WHERE login = '<tspan fill="#f87171" font-weight="700">'</tspan> <tspan fill="#f87171" font-weight="700">OR 1=1</tspan><tspan fill="#f87171" font-weight="700">--</tspan><tspan fill="#64748b">'</tspan></text>
+<text x="32" y="200"><tspan fill="#64748b">  AND haslo = 'cokolwiek'</tspan></text>
+</g>
+<g font-size="12">
+<rect x="20" y="222" width="270" height="70" rx="10" fill="#fee2e2" stroke="#dc2626"/>
+<text x="34" y="244" font-weight="700" fill="#7f1d1d">' (apostrof)</text>
+<text x="34" y="262" fill="#7f1d1d">zamyka napis z loginem</text>
+<text x="34" y="278" fill="#7f1d1d">wcześniej, niż chciał programista</text>
+<rect x="305" y="222" width="270" height="70" rx="10" fill="#fee2e2" stroke="#dc2626"/>
+<text x="319" y="244" font-weight="700" fill="#7f1d1d">OR 1=1</text>
+<text x="319" y="262" fill="#7f1d1d">warunek zawsze prawdziwy,</text>
+<text x="319" y="278" fill="#7f1d1d">pasuje każdy wiersz tabeli</text>
+<rect x="590" y="222" width="290" height="70" rx="10" fill="#fee2e2" stroke="#dc2626"/>
+<text x="604" y="244" font-weight="700" fill="#7f1d1d">-- (dwa myślniki)</text>
+<text x="604" y="262" fill="#7f1d1d">komentarz: reszta zapytania,</text>
+<text x="604" y="278" fill="#7f1d1d">razem ze sprawdzeniem hasła, znika</text>
+</g>
+<text x="20" y="312" font-size="12.5" fill="#b91c1c" font-weight="700">Wynik: baza zwraca pierwsze konto w tabeli, często administratora. Logowanie bez hasła.</text>
+<text x="20" y="346" font-size="13" font-weight="700" fill="#15803d">Poprawnie: zapytanie parametryzowane (prepared statement)</text>
+<rect x="20" y="356" width="860" height="62" rx="8" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.5"/>
+<g font-family="ui-monospace, Consolas, monospace" font-size="13" fill="#14532d">
+<text x="32" y="380">SELECT * FROM klienci WHERE login = <tspan font-weight="700">?</tspan> AND haslo = <tspan font-weight="700">?</tspan></text>
+</g>
+<text x="32" y="404" font-size="12.5" fill="#14532d">Dane idą do bazy osobno. ' OR 1=1-- to wtedy tylko dziwny login, którego nikt nie ma.</text>
+</svg>
+<figcaption>Rys. 5. SQL injection krok po kroku. Trzy znaki od użytkownika zmieniają zapytanie tak, że sprawdzenie hasła trafia do komentarza. W zapytaniu parametryzowanym dane nigdy nie stają się częścią polecenia.</figcaption>
+</figure>
+
+<p>Logowanie bez hasła to tylko początek. Przez SQL injection można odczytać całą bazę klientów, zmienić ceny albo skasować tabele. Pomocne dla atakującego są szczegółowe komunikaty błędów. Jeśli po wpisaniu samego apostrofu strona pokazuje błąd bazy z nazwą tabeli, atakujący wie, że trafił. Dlatego użytkownik ma widzieć ogólny komunikat, a szczegóły trafiają do logu.</p>
+
+<p>Obrona przed SQLi:</p>
+<ul>
+<li><strong>zapytania parametryzowane (parameterized queries, prepared statements)</strong>: najskuteczniejsza metoda, bo dane nigdy nie mieszają się z poleceniem,</li>
+<li><strong>procedury składowane (stored procedures)</strong>: aplikacja wywołuje gotową procedurę w bazie i nie potrzebuje prawa do dowolnego SQL,</li>
+<li><strong>walidacja wejścia (input validation)</strong> po stronie serwera, najlepiej przez allowlistę (rozdział 9),</li>
+<li>konto, którym aplikacja łączy się z bazą, ma najmniejsze potrzebne uprawnienia,</li>
+<li>ogólne komunikaty błędów dla użytkownika i WAF jako dodatkowa warstwa.</li>
+</ul>
+
+<h3>Inne wstrzyknięcia z egzaminu</h3>
+
+<p>Ta sama zasada działa w innych językach. Egzamin lubi pokazać fragment kodu i zapytać, co to za atak. Rozpoznajesz go po składni.</p>
+<ul>
+<li><strong>LDAP injection</strong>: wstrzyknięcie do zapytania do usługi katalogowej, na przykład Active Directory. Filtry LDAP mają nawiasy i znak <code>&amp;</code>. Dopisany pusty warunek <code>(&amp;)</code> jest zawsze prawdziwy, więc hasło przestaje się liczyć.</li>
+<li><strong>XML injection i XXE (XML External Entity)</strong>: parser XML przetwarza „encję zewnętrzną” i wstawia do odpowiedzi zawartość pliku z serwera. Znak rozpoznawczy to słowa <code>ENTITY</code> i <code>SYSTEM</code> oraz ścieżka <code>file://</code>. Obrona: wyłączyć encje zewnętrzne w parserze.</li>
+<li><strong>wstrzyknięcie poleceń (command injection)</strong>: aplikacja przekazuje parametr do powłoki systemu, a atakujący dokleja własne polecenie, na przykład po znaku potoku <code>|</code> albo średniku.</li>
+</ul>
+
+<pre><code>LDAP:  (&amp;(username=Bob)(password=Pa$$w0rd))   →   (&amp;(username=Bob)(&amp;))
+XXE:   &lt;!ENTITY bar SYSTEM "file:///etc/config"&gt;</code></pre>
+
+<h2>5. Cross-site scripting (XSS)</h2>
+
+<p>W SQL injection ofiarą jest baza danych. W <strong>XSS (cross-site scripting)</strong> ofiarą jest przeglądarka innego użytkownika. Atakujący przemyca skrypt JavaScript na zaufaną stronę, a strona podaje go odwiedzającym. Przeglądarka uruchamia skrypt tak, jakby pochodził od sklepu, więc ma on dostęp do wszystkiego, co sklep widzi: treści strony, formularzy i ciasteczek bez flagi HttpOnly.</p>
+
+<figure>
+<svg viewBox="0 0 900 420" role="img" aria-labelledby="w6t" xmlns="http://www.w3.org/2000/svg">
+<title id="w6t">Stored XSS: atakujący zapisuje skrypt w opinii o produkcie, sklep podaje go każdemu klientowi, a skrypt wysyła ciasteczko atakującemu</title>
+<defs>
+<marker id="w6r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+<marker id="w6a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker>
+</defs>
+<rect x="20" y="20" width="230" height="110" rx="12" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+<text x="38" y="46" font-size="14" font-weight="800" fill="#7f1d1d">Atakujący</text>
+<text x="38" y="66" font-size="12" fill="#7f1d1d">dodaje opinię o produkcie:</text>
+<rect x="34" y="76" width="202" height="42" rx="6" fill="#0f172a"/>
+<g font-family="ui-monospace, Consolas, monospace" font-size="11" fill="#fca5a5">
+<text x="42" y="93">Super! &lt;script&gt;wyslij(</text>
+<text x="42" y="110"> document.cookie)&lt;/script&gt;</text>
+</g>
+<rect x="330" y="20" width="240" height="110" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+<text x="450" y="50" font-size="14" font-weight="800" text-anchor="middle" fill="#1e3a8a">Sklep i jego baza</text>
+<text x="450" y="74" font-size="12" text-anchor="middle" fill="#1e3a8a">zapisuje opinię bez</text>
+<text x="450" y="92" font-size="12" text-anchor="middle" fill="#1e3a8a">sprawdzenia i kodowania</text>
+<text x="450" y="116" font-size="11.5" font-weight="700" text-anchor="middle" fill="#b91c1c">skrypt leży w bazie</text>
+<rect x="650" y="20" width="230" height="110" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="668" y="46" font-size="14" font-weight="800" fill="#14532d">Anna i każdy klient</text>
+<text x="668" y="68" font-size="12" fill="#14532d">otwiera stronę produktu,</text>
+<text x="668" y="86" font-size="12" fill="#14532d">przeglądarka uruchamia</text>
+<text x="668" y="104" font-size="12" fill="#14532d">skrypt jako kod sklepu</text>
+<g stroke-width="2.5">
+<line x1="252" y1="75" x2="326" y2="75" stroke="#dc2626" marker-end="url(#w6r)"/>
+<line x1="572" y1="75" x2="646" y2="75" stroke="#334155" marker-end="url(#w6a)"/>
+</g>
+<text x="289" y="64" font-size="12" font-weight="700" text-anchor="middle" fill="#b91c1c">1.</text>
+<text x="609" y="64" font-size="12" font-weight="700" text-anchor="middle" fill="#334155">2.</text>
+<rect x="560" y="190" width="320" height="70" rx="12" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+<text x="578" y="218" font-size="13.5" font-weight="800" fill="#7f1d1d">zla-strona.example</text>
+<text x="578" y="240" font-size="12" fill="#7f1d1d">odbiera ciasteczka sesji klientów</text>
+<line x1="765" y1="132" x2="765" y2="186" stroke="#dc2626" stroke-width="2.5" marker-end="url(#w6r)"/>
+<text x="777" y="164" font-size="12" font-weight="700" fill="#b91c1c">3. sesja=…</text>
+<rect x="20" y="170" width="500" height="100" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="38" y="196" font-size="13" font-weight="700" fill="#0f172a">Trzy odmiany XSS</text>
+<g font-size="12" fill="#0f172a">
+<text x="38" y="218"><tspan font-weight="700">stored (persistent):</tspan> skrypt zapisany w aplikacji, trafia do każdego</text>
+<text x="38" y="238"><tspan font-weight="700">reflected:</tspan> skrypt w linku, odbity w odpowiedzi, trafia do klikającego</text>
+<text x="38" y="258"><tspan font-weight="700">DOM-based:</tspan> skrypt na stronie sam wstawia dane z adresu do strony</text>
+</g>
+<rect x="20" y="292" width="860" height="116" rx="12" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.5"/>
+<text x="38" y="318" font-size="13" font-weight="700" fill="#14532d">Obrona</text>
+<g font-size="12.5" fill="#14532d">
+<text x="38" y="342"><tspan font-weight="700">Kodowanie na wyjściu (output encoding):</tspan> &lt;script&gt; trafia na stronę jako tekst &amp;lt;script&amp;gt;, a nie jako kod.</text>
+<text x="38" y="364"><tspan font-weight="700">Walidacja wejścia</tspan> po stronie serwera, najlepiej allowlistą dozwolonych znaków.</text>
+<text x="38" y="386"><tspan font-weight="700">HttpOnly</tspan> na ciasteczku sesji i nagłówek <tspan font-weight="700">Content-Security-Policy</tspan>, który blokuje obce skrypty.</text>
+</g>
+</svg>
+<figcaption>Rys. 6. Stored XSS w sklepie. Skrypt zapisany raz w opinii uruchamia się u każdego, kto otworzy stronę produktu, i wysyła ich ciasteczka atakującemu.</figcaption>
+</figure>
+
+<p>Odmiany XSS:</p>
+<ul>
+<li><strong>stored, czyli persistent XSS</strong>: skrypt zostaje zapisany w aplikacji, na przykład w opinii, komentarzu albo uwagach do zamówienia. Działa u każdego, kto otworzy tę stronę, także u pracowników w panelu administracyjnym. Najgroźniejszy,</li>
+<li><strong>reflected XSS</strong>: skrypt jest w spreparowanym linku, a strona „odbija” go w odpowiedzi, na przykład w komunikacie „nie znaleziono: …”. Trafia do osoby, która kliknie link, zwykle z maila phishingowego,</li>
+<li><strong>DOM-based XSS</strong>: kod JavaScript samej strony bierze dane z adresu i wstawia je do strony bez sprawdzenia. Serwer może w ogóle tego nie zobaczyć.</li>
+</ul>
+
+<p>Skrypt w przeglądarce ofiary może więcej niż kradzież ciasteczka. Może podmienić formularz płatności, zbierać naciśnięcia klawiszy albo wysyłać żądania w imieniu ofiary. Narzędzie BeEF ze slajdów kursu przejmuje w ten sposób całą przeglądarkę.</p>
+
+<blockquote><p><strong>Na egzaminie:</strong> znacznik <code>&lt;script&gt;</code> albo <code>alert(</code> w parametrze lub w polu formularza to XSS. Apostrof i <code>OR 1=1</code> to SQL injection. XSS atakuje użytkowników strony, SQLi atakuje bazę.</p></blockquote>
+
+<h2>6. Fałszowanie żądań: CSRF i SSRF</h2>
+
+<p>Notatka prowadzącego daje dobrą regułę: <strong>w CSRF oszukana jest przeglądarka, w SSRF oszukany jest serwer</strong>. W obu atakach ktoś z uprawnieniami wykonuje polecenie atakującego. Taką sytuację nazywa się <strong>zdezorientowanym zastępcą (confused deputy)</strong>: urzędnik ma pieczątkę i podbija dokument, który podsunął mu oszust.</p>
+
+<h3>CSRF: żądanie w imieniu zalogowanej ofiary</h3>
+
+<p><strong>Cross-site request forgery (CSRF, czytane czasem „sea-surf”, zapisywane też XSRF)</strong> wykorzystuje to, że przeglądarka sama dołącza ciasteczko do każdego żądania wysłanego do danej strony, niezależnie od tego, która strona to żądanie wywołała. Atakujący nie kradnie ciasteczka. Nie musi go nawet widzieć.</p>
+
+<figure>
+<svg viewBox="0 0 900 420" role="img" aria-labelledby="w7t" xmlns="http://www.w3.org/2000/svg">
+<title id="w7t">CSRF: zalogowana w sklepie Anna otwiera złą stronę, która każe jej przeglądarce zmienić adres e-mail konta w sklepie</title>
+<defs>
+<marker id="w7a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker>
+<marker id="w7r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+</defs>
+<rect x="20" y="130" width="230" height="110" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="38" y="158" font-size="14" font-weight="800" fill="#14532d">Przeglądarka Anny</text>
+<text x="38" y="180" font-size="12" fill="#14532d">zalogowana w sklepie,</text>
+<text x="38" y="198" font-size="12" fill="#14532d">ma ciasteczko sesja=7d1c9a</text>
+<text x="38" y="224" font-size="11.5" fill="#14532d">w drugiej karcie: zła strona</text>
+<rect x="620" y="20" width="260" height="110" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+<text x="638" y="48" font-size="14" font-weight="800" fill="#1e3a8a">sklep.example.com</text>
+<text x="638" y="70" font-size="12" fill="#1e3a8a">widzi poprawne ciasteczko,</text>
+<text x="638" y="88" font-size="12" fill="#1e3a8a">więc zmienia e-mail konta</text>
+<text x="638" y="114" font-size="11.5" font-weight="700" fill="#b91c1c">i wysyła reset hasła atakującemu</text>
+<rect x="620" y="240" width="260" height="110" rx="12" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+<text x="638" y="268" font-size="14" font-weight="800" fill="#7f1d1d">zla-strona.example</text>
+<text x="638" y="290" font-size="12" fill="#7f1d1d">ma ukryty formularz, który</text>
+<text x="638" y="308" font-size="12" fill="#7f1d1d">sam się wysyła do sklepu:</text>
+<text x="638" y="330" font-family="ui-monospace, Consolas, monospace" font-size="11.5" fill="#7f1d1d">POST /konto/email</text>
+<path d="M252,230 C400,280 500,300 616,305" fill="none" stroke="#334155" stroke-width="2.2" marker-end="url(#w7a)"/>
+<text x="490" y="322" font-size="12" text-anchor="middle" fill="#334155"><tspan font-weight="700">1.</tspan> Anna otwiera stronę</text>
+<path d="M616,268 C520,230 380,205 254,200" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#w7r)"/>
+<text x="440" y="198" font-size="12" text-anchor="middle" fill="#b91c1c"><tspan font-weight="700">2.</tspan> strona podsuwa formularz</text>
+<path d="M252,150 C380,100 500,80 616,76" fill="none" stroke="#dc2626" stroke-width="2.5" marker-end="url(#w7r)"/>
+<text x="400" y="50" font-size="12" text-anchor="middle" fill="#b91c1c"><tspan font-weight="700">3.</tspan> POST /konto/email</text>
+<text x="400" y="67" font-size="12" text-anchor="middle" fill="#b91c1c">email=atakujacy@... + ciasteczko Anny</text>
+<rect x="20" y="290" width="330" height="118" rx="12" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.5"/>
+<text x="38" y="316" font-size="13" font-weight="700" fill="#14532d">Obrona</text>
+<g font-size="12" fill="#14532d">
+<text x="38" y="338"><tspan font-weight="700">token anty-CSRF:</tspan> losowa wartość w każdym</text>
+<text x="38" y="356">formularzu, której zła strona nie zna</text>
+<text x="38" y="378"><tspan font-weight="700">SameSite</tspan> na ciasteczku, ponowne hasło</text>
+<text x="38" y="396">przy ważnych zmianach</text>
+</g>
+</svg>
+<figcaption>Rys. 7. CSRF. Zła strona każe przeglądarce Anny wysłać żądanie do sklepu. Przeglądarka dokleja ciasteczko, więc sklep sądzi, że to Anna zmienia swój e-mail.</figcaption>
+</figure>
+
+<p>Skutek zależy od tego, co da się zrobić jednym żądaniem: zmiana adresu e-mail (a potem reset hasła i przejęcie konta), przelew, dodanie administratora. Najlepsza obrona to <strong>token anty-CSRF</strong>: sklep dodaje do każdego formularza losową wartość związaną z sesją i odrzuca żądanie bez niej. Zła strona nie zna tej wartości, więc jej formularz zostanie odrzucony. Pomaga też atrybut SameSite ciasteczka i prośba o hasło przy ważnych zmianach.</p>
+
+<h3>SSRF: serwer sięga tam, gdzie atakujący nie może</h3>
+
+<p><strong>Server-side request forgery (SSRF)</strong> zmusza serwer do wysłania żądania pod adres wybrany przez atakującego. Sklep Firmy SA ma funkcję „dodaj zdjęcie produktu z adresu URL”: serwer sam pobiera obrazek spod podanego adresu. Atakujący zamiast adresu obrazka podaje adres z sieci wewnętrznej. Firewall nie wpuściłby go tam bezpośrednio, ale serwer sklepu stoi w środku i ma dostęp.</p>
+
+<figure>
+<svg viewBox="0 0 900 380" role="img" aria-labelledby="w8t" xmlns="http://www.w3.org/2000/svg">
+<title id="w8t">SSRF: atakujący podaje sklepowi adres wewnętrzny, serwer sklepu pobiera dane z usługi metadanych chmury i panelu wewnętrznego, do których atakujący nie ma dostępu</title>
+<defs>
+<marker id="w8r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+<marker id="w8a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker>
+</defs>
+<rect x="20" y="120" width="190" height="90" rx="12" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+<text x="115" y="150" font-size="14" font-weight="800" text-anchor="middle" fill="#7f1d1d">Atakujący</text>
+<text x="115" y="172" font-size="12" text-anchor="middle" fill="#7f1d1d">internet</text>
+<text x="115" y="192" font-size="11.5" text-anchor="middle" fill="#7f1d1d">203.0.113.7</text>
+<line x1="250" y1="20" x2="250" y2="360" stroke="#475569" stroke-width="3"/>
+<text x="258" y="36" font-size="12" font-weight="700" fill="#334155">firewall</text>
+<rect x="270" y="40" width="610" height="320" rx="14" fill="#f8fafc" stroke="#94a3b8" stroke-dasharray="6 4"/>
+<text x="290" y="64" font-size="13" font-weight="700" fill="#475569">Sieć wewnętrzna i chmura Firmy SA</text>
+<rect x="300" y="120" width="230" height="90" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+<text x="415" y="148" font-size="14" font-weight="800" text-anchor="middle" fill="#1e3a8a">Serwer sklepu</text>
+<text x="415" y="170" font-size="12" text-anchor="middle" fill="#1e3a8a">funkcja „zdjęcie z adresu URL”</text>
+<text x="415" y="190" font-size="11.5" text-anchor="middle" fill="#1e3a8a">pobiera, co mu każą</text>
+<rect x="620" y="80" width="250" height="80" rx="12" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+<text x="638" y="106" font-size="13" font-weight="700" fill="#9a3412">usługa metadanych chmury</text>
+<text x="638" y="126" font-family="ui-monospace, Consolas, monospace" font-size="11.5" fill="#9a3412">169.254.169.254</text>
+<text x="638" y="146" font-size="11.5" fill="#9a3412">tymczasowe klucze roli serwera</text>
+<rect x="620" y="200" width="250" height="80" rx="12" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+<text x="638" y="226" font-size="13" font-weight="700" fill="#5b21b6">panel administracyjny</text>
+<text x="638" y="246" font-family="ui-monospace, Consolas, monospace" font-size="11.5" fill="#5b21b6">http://10.0.2.15/admin</text>
+<text x="638" y="266" font-size="11.5" fill="#5b21b6">bez logowania „bo wewnątrz”</text>
+<g stroke-width="2.5">
+<line x1="212" y1="150" x2="296" y2="150" stroke="#dc2626" marker-end="url(#w8r)"/>
+<line x1="532" y1="148" x2="616" y2="124" stroke="#dc2626" marker-end="url(#w8r)"/>
+<line x1="532" y1="182" x2="616" y2="236" stroke="#dc2626" marker-end="url(#w8r)"/>
+<line x1="296" y1="196" x2="212" y2="196" stroke="#334155" marker-end="url(#w8a)"/>
+</g>
+<text x="256" y="134" font-size="11.5" fill="#b91c1c" font-weight="700">1. url=…</text>
+<text x="242" y="216" font-size="11.5" text-anchor="end" fill="#334155" font-weight="700">3. dane</text>
+<text x="574" y="112" font-size="11.5" text-anchor="middle" fill="#b91c1c" font-weight="700">2.</text>
+<path d="M115,212 C115,290 160,320 640,320" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="4 4"/>
+<g stroke="#dc2626" stroke-width="3" stroke-linecap="round"><path d="M240,306 l14,14 M254,306 l-14,14"/></g>
+<text x="300" y="344" font-size="12" fill="#b91c1c">bezpośrednio atakujący tam nie wejdzie, przez serwer sklepu tak</text>
+</svg>
+<figcaption>Rys. 8. SSRF. Atakujący nie przejdzie przez firewall, więc każe zrobić to serwerowi sklepu. Serwer pobiera klucze z usługi metadanych chmury albo stronę wewnętrznego panelu i oddaje wynik.</figcaption>
+</figure>
+
+<p>W chmurze SSRF jest szczególnie groźne, bo maszyny wirtualne mają wewnętrzną usługę metadanych, z której można pobrać tymczasowe klucze roli serwera. Opisuje to artykuł <a href="/artykuly/chmura-wirtualizacja">„Chmura i wirtualizacja”</a>. Według materiałów kursu SSRF umożliwia słaba walidacja wejścia, błędy w przetwarzaniu adresów i słaba kontrola dostępu między wewnętrznymi usługami. Obrona: allowlista dozwolonych adresów i domen, blokada adresów wewnętrznych w funkcjach pobierających, segmentacja i uwierzytelnianie także wewnątrz sieci.</p>
+
+<h2>7. Przechodzenie po katalogach i eskalacja uprawnień</h2>
+
+<h3>Directory traversal</h3>
+
+<p>Sklep ma link do pobrania regulaminu: <code>/pobierz?plik=regulamin.pdf</code>. Aplikacja dokleja nazwę pliku do katalogu z plikami i oddaje wynik. Jeśli nie sprawdza nazwy, atakujący poda <code>../</code>, czyli „katalog wyżej”. Kilka takich kroków wyprowadza go poza katalog strony (<strong>web root</strong>) do dowolnego pliku na serwerze. To <strong>przechodzenie po katalogach (directory traversal, path traversal)</strong>.</p>
+
+<figure>
+<svg viewBox="0 0 900 400" role="img" aria-labelledby="w9t" xmlns="http://www.w3.org/2000/svg">
+<title id="w9t">Directory traversal: z katalogu plików sklepu cztery kroki ../ w górę do korzenia i w dół do pliku /etc/passwd</title>
+<defs><marker id="w9r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker></defs>
+<g font-family="ui-monospace, Consolas, monospace" font-size="13">
+<rect x="40" y="30" width="70" height="34" rx="7" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/><text x="75" y="52" text-anchor="middle" fill="#0f172a">/</text>
+<rect x="150" y="100" width="90" height="34" rx="7" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/><text x="195" y="122" text-anchor="middle" fill="#7f1d1d">etc</text>
+<rect x="290" y="166" width="110" height="34" rx="7" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/><text x="345" y="188" text-anchor="middle" fill="#7f1d1d">passwd</text>
+<rect x="420" y="100" width="90" height="34" rx="7" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/><text x="465" y="122" text-anchor="middle" fill="#0f172a">var</text>
+<rect x="520" y="166" width="90" height="34" rx="7" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/><text x="565" y="188" text-anchor="middle" fill="#0f172a">www</text>
+<rect x="620" y="232" width="90" height="34" rx="7" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/><text x="665" y="254" text-anchor="middle" fill="#1e3a8a">sklep</text>
+<rect x="720" y="298" width="90" height="34" rx="7" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="765" y="320" text-anchor="middle" fill="#14532d">pliki</text>
+</g>
+<g stroke="#475569" stroke-width="1.5" fill="none">
+<path d="M75,64 L75,117 L148,117"/><path d="M195,134 L195,183 L288,183"/>
+<path d="M75,90 L380,90 L380,117 L418,117"/><path d="M465,134 L465,183 L518,183"/><path d="M565,200 L565,249 L618,249"/><path d="M665,266 L665,315 L718,315"/>
+</g>
+<rect x="612" y="222" width="270" height="140" rx="12" fill="none" stroke="#1d4ed8" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="620" y="352" font-size="11.5" fill="#1e3a8a">web root: tylko to miało być dostępne</text>
+<g stroke="#dc2626" stroke-width="2.5" fill="none">
+<path d="M812,306 C850,290 850,262 712,249" marker-end="url(#w9r)"/>
+<path d="M660,230 C660,215 640,195 612,187" marker-end="url(#w9r)"/>
+<path d="M560,164 C560,150 540,128 512,121" marker-end="url(#w9r)"/>
+<path d="M460,98 C440,60 200,44 112,47" marker-end="url(#w9r)"/>
+</g>
+<g font-size="12" font-weight="700" fill="#b91c1c">
+<text x="830" y="268">../ (1)</text><text x="664" y="206">../ (2)</text><text x="566" y="142">../ (3)</text><text x="300" y="46">../ (4)</text>
+</g>
+<path d="M60,66 C60,150 160,190 286,186" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#w9r)"/>
+<text x="50" y="230" font-size="12" font-weight="700" fill="#b91c1c">potem w dół: etc/passwd</text>
+<rect x="20" y="262" width="560" height="118" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+<g font-size="12.5" fill="#0f172a">
+<text x="36" y="286" font-weight="700">Żądanie atakującego</text>
+<text x="36" y="308" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#b91c1c">/pobierz?plik=../../../../etc/passwd</text>
+<text x="36" y="330">to samo zakodowane, żeby ominąć prosty filtr:</text>
+<text x="36" y="350" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#b91c1c">/pobierz?plik=..%2f..%2f..%2f..%2fetc%2fpasswd</text>
+<text x="36" y="372" font-size="12" fill="#14532d"><tspan font-weight="700">Obrona:</tspan> najpierw zdekoduj (kanonikalizacja), potem sprawdź ścieżkę.</text>
+</g>
+</svg>
+<figcaption>Rys. 9. Directory traversal. Każde ../ to katalog wyżej. Cztery kroki wyprowadzają z katalogu plików sklepu do korzenia, a stamtąd atakujący schodzi do dowolnego pliku systemu.</figcaption>
+</figure>
+
+<p>Filtr, który szuka ciągu <code>../</code>, przegra z wersją zakodowaną <code>..%2f</code>, bo serwer zdekoduje ją dopiero po sprawdzeniu. Dlatego slajdy mówią o <strong>ataku na kanonikalizację (canonicalization attack)</strong>. Obrona: najpierw sprowadzić ścieżkę do postaci kanonicznej (zdekodować i rozwinąć wszystkie <code>../</code>), dopiero potem sprawdzić, czy leży w dozwolonym katalogu. Jeszcze lepiej w ogóle nie przyjmować nazw plików od użytkownika, tylko numery z listy dozwolonych dokumentów.</p>
+
+<h3>Eskalacja uprawnień</h3>
+
+<p><strong>Eskalacja uprawnień (privilege escalation)</strong> to zdobycie większych praw, niż się dostało. Egzamin rozróżnia dwa kierunki:</p>
+<ul>
+<li><strong>pionowa (vertical)</strong>: zwykły użytkownik zostaje administratorem, na przykład przez błąd w kodzie, który pozwala wejść na <code>/admin</code> bez sprawdzenia roli,</li>
+<li><strong>pozioma (horizontal)</strong>: użytkownik dostaje się do danych innego użytkownika na tym samym poziomie, na przykład klient zmienia w adresie <code>/zamowienie?id=1001</code> na <code>1002</code> i widzi cudze zamówienie. W aplikacjach webowych to częstszy przypadek.</li>
+</ul>
+<p>Obrona: serwer sprawdza uprawnienia przy każdym żądaniu, nie tylko przy wyświetlaniu przycisków. Udaną eskalację zwykle widać po zachowaniu procesu, na przykład serwer WWW nagle uruchamia powłokę systemu. Dlatego materiały kursu każą logować i audytować procesy.</p>
+
+<h2>8. Błędy pamięci i wyścigi: buffer overflow i race condition</h2>
+
+<h3>Przepełnienie bufora (buffer overflow)</h3>
+
+<p>Program trzyma dane w pamięci w <strong>buforach</strong>, czyli w miejscach o z góry ustalonej wielkości. Wyobraź sobie formularz z kratkami na nazwisko: 16 kratek. Ktoś wpisuje 40 liter i pisze dalej po sąsiedniej rubryce, w tym po rubryce „dokąd odesłać dokument”. Tak działa <strong>przepełnienie bufora (buffer overflow)</strong>: program nie sprawdził długości danych, a nadmiar nadpisał sąsiednią pamięć.</p>
+
+<figure>
+<svg viewBox="0 0 900 360" role="img" aria-labelledby="w10t" xmlns="http://www.w3.org/2000/svg">
+<title id="w10t">Przepełnienie bufora: krótkie dane mieszczą się w buforze, za długie nadpisują sąsiednią pamięć i adres powrotu, więc program skacze do kodu atakującego</title>
+<defs><marker id="w10r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker></defs>
+<g font-size="12.5" font-weight="700" text-anchor="middle">
+<text x="245" y="28" fill="#1e3a8a">bufor na imię (16 znaków)</text>
+<text x="555" y="28" fill="#475569">inne dane</text>
+<text x="765" y="28" fill="#7f1d1d">adres powrotu</text>
+</g>
+<text x="20" y="66" font-size="13" font-weight="700" fill="#15803d">Normalnie</text>
+<g stroke-width="1.5">
+<rect x="120" y="44" width="250" height="40" rx="6" fill="#dbeafe" stroke="#1d4ed8"/>
+<rect x="490" y="44" width="130" height="40" rx="6" fill="#f1f5f9" stroke="#94a3b8"/>
+<rect x="680" y="44" width="170" height="40" rx="6" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
+</g>
+<g font-family="ui-monospace, Consolas, monospace" font-size="13">
+<text x="132" y="69" fill="#1e3a8a">Anna</text><text x="372" y="69" fill="#64748b"> </text>
+<text x="555" y="69" text-anchor="middle" fill="#475569">licznik=1</text>
+<text x="765" y="69" text-anchor="middle" fill="#14532d">wróć do sklepu</text>
+</g>
+<text x="380" y="69" font-size="11.5" fill="#64748b">reszta wolna</text>
+<text x="20" y="146" font-size="13" font-weight="700" fill="#b91c1c">Atak</text>
+<g stroke-width="1.5">
+<rect x="120" y="124" width="250" height="40" rx="6" fill="#fee2e2" stroke="#dc2626"/>
+<rect x="370" y="124" width="310" height="40" rx="0" fill="#fee2e2" stroke="#dc2626"/>
+<rect x="680" y="124" width="170" height="40" rx="6" fill="#dc2626" stroke="#7f1d1d" stroke-width="2"/>
+</g>
+<g font-family="ui-monospace, Consolas, monospace" font-size="13">
+<text x="132" y="149" fill="#7f1d1d">AAAAAAAAAAAAAAAA</text>
+<text x="382" y="149" fill="#7f1d1d">AAAAAAAAAAAAAAAAAAAAAAAA</text>
+<text x="765" y="149" text-anchor="middle" font-weight="700" fill="#ffffff">skocz do 0x41…</text>
+</g>
+<path d="M370,178 L850,178" stroke="#dc2626" stroke-width="2.5" marker-end="url(#w10r)"/>
+<text x="735" y="198" font-size="12" text-anchor="end" fill="#b91c1c">dane wylewają się poza bufor i nadpisują to, co leży obok</text>
+<rect x="680" y="222" width="170" height="54" rx="10" fill="#0f172a"/>
+<text x="765" y="245" font-size="12.5" font-weight="700" text-anchor="middle" fill="#fca5a5">kod atakującego</text>
+<text x="765" y="263" font-size="11.5" text-anchor="middle" fill="#e2e8f0">np. powłoka systemu</text>
+<line x1="765" y1="166" x2="765" y2="218" stroke="#dc2626" stroke-width="2.5" marker-end="url(#w10r)"/>
+<rect x="20" y="222" width="620" height="126" rx="12" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.5"/>
+<text x="38" y="248" font-size="13" font-weight="700" fill="#14532d">Obrona</text>
+<g font-size="12.5" fill="#14532d">
+<text x="38" y="272">sprawdzanie długości danych i stałe rozmiary buforów w kodzie</text>
+<text x="38" y="294">języki z bezpiecznym typowaniem (type-safe): Java, C#, Rust, Python</text>
+<text x="38" y="316">mechanizmy systemu: losowe adresy pamięci (ASLR), pamięć bez wykonywania (DEP)</text>
+<text x="38" y="338">fuzzing przed wydaniem, łatki</text>
+</g>
+</svg>
+<figcaption>Rys. 10. Przepełnienie bufora. Imię mieści się w swoich kratkach. Ciąg liter od atakującego nadpisuje sąsiednie dane i adres powrotu, a program zamiast wrócić tam, skąd przyszedł, skacze do kodu atakującego.</figcaption>
+</figure>
+
+<p>Najgroźniejsze jest nadpisanie <strong>adresu powrotu</strong>, czyli miejsca, do którego program ma wrócić po zakończeniu funkcji. Atakujący wstawia tam adres własnego kodu i przejmuje program. Ten problem dotyczy głównie programów napisanych w C i C++, które nie pilnują granic pamięci. Języki z bezpiecznym typowaniem (type-safe) w dużej mierze go wykluczają. Pokrewne pojęcie z modułu 8 to <strong>wstrzyknięcie do pamięci (memory injection)</strong>: wpisanie złośliwego kodu do pamięci działającego procesu, często bez zapisywania czegokolwiek na dysku.</p>
+
+<h3>Wyścig (race condition) i TOCTOU</h3>
+
+<p><strong>Wyścig (race condition)</strong> powstaje, gdy wynik zależy od kolejności i czasu zdarzeń, a program zakłada, że nic się nie zmieni między dwoma krokami. Najważniejsza odmiana to <strong>TOCTOU (time-of-check to time-of-use)</strong>: program coś sprawdza, a chwilę później z tego korzysta. Atakujący wciska się w tę chwilę.</p>
+
+<figure>
+<svg viewBox="0 0 900 370" role="img" aria-labelledby="w11t" xmlns="http://www.w3.org/2000/svg">
+<title id="w11t">Race condition TOCTOU: dwa równoczesne zakupy kartą podarunkową z saldem 500 zł przechodzą sprawdzenie salda, zanim którekolwiek je zmniejszy</title>
+<defs><marker id="w11a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+<line x1="120" y1="290" x2="880" y2="290" stroke="#475569" stroke-width="2" marker-end="url(#w11a)"/>
+<text x="870" y="312" font-size="12" text-anchor="end" fill="#475569">czas</text>
+<text x="20" y="80" font-size="13" font-weight="700" fill="#1e3a8a">Zakup A</text>
+<text x="20" y="98" font-size="11.5" fill="#1e3a8a">laptop, 500 zł</text>
+<text x="20" y="190" font-size="13" font-weight="700" fill="#7c3aed">Zakup B</text>
+<text x="20" y="208" font-size="11.5" fill="#7c3aed">telewizor, 500 zł</text>
+<rect x="300" y="40" width="210" height="210" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="405" y="34" font-size="12" font-weight="700" text-anchor="middle" fill="#b91c1c">okno wyścigu</text>
+<g font-size="12">
+<rect x="130" y="60" width="160" height="54" rx="8" fill="#dbeafe" stroke="#1d4ed8"/>
+<text x="140" y="82" font-weight="700" fill="#1e3a8a">sprawdź saldo</text><text x="140" y="100" fill="#1e3a8a">500 ≥ 500, OK</text>
+<rect x="520" y="60" width="170" height="54" rx="8" fill="#dbeafe" stroke="#1d4ed8"/>
+<text x="530" y="82" font-weight="700" fill="#1e3a8a">odejmij 500</text><text x="530" y="100" fill="#1e3a8a">saldo = 0</text>
+<rect x="320" y="170" width="170" height="54" rx="8" fill="#ede9fe" stroke="#7c3aed"/>
+<text x="330" y="192" font-weight="700" fill="#5b21b6">sprawdź saldo</text><text x="330" y="210" fill="#5b21b6">nadal 500, OK</text>
+<rect x="710" y="170" width="170" height="54" rx="8" fill="#ede9fe" stroke="#7c3aed"/>
+<text x="720" y="192" font-weight="700" fill="#5b21b6">odejmij 500</text><text x="720" y="210" fill="#b91c1c">saldo = −500</text>
+</g>
+<g stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="3 4">
+<line x1="210" y1="116" x2="210" y2="262"/><line x1="405" y1="226" x2="405" y2="262"/><line x1="605" y1="116" x2="605" y2="262"/><line x1="795" y1="226" x2="795" y2="262"/>
+</g>
+<g font-size="11.5" text-anchor="middle" fill="#475569">
+<text x="210" y="276">check A</text><text x="405" y="276">check B</text><text x="605" y="276">use A</text><text x="795" y="276">use B</text>
+</g>
+<rect x="20" y="322" width="860" height="40" rx="10" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.5"/>
+<text x="38" y="347" font-size="12.5" fill="#14532d"><tspan font-weight="700">Obrona:</tspan> sprawdzenie i zmiana jako jedna niepodzielna operacja (atomowa), blokada na czas zmiany.</text>
+</svg>
+<figcaption>Rys. 11. Race condition. Oba zakupy sprawdzają saldo, zanim którykolwiek je zmniejszy, więc karta podarunkowa za 500 zł płaci za towar za 1000 zł.</figcaption>
+</figure>
+
+<p>Klasyczny przykład z systemów: program z prawami administratora sprawdza, czy plik należy do użytkownika, a potem go otwiera. W tej chwili atakujący podmienia plik na dowiązanie do pliku systemowego. Obrona jest zawsze podobna: <strong>operacje atomowe</strong> (sprawdzenie i zmiana w jednym niepodzielnym kroku), blokady i sprawdzanie zasobu w momencie użycia, nie wcześniej.</p>
+
+<div class="tldr">
+<p><strong>W skrócie:</strong> SQLi zmienia zapytanie do bazy, XSS uruchamia skrypt u innych użytkowników, CSRF wysyła żądanie z przeglądarki zalogowanej ofiary, SSRF każe serwerowi sięgnąć do sieci wewnętrznej, traversal wychodzi poza katalog strony. Buffer overflow nadpisuje pamięć, race condition wykorzystuje chwilę między sprawdzeniem a użyciem.</p>
+</div>
+
+<h2>9. Obrona: bezpieczne programowanie i warstwy ochrony</h2>
+
+<p>Moduł 11 zbiera praktyki <strong>bezpiecznego programowania (secure coding)</strong>. Najważniejsze z nich:</p>
+<ul>
+<li><strong>Walidacja wejścia (input validation) po stronie serwera.</strong> Sprawdzanie w przeglądarce (JavaScript) jest wygodne, bo użytkownik od razu widzi błąd, ale atakujący z proxy je omija. Kontrolą bezpieczeństwa jest tylko sprawdzenie na serwerze.</li>
+<li><strong>Allowlista zamiast blocklisty.</strong> Allowlista mówi, jak wyglądają dobre dane (numer zamówienia to tylko cyfry, kod pocztowy to wzór 00-000), i odrzuca wszystko inne. Blocklista próbuje wymienić wszystkie złe znaki i zawsze przegra z kolejnym sposobem kodowania.</li>
+<li><strong>Kodowanie na wyjściu (output encoding).</strong> Dane wstawiane do strony zamienia się na bezpieczny tekst, więc <code>&lt;script&gt;</code> wyświetla się jako napis, a nie uruchamia.</li>
+<li><strong>Zapytania parametryzowane i procedury składowane</strong> przeciw SQL injection.</li>
+<li><strong>Obsługa błędów (error handling).</strong> Użytkownik widzi ogólny komunikat i numer błędu, szczegóły (stos wywołań, zapytanie SQL) trafiają tylko do logu.</li>
+<li><strong>Zarządzanie pamięcią</strong>: sprawdzanie długości, stałe rozmiary buforów, kontrolowane formaty napisów, języki type-safe.</li>
+<li><strong>Bezpieczne ciasteczka</strong> z atrybutami Secure, HttpOnly i SameSite oraz ograniczonym czasem życia.</li>
+<li><strong>Brak sekretów w kodzie</strong>: hasła i klucze API w sejfie, nie w repozytorium.</li>
+</ul>
+
+<p>Do tego dochodzą narzędzia i warstwy, które łapią to, czego nie złapał programista. Im wcześniej w cyklu tworzenia oprogramowania zaczyna się testy, tym tańsza jest poprawka. Takie przesuwanie testów na początek prac nazywa się <strong>shift-left</strong>.</p>
+
+<table>
+<thead><tr><th>Narzędzie</th><th>Kiedy działa</th><th>Co robi</th></tr></thead>
+<tbody>
+<tr><td>przegląd kodu (code review)</td><td>przed wydaniem</td><td>druga osoba czyta kod i szuka błędów logiki</td></tr>
+<tr><td>analiza statyczna (SAST)</td><td>przed wydaniem, na kodzie źródłowym</td><td>automat szuka groźnych wzorców, np. sklejania SQL</td></tr>
+<tr><td>analiza dynamiczna (DAST)</td><td>na działającej aplikacji, np. środowisku testowym</td><td>skaner atakuje aplikację z zewnątrz jak napastnik</td></tr>
+<tr><td>fuzzing</td><td>przed wydaniem</td><td>tysiące losowych lub zniekształconych danych wejściowych, szukanie awarii (mutation-based i generation-based)</td></tr>
+<tr><td>analiza składu oprogramowania (SCA), SBOM</td><td>cały czas</td><td>lista bibliotek w aplikacji i sprawdzanie ich znanych podatności</td></tr>
+<tr><td>analiza interaktywna (IAST)</td><td>na działającej aplikacji, w testach</td><td>łączy analizę kodu z testowaniem działającej aplikacji (interactive application security testing)</td></tr>
+<tr><td>podpisywanie kodu (code signing)</td><td>przy dystrybucji</td><td>potwierdza wydawcę i integralność, ale nie naprawia błędów</td></tr>
+<tr><td>WAF</td><td>w czasie działania</td><td>filtruje znane ataki przed aplikacją, kontrola zastępcza, gdy łatki jeszcze nie ma</td></tr>
+<tr><td>piaskownica (sandbox)</td><td>w czasie działania</td><td>izoluje program od systemu i sieci, np. każda karta przeglądarki</td></tr>
+</tbody>
+</table>
+
+<h2>10. Ślady ataków w logach serwera WWW</h2>
+
+<p>Egzamin pokazuje czasem kilka linijek <strong>logu ruchu (access log)</strong> i pyta, co się stało. Sam złośliwy ciąg w logu oznacza tylko próbę. O tym, czy próba się udała, mówi <strong>kod statusu</strong>. Drugim źródłem jest <strong>log błędów (error log)</strong>, w którym aplikacja zapisuje szczegóły awarii.</p>
+
+<figure>
+<svg viewBox="0 0 900 360" role="img" aria-labelledby="w12t" xmlns="http://www.w3.org/2000/svg">
+<title id="w12t">Fragment logu serwera WWW sklepu z próbami directory traversal, SQL injection i XSS oraz opisem, co oznacza każdy kod statusu</title>
+<rect x="15" y="12" width="560" height="270" rx="10" fill="#0f172a"/>
+<text x="30" y="36" font-size="12" font-weight="700" fill="#94a3b8">access.log, sklep.example.com</text>
+<g font-family="ui-monospace, Consolas, monospace" font-size="11.5" fill="#e2e8f0">
+<text x="30" y="66">203.0.113.7 10:02:11 GET /pobierz?plik=..%2fetc%2fpasswd <tspan fill="#fbbf24">404</tspan></text>
+<text x="30" y="90">203.0.113.7 10:02:12 GET /pobierz?plik=..%2f..%2fetc%2f… <tspan fill="#fbbf24">404</tspan></text>
+<text x="30" y="114">203.0.113.7 10:02:12 GET /pobierz?plik=..%2f..%2f..%2f… <tspan fill="#fbbf24">404</tspan></text>
+<text x="30" y="138"><tspan fill="#fca5a5">203.0.113.7 10:02:13 GET /pobierz?plik=(4 x ..%2f)etc… </tspan><tspan fill="#f87171" font-weight="700">200</tspan></text>
+<text x="30" y="178">198.51.100.9 11:40:05 GET /produkty?id=42 <tspan fill="#86efac">200</tspan></text>
+<text x="30" y="202"><tspan fill="#fca5a5">198.51.100.9 11:40:09 GET /produkty?id=42%27 </tspan><tspan fill="#f87171" font-weight="700">500</tspan></text>
+<text x="30" y="242">198.51.100.20 12:15:31 GET /szukaj?q=%3Cscript%3E… <tspan fill="#86efac">200</tspan></text>
+<text x="30" y="266">198.51.100.20 12:15:40 GET /admin <tspan fill="#fbbf24">403</tspan></text>
+</g>
+<g font-size="12">
+<path d="M580,66 L590,66 L590,126 L580,126" fill="none" stroke="#d97706" stroke-width="2"/>
+<text x="600" y="84" font-weight="700" fill="#78350f">seria 404: zgadywanie, ile</text>
+<text x="600" y="102" font-weight="700" fill="#78350f">razy ../ potrzeba</text>
+<text x="600" y="120" fill="#78350f">próby nieudane</text>
+<path d="M580,138 L596,138" stroke="#dc2626" stroke-width="2"/>
+<text x="600" y="142" font-weight="700" fill="#b91c1c">200: plik passwd został wydany!</text>
+<path d="M580,202 L596,202" stroke="#dc2626" stroke-width="2"/>
+<text x="600" y="198" font-weight="700" fill="#b91c1c">500 po samym apostrofie:</text>
+<text x="600" y="216" fill="#b91c1c">zapytanie SQL się złamało, podatne</text>
+<path d="M580,242 L596,242" stroke="#d97706" stroke-width="2"/>
+<text x="600" y="238" font-weight="700" fill="#78350f">próba XSS: 200 nic nie przesądza,</text>
+<text x="600" y="256" fill="#78350f">sprawdź, czy odpowiedź zawiera skrypt</text>
+<path d="M580,266 L596,266" stroke="#16a34a" stroke-width="2"/>
+<text x="600" y="278" font-weight="700" fill="#15803d">403: dostęp zablokowany</text>
+</g>
+<rect x="15" y="298" width="870" height="52" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="32" y="320" font-size="12.5" fill="#0f172a"><tspan font-weight="700">Co dalej po udanym traversal:</tspan> zablokować adres 203.0.113.7, poprawić walidację ścieżki,</text>
+<text x="32" y="339" font-size="12.5" fill="#0f172a">ustalić, które pliki wyciekły, i zmienić hasła oraz klucze, które mogły w nich być.</text>
+</svg>
+<figcaption>Rys. 12. Uproszczony log serwera sklepu. Seria 404 i na końcu 200 przy traversal to udany atak. Kod 500 po wysłaniu samego apostrofu zdradza SQL injection.</figcaption>
+</figure>
+
+<p>Logi serwera WWW powinny trafiać do SIEM, gdzie reguły wyszukują typowe ciągi (<code>%27</code>, <code>UNION</code>, <code>&lt;script</code>, <code>..%2f</code>) i nietypowe serie błędów z jednego adresu. Notatki CompTIA zwracają też uwagę na zachowanie procesu: serwer WWW, który uruchamia powłokę systemu albo łączy się z nieznanym adresem, to znak udanego ataku na aplikację.</p>
+
+<h2>11. Ataki na aplikacje w Security+: scenariusze i pułapki</h2>
+
+<table>
+<thead><tr><th>Co widzisz w pytaniu</th><th>Atak</th></tr></thead>
+<tbody>
+<tr><td><code>' OR 1=1--</code>, apostrof, słowa SELECT albo UNION w polu formularza</td><td>SQL injection</td></tr>
+<tr><td><code>&lt;script&gt;</code> albo <code>alert(</code> w komentarzu, który widzą inni</td><td>stored (persistent) XSS</td></tr>
+<tr><td>skrypt w parametrze linku z maila, działa u klikającego</td><td>reflected XSS</td></tr>
+<tr><td>zalogowany użytkownik odwiedza obcą stronę, a w jego koncie zmienia się e-mail lub hasło</td><td>CSRF</td></tr>
+<tr><td>parametr <code>url=</code> wskazuje adres wewnętrzny albo 169.254.169.254</td><td>SSRF</td></tr>
+<tr><td><code>../</code> albo <code>..%2f</code> w parametrze z nazwą pliku</td><td>directory traversal</td></tr>
+<tr><td><code>&lt;!ENTITY … SYSTEM "file://…"&gt;</code></td><td>XXE (XML injection)</td></tr>
+<tr><td>filtr w nawiasach z <code>&amp;</code>, dopisany warunek zawsze prawdziwy</td><td>LDAP injection</td></tr>
+<tr><td>znak <code>|</code> albo <code>;</code> i polecenie systemowe w parametrze</td><td>command injection</td></tr>
+<tr><td>bardzo długi ciąg znaków, awaria programu, skok do innego kodu</td><td>buffer overflow</td></tr>
+<tr><td>dwa równoczesne żądania wydają to samo saldo albo kupon dwa razy</td><td>race condition, TOCTOU</td></tr>
+<tr><td>atakujący używa skradzionego ciasteczka i omija MFA</td><td>replay, session hijacking</td></tr>
+<tr><td>klient zmienia numer w URL i widzi cudze zamówienie</td><td>pozioma eskalacja uprawnień</td></tr>
+<tr><td>zwykły użytkownik dostaje prawa administratora</td><td>pionowa eskalacja uprawnień</td></tr>
+</tbody>
+</table>
+
+<p>Typowe pułapki:</p>
+<ul>
+<li><strong>XSS a CSRF.</strong> XSS uruchamia skrypt atakującego na zaufanej stronie. CSRF nie uruchamia żadnego skryptu na zaufanej stronie, tylko wysyła do niej żądanie z obcej strony, korzystając z ciasteczka ofiary. XSS może posłużyć do CSRF, ale to różne ataki.</li>
+<li><strong>CSRF a SSRF.</strong> CSRF: oszukana przeglądarka użytkownika (client-side). SSRF: oszukany serwer (server-side).</li>
+<li><strong>Walidacja po stronie klienta</strong> nie jest kontrolą bezpieczeństwa. Jeśli odpowiedź mówi „dodaj sprawdzanie w JavaScript”, to zwykle zła odpowiedź.</li>
+<li><strong>Allowlista</strong> jest lepsza niż blocklista. Blocklista przegra z kodowaniem procentowym.</li>
+<li><strong>HttpOnly</strong> chroni ciasteczko przed kradzieżą przez XSS, <strong>Secure</strong> przed podsłuchem, <strong>SameSite</strong> przed CSRF.</li>
+<li><strong>Kod 200 przy ataku w logu</strong> oznacza, że serwer odpowiedział normalnie, czyli przy traversal atak się udał. 403 i 404 to próby nieudane. 500 po apostrofie wskazuje na podatność na SQLi.</li>
+<li><strong>Code signing</strong> potwierdza, kto wydał program, ale nie naprawia błędów w kodzie. <strong>WAF</strong> to kontrola zastępcza, nie zastępuje poprawki.</li>
+</ul>
+
+<h2>12. Słowniczek PL / EN</h2>
+
+<table>
+<thead><tr><th>Polski</th><th>English</th><th>W jednym zdaniu</th></tr></thead>
+<tbody>
+<tr><td>żądanie / odpowiedź</td><td>request / response</td><td>to, co wysyła przeglądarka / to, co odsyła serwer</td></tr>
+<tr><td>metody HTTP</td><td>GET, POST, PUT</td><td>pobierz zasób / wyślij dane / utwórz lub zastąp zasób</td></tr>
+<tr><td>kod statusu</td><td>status code</td><td>liczba w odpowiedzi: 200 sukces, 403 zakaz, 404 brak, 500 błąd</td></tr>
+<tr><td>kodowanie procentowe</td><td>percent encoding</td><td>zapis znaku jako % i kodu szesnastkowego, np. %27 = '</td></tr>
+<tr><td>ciasteczko, identyfikator sesji</td><td>cookie, session ID</td><td>„opaska”, która po zalogowaniu zastępuje hasło</td></tr>
+<tr><td>powtórzenie, przejęcie sesji</td><td>replay, session hijacking</td><td>użycie skradzionego ciasteczka lub tokenu do cudzej sesji</td></tr>
+<tr><td>atrybuty ciasteczka</td><td>Secure, HttpOnly, SameSite</td><td>tylko HTTPS / niewidoczne dla skryptu / nie z obcych stron</td></tr>
+<tr><td>wstrzyknięcie</td><td>injection</td><td>dane od użytkownika potraktowane jak kod</td></tr>
+<tr><td>wstrzyknięcie SQL</td><td>SQL injection (SQLi)</td><td>dane zmieniają zapytanie do bazy</td></tr>
+<tr><td>zapytanie parametryzowane</td><td>parameterized query, prepared statement</td><td>zapytanie, w którym dane idą osobno od polecenia</td></tr>
+<tr><td>procedura składowana</td><td>stored procedure</td><td>gotowa logika zapisana w bazie danych</td></tr>
+<tr><td>skrypty między witrynami</td><td>cross-site scripting (XSS)</td><td>skrypt atakującego uruchamiany na zaufanej stronie</td></tr>
+<tr><td>XSS zapisany / odbity</td><td>stored (persistent) / reflected XSS</td><td>skrypt w aplikacji / skrypt w linku</td></tr>
+<tr><td>fałszowanie żądań między witrynami</td><td>cross-site request forgery (CSRF, XSRF)</td><td>żądanie z przeglądarki zalogowanej ofiary bez jej wiedzy</td></tr>
+<tr><td>fałszowanie żądań po stronie serwera</td><td>server-side request forgery (SSRF)</td><td>serwer wysyła żądanie pod adres wybrany przez atakującego</td></tr>
+<tr><td>zdezorientowany zastępca</td><td>confused deputy</td><td>ktoś z uprawnieniami wykonuje cudzą wolę</td></tr>
+<tr><td>token anty-CSRF</td><td>anti-CSRF token</td><td>losowa wartość w formularzu, której obca strona nie zna</td></tr>
+<tr><td>przechodzenie po katalogach</td><td>directory (path) traversal</td><td>wyjście poza katalog strony przez ../</td></tr>
+<tr><td>kanonikalizacja</td><td>canonicalization</td><td>sprowadzenie ścieżki do jednej postaci przed sprawdzeniem</td></tr>
+<tr><td>wstrzyknięcie poleceń</td><td>command injection</td><td>uruchomienie poleceń systemu przez parametr aplikacji</td></tr>
+<tr><td>encja zewnętrzna XML</td><td>XML External Entity (XXE)</td><td>parser XML wstawia do odpowiedzi plik z serwera</td></tr>
+<tr><td>eskalacja uprawnień pionowa / pozioma</td><td>vertical / horizontal privilege escalation</td><td>wyższe prawa / dane innego użytkownika</td></tr>
+<tr><td>przepełnienie bufora / wstrzyknięcie do pamięci</td><td>buffer overflow / memory injection</td><td>nadpisanie sąsiedniej pamięci / kod wpisany do pamięci procesu</td></tr>
+<tr><td>wyścig</td><td>race condition, TOCTOU</td><td>atak w chwili między sprawdzeniem a użyciem</td></tr>
+<tr><td>walidacja wejścia</td><td>input validation</td><td>sprawdzenie danych od użytkownika po stronie serwera</td></tr>
+<tr><td>lista dozwolonych / zabronionych</td><td>allowlist / blocklist</td><td>przepuść tylko dobre / odrzuć znane złe</td></tr>
+<tr><td>kodowanie na wyjściu</td><td>output encoding</td><td>zamiana znaków specjalnych na bezpieczny tekst</td></tr>
+<tr><td>analiza statyczna / dynamiczna</td><td>SAST / DAST</td><td>sprawdzanie kodu źródłowego / działającej aplikacji</td></tr>
+<tr><td>testowanie losowymi danymi</td><td>fuzzing</td><td>zasypywanie aplikacji dziwnymi danymi w poszukiwaniu awarii</td></tr>
+<tr><td>zapora aplikacji WWW / piaskownica</td><td>WAF / sandbox</td><td>filtr znanych ataków przed aplikacją / izolacja programu od systemu</td></tr>
+</tbody>
+</table>

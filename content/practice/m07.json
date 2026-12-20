@@ -1,0 +1,1346 @@
+{
+  "module": "m07",
+  "title": "Moduł 7: Odporność i bezpieczeństwo obiektów",
+  "questions": [
+    {
+      "id": "p07-001",
+      "module": "m07",
+      "lesson": "7.1",
+      "domain": 4,
+      "objective": "4.2",
+      "difficulty": 1,
+      "question": "Nowa polityka wymaga, by nazwa każdego serwera zawierała lokalizację, funkcję i numer, na przykład WAW-WEB-01, oraz była zgodna z zasadami nazw hostów DNS. Którą praktykę wdraża firma?",
+      "options": [
+        "Naming conventions",
+        "Asset classification",
+        "Baseline configuration",
+        "Network rack layout"
+      ],
+      "correct": 0,
+      "justification": "Standard naming conventions to spójne nazwy zawierające typ i funkcję zasobu, identyfikator i lokalizację, zgodne z zasadami nazw hostów i DNS. Asset classification dotyczy wartości i krytyczności zasobu. Baseline configuration to lista wymaganych ustawień, a network rack layout pokazuje rozmieszczenie sprzętu w szafie.",
+      "tags": [
+        "naming conventions",
+        "asset identification"
+      ]
+    },
+    {
+      "id": "p07-002",
+      "module": "m07",
+      "lesson": "7.1",
+      "domain": 1,
+      "objective": "1.2",
+      "difficulty": 2,
+      "question": "Nowy administrator sieci musi szybko zrozumieć, jakie podsieci IP istnieją w firmie i jak zaadresowane są poszczególne segmenty. Który dokument NAJLEPIEJ mu w tym pomoże?",
+      "options": [
+        "Physical network topology",
+        "Network rack layout",
+        "Logical network topology",
+        "Configuration baseline"
+      ],
+      "correct": 2,
+      "justification": "Logiczna topologia sieci (IP) pokazuje adresację i podsieci, czyli dokładnie to, czego szuka administrator. Physical network topology pokazuje fizyczne połączenia urządzeń, network rack layout rozmieszczenie sprzętu w szafie, a configuration baseline to lista wymaganych ustawień, nie mapa sieci.",
+      "tags": [
+        "network diagrams",
+        "logical topology"
+      ]
+    },
+    {
+      "id": "p07-003",
+      "module": "m07",
+      "lesson": "7.1",
+      "domain": 4,
+      "objective": "4.2",
+      "difficulty": 2,
+      "question": "Magazyn sprzętu IT chce automatycznie lokalizować laptopy na regałach bez skanowania każdego kodu kreskowego z bliska. Które rozwiązanie NAJLEPIEJ to umożliwi?",
+      "options": [
+        "Network scans",
+        "RFID tags",
+        "MDM agents",
+        "Naming conventions"
+      ],
+      "correct": 1,
+      "justification": "RFID tags pozwalają identyfikować i śledzić fizyczne zasoby radiowo, bez kontaktu wzrokowego. Network scans widzą tylko urządzenia podłączone do sieci, MDM agents zarządzają urządzeniami mobilnymi, a naming conventions porządkują nazwy, ale niczego nie lokalizują.",
+      "tags": [
+        "RFID",
+        "asset identification"
+      ]
+    },
+    {
+      "id": "p07-004",
+      "module": "m07",
+      "lesson": "7.1",
+      "domain": 4,
+      "objective": "4.2",
+      "difficulty": 1,
+      "question": "Po audycie okazało się, że nikt nie odpowiada za aktualizacje kilkunastu serwerów, bo nie mają przypisanego właściciela. Na którym etapie cyklu życia zasobu firma popełniła błąd?",
+      "options": [
+        "Planning",
+        "Monitoring",
+        "Disposal",
+        "Assignment"
+      ],
+      "correct": 3,
+      "justification": "Na etapie assignment (accounting) ustala się jasną odpowiedzialność za bezpieczeństwo i utrzymanie zasobu, więc brak właściciela to błąd właśnie tutaj. Planning określa potrzebę, budżet i ryzyka, monitoring buduje długoterminową inwentaryzację, a disposal to wycofanie zasobu z użycia i usunięcie danych.",
+      "tags": [
+        "asset lifecycle",
+        "assignment/accounting",
+        "ownership"
+      ]
+    },
+    {
+      "id": "p07-005",
+      "module": "m07",
+      "lesson": "7.1",
+      "domain": 4,
+      "objective": "4.2",
+      "difficulty": 2,
+      "question": "Administrator podejrzewa, że pracownicy podłączają do firmowego LAN prywatne urządzenia, których nie ma w ewidencji zasobów. Które narzędzie NAJLEPIEJ wykryje takie urządzenia?",
+      "options": [
+        "RFID tags",
+        "Manual inventory",
+        "Network scanning",
+        "Naming conventions"
+      ],
+      "correct": 2,
+      "justification": "Network scanning wykrywa wszystkie urządzenia aktywne w sieci, także te, których nie ma w ewidencji, więc odsłania nieautoryzowany sprzęt. RFID tags działają tylko na sprzęcie, który firma sama oznaczyła, manual inventory obejmuje wyłącznie znane zasoby, a naming conventions porządkują nazwy własnych hostów i niczego nie wykrywają.",
+      "tags": [
+        "asset tracking",
+        "network scanning",
+        "rogue devices"
+      ]
+    },
+    {
+      "id": "p07-006",
+      "module": "m07",
+      "lesson": "7.1",
+      "domain": 4,
+      "objective": "4.2",
+      "difficulty": 2,
+      "question": "Firma potrzebuje narzędzi, które będą zbierać, przechowywać, aktualizować i raportować informacje o wszystkich elementach konfiguracji. Czego NAJLEPIEJ szuka?",
+      "options": [
+        "Configuration management system",
+        "Security information and event management",
+        "Mobile Device Management",
+        "Cloud asset discovery"
+      ],
+      "correct": 0,
+      "justification": "Configuration management system (CMS) to narzędzia, które zbierają, przechowują, aktualizują i raportują informacje o CI oraz pozwalają nimi zarządzać. SIEM koreluje zdarzenia bezpieczeństwa, MDM zarządza urządzeniami mobilnymi, a cloud asset discovery tylko wykrywa zasoby w chmurze.",
+      "tags": [
+        "CMS",
+        "configuration item"
+      ]
+    },
+    {
+      "id": "p07-007",
+      "module": "m07",
+      "lesson": "7.1",
+      "domain": 4,
+      "objective": "4.2",
+      "difficulty": 1,
+      "question": "Zespół IT określa, po co firmie nowa macierz dyskowa, jaki jest budżet, jakie ryzyka niesie i jakiego zwrotu się spodziewa. Na którym etapie cyklu życia zasobu jest zespół?",
+      "options": [
+        "Acquisition",
+        "Assignment",
+        "Monitoring",
+        "Planning"
+      ],
+      "correct": 3,
+      "justification": "Na etapie planning (scoping) określa się potrzebę, budżet, ryzyka i oczekiwany zwrot. Acquisition to zakup i zapisanie własności, assignment to przypisanie odpowiedzialności, a monitoring to długoterminowa inwentaryzacja.",
+      "tags": [
+        "asset lifecycle",
+        "planning"
+      ]
+    },
+    {
+      "id": "p07-008",
+      "module": "m07",
+      "lesson": "7.1",
+      "domain": 4,
+      "objective": "4.2",
+      "difficulty": 3,
+      "question": "Przed wdrożeniem systemu do zarządzania zasobami zespół ustala, które zasoby, dane, systemy i zależności zostaną objęte projektem. Jak nazywa się ta czynność?",
+      "options": [
+        "Planning",
+        "Scoping",
+        "Procurement",
+        "Classification"
+      ],
+      "correct": 1,
+      "justification": "Scoping określa, jakie zasoby, dane, systemy i zależności uwzględnić. Planning odpowiada na pytanie, jaki wynik osiągnąć i jak do niego dojść. Procurement to zakup zasobu, a classification to ocena wartości, wrażliwości lub krytyczności.",
+      "tags": [
+        "scoping",
+        "asset lifecycle"
+      ]
+    },
+    {
+      "id": "p07-009",
+      "module": "m07",
+      "lesson": "7.1",
+      "domain": 4,
+      "objective": "4.2",
+      "difficulty": 2,
+      "question": "Dział zakupów porównuje dwie zapory. Tańsza w zakupie ma droższe wsparcie, licencje i zużycie energii w ciągu pięciu lat. Które pojęcie NAJLEPIEJ ujmuje to porównanie?",
+      "options": [
+        "Total cost of ownership",
+        "Mean time between failures",
+        "Recovery point objective",
+        "Asset classification"
+      ],
+      "correct": 0,
+      "justification": "Przy zakupie liczy się total cost of ownership (TCO), czyli wszystkie koszty w całym cyklu życia zasobu, a nie sama cena. MTBF to średni czas do awarii, RPO to akceptowalna utrata danych, a asset classification to ocena wartości i wrażliwości zasobu.",
+      "tags": [
+        "TCO",
+        "procurement"
+      ]
+    },
+    {
+      "id": "p07-010",
+      "module": "m07",
+      "lesson": "7.1",
+      "domain": 4,
+      "objective": "4.2",
+      "difficulty": 2,
+      "question": "Firma oznacza każdy serwer etykietą krytyczny, ważny lub standardowy, w zależności od wartości i wrażliwości przetwarzanych danych, żeby ustalić priorytety ochrony. Co robi firma?",
+      "options": [
+        "Asset enumeration",
+        "Data sanitization",
+        "Asset classification",
+        "Capacity planning"
+      ],
+      "correct": 2,
+      "justification": "Na etapie assignment i accounting zasoby klasyfikuje się według wartości, wrażliwości lub krytyczności. Asset enumeration to spis zasobów, data sanitization to usuwanie danych przy wycofaniu, a capacity planning to prognozowanie potrzebnych zasobów.",
+      "tags": [
+        "classification",
+        "assignment"
+      ]
+    },
+    {
+      "id": "p07-011",
+      "module": "m07",
+      "lesson": "7.1",
+      "domain": 4,
+      "objective": "4.2",
+      "difficulty": 3,
+      "question": "Handlowcy pracują na służbowych smartfonach poza biurem i prawie nigdy nie łączą się z siecią LAN firmy. Które narzędzie NAJLEPIEJ zapewni aktualną inwentaryzację tych urządzeń?",
+      "options": [
+        "Network scanning tools",
+        "Mobile Device Management",
+        "Manual inventory",
+        "RFID tags"
+      ],
+      "correct": 1,
+      "justification": "MDM zarządza urządzeniami mobilnymi i raportuje ich stan niezależnie od tego, gdzie są. Network scanning tools zobaczą tylko urządzenia w skanowanej sieci, manual inventory nie nadąża za urządzeniami w terenie, a RFID wymaga czytnika w pobliżu.",
+      "tags": [
+        "MDM",
+        "asset tracking"
+      ]
+    },
+    {
+      "id": "p07-012",
+      "module": "m07",
+      "lesson": "7.1",
+      "domain": 4,
+      "objective": "4.2",
+      "difficulty": 1,
+      "question": "Firma sprzedaje wycofane laptopy. Przed sprzedażą musi usunąć z dysków wrażliwe dane tak, by nikt niepowołany ich nie odczytał, ale nabywca ma dostać działający sprzęt. Który element usuwania danych to opisuje?",
+      "options": [
+        "Destruction",
+        "Certification",
+        "Classification",
+        "Sanitization"
+      ],
+      "correct": 3,
+      "justification": "Sanitization usuwa wrażliwe informacje, by zapobiec nieuprawnionemu dostępowi (wiping, degaussing, encryption), a sprzedaż to jedna z opcji wycofania zasobu. Destruction to fizyczne lub elektroniczne wyeliminowanie informacji tak, że nie da się ich odzyskać, stosowane, gdy nośnik nie wraca do obiegu. Certification to dokumentacja i weryfikacja wykonanego usunięcia, a classification to ocena wartości i wrażliwości zasobu.",
+      "tags": [
+        "sanitization",
+        "disposal"
+      ]
+    },
+    {
+      "id": "p07-013",
+      "module": "m07",
+      "lesson": "7.1",
+      "domain": 4,
+      "objective": "4.2",
+      "difficulty": 2,
+      "question": "Dyski z archiwum danych medycznych trzeba zniszczyć, na przykład przez rozdrobnienie, tak by informacji nie dało się odzyskać w żaden sposób. Który element procesu wycofania to opisuje?",
+      "options": [
+        "Sanitization",
+        "Certification",
+        "Destruction",
+        "Deduplication"
+      ],
+      "correct": 2,
+      "justification": "Destruction to fizyczne lub elektroniczne zniszczenie informacji, po którym nie da się ich odczytać ani odzyskać. Sanitization usuwa dane, ale nośnik może dalej działać, certification to dokumentacja wykonanego procesu, a deduplication usuwa nadmiarowe kopie danych.",
+      "tags": [
+        "destruction",
+        "disposal"
+      ]
+    },
+    {
+      "id": "p07-014",
+      "module": "m07",
+      "lesson": "7.1",
+      "domain": 4,
+      "objective": "4.2",
+      "difficulty": 3,
+      "question": "Firma chce ponownie wykorzystać wycofane dyski HDD w innym dziale i usunąć z nich dane metodą zalecaną dla tego typu nośnika. Która metoda jest NAJLEPSZA?",
+      "options": [
+        "Data overwriting",
+        "ATA Secure Erase",
+        "Physical destruction",
+        "Data deduplication"
+      ],
+      "correct": 0,
+      "justification": "Dla dysków HDD zalecaną metodą jest overwriting, które usuwa dane, a dysk nadal działa. ATA Secure Erase to metoda zalecana dla dysków SSD. Physical destruction uniemożliwia ponowne użycie dysku, a data deduplication usuwa nadmiarowe kopie danych, a nie dane przed wycofaniem.",
+      "tags": [
+        "overwriting",
+        "HDD",
+        "secure data destruction"
+      ]
+    },
+    {
+      "id": "p07-015",
+      "module": "m07",
+      "lesson": "7.1",
+      "domain": 3,
+      "objective": "3.4",
+      "difficulty": 2,
+      "question": "Firma wykonuje pełną kopię w niedzielę, a w pozostałe dni chce, by nocne kopie trwały możliwie krótko i zajmowały mało miejsca. Akceptuje, że odtworzenie będzie wymagało pełnej kopii i wszystkich kolejnych kopii. Jaki typ kopii wybrać na dni robocze?",
+      "options": [
+        "Full",
+        "Snapshot",
+        "Differential",
+        "Incremental"
+      ],
+      "correct": 3,
+      "justification": "Incremental kopiuje tylko dane zmienione od ostatniej kopii dowolnego typu, więc każda nocna kopia jest najmniejsza i najszybsza, ale odtworzenie wymaga pełnej kopii i całego łańcucha kopii przyrostowych. Differential kopiuje wszystko od ostatniej pełnej kopii, więc z każdym dniem rośnie. Full kopiuje za każdym razem wszystkie dane, a snapshot to zapis stanu systemu w danej chwili, a nie typ nocnej kopii plików.",
+      "tags": [
+        "backup types",
+        "incremental",
+        "differential"
+      ]
+    },
+    {
+      "id": "p07-016",
+      "module": "m07",
+      "lesson": "7.1",
+      "domain": 3,
+      "objective": "3.4",
+      "difficulty": 2,
+      "question": "Kopie zapasowe na taśmach co tydzień przewozi kurier do sejfu w innym mieście. Firma obawia się, że zgubiona taśma ujawni dane klientów. Co NAJLEPIEJ ograniczy to ryzyko?",
+      "options": [
+        "Częstsze kopie",
+        "Szyfrowanie kopii",
+        "Krótsza retencja",
+        "Kopie różnicowe"
+      ],
+      "correct": 1,
+      "justification": "Szyfrowanie kopii sprawia, że zgubiona lub skradziona taśma jest bezużyteczna bez klucza, a szyfrowanie to jedna z kluczowych funkcji rozwiązań backupowych. Częstsze kopie i kopie różnicowe zmieniają tylko harmonogram i zakres kopiowania, a krótsza retencja skraca czas przechowywania, ale żadne z nich nie chroni poufności taśmy w transporcie.",
+      "tags": [
+        "backups",
+        "encryption",
+        "off-site"
+      ]
+    },
+    {
+      "id": "p07-017",
+      "module": "m07",
+      "lesson": "7.1",
+      "domain": 3,
+      "objective": "3.4",
+      "difficulty": 2,
+      "question": "Serwer plików ma pełną kopię z niedzieli, a w kolejne dni każda nocna kopia obejmuje wszystkie zmiany od tej pełnej kopii. W czwartek trzeba odtworzyć dane. Które kopie będą potrzebne?",
+      "options": [
+        "Pełna i ostatnia nocna kopia",
+        "Tylko ostatnia nocna kopia",
+        "Pełna i wszystkie nocne kopie",
+        "Tylko niedzielna kopia pełna"
+      ],
+      "correct": 0,
+      "justification": "Opisany typ to differential, który kopiuje wszystko zmienione od ostatniej pełnej kopii, więc do odtworzenia wystarczą pełna kopia i ostatnia kopia różnicowa. Wszystkie nocne kopie byłyby potrzebne przy incremental, który zapisuje tylko zmiany od poprzedniej kopii. Sama ostatnia kopia nocna nie zawiera danych niezmienionych od niedzieli, a sama pełna kopia nie ma zmian z kolejnych dni.",
+      "tags": [
+        "backup types",
+        "differential",
+        "restore"
+      ]
+    },
+    {
+      "id": "p07-018",
+      "module": "m07",
+      "lesson": "7.1",
+      "domain": 3,
+      "objective": "3.4",
+      "difficulty": 3,
+      "question": "Ransomware zaszyfrował serwery plików oraz kopie zapasowe na stale podłączonym NAS. Co NAJLEPIEJ ochroni kopie przy następnym ataku?",
+      "options": [
+        "Częstsze kopie na tym NAS",
+        "Snapshoty na tym samym wolumenie",
+        "Niezmienne kopie off-site",
+        "Replikacja do serwera w tej domenie"
+      ],
+      "correct": 2,
+      "justification": "Ransomware często celuje w systemy backupu, dlatego potrzebne są kopie poza miejscem pracy (off-site) i polityka immutability, której atakujący nie obejdzie. Częstsze kopie na tym samym NAS, snapshoty na tym samym wolumenie i replikacja w obrębie tej samej domeny zostaną zaszyfrowane razem z produkcją.",
+      "tags": [
+        "ransomware",
+        "immutability",
+        "off-site backup"
+      ]
+    },
+    {
+      "id": "p07-019",
+      "module": "m07",
+      "lesson": "7.1",
+      "domain": 3,
+      "objective": "3.4",
+      "difficulty": 2,
+      "question": "Raz w miesiącu administrator odtwarza kilka losowo wybranych plików z kopii do katalogu testowego i sprawdza ich zawartość. Który rodzaj testu wykonuje?",
+      "options": [
+        "Full recovery test",
+        "Partial recovery test",
+        "Disaster recovery simulation",
+        "Failover test"
+      ],
+      "correct": 1,
+      "justification": "Partial recovery test sprawdza odtworzenie wybranej części danych. Full recovery test odtwarza cały system, disaster recovery simulation odgrywa scenariusz katastrofy, a failover test sprawdza przełączenie na system zapasowy.",
+      "tags": [
+        "restoration testing",
+        "partial recovery"
+      ]
+    },
+    {
+      "id": "p07-020",
+      "module": "m07",
+      "lesson": "7.1",
+      "domain": 3,
+      "objective": "3.4",
+      "difficulty": 3,
+      "question": "Administrator proponuje zrezygnować z kopii offline, bo dane i tak są replikowane w czasie rzeczywistym do drugiego centrum danych. Jakie jest NAJWIĘKSZE ryzyko tej decyzji?",
+      "options": [
+        "Replikacja wymaga ręcznego failover",
+        "Replikacja nie obsługuje maszyn VM",
+        "Replikacja wyłącza szyfrowanie danych",
+        "Uszkodzone dane trafią też do repliki"
+      ],
+      "correct": 3,
+      "justification": "Snapshots, replication i journaling nie zastępują kopii zapasowych. Uszkodzony system plików zostanie wiernie skopiowany i powstaną dwie zepsute kopie. Pozostałe odpowiedzi są nieprawdziwe: replikacja nie wymusza ręcznego failover, istnieje VM replication, a szyfrowanie można stosować razem z replikacją.",
+      "tags": [
+        "replication",
+        "backup"
+      ]
+    },
+    {
+      "id": "p07-021",
+      "module": "m07",
+      "lesson": "7.1",
+      "domain": 3,
+      "objective": "3.4",
+      "difficulty": 1,
+      "question": "Przed instalacją ryzykownej aktualizacji administrator chce zapisać stan maszyny wirtualnej w danej chwili, aby w razie problemu szybko do niego wrócić. Czego użyje?",
+      "options": [
+        "Journaling",
+        "Database mirroring",
+        "VM snapshot",
+        "Differential backup"
+      ],
+      "correct": 2,
+      "justification": "VM snapshot zapisuje stan maszyny w danym momencie i pozwala szybko do niego wrócić. Journaling zapisuje zmiany w osobnym dzienniku, database mirroring utrzymuje drugą bazę, a differential backup kopiuje zmiany od pełnej kopii i trwa dłużej.",
+      "tags": [
+        "snapshots",
+        "VM"
+      ]
+    },
+    {
+      "id": "p07-022",
+      "module": "m07",
+      "lesson": "7.1",
+      "domain": 3,
+      "objective": "3.4",
+      "difficulty": 2,
+      "question": "Zanim system plików zmieni dane, zapisuje każdą zmianę w osobnym dzienniku, dzięki czemu po nagłym zaniku zasilania może odtworzyć spójny stan. Jak nazywa się ta technika?",
+      "options": [
+        "Journaling",
+        "Snapshot",
+        "Deduplication",
+        "Mirroring"
+      ],
+      "correct": 0,
+      "justification": "Journaling zapisuje zmiany danych w osobnym dzienniku. Snapshot to obraz stanu w chwili wykonania, deduplication usuwa nadmiarowe dane, a mirroring utrzymuje połączoną kopię bazy lub dysku.",
+      "tags": [
+        "journaling",
+        "data protection"
+      ]
+    },
+    {
+      "id": "p07-023",
+      "module": "m07",
+      "lesson": "7.1",
+      "domain": 3,
+      "objective": "3.4",
+      "difficulty": 2,
+      "question": "Bank utrzymuje główną bazę transakcji i połączoną z nią bazę zapasową, która na bieżąco otrzymuje te same zmiany i może przejąć pracę. Które rozwiązanie opisano?",
+      "options": [
+        "SAN replication",
+        "Journaling",
+        "Synthetic full backup",
+        "Database mirroring"
+      ],
+      "correct": 3,
+      "justification": "Database mirroring utrzymuje bazę główną i połączoną z nią bazę zapasową. SAN replication kopiuje dane między macierzami SAN, journaling zapisuje zmiany w dzienniku, a synthetic full to sposób budowania pełnej kopii zapasowej.",
+      "tags": [
+        "database mirroring",
+        "replication"
+      ]
+    },
+    {
+      "id": "p07-024",
+      "module": "m07",
+      "lesson": "7.2",
+      "domain": 5,
+      "objective": "5.1",
+      "difficulty": 1,
+      "question": "Budynek agencji rządowej stoi przy ruchliwej ulicy. Ochrona chce uniemożliwić wjazd rozpędzonym samochodem w główne wejście. Którą kontrolę NAJLEPIEJ zastosować?",
+      "options": [
+        "Fencing",
+        "Bollards",
+        "Lighting",
+        "Access badges"
+      ],
+      "correct": 1,
+      "justification": "Bollards (słupki) i barykady powstrzymują pojazdy przed wjazdem w budynek. Fencing ogranicza dostęp pieszych, ale nie zatrzyma rozpędzonego auta. Lighting poprawia widoczność, a access badges kontrolują wejście osób.",
+      "tags": [
+        "bollards",
+        "barricades"
+      ]
+    },
+    {
+      "id": "p07-025",
+      "module": "m07",
+      "lesson": "7.2",
+      "domain": 2,
+      "objective": "2.3",
+      "difficulty": 2,
+      "question": "Do serwerowni wchodzi się na kartę, ale pracownicy często przytrzymują drzwi osobom idącym za nimi. Firma chce, by przez wejście mogła przejść naraz tylko jedna osoba. Którą kontrolę NAJLEPIEJ zastosować?",
+      "options": [
+        "Access control vestibule",
+        "Video surveillance (CCTV)",
+        "Electronic door lock",
+        "Security lighting"
+      ],
+      "correct": 0,
+      "justification": "Access control vestibule (mantrap) to śluza z dwojgiem drzwi, która przepuszcza jedną osobę naraz i powstrzymuje tailgating. Video surveillance tylko zarejestruje osobę wchodzącą za kimś. Electronic door lock już tu działa, a drzwi i tak są przytrzymywane, a security lighting poprawia widoczność, ale nikogo nie zatrzyma.",
+      "tags": [
+        "access control vestibule",
+        "tailgating"
+      ]
+    },
+    {
+      "id": "p07-026",
+      "module": "m07",
+      "lesson": "7.2",
+      "domain": 5,
+      "objective": "5.1",
+      "difficulty": 1,
+      "question": "W otwartej przestrzeni biurowej giną laptopy pozostawione na biurkach w czasie przerwy obiadowej. Która kontrola NAJLEPIEJ ograniczy te kradzieże?",
+      "options": [
+        "Access badges",
+        "Bollards",
+        "Cable locks",
+        "Motion sensors"
+      ],
+      "correct": 2,
+      "justification": "Cable locks przypinają laptop do biurka i utrudniają jego zabranie. Access badges nie powstrzymają osoby, która już jest w biurze, bollards chronią przed pojazdami, a motion sensors wykryją ruch, ale w biurze ruch jest normalny.",
+      "tags": [
+        "cable locks",
+        "locks"
+      ]
+    },
+    {
+      "id": "p07-027",
+      "module": "m07",
+      "lesson": "7.2",
+      "domain": 5,
+      "objective": "5.1",
+      "difficulty": 2,
+      "question": "Który termin opisuje system kart dostępu, czytników, paneli kontroli i centralnej sieci, który decyduje, kto może wejść do konkretnych pomieszczeń?",
+      "options": [
+        "Configuration management database",
+        "Physical access control system",
+        "Closed-circuit television",
+        "Mobile Device Management"
+      ],
+      "correct": 1,
+      "justification": "Physical access control system (PACS) to sprzęt i oprogramowanie (karty, czytniki, panele, centralna sieć) sterujące dostępem do miejsc w budynku. CMDB przechowuje informacje o zasobach IT, CCTV to monitoring wizyjny, a MDM zarządza urządzeniami mobilnymi.",
+      "tags": [
+        "PACS",
+        "access badges"
+      ]
+    },
+    {
+      "id": "p07-028",
+      "module": "m07",
+      "lesson": "7.2",
+      "domain": 4,
+      "objective": "4.8",
+      "difficulty": 2,
+      "question": "Z serwerowni zniknął dysk. Logi czytnika kart pokazują, że o 22:14 użyto karty kierownika, który twierdzi, że był wtedy w domu. Które źródło danych NAJLEPIEJ potwierdzi, kto naprawdę wszedł?",
+      "options": [
+        "Logi zapory sieciowej",
+        "Wyniki skanu podatności",
+        "Logi serwera DNS",
+        "Nagranie z kamer CCTV"
+      ],
+      "correct": 3,
+      "justification": "Nagranie z kamer (surveillance footage) pokazuje osobę przy drzwiach i pozwala sprawdzić, czy kartą kierownika posłużył się ktoś inny. Logi zapory i serwera DNS dotyczą ruchu sieciowego, a nie wejść do pomieszczeń, a wyniki skanu podatności opisują słabości systemów, a nie osoby w budynku.",
+      "tags": [
+        "surveillance footage",
+        "CCTV",
+        "physical access logs"
+      ]
+    },
+    {
+      "id": "p07-029",
+      "module": "m07",
+      "lesson": "7.2",
+      "domain": 1,
+      "objective": "1.1",
+      "difficulty": 3,
+      "question": "System kontroli dostępu fizycznego zapisuje, kto i o której godzinie otworzył drzwi archiwum, aby można to było później sprawdzić. Który element AAA realizuje ta funkcja?",
+      "options": [
+        "Authentication",
+        "Authorization",
+        "Accounting",
+        "Non-repudiation"
+      ],
+      "correct": 2,
+      "justification": "Kontrole fizyczne opierają się na AAA, a zapis tego, kto i kiedy otworzył drzwi, to accounting, czyli rozliczalność działań. Authentication potwierdza tożsamość osoby przy czytniku, a authorization decyduje, czy wolno jej wejść. Non-repudiation to brak możliwości zaprzeczenia działaniu, zapewniany zwykle podpisem cyfrowym, a nie samym rejestrem wejść.",
+      "tags": [
+        "AAA",
+        "accounting",
+        "physical security"
+      ]
+    },
+    {
+      "id": "p07-030",
+      "module": "m07",
+      "lesson": "7.2",
+      "domain": 2,
+      "objective": "2.3",
+      "difficulty": 1,
+      "question": "Pracownicy laboratorium pożyczają sobie karty dostępu, więc rejestr wejść nie pokazuje, kto naprawdę był w środku. Który typ zamka NAJLEPIEJ rozwiąże ten problem?",
+      "options": [
+        "Biometric lock",
+        "Physical key lock",
+        "Cable lock",
+        "Electronic keypad lock"
+      ],
+      "correct": 0,
+      "justification": "Biometric lock wiąże wejście z cechą fizyczną konkretnej osoby, której nie da się pożyczyć jak karty. Physical key lock i electronic keypad lock też można obejść, przekazując klucz lub kod innej osobie, a cable lock przypina sprzęt do biurka i w ogóle nie kontroluje wejścia.",
+      "tags": [
+        "biometric",
+        "lock types"
+      ]
+    },
+    {
+      "id": "p07-031",
+      "module": "m07",
+      "lesson": "7.2",
+      "domain": 2,
+      "objective": "2.3",
+      "difficulty": 2,
+      "question": "Pracownik zgubił klucz do pokoju z dokumentacją kadrową. Wymiana wkładki i kluczy dla całego działu potrwa tydzień. Które rozwiązanie na przyszłość NAJLEPIEJ pozwoli od razu unieważnić zgubiony środek dostępu?",
+      "options": [
+        "Mocniejszy zamek mechaniczny",
+        "Dodatkowe oświetlenie korytarza",
+        "Kamera nad drzwiami pokoju",
+        "Zamek elektroniczny na karty"
+      ],
+      "correct": 3,
+      "justification": "Zamek elektroniczny pozwala zablokować zgubioną kartę w systemie od razu, bez wymiany wkładki i kluczy pozostałych osób. Mocniejszy zamek mechaniczny utrudnia wyważenie, ale zgubiony klucz nadal go otwiera. Kamera i oświetlenie pomagają wykryć i odstraszyć intruza, ale nie unieważniają klucza.",
+      "tags": [
+        "lock types",
+        "lock and key",
+        "access badges"
+      ]
+    },
+    {
+      "id": "p07-032",
+      "module": "m07",
+      "lesson": "7.2",
+      "domain": 5,
+      "objective": "5.1",
+      "difficulty": 3,
+      "question": "Firma ma rozległy teren z magazynami, na który przez nieogrodzone pola wchodzą przypadkowe osoby. Która kontrola NAJLEPIEJ wyznaczy granicę terenu i opóźni wejście intruzów?",
+      "options": [
+        "Bollards",
+        "Fencing",
+        "Cable locks",
+        "Access control vestibule"
+      ],
+      "correct": 1,
+      "justification": "Fencing wyznacza granicę terenu, odstrasza przypadkowe osoby i opóźnia intruza. Bollards zatrzymują pojazdy, ale pieszy przejdzie między nimi. Cable locks zabezpieczają pojedynczy sprzęt, a access control vestibule kontroluje jedno wejście do budynku, a nie cały teren.",
+      "tags": [
+        "fencing",
+        "perimeter security"
+      ]
+    },
+    {
+      "id": "p07-033",
+      "module": "m07",
+      "lesson": "7.2",
+      "domain": 5,
+      "objective": "5.1",
+      "difficulty": 2,
+      "question": "Które DWIE kontrole fizyczne chronią centrum danych przede wszystkim przed awariami środowiskowymi, a nie przed intruzami? (Wybierz DWIE.)",
+      "options": [
+        "Backup power",
+        "Smart cards",
+        "Fire suppression",
+        "Motion sensors"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "justification": "Wśród przykładów kontroli fizycznych są backup power, redundant cooling i fire suppression, które chronią dostępność sprzętu przy awarii zasilania lub pożarze. Smart cards służą do kontroli dostępu osób, a motion sensors do wykrywania intruzów.",
+      "tags": [
+        "physical controls",
+        "fire suppression"
+      ]
+    },
+    {
+      "id": "p07-034",
+      "module": "m07",
+      "lesson": "7.2",
+      "domain": 5,
+      "objective": "5.1",
+      "difficulty": 1,
+      "question": "Do recepcji biurowca codziennie przychodzą kurierzy i goście. Firma potrzebuje kontroli, która sprawdzi dokument gościa, oceni nietypową sytuację i odprowadzi gościa do właściwego biura. Która kontrola NAJLEPIEJ to zapewni?",
+      "options": [
+        "Security guard",
+        "Video surveillance",
+        "Motion sensor",
+        "Access badge reader"
+      ],
+      "correct": 0,
+      "justification": "Security guard to jedyna z tych kontroli, która potrafi sprawdzić tożsamość, ocenić nietypową sytuację i podjąć decyzję, na przykład odprowadzić gościa. Video surveillance tylko rejestruje obraz, motion sensor wykrywa ruch, a access badge reader wpuszcza osoby z kartą, której goście nie mają.",
+      "tags": [
+        "security guards",
+        "visitors"
+      ]
+    },
+    {
+      "id": "p07-035",
+      "module": "m07",
+      "lesson": "7.3",
+      "domain": 3,
+      "objective": "3.4",
+      "difficulty": 1,
+      "question": "Producent dysków podaje, że jego model pracuje średnio 1,2 miliona godzin, zanim wystąpi awaria. Który wskaźnik opisano?",
+      "options": [
+        "MTTR",
+        "RTO",
+        "MTBF",
+        "RPO"
+      ],
+      "correct": 2,
+      "justification": "MTBF (Mean Time Between Failures) to średni czas do wystąpienia awarii. MTTR to średni czas naprawy, RTO to maksymalny akceptowalny czas przywracania, a RPO to maksymalna akceptowalna utrata danych.",
+      "tags": [
+        "MTBF",
+        "reliability"
+      ]
+    },
+    {
+      "id": "p07-036",
+      "module": "m07",
+      "lesson": "7.3",
+      "domain": 3,
+      "objective": "3.4",
+      "difficulty": 2,
+      "question": "Firma zaczyna trzymać zapasowe zasilacze i dyski w serwerowni, żeby technik nie czekał dni na dostawę po awarii. Który wskaźnik ma w ten sposób poprawić?",
+      "options": [
+        "MTBF",
+        "MTTR",
+        "RPO",
+        "SLA"
+      ],
+      "correct": 1,
+      "justification": "MTTR (Mean Time to Repair) to średni czas naprawy, a części na miejscu go skracają. MTBF zależy od niezawodności sprzętu, nie od magazynu części, RPO dotyczy utraty danych, a SLA to umowa o poziomie usług, nie wskaźnik naprawy.",
+      "tags": [
+        "MTTR",
+        "disaster recovery"
+      ]
+    },
+    {
+      "id": "p07-037",
+      "module": "m07",
+      "lesson": "7.3",
+      "domain": 3,
+      "objective": "3.4",
+      "difficulty": 3,
+      "question": "Zarząd ustala, że system płatności po awarii musi znów działać najpóźniej po dwóch godzinach. Który parametr właśnie określono?",
+      "options": [
+        "RPO",
+        "MTTR",
+        "MTBF",
+        "RTO"
+      ],
+      "correct": 3,
+      "justification": "RTO to maksymalny akceptowalny czas przywrócenia systemów. RPO dotyczy ilości danych, które można stracić, MTTR to średni rzeczywisty czas naprawy, a nie cel biznesowy, a MTBF to średni czas między awariami.",
+      "tags": [
+        "RTO",
+        "disaster recovery"
+      ]
+    },
+    {
+      "id": "p07-038",
+      "module": "m07",
+      "lesson": "7.3",
+      "domain": 3,
+      "objective": "3.4",
+      "difficulty": 2,
+      "question": "Polityka backupu wymaga, by kopii nie dało się zmienić ani usunąć przed upływem okresu przechowywania, nawet z konta administratora. Który element polityki to opisuje?",
+      "options": [
+        "Retention",
+        "Scope",
+        "Immutability",
+        "Restoration testing"
+      ],
+      "correct": 2,
+      "justification": "Immutability oznacza, że kopii nie można zmodyfikować ani usunąć. Retention określa, jak długo kopie są przechowywane, scope określa, co jest kopiowane, a restoration testing sprawdza, czy da się z nich odtworzyć dane.",
+      "tags": [
+        "immutability",
+        "backup policy"
+      ]
+    },
+    {
+      "id": "p07-039",
+      "module": "m07",
+      "lesson": "7.3",
+      "domain": 3,
+      "objective": "3.4",
+      "difficulty": 3,
+      "question": "Firma zaczyna przygotowywać plan Continuity of Operations (COOP). Co powinna zrobić NAJPIERW?",
+      "options": [
+        "Zidentyfikować krytyczne funkcje firmy",
+        "Kupić generator awaryjny dla serwerowni",
+        "Wynająć hot site u dostawcy chmury",
+        "Wykonać failover test klastra serwerów"
+      ],
+      "correct": 0,
+      "justification": "Plan COOP zaczyna się od wskazania krytycznych funkcji biznesowych, potem ustala się priorytety i potrzebne zasoby. Generator, hot site i failover test to decyzje i testy, które wynikają z tej analizy, więc są późniejszymi krokami.",
+      "tags": [
+        "COOP",
+        "critical functions"
+      ]
+    },
+    {
+      "id": "p07-040",
+      "module": "m07",
+      "lesson": "7.3",
+      "domain": 3,
+      "objective": "3.4",
+      "difficulty": 2,
+      "question": "Plan obejmuje nie tylko odtwarzanie systemów IT, ale też łańcuch dostaw, bezpieczeństwo pracowników, zgodność z prawem i zarządzanie reputacją. Które pojęcie opisuje taki zakres?",
+      "options": [
+        "Disaster recovery",
+        "High availability",
+        "Capacity planning",
+        "Business continuity"
+      ],
+      "correct": 3,
+      "justification": "Business continuity (BC) dotyczy odporności i odtwarzania całej organizacji, w tym łańcucha dostaw, ludzi, zgodności i reputacji. Disaster recovery skupia się na przywracaniu systemów, high availability na dostępności systemów, a capacity planning na prognozowaniu zasobów.",
+      "tags": [
+        "business continuity",
+        "COOP"
+      ]
+    },
+    {
+      "id": "p07-041",
+      "module": "m07",
+      "lesson": "7.3",
+      "domain": 3,
+      "objective": "3.4",
+      "difficulty": 2,
+      "question": "Zespół planuje zasoby na kolejny rok, porównując wydajność i obciążenie swojego środowiska z wynikami podobnych firm z branży. Którą metodę stosuje?",
+      "options": [
+        "Trend analysis",
+        "Benchmarking",
+        "Simulation modeling",
+        "Load testing"
+      ],
+      "correct": 1,
+      "justification": "Benchmarking to porównanie z punktem odniesienia, na przykład innymi firmami. Trend analysis prognozuje na podstawie danych historycznych, simulation modeling buduje model scenariuszy, a load testing obciąża system testowo.",
+      "tags": [
+        "capacity planning",
+        "benchmarking"
+      ]
+    },
+    {
+      "id": "p07-042",
+      "module": "m07",
+      "lesson": "7.3",
+      "domain": 3,
+      "objective": "3.4",
+      "difficulty": 2,
+      "question": "Tylko jeden administrator potrafi obsługiwać system kopii zapasowych. Które działanie NAJLEPIEJ zmniejszy to ryzyko ludzkie?",
+      "options": [
+        "Cross-training",
+        "Remote work plans",
+        "Vendor diversity",
+        "Load testing"
+      ],
+      "correct": 0,
+      "justification": "Cross-training zmniejsza ryzyko ludzkie, bo krytyczne systemy zna wtedy więcej osób. Remote work plans dotyczą pracy zdalnej, vendor diversity różnych dostawców technologii, a load testing wydajności systemów.",
+      "tags": [
+        "cross-training",
+        "human risks"
+      ]
+    },
+    {
+      "id": "p07-043",
+      "module": "m07",
+      "lesson": "7.3",
+      "domain": 3,
+      "objective": "3.4",
+      "difficulty": 2,
+      "question": "Firma rozkłada aplikacje, kopie zapasowe i dane między dwóch dostawców chmury. Zarząd pyta, jaką korzyść dla odporności daje ta strategia. Co NAJLEPIEJ odpowiedzieć?",
+      "options": [
+        "Brak potrzeby testów failover",
+        "Jeden wspólny model uprawnień w obu chmurach",
+        "Mniejsze ryzyko single point of failure",
+        "Możliwość rezygnacji z kopii offline"
+      ],
+      "correct": 2,
+      "justification": "Strategia multi-cloud zmniejsza ryzyko single point of failure i zwiększa odporność oraz dostępność, bo aplikacje, kopie i dane są rozłożone między dostawców. Nie zwalnia z testów failover ani z kopii offline, bo replikacja nie zastępuje backupu. Wspólnego modelu uprawnień też nie daje, raczej pozwala korzystać z różnych funkcji bezpieczeństwa każdego dostawcy.",
+      "tags": [
+        "multi-cloud",
+        "single point of failure"
+      ]
+    },
+    {
+      "id": "p07-044",
+      "module": "m07",
+      "lesson": "7.3",
+      "domain": 3,
+      "objective": "3.4",
+      "difficulty": 2,
+      "question": "Dostawca usługi raportuje zarządowi, na ile jego systemy zbliżają się do dostępności danych przez 100% czasu przy zachowaniu wysokiej wydajności. Co mierzy ten raport?",
+      "options": [
+        "Fault tolerance",
+        "High availability",
+        "Mean time to repair",
+        "Business continuity"
+      ],
+      "correct": 1,
+      "justification": "High availability to miara tego, jak blisko systemy zapewniają dostępność danych przez 100% czasu przy wysokiej wydajności. Fault tolerance to jedna z cech wspierających HA, a nie sama miara. MTTR to średni czas naprawy, a business continuity dotyczy odporności i odtwarzania całej organizacji.",
+      "tags": [
+        "high availability"
+      ]
+    },
+    {
+      "id": "p07-045",
+      "module": "m07",
+      "lesson": "7.3",
+      "domain": 3,
+      "objective": "3.4",
+      "difficulty": 2,
+      "question": "Podczas testu HA wyłączono węzeł klastra. Przełączenie zadziałało, ale dyżurny nie dostał żadnego powiadomienia. Który obszar testów wykrył problem?",
+      "options": [
+        "Load testing",
+        "Parallel processing test",
+        "Tabletop exercise",
+        "Testing monitoring systems"
+      ],
+      "correct": 3,
+      "justification": "Testowanie systemów monitoringu sprawdza, czy ostrzeżenia i powiadomienia faktycznie docierają. Load testing sprawdza wydajność pod obciążeniem, parallel processing test porównuje system zapasowy z głównym, a tabletop exercise to dyskusja bez wyłączania systemów.",
+      "tags": [
+        "monitoring",
+        "HA testing"
+      ]
+    },
+    {
+      "id": "p07-046",
+      "module": "m07",
+      "lesson": "7.3",
+      "domain": 3,
+      "objective": "3.4",
+      "difficulty": 3,
+      "question": "Klaster ma pięć aktywnych węzłów i jeden węzeł zapasowy, który może przejąć pracę dowolnego z nich. Jaka to konfiguracja?",
+      "options": [
+        "N+M cluster",
+        "Active/Active",
+        "N+1 cluster",
+        "Application cluster"
+      ],
+      "correct": 2,
+      "justification": "N+1 oznacza N aktywnych węzłów i jeden zapasowy. N+M ma kilka węzłów zapasowych, Active/Active to wszystkie węzły obsługujące ruch bez rezerwy, a application clustering dotyczy klastrowania na poziomie aplikacji.",
+      "tags": [
+        "N+1",
+        "clustering"
+      ]
+    },
+    {
+      "id": "p07-047",
+      "module": "m07",
+      "lesson": "7.3",
+      "domain": 3,
+      "objective": "3.4",
+      "difficulty": 2,
+      "question": "Oba węzły klastra jednocześnie obsługują ruch klientów, a gdy jeden ulegnie awarii, drugi przejmuje całe obciążenie. Jaka to konfiguracja?",
+      "options": [
+        "Active/Active",
+        "Active/Passive",
+        "N+M",
+        "N+1"
+      ],
+      "correct": 0,
+      "justification": "W Active/Active wszystkie węzły pracują jednocześnie i dzielą obciążenie. W Active/Passive jeden węzeł czeka bezczynnie, aż drugi ulegnie awarii, a N+1 i N+M to konfiguracje z węzłami zapasowymi w rezerwie.",
+      "tags": [
+        "Active/Active",
+        "clustering"
+      ]
+    },
+    {
+      "id": "p07-048",
+      "module": "m07",
+      "lesson": "7.3",
+      "domain": 3,
+      "objective": "3.4",
+      "difficulty": 2,
+      "question": "Administrator chce zdalnie sprawdzać pobór mocy poszczególnych gniazd w szafie i restartować wybrane urządzenia przez wyłączenie gniazda. Czego potrzebuje?",
+      "options": [
+        "Surge protector",
+        "Dual power supply",
+        "Generator",
+        "Managed PDU"
+      ],
+      "correct": 3,
+      "justification": "Managed PDU pozwala monitorować i sterować gniazdami zasilania zdalnie. Surge protector chroni przed przepięciami, dual power supply daje serwerowi dwa zasilacze, a generator zapewnia zasilanie przy długiej awarii sieci.",
+      "tags": [
+        "PDU",
+        "power redundancy"
+      ]
+    },
+    {
+      "id": "p07-049",
+      "module": "m07",
+      "lesson": "7.3",
+      "domain": 3,
+      "objective": "3.4",
+      "difficulty": 1,
+      "question": "Które DWA rozwiązania zapewniają serwerowni zasilanie, gdy całkowicie zabraknie prądu z sieci? (Wybierz DWIE.)",
+      "options": [
+        "Surge protector",
+        "UPS z bateriami",
+        "Managed PDU w szafie",
+        "Generator spalinowy"
+      ],
+      "correct": [
+        1,
+        3
+      ],
+      "justification": "UPS podtrzymuje zasilanie z baterii, a generator wytwarza prąd przy dłuższej awarii. Surge protector tylko tłumi przepięcia, a managed PDU rozdziela i monitoruje zasilanie, ale go nie wytwarza.",
+      "tags": [
+        "UPS",
+        "generator"
+      ]
+    },
+    {
+      "id": "p07-050",
+      "module": "m07",
+      "lesson": "7.3",
+      "domain": 3,
+      "objective": "3.4",
+      "difficulty": 2,
+      "question": "Firma stosuje na brzegu sieci zaporę jednego producenta, a za nią zaporę innego, aby jedna podatność nie pozwoliła ominąć obu warstw. Jaką strategię stosuje?",
+      "options": [
+        "Active/Active clustering",
+        "Vendor diversity",
+        "Synthetic full backup",
+        "Capacity planning"
+      ],
+      "correct": 1,
+      "justification": "Vendor diversity wspiera defense in depth, bo podatność jednego producenta nie dotyczy drugiego. Active/Active clustering to sposób rozkładu obciążenia, synthetic full to typ kopii zapasowej, a capacity planning dotyczy przyszłych potrzeb zasobów.",
+      "tags": [
+        "vendor diversity",
+        "defense in depth"
+      ]
+    },
+    {
+      "id": "p07-051",
+      "module": "m07",
+      "lesson": "7.3",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 2,
+      "question": "Zespół buduje odizolowaną sieć kilku fałszywych serwerów i stacji, które udają środowisko produkcyjne i rejestrują działania atakującego. Jak to nazwać?",
+      "options": [
+        "Honeynet",
+        "Honeypot",
+        "Honeyfile",
+        "DNS sinkhole"
+      ],
+      "correct": 0,
+      "justification": "Honeynet to sieć wielu wabików. Honeypot to pojedynczy fałszywy system, honeyfile to fałszywy plik, a DNS sinkhole przekierowuje zapytania o złośliwe domeny.",
+      "tags": [
+        "honeynet",
+        "deception"
+      ]
+    },
+    {
+      "id": "p07-052",
+      "module": "m07",
+      "lesson": "7.3",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 3,
+      "question": "Na udziale sieciowym umieszczono dokument hasla_admin.xlsx, którego nikt nie powinien otwierać. Każde otwarcie uruchamia alert w SOC. Który mechanizm opisano?",
+      "options": [
+        "Honeypot",
+        "Honeynet",
+        "Honeyfile",
+        "Fake telemetry"
+      ],
+      "correct": 2,
+      "justification": "Honeyfile to fałszywy plik, który służy za przynętę: jego otwarcie sygnalizuje nieuprawniony dostęp. Honeypot to cały fałszywy system udający cel ataku, honeynet to sieć takich wabików, a fake telemetry to fałszywe dane telemetryczne wprowadzające atakującego w błąd.",
+      "tags": [
+        "honeyfile",
+        "deception"
+      ]
+    },
+    {
+      "id": "p07-053",
+      "module": "m07",
+      "lesson": "7.3",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 3,
+      "question": "Na serwerze WWW zespół tworzy katalogi /backup_old i /admin_test, których aplikacja nie używa. Każde odwołanie do nich uruchamia alert, bo uprawniony użytkownik nie ma powodu tam zaglądać. Którą strategię zakłócania stosuje zespół?",
+      "options": [
+        "Fake DNS entries",
+        "Fake directories",
+        "DNS sinkhole",
+        "Fake telemetry"
+      ],
+      "correct": 1,
+      "justification": "Fałszywe katalogi na serwerze WWW to jedna z disruption strategies w technologiach deception. Nikt uprawniony ich nie używa, więc każde wejście zdradza rozpoznanie prowadzone przez atakującego. Fake DNS entries to fałszywe rekordy DNS, fake telemetry to fałszywe dane telemetryczne, a DNS sinkhole dotyczy ruchu DNS, a nie zawartości serwera WWW.",
+      "tags": [
+        "fake directories",
+        "disruption strategies",
+        "deception"
+      ]
+    },
+    {
+      "id": "p07-054",
+      "module": "m07",
+      "lesson": "7.3",
+      "domain": 3,
+      "objective": "3.4",
+      "difficulty": 3,
+      "question": "Firma uruchamia zapasowy system płacowy obok głównego i przetwarza na obu te same dane, by porównać wyniki bez przerywania produkcji. Który test odporności to opisuje?",
+      "options": [
+        "Failover test",
+        "Tabletop exercise",
+        "Performance load testing",
+        "Parallel processing test"
+      ],
+      "correct": 3,
+      "justification": "Parallel processing test uruchamia system zapasowy równolegle z głównym na tych samych danych. Failover test przełącza pracę na system zapasowy, tabletop exercise to omówienie scenariusza bez uruchamiania systemów, a load testing sprawdza wydajność pod obciążeniem.",
+      "tags": [
+        "parallel processing",
+        "resiliency testing"
+      ]
+    },
+    {
+      "id": "p07-055",
+      "module": "m07",
+      "lesson": "7.3",
+      "domain": 5,
+      "objective": "5.5",
+      "difficulty": 2,
+      "question": "Klient nie chce polegać wyłącznie na wewnętrznych testach odporności dostawcy i żąda oceny przeprowadzonej przez niezależny podmiot zewnętrzny. Co NAJLEPIEJ spełni to żądanie?",
+      "options": [
+        "Tabletop exercise",
+        "Failover test",
+        "Raport z audytu SOC 2",
+        "Parallel processing test"
+      ],
+      "correct": 2,
+      "justification": "Third-party evaluations, takie jak ISO 22301, PCI DSS i SOC 2, to oceny wykonywane przez podmiot zewnętrzny, które uzupełniają własne testy odporności. Tabletop exercise, failover test i parallel processing test to testy, które organizacja prowadzi sama.",
+      "tags": [
+        "third-party evaluation",
+        "SOC 2"
+      ]
+    },
+    {
+      "id": "p07-056",
+      "module": "m07",
+      "lesson": "7.1",
+      "domain": 1,
+      "objective": "1.2",
+      "difficulty": 2,
+      "question": "Technik w zdalnym centrum danych ma wymienić uszkodzony przełącznik i musi wiedzieć, na której wysokości w szafie on się znajduje i jakie urządzenia są obok. Który dokument NAJLEPIEJ mu w tym pomoże?",
+      "options": [
+        "Network rack layout",
+        "Logical network topology",
+        "Baseline configuration",
+        "Naming conventions"
+      ],
+      "correct": 0,
+      "justification": "Network rack layout pokazuje fizyczne rozmieszczenie urządzeń w szafie, czyli dokładnie to, gdzie stoi przełącznik i co jest obok. Logical network topology opisuje adresację IP i podsieci, a nie położenie sprzętu. Baseline configuration to lista ustawień urządzenia, a naming conventions to zasady nadawania nazw hostom.",
+      "tags": [
+        "network diagrams",
+        "rack layout"
+      ]
+    },
+    {
+      "id": "p07-057",
+      "module": "m07",
+      "lesson": "7.1",
+      "domain": 4,
+      "objective": "4.2",
+      "difficulty": 2,
+      "question": "Archiwum firmy przechowuje stare taśmy magnetyczne z danymi klientów. Przed oddaniem nośników do utylizacji firma chce trwale usunąć z nich dane silnym polem magnetycznym. Którą metodę sanitization wybrała?",
+      "options": [
+        "ATA Secure Erase",
+        "Degaussing",
+        "Data overwriting",
+        "Encryption"
+      ],
+      "correct": 1,
+      "justification": "Degaussing usuwa dane z nośników magnetycznych silnym polem magnetycznym i jest jednym z typów sanitization. ATA Secure Erase to metoda zalecana dla dysków SSD, a data overwriting polega na nadpisaniu danych nowymi wzorcami bez użycia pola magnetycznego. Encryption chroni dane szyfrowaniem i też nie korzysta z pola magnetycznego.",
+      "tags": [
+        "sanitization",
+        "degaussing"
+      ]
+    },
+    {
+      "id": "p07-058",
+      "module": "m07",
+      "lesson": "7.1",
+      "domain": 3,
+      "objective": "3.3",
+      "difficulty": 3,
+      "question": "Firma przechowuje wszystkie dane klientów bezterminowo, na wszelki wypadek. Audytor zwraca uwagę, że rosną koszty pamięci masowej i ryzyko naruszenia GDPR. Co firma powinna zrobić NAJPIERW?",
+      "options": [
+        "Przenieść dane do kopii off-site",
+        "Włączyć deduplikację danych",
+        "Zaszyfrować wszystkie stare dane",
+        "Zdefiniować okresy retencji danych"
+      ],
+      "correct": 3,
+      "justification": "Okresy retencji danych mają optymalizować przestrzeń i jednocześnie spełniać wymagania polityk wewnętrznych oraz przepisów, takich jak GDPR. Dopiero po ich ustaleniu wiadomo, które dane trzeba bezpiecznie zniszczyć. Przeniesienie do kopii off-site, deduplikacja i szyfrowanie nie zmieniają tego, że dane są trzymane dłużej, niż pozwala prawo.",
+      "tags": [
+        "data retention",
+        "GDPR"
+      ]
+    },
+    {
+      "id": "p07-059",
+      "module": "m07",
+      "lesson": "7.2",
+      "domain": 5,
+      "objective": "5.1",
+      "difficulty": 1,
+      "question": "Na nieoświetlonym parkingu firmy dochodzi do włamań do samochodów, a nocne nagrania z kamer są zbyt ciemne, by kogokolwiek rozpoznać. Która kontrola NAJLEPIEJ rozwiąże oba problemy?",
+      "options": [
+        "Bollards",
+        "Fencing",
+        "Lighting",
+        "Access badges"
+      ],
+      "correct": 2,
+      "justification": "Oświetlenie odstrasza intruzów, którzy wolą działać w ciemności, i poprawia jakość obrazu z kamer. Bollards chronią budynek przed wjazdem pojazdów, a fencing ogranicza wejście na teren, ale żadne z nich nie poprawi nocnych nagrań. Access badges kontrolują wejście do budynku, a nie bezpieczeństwo parkingu.",
+      "tags": [
+        "lighting",
+        "site layout"
+      ]
+    },
+    {
+      "id": "p07-060",
+      "module": "m07",
+      "lesson": "7.2",
+      "domain": 2,
+      "objective": "2.3",
+      "difficulty": 2,
+      "question": "Intruz znalazł na parkingu zgubioną kartę dostępu pracownika i wszedł nią do biurowca w godzinach pracy. Który wektor zagrożenia fizycznego wykorzystał?",
+      "options": [
+        "Lock and key",
+        "Access passes",
+        "Access vestibule",
+        "Watering hole"
+      ],
+      "correct": 1,
+      "justification": "Access passes, czyli karty i przepustki, to wektor fizyczny: zgubiona lub skradziona karta otwiera drzwi każdemu, kto ją ma. Lock and key dotyczy tradycyjnych zamków i kluczy, access vestibule to śluza między dwojgiem drzwi, a watering hole to atak przez stronę WWW odwiedzaną przez ofiary.",
+      "tags": [
+        "access passes",
+        "physical-based vectors"
+      ]
+    },
+    {
+      "id": "p07-061",
+      "module": "m07",
+      "lesson": "7.2",
+      "domain": 1,
+      "objective": "1.1",
+      "difficulty": 2,
+      "question": "Po kradzieży w magazynie ochrona przegląda nagrania z kamer, aby ustalić, kto i kiedy wyniósł towar. Jaki typ kontroli pełnią kamery w tym przypadku?",
+      "options": [
+        "Preventive",
+        "Corrective",
+        "Compensating",
+        "Detective"
+      ],
+      "correct": 3,
+      "justification": "Kamery, których nagrania analizuje się po zdarzeniu, to kontrola detective: pomagają wykryć i zidentyfikować incydent. Preventive zatrzymuje zdarzenie, zanim nastąpi, jak zamek. Corrective naprawia skutki, jak odtworzenie z kopii, a compensating zastępuje kontrolę, której nie da się wdrożyć.",
+      "tags": [
+        "detective",
+        "control types",
+        "CCTV"
+      ]
+    },
+    {
+      "id": "p07-062",
+      "module": "m07",
+      "lesson": "7.3",
+      "domain": 3,
+      "objective": "3.4",
+      "difficulty": 2,
+      "question": "Firma chce mieć zapasową lokalizację na wypadek katastrofy przy jak najniższym koszcie. Akceptuje, że po awarii trzeba będzie dopiero dostarczyć i skonfigurować sprzęt, co potrwa tygodnie. Którą lokalizację powinna wybrać?",
+      "options": [
+        "Hot site",
+        "Warm site",
+        "Cold site",
+        "N+1 cluster"
+      ],
+      "correct": 2,
+      "justification": "Cold site to najtańsza lokalizacja zapasowa: pomieszczenie z zasilaniem i chłodzeniem, ale bez gotowego sprzętu i danych, więc jej uruchomienie trwa najdłużej. Hot site jest w pełni wyposażona i gotowa niemal od razu, a warm site ma część sprzętu i pozwala wrócić do pracy w ciągu godzin lub dni. N+1 cluster to redundancja węzłów w jednej lokalizacji, a nie zapasowa lokalizacja.",
+      "tags": [
+        "site resiliency",
+        "cold site"
+      ]
+    },
+    {
+      "id": "p07-063",
+      "module": "m07",
+      "lesson": "7.3",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 3,
+      "question": "Kilka stacji w firmie jest zainfekowanych malware, które próbuje łączyć się z domeną serwera C2. Zespół chce, by firmowy DNS odpowiadał na zapytania o tę domenę adresem kontrolowanego serwera wewnętrznego, który rejestruje próby połączeń. Którą technikę NAJLEPIEJ zastosować?",
+      "options": [
+        "DNS sinkhole",
+        "Honeytoken",
+        "Fake telemetry",
+        "Honeynet"
+      ],
+      "correct": 0,
+      "justification": "DNS sinkhole przekierowuje zapytania o złośliwą domenę na adres kontrolowany przez obrońców, co odcina malware od C2 i pomaga wskazać zainfekowane hosty. Honeytoken to fałszywa dana, której użycie zdradza atakującego, a fake telemetry to spreparowane dane mylące atakującego co do stanu środowiska. Honeynet to sieć fałszywych systemów, która nie zmienia odpowiedzi DNS dla firmowych stacji.",
+      "tags": [
+        "deception",
+        "DNS sinkhole"
+      ]
+    }
+  ]
+}

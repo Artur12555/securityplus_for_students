@@ -1,0 +1,698 @@
+{
+ "module": "m02",
+ "questions": [
+  {
+   "id": "p02-001",
+   "question": "Which of the following terms describes a weakness in a system that an attacker can exploit?",
+   "options": [
+    "Vulnerability",
+    "Threat",
+    "Attack surface",
+    "Threat actor"
+   ],
+   "justification": "A vulnerability is a weakness that can be exploited. A threat is the potential for that weakness to be exploited, the attack surface is the set of points where an attacker can look for and exploit vulnerabilities, and a threat actor is the source of the threat, the person or group that could exploit the vulnerability."
+  },
+  {
+   "id": "p02-002",
+   "question": "Two identical, unpatched servers have the same vulnerability. The first is on an isolated network with no internet access, and the second is exposed to the internet. Which of the following BEST describes the difference between them?",
+   "options": [
+    "The vulnerability differs, but both servers carry the same risk",
+    "Both servers carry equal risk because only the vulnerability matters",
+    "The first has no vulnerability, only a low level of threat",
+    "The vulnerability is the same, but the second has higher risk"
+   ],
+   "justification": "This is a classic example. The vulnerability is the same, but on an isolated network the threat is small, so the risk is low, and once the server is exposed to the internet the likelihood of an attack rises. Risk does not come from the vulnerability alone but from likelihood x impact. Isolation does not remove the flaw, so the answers claiming no vulnerability or a different vulnerability are wrong."
+  },
+  {
+   "id": "p02-003",
+   "question": "During a meeting, an analyst says, \"The LockBit ransomware group is our threat.\" A colleague corrects him, pointing out that the group is a threat actor. Which of the following BEST describes a threat?",
+   "options": [
+    "A weakness in a system that can be exploited in an attack",
+    "The product of the likelihood and impact of a given incident",
+    "The potential for an actor or event to exploit a vulnerability",
+    "The path an attacker follows in order to carry out an attack"
+   ],
+   "justification": "A threat is the potential for a threat actor or an event to exploit a vulnerability, while the actor is only the source of the threat. A weakness in a system is a vulnerability. The product of likelihood and impact is risk. The path of an attack is a threat vector."
+  },
+  {
+   "id": "p02-004",
+   "question": "A threat intelligence team performs a detailed analysis of the capabilities, goals, and typical behaviors of a single criminal group to predict how it will attack the company. Which of the following BEST describes this process?",
+   "options": [
+    "Gap analysis",
+    "Threat modeling",
+    "Attack surface reduction",
+    "Penetration testing"
+   ],
+   "justification": "A detailed analysis of the threat posed by a specific actor or group is threat modeling. Gap analysis compares controls against the requirements of a framework. Attack surface reduction closes entry points. Penetration testing is an authorized attempt to break in, not an analysis of a specific adversary."
+  },
+  {
+   "id": "p02-005",
+   "question": "A company blocks malware based on signatures, but the attackers change their tools every week. The SOC manager wants to detect them regardless of the file they use. Which of the following should the analysts focus on MOST?",
+   "options": [
+    "Known threats (signatures)",
+    "Actor resources/funding",
+    "Actor internal/external",
+    "Adversary behaviors (TTPs)"
+   ],
+   "justification": "The key here is the difference between known threats and adversary behaviors. Signatures detect only known files, while the adversary's tactics, techniques, and procedures stay the same even when the tool changes. Resources/funding and internal/external are actor attributes that do not help detect an attack on the network or on a host."
+  },
+  {
+   "id": "p02-006",
+   "question": "An intelligence report states that a group has a steady budget, pays for infrastructure in multiple countries, and employs its own developers. Which of the following actor attributes does this report describe?",
+   "options": [
+    "Resources/funding",
+    "Internal/external",
+    "Intent/motivation",
+    "Accidental/unintentional"
+   ],
+   "justification": "A budget, paid infrastructure, and hired staff describe resources/funding, one of the threat actor attributes. Internal/external refers to whether the actor has authorized access. Intent/motivation describes what the actor wants. Accidental/unintentional applies to events without malicious intent."
+  },
+  {
+   "id": "p02-007",
+   "question": "A group takes over a municipal website and replaces it with offensive images purely for fun and notoriety, with no ransom demand and no political message. Which of the following motivations BEST fits this activity?",
+   "options": [
+    "Financial",
+    "Chaotic",
+    "Political",
+    "Espionage"
+   ],
+   "justification": "Chaotic motivations cover actions taken for fun, vandalism, and notoriety. There is no profit here, so financial does not fit. The lack of an ideological message rules out political. Espionage is the quiet theft of information, while this attack is loud and takes nothing."
+  },
+  {
+   "id": "p02-008",
+   "question": "An attacker encrypts nothing and shuts down no systems. Over several weeks, the attacker quietly transfers the customer database to an external server. Which of the following strategies is the attacker pursuing?",
+   "options": [
+    "Service disruption",
+    "Disinformation",
+    "Data exfiltration",
+    "Blackmail"
+   ],
+   "justification": "Quietly moving data out of the organization is the data exfiltration strategy. Service disruption would mean stopping services. Disinformation is the spreading of false content. Blackmail is a financial motivation backed by a threat, and the scenario includes no demand."
+  },
+  {
+   "id": "p02-009",
+   "question": "An employee gives journalists internal documents showing that the company is violating environmental regulations. The employee does not want any money for it. Which of the following motivations BEST describes this whistleblower?",
+   "options": [
+    "Political",
+    "Financial",
+    "Chaotic",
+    "Accidental"
+   ],
+   "justification": "Whistleblowers, along with campaign groups and nation-state actors, are threat actors with a political motivation, because the goal is to expose wrongdoing and influence public opinion. The lack of payment rules out financial. The action is deliberate and planned, so it is neither chaotic nor accidental."
+  },
+  {
+   "id": "p02-010",
+   "question": "The same library flaw exists on a test server that holds no data and on a server with a database of customer payment cards. Which of the following is the BEST way to assess this vulnerability on the two servers?",
+   "options": [
+    "Higher on the test server, as it is patched less",
+    "Higher on production due to the asset value",
+    "Equal on both, because the flaw is identical",
+    "On neither, until a known actor appears"
+   ],
+   "justification": "A vulnerability is assessed by the value of the asset and the ease of exploit, and the server with card data is far more valuable, so its rating and priority are higher. An identical flaw does not mean an identical rating, because the impact of an attack differs. Less frequent patching does not change the value of the test server, and the absence of a known actor does not remove the vulnerability."
+  },
+  {
+   "id": "p02-011",
+   "question": "A policy requires customer data to be copied only to encrypted USB drives, and every employee has been trained on it. Even so, sales staff use ordinary drives for convenience. Which of the following insider threat causes BEST describes this?",
+   "options": [
+    "Weak policies and procedures",
+    "Lack of security awareness",
+    "Malicious internal threat",
+    "Weak adherence to policies"
+   ],
+   "justification": "The policy exists, it is clear, and employees know it, but they do not follow it, so this is weak adherence to policies and procedures. Weak policies would mean a bad or incomplete policy, and lack of security awareness means missing training, which is not the case here. The sales staff do not intend to harm the company, so this is not a malicious internal threat."
+  },
+  {
+   "id": "p02-012",
+   "question": "An investigation shows that an attacker quietly maintained access to an energy utility's network for 18 months and regularly returned for new documents. Which of the following BEST describes this threat?",
+   "options": [
+    "Opportunistic attack",
+    "Unskilled attacker with commodity tools",
+    "Advanced Persistent Threat",
+    "Drive-by download"
+   ],
+   "justification": "Nation-state actors are associated with APTs, and the key word is persistence, meaning long, quiet retention of access. An opportunistic attack is not aimed at a specific target and does not last for years. An unskilled attacker lacks such capabilities. A drive-by download is a single infection vector, not a type of threat."
+  },
+  {
+   "id": "p02-013",
+   "question": "Criminals convince a mobile carrier to port a victim's number to their SIM card and then intercept the SMS codes for online banking. The ring operates in several countries. Which of the following threat actors is the MOST likely?",
+   "options": [
+    "Nation-state actor",
+    "Hacktivist",
+    "Organized crime",
+    "Competitor"
+   ],
+   "justification": "SIM swapping is typical of organized crime, with a profit motive, division of roles, and operations across jurisdictions. A nation-state actor targets espionage and strategic advantage. A hacktivist acts for a cause. A competitor seeks a market advantage, not money from private individuals' accounts."
+  },
+  {
+   "id": "p02-014",
+   "question": "A wave of fake reviews and rumors about alleged defects in a company's new product comes from accounts linked to its market rival. Which of the following threat actors is behind this?",
+   "options": [
+    "Hacktivist",
+    "Competitor",
+    "Organized crime",
+    "Unskilled attacker"
+   ],
+   "justification": "Competitors use two strategies, cyber espionage and disinformation. Here the competitor deliberately damages the reputation of a rival's product, which is disinformation. A hacktivist acts on ideological grounds. Organized crime wants direct profit. An unskilled attacker does not fit such a motive."
+  },
+  {
+   "id": "p02-015",
+   "question": "A company policy clearly prohibits sending customer data by unencrypted email, but employees have never been trained and do not know about the prohibition. Which of the following causes of insider threat is MOST evident here?",
+   "options": [
+    "Lack of training/security awareness",
+    "Weak policies and procedures",
+    "Shadow IT and unsanctioned cloud apps",
+    "Malicious internal threat"
+   ],
+   "justification": "A lack of training and awareness is a distinct cause of unintentional insider threat. The policy exists and is clear, so weak policies do not apply. Nobody uses unauthorized services, so this is not shadow IT. The employees do not intend harm, so this is not a malicious internal threat."
+  },
+  {
+   "id": "p02-016",
+   "question": "Which of the following is part of an organization's human attack surface?",
+   "options": [
+    "Port 443 open on the web server",
+    "A login form in the customer app",
+    "The basement server room entry door",
+    "HR staff receiving external emails"
+   ],
+   "justification": "The attack surface is divided into physical, network, application, and human. People an attacker can email or call form the human attack surface. An open port is part of the network attack surface, a login form is part of the application attack surface, and the server room door is part of the physical attack surface."
+  },
+  {
+   "id": "p02-017",
+   "question": "After hours, laptops left on desks in an open-plan office are disappearing. Which of the following controls BEST addresses this vector?",
+   "options": [
+    "Blocking macros in files from the internet",
+    "SPF, DKIM, and DMARC records for the domain",
+    "An allow list of browser extensions",
+    "Cable locks and lockable cabinets"
+   ],
+   "justification": "This is a physical attack vector, and the safeguards are equipment locks and rules for storing devices securely. Blocking macros protects against malicious documents. SPF, DKIM, and DMARC make email spoofing harder. An extension allow list addresses browser-based vectors."
+  },
+  {
+   "id": "p02-018",
+   "question": "An attacker exploits a flaw in a management controller built into a server's motherboard at the factory. Which of the following vector groups does this belong to?",
+   "options": [
+    "Endpoint-based vector",
+    "Message-based vector",
+    "Lure-based vector",
+    "Image-based attack vector"
+   ],
+   "justification": "Endpoint-based vectors are weaknesses in physical devices and their built-in components, including servers and embedded tools. Message-based vectors are communication channels with a person. Lure-based vectors require bait that the victim opens. Image-based vectors include QR codes, images in email, steganography, and CAPTCHA."
+  },
+  {
+   "id": "p02-019",
+   "question": "A company wants only devices that the IT department has approved and continuously monitors to connect to the production network. Which of the following terms describes these devices?",
+   "options": [
+    "Shadow IT",
+    "Unmanaged systems",
+    "Trusted devices",
+    "Drop attack"
+   ],
+   "justification": "Trusted devices are monitored and controlled devices that the organization has deemed secure, and only these should be used. Shadow IT is the opposite, hardware used without the knowledge of IT. Unmanaged systems are outside the inventory. A drop attack involves planted USB media."
+  },
+  {
+   "id": "p02-020",
+   "question": "Smart thermostats in an office building send readings and control commands in plaintext over the Wi-Fi network. Which of the following IoT weaknesses does this illustrate?",
+   "options": [
+    "Unpatched firmware",
+    "Insecure communication",
+    "Weak authentication",
+    "Poor device management"
+   ],
+   "justification": "Unencrypted transmission is insecure communication. Unpatched firmware would mean the device software is not updated. Weak authentication refers to weak or default passwords. Poor device management is a lack of inventory and ownership of devices, which the scenario does not mention."
+  },
+  {
+   "id": "p02-021",
+   "question": "A warehouse application runs on an OS that the vendor has declared end-of-life (EOL) and no longer releases any patches for. Which of the following BEST describes this vector?",
+   "options": [
+    "Unpatched system",
+    "Unmanaged system",
+    "Default credentials",
+    "Unsupported system"
+   ],
+   "justification": "An unsupported system will receive no more patches because the vendor has ended support. Unpatched means a patch exists but has not been installed. Unmanaged means the system is outside the IT inventory. Default credentials are factory passwords, and the scenario does not mention them."
+  },
+  {
+   "id": "p02-022",
+   "question": "A network scan discovers a database server that is not in the IT inventory. Nobody monitors it and nobody knows who set it up. The system is still supported by the vendor. Which of the following BEST describes this vector?",
+   "options": [
+    "Unmanaged system",
+    "Unsupported system",
+    "Obsolete system",
+    "Trusted device"
+   ],
+   "justification": "An unmanaged system is outside the control and inventory of IT. Vendor support is ongoing, so unsupported and obsolete do not fit. A trusted device is the opposite, a device approved and monitored by IT."
+  },
+  {
+   "id": "p02-023",
+   "question": "An attacker copies the ID of an employee's logged-in session to a SaaS console from the employee's browser, pastes it into the attacker's own browser, and immediately works in the console as that employee without logging in. Which of the following browser-based vectors did the attacker exploit?",
+   "options": [
+    "Browser extensions",
+    "Session tokens",
+    "Drive-by downloads",
+    "Password managers"
+   ],
+   "justification": "Session tokens are on the list of browser-based vectors. A token represents a session that is already authenticated, so whoever captures it acts as the logged-in victim. Browser extensions are add-ons installed in the browser. Drive-by downloads deliver malware just by visiting a site. Password managers store passwords, and here the attacker did not need a password at all."
+  },
+  {
+   "id": "p02-024",
+   "question": "An attacker places a malicious script in a comment on a trusted company portal. The script runs in the browser of anyone who opens the page with the comment. Which of the following vectors is this?",
+   "options": [
+    "Pharming via DNS",
+    "Domain typosquatting",
+    "Cross-site scripting",
+    "Drop attack with USB media"
+   ],
+   "justification": "Cross-site scripting (XSS) injects a script into a trusted site, and the script runs in the victim's browser. Pharming redirects traffic through DNS. Typosquatting is the registration of a similar domain. A drop attack involves planting media, and here everything happens in the browser."
+  },
+  {
+   "id": "p02-025",
+   "question": "An analyst is preparing training on attacks delivered through the web browser. Which of the following are browser-based vectors? Select TWO.",
+   "options": [
+    "Password managers",
+    "RTF files",
+    "Session tokens",
+    "Near-field Communications"
+   ],
+   "justification": "The list of browser-based vectors includes browser extensions, JavaScript, password managers, cookies, drive-by downloads, and session tokens. RTF files belong to attachment-based vectors. NFC is a signal-based vector."
+  },
+  {
+   "id": "p02-026",
+   "question": "An exploit works only if the attacker already has an account and an open session on the server. Which of the following BEST classifies this exploit?",
+   "options": [
+    "Remote exploit",
+    "Zero-click exploit",
+    "Local exploit",
+    "Drive-by exploit"
+   ],
+   "justification": "A remote exploit works over the network without access to the system, while a local exploit requires an account or session on the host. Zero-click requires no victim interaction but says nothing about access to the host. A drive-by exploit works just by visiting a site."
+  },
+  {
+   "id": "p02-027",
+   "question": "A hotel guest network carries traffic without encryption, so any connected guest can eavesdrop on it and modify it. Which of the following makes this an unsecure network?",
+   "options": [
+    "Too few open service ports on the network",
+    "No confidentiality or integrity of the data",
+    "IoT devices present in the same segment",
+    "No default passwords on the access points"
+   ],
+   "justification": "An unsecure network lacks confidentiality, integrity, or availability, meaning the CIA triad is compromised. Eavesdropping breaks confidentiality, and modification breaks integrity. A small number of open ports reduces the attack surface. The mere presence of IoT devices does not make a network unsecure, and the absence of default passwords is an advantage."
+  },
+  {
+   "id": "p02-028",
+   "question": "A team is listing attack vectors that use a radio signal rather than a remote access service or a messaging channel. Which of the following are signal-based vectors? Select TWO.",
+   "options": [
+    "Bluetooth",
+    "VNC",
+    "Radio Frequency",
+    "Instant messaging"
+   ],
+   "justification": "Among network vectors, the signal-based vectors are Bluetooth, Radio Frequency (RF), and Near-field Communications (NFC). VNC is a remote connectivity vector, along with Microsoft Remote Desktop. Instant messaging is a message-based vector, meaning a messaging channel."
+  },
+  {
+   "id": "p02-029",
+   "question": "In a conference room, a company visitor plugs a laptop into an unused wall network jack with a cable and receives an address on the internal network. Which of the following network vectors BEST describes this entry point?",
+   "options": [
+    "Default credentials",
+    "Open service port",
+    "Direct access and wired",
+    "Signal-based vector"
+   ],
+   "justification": "Direct access and wired (physical ports) is one of the network vectors, meaning entry through a physical port on the wired network. Default credentials are factory passwords, and nobody used them here. An open service port is an open TCP or UDP service on a host. Signal-based vectors are Bluetooth, RF, and NFC, and here the connection is wired."
+  },
+  {
+   "id": "p02-030",
+   "question": "To copy the data from an access card, an attacker must bring a reader within a few centimeters of an employee's pocket. Which of the following vectors is the attacker using?",
+   "options": [
+    "Virtual Network Computing (VNC)",
+    "Near-field Communications (NFC)",
+    "Microsoft Remote Desktop",
+    "Rich Communications Services"
+   ],
+   "justification": "NFC is a signal-based vector with a range of a few centimeters, so it requires physical proximity. VNC and Microsoft Remote Desktop are remote connectivity vectors that work over the network. RCS is a messaging channel on phones."
+  },
+  {
+   "id": "p02-031",
+   "question": "An employee downloads a free PDF converter that actually works but installs malware in the background. Which of the following BEST describes this lure?",
+   "options": [
+    "Drop attack",
+    "Watering hole",
+    "Pharming",
+    "Trojan Horse"
+   ],
+   "justification": "Among lure-based vectors, an executable file is Trojan Horse malware, a program that poses as legitimate and useful. A drop attack is planted USB media. A watering hole is a compromised site visited by the target group. Pharming is redirection through DNS."
+  },
+  {
+   "id": "p02-032",
+   "question": "A JPG file sent by email runs the attacker's code as soon as it is opened because it exploits a flaw in the image viewer itself. Which of the following BEST describes this vector?",
+   "options": [
+    "Steganography hiding data in pixels",
+    "Document with a macro or embedded script",
+    "Image file exploiting an image viewer flaw",
+    "QR code leading to a fake website"
+   ],
+   "justification": "Lure-based vectors include image files and viewer/browser vulnerabilities, meaning an image that exploits a flaw in the program that displays it. Steganography only hides data and does not execute anything by itself. Macros and scripts apply to documents. A QR code leads to a website, while here the code runs as soon as the file is opened."
+  },
+  {
+   "id": "p02-033",
+   "question": "A website displays a fake \"I am not a robot\" verification that instructs the user to paste a command into the Windows Run dialog. Which of the following vector groups does this lure belong to?",
+   "options": [
+    "Image-based vectors",
+    "Signal-based vectors",
+    "Supply chain vectors",
+    "Physical vectors"
+   ],
+   "justification": "CAPTCHA belongs to image-based vectors, and a fake verification is often used as bait that tricks the victim into taking malicious actions. Signal-based vectors are Bluetooth, RF, and NFC. Supply chain vectors involve suppliers. Physical vectors require physical access to devices."
+  },
+  {
+   "id": "p02-034",
+   "question": "A SOC analyst determines that opening an .rtf email attachment launched a system shell, even though the file contained no macros. Which of the following vector groups does this belong to?",
+   "options": [
+    "Attachment-based vectors",
+    "Signal-based vectors",
+    "Browser-based vectors",
+    "Removable device (USB) vectors"
+   ],
+   "justification": "RTF files with malicious code execution belong to attachment-based vectors, along with PDFs with scripts and macros in Word and Excel. Signal-based vectors use radio signals. Browser-based vectors involve the browser. Removable device (USB) vectors use media as bait, while here the file arrived by email."
+  },
+  {
+   "id": "p02-035",
+   "question": "Fake messages sent by SMS, RCS, and instant messaging often contain no exploit at all, yet they still convince employees to click. Which of the following BEST explains their effectiveness?",
+   "options": [
+    "They require the attacker to be physically close",
+    "They use effective psychological techniques",
+    "They work only against factory default passwords",
+    "They rely on the company's compromised DNS server"
+   ],
+   "justification": "With message-based vectors, an attacker can use powerful exploits, but many technically simple attacks succeed because they use psychologically effective techniques. Physical proximity applies to signal-based vectors such as NFC or Bluetooth. Factory passwords are the default credentials network vector. A compromised DNS server is pharming."
+  },
+  {
+   "id": "p02-036",
+   "question": "A manager's phone is infected through an instant message that the manager never even opened. Which of the following BEST describes this exploit?",
+   "options": [
+    "Drive-by download",
+    "Drop attack",
+    "Watering hole",
+    "Zero-click"
+   ],
+   "justification": "Message-based vectors also include zero-click exploits, which work without any interaction from the victim. A drive-by download requires visiting a website. A drop attack requires connecting a media device. A watering hole requires visiting a compromised website."
+  },
+  {
+   "id": "p02-037",
+   "question": "A small company wants to reduce the supply chain risk for its network hardware but lacks the staff and budget to audit vendors. Which of the following should the company do to BEST reduce this risk?",
+   "options": [
+    "Audit the firmware and factories of each vendor itself",
+    "Buy cheaper used hardware from many different sellers",
+    "Buy from reputable vendors and avoid secondhand hardware",
+    "Stop applying vendor patches to avoid trusting the vendor"
+   ],
+   "justification": "Most companies buy from reputable vendors and are very cautious with secondhand hardware, while in-house vendor audits are performed by the military and intelligence agencies. An audit is beyond this company's reach. Used hardware from many sources increases risk. Skipping patches opens up new vulnerabilities."
+  },
+  {
+   "id": "p02-038",
+   "question": "The SOC detects a ping sweep of an entire subnet, followed immediately by port scans of several responding hosts. Which of the following attack stages is the attacker MOST likely in?",
+   "options": [
+    "Escalate privileges",
+    "Create a backdoor",
+    "Stage computers",
+    "Reconnaissance"
+   ],
+   "justification": "Port scans and ping sweeps are technical reconnaissance methods. Privilege escalation already requires access to the system. A backdoor is created after a breach. Stage computers means preparing footholds on compromised hosts."
+  },
+  {
+   "id": "p02-039",
+   "question": "An attacker has logged in with a standard user account and is now exploiting a driver vulnerability to obtain SYSTEM privileges. Which of the following attack stages does this describe?",
+   "options": [
+    "Breach the system",
+    "Escalate privileges",
+    "Perform reconnaissance",
+    "Create a backdoor"
+   ],
+   "justification": "Moving from a standard user account to the highest privileges is escalate privileges. Breach the system has already happened because the attacker is logged in. Reconnaissance comes before the breach. A backdoor is used to return later, while here the attacker is increasing privileges."
+  },
+  {
+   "id": "p02-040",
+   "question": "A phishing email got past the mail filter and an employee ran the attachment, but the EDR agent on the workstation stopped the malicious process before it encrypted any files. Which of the following defense principles worked in this incident?",
+   "options": [
+    "Least privilege",
+    "Diversity",
+    "Defense in depth",
+    "Zero Trust"
+   ],
+   "justification": "One layer, the mail filter, failed, but the next one, EDR, stopped the attack, which is the essence of defense in depth (layering). Least privilege limits account permissions and the damage when an account is compromised. Diversity means using solutions from different vendors, and Zero Trust means verifying every access request instead of trusting by default."
+  },
+  {
+   "id": "p02-041",
+   "question": "A company deploys a perimeter firewall from one vendor and an internal firewall from another so that a single software flaw cannot open both. Which of the following defense principles is the company applying?",
+   "options": [
+    "Diversity",
+    "Simplicity",
+    "Randomness",
+    "Least privilege"
+   ],
+   "justification": "Two firewalls from different vendors are a classic example of diversity (also called variety). Simplicity is a clear, understandable configuration. Randomness is the unpredictability of passwords and behaviors. Least privilege limits account permissions, not the choice of vendors."
+  },
+  {
+   "id": "p02-042",
+   "question": "An attacker compromised a web application, and because its service account had domain administrator rights, the attacker took over the entire domain within minutes. Which of the following defense principles was MOST lacking?",
+   "options": [
+    "Diversity",
+    "Defense in depth",
+    "Randomness",
+    "Least privilege"
+   ],
+   "justification": "Least privilege means granting only the minimum permissions needed for the job. The application's service account did not need domain administrator rights, and those excess rights turned a compromised application into a compromised domain. Defense in depth adds more layers of controls, diversity means solutions from different vendors, and randomness is unpredictable passwords and behavior, so none of them concerns the scope of an account's permissions."
+  },
+  {
+   "id": "p02-043",
+   "question": "A person wearing a technician's vest enters an office and plugs a small device into a network jack that sends traffic to an external location. Which of the following social engineering goals does this scenario MOST likely serve?",
+   "options": [
+    "Disinformation and brand impersonation",
+    "Intrusion and gaining unauthorized access",
+    "Typosquatting and From field confusion",
+    "Pharming and DNS redirection"
+   ],
+   "justification": "Social engineering has two goals, reconnaissance and intrusion. Entering a site and installing a monitoring device is an example of intrusion. Disinformation, typosquatting, and pharming are other techniques that do not require physically entering a building."
+  },
+  {
+   "id": "p02-044",
+   "question": "Attackers impersonating board members often call the help desk to request a password reset. Which of the following MOST enables pretexting in such a call?",
+   "options": [
+    "The caller's identity is hard to verify",
+    "The call does not require any scenario",
+    "Voice calls require physical proximity",
+    "The help desk has no access to accounts"
+   ],
+   "justification": "Pretexting exploits situations in which identity is hard to verify (identity proofing), and a call to the help desk is exactly such a situation. Pretexting always relies on a convincing scenario with details, so the claim that no scenario is needed is wrong. Physical proximity applies to vectors such as NFC. If the help desk had no access to accounts, it could not reset the password."
+  },
+  {
+   "id": "p02-045",
+   "question": "An attacker calls the front desk, is very friendly, jokes around, and says that everyone in the department has already helped, then asks for the door code. Which of the following approaches is the attacker using?",
+   "options": [
+    "Persuasiveness/consensus/liking",
+    "Coercion/threat/urgency",
+    "Angler phishing",
+    "Typosquatting with lookalike domain"
+   ],
+   "justification": "Impersonation relies on two approaches. Friendliness and claiming that others have already helped are persuasiveness/consensus/liking. Coercion/threat/urgency relies on threats and pressure, which are absent here. Angler phishing works through a fake customer service account on social media. Typosquatting is the registration of a similar domain, and there is no link here."
+  },
+  {
+   "id": "p02-046",
+   "question": "An employee receives a call from someone claiming to be the bank's security department, who asks the employee to read out a code from an SMS that just arrived. Which of the following attacks is this?",
+   "options": [
+    "SMiShing",
+    "Pharming",
+    "Vishing",
+    "Whaling"
+   ],
+   "justification": "On the exam the channel matters, and a voice channel means vishing. The SMS is only the source of the code, and the attack takes place over the phone, so it is not SMiShing. Pharming is DNS redirection. Whaling targets senior executives."
+  },
+  {
+   "id": "p02-047",
+   "question": "An attacker sends no messages. Instead, the attacker poisons DNS records and waits for victims to land on a fake website on their own. Which of the following explains why such passive techniques are dangerous?",
+   "options": [
+    "They require the attacker to be present in the office",
+    "They carry less risk of the attacker being detected",
+    "They work only against the company's executives",
+    "They always use the voice channel and SMS"
+   ],
+   "justification": "Passive techniques carry less risk of detection because the attacker sends no messages that a filter or a user could report. Pharming does not require presence in the office. It does not target a specific group of people but anyone who visits the site. It does not use voice or SMS."
+  },
+  {
+   "id": "p02-048",
+   "question": "An email displays the sender as \"Jan Nowak, CEO,\" but the actual address is a random free webmail account. Which of the following techniques is this?",
+   "options": [
+    "Sender domain typosquatting",
+    "Pharming",
+    "Watering hole",
+    "From field confusion"
+   ],
+   "justification": "From field confusion is one of the email spoofing techniques: the display name differs from the address, and the sender name alone proves nothing. Typosquatting requires registering a similar domain. Pharming is DNS redirection. A watering hole is a compromised website."
+  },
+  {
+   "id": "p02-049",
+   "question": "A link in a phishing email points to an address in a major cloud provider's domain because the attacker took over an abandoned company subdomain created with that provider. Which of the following BEST describes this technique?",
+   "options": [
+    "Hijacked subdomain",
+    "Typosquatting",
+    "Pharming",
+    "From field confusion"
+   ],
+   "justification": "Hijacking a subdomain in a trusted cloud provider's domain is a way to make phishing look credible. Typosquatting is the registration of a new, deceptively similar domain, while here the address is genuine. Pharming changes DNS responses. From field confusion concerns the sender field of an email."
+  },
+  {
+   "id": "p02-050",
+   "question": "Criminals send emails and set up websites that copy the logo, colors, and communication style of a well-known bank so that customers believe they are official. Which of the following BEST describes this technique?",
+   "options": [
+    "Brand impersonation",
+    "Watering hole attack",
+    "Pharming via DNS",
+    "Angler phishing"
+   ],
+   "justification": "One variant of Business Email Compromise is brand impersonation, meaning fake messages, correspondence, and websites that pose as a well-known brand. A watering hole is the compromise of a real website visited by the target group. Pharming redirects victims through DNS spoofing. Angler phishing takes place through a fake customer service account on social media, while here the issue is emails and websites."
+  },
+  {
+   "id": "p02-051",
+   "question": "An accountant receives an email from the genuine mailbox of a regular supplier asking to change the bank account number for future payments. The email has no link or attachment, and the attacker simply impersonates a business partner. Which of the following BEST describes this attack?",
+   "options": [
+    "Typosquatting the supplier domain",
+    "Watering hole attack",
+    "Pharming via a DNS server",
+    "Business Email Compromise"
+   ],
+   "justification": "Business Email Compromise is a targeted attack on a specific person in which the attacker poses as a coworker, business partner, or supplier. Typosquatting requires registering a deceptively similar domain, while here the mailbox is genuine. A watering hole compromises a website visited by the target group. Pharming redirects traffic through DNS."
+  },
+  {
+   "id": "p02-052",
+   "question": "A customer complains on Twitter about the customer's bank. Shortly afterward, an account called \"Bank 24 Help,\" which is unaffiliated with the bank, replies and asks for login credentials in a direct message. Which of the following attacks is this?",
+   "options": [
+    "Whaling",
+    "Angler phishing",
+    "Vishing",
+    "Pharming via DNS"
+   ],
+   "justification": "Angler phishing uses a fake customer service account on social media. Whaling targets senior executives. Vishing uses the voice channel. Pharming redirects through DNS, while here the victim is talking to the fake account directly."
+  },
+  {
+   "id": "p02-053",
+   "question": "An attacker sends a carefully crafted email to one specific HR specialist and refers to her projects and her manager. She is not part of the company's leadership. Which of the following BEST describes this attack?",
+   "options": [
+    "Whaling",
+    "Angler phishing",
+    "Spear phishing",
+    "Watering hole"
+   ],
+   "justification": "Spear phishing targets a specific person, while whaling targets senior executives. The victim is not a member of leadership, so this is not whaling. Angler phishing takes place on social media. A watering hole compromises a website visited by the target group."
+  },
+  {
+   "id": "p02-054",
+   "question": "A finance employee joins a video call in which a director, or rather an AI-generated image and voice of the director, orders an urgent wire transfer. Which of the following impersonation techniques is this?",
+   "options": [
+    "Typosquatting",
+    "Deepfake",
+    "Steganography",
+    "Pharming"
+   ],
+   "justification": "BEC techniques include deepfake images, meaning a fake image or voice generated by AI. Typosquatting uses a similar domain. Steganography hides data in a file. Pharming redirects traffic through DNS."
+  },
+  {
+   "id": "p02-055",
+   "question": "A security team is documenting Business Email Compromise (BEC) threats aimed at specific people. Which of the following attacks are variants of this targeted phishing? Select TWO.",
+   "options": [
+    "CEO fraud",
+    "Drop attack",
+    "Whaling",
+    "Pharming"
+   ],
+   "justification": "BEC attacks aimed at specific people include spear phishing, whaling, CEO fraud, and angler phishing. A drop attack is planted USB media. Pharming through DNS redirects anyone who visits the site, not a chosen person."
+  },
+  {
+   "id": "p02-056",
+   "question": "On the day of an important vote, hacktivists flood a ministry website with traffic so that no one can use it for several hours. They steal nothing and publish nothing. Which of the following strategies are they using?",
+   "options": [
+    "Data exfiltration",
+    "Disinformation",
+    "Service disruption",
+    "Blackmail"
+   ],
+   "justification": "The goal is to take the service down, so this is a service disruption strategy, typical of hacktivists who use techniques such as DDoS. Data exfiltration means moving data out, and disinformation means spreading false information. Blackmail is financially motivated coercion, and here nobody demands anything."
+  },
+  {
+   "id": "p02-057",
+   "question": "A company's server room is in the basement of a building next to a river that floods every few years. In this situation, which of the following is the flood itself?",
+   "options": [
+    "Vulnerability",
+    "Threat",
+    "Risk",
+    "Threat actor"
+   ],
+   "justification": "A threat is the potential for a vulnerability to be exploited by an actor or by an event, and a flood is such an event. The vulnerability is the weakness, which here is the server room's location in the basement. Risk is the likelihood of a flood multiplied by its impact. A threat actor is a person or group, and a natural disaster is not one."
+  },
+  {
+   "id": "p02-058",
+   "question": "A security analyst sees inbound connections from the internet to TCP port 5900 on one workstation in the firewall logs. Which of the following remote access services is MOST likely exposed?",
+   "options": [
+    "Microsoft Remote Desktop (RDP)",
+    "Secure Shell (SSH)",
+    "File Transfer Protocol (FTP)",
+    "Virtual Network Computing"
+   ],
+   "justification": "VNC listens on TCP port 5900 by default, so it is the service exposed to the internet. Microsoft Remote Desktop uses TCP port 3389 by default. SSH normally runs on port 22 and FTP on port 21, so they do not match this traffic."
+  },
+  {
+   "id": "p02-059",
+   "question": "An employee receives an invoice as a Word file. The document displays a message saying the content is hidden until the user clicks \"Enable Content.\" Which of the following vectors is the attacker using?",
+   "options": [
+    "Embedded macros",
+    "Drop attack",
+    "Trojan Horse",
+    "Steganography"
+   ],
+   "justification": "A prompt to enable content is a typical sign of a Word or Excel document with an embedded macro that runs code once clicked. A Trojan Horse is an executable file disguised as a useful program, not an Office document. A drop attack means leaving a USB device for someone to find, and steganography hides data inside an image."
+  },
+  {
+   "id": "p02-060",
+   "question": "An external scan shows that the company file server answers on the SMB port to anyone who connects, although the service is needed only on the internal network. Which of the following BEST describes this vector?",
+   "options": [
+    "Default credentials",
+    "Unsupported system",
+    "Signal-based vector",
+    "Open service port"
+   ],
+   "justification": "A TCP service reachable from the internet when it does not need to be is an open service port, a vector from the ports and services group. Default credentials are factory passwords, which the scenario does not mention. An unsupported system no longer receives vendor patches, and a signal-based vector is Bluetooth, RF, or NFC."
+  },
+  {
+   "id": "p02-061",
+   "question": "An incident analysis shows that an APT group entered the network through a device's remote diagnostics feature that no one at the company had considered a possible attack path. The group developed this technique itself. Which of the following does this case BEST illustrate?",
+   "options": [
+    "Capable actors expand the attack surface with novel vectors",
+    "Attack surface is assessed only for the whole organization",
+    "Low-capability actors rely on readily available commodity tools",
+    "A threat vector and an attack surface are exactly the same thing"
+   ],
+   "justification": "High-capability actors can develop new vectors and so expand the attack surface to places the defenders had not considered. Attack surface can be assessed for the whole organization or for a single system, so the statement about the whole organization only is false. Commodity tools describe low-capability actors, while this group created its own technique. The attack surface is the set of points where an attacker can exploit vulnerabilities, and a vector is the attack path, so they are different concepts."
+  },
+  {
+   "id": "p02-062",
+   "question": "Which of the following statements about social engineering is TRUE?",
+   "options": [
+    "It covers only face-to-face conversations and calls",
+    "It always needs malicious code in an attachment",
+    "It also includes written communication, such as email",
+    "It is used only to gain physical entry to a building"
+   ],
+   "justification": "Social engineering includes written communication, such as email or instant messages, and not only direct contact, so the statement about conversations only narrows its scope incorrectly. Many attacks use no malicious code at all because psychology is enough. The purpose can be gathering information or gaining access, not only entering a building."
+  },
+  {
+   "id": "p02-063",
+   "question": "Criminals send the same email about a supposedly locked account to tens of thousands of random addresses. The link leads to a fake sign-in page. Which of the following terms BEST describes this attack?",
+   "options": [
+    "Spear phishing",
+    "Whaling",
+    "Phishing",
+    "Angler phishing"
+   ],
+   "justification": "Phishing is the general term for tricking a target into using a malicious resource, and a mass mailing to random addresses targets no one in particular. Spear phishing is aimed at a chosen individual, and whaling targets senior executives. Angler phishing uses fake customer service accounts on social media."
+  }
+ ]
+}

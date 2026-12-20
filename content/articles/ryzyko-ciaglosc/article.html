@@ -1,0 +1,698 @@
+<p class="lead">Zarząd nie pyta „czy serwer ma łatki”. Pyta „ile nas to może kosztować” i „jak szybko wrócimy do pracy”. Ten tekst tłumaczy język, którym bezpieczeństwo rozmawia z zarządem: ryzyko w kolorach i w złotówkach, wzory SLE, ARO i ALE, cztery sposoby reagowania na ryzyko, analizę wpływu na biznes ze skrótami RTO, RPO, MTD, MTTR i MTBF, a potem praktykę: kopie zapasowe, ośrodki zapasowe, zasilanie i testy. Przykładem jest fikcyjna <strong>Firma SA</strong>, która prowadzi sklep internetowy i magazyn. To materiał do modułów 7 i 15. Nie trzeba niczego umieć wcześniej, wystarczy kalkulator.</p>
+
+<div class="tldr">
+<p><strong>W skrócie, zanim zaczniesz</strong></p>
+<ul>
+<li>Ryzyko to prawdopodobieństwo razy skutek. Ocenia się je <em>jakościowo</em> (kolory na mapie cieplnej) albo <em>ilościowo</em> (złotówki).</li>
+<li>SLE = wartość zasobu × część, która przepada (AV × EF). ALE = SLE × ARO, gdzie ARO to liczba zdarzeń w roku. Raz na 10 lat to ARO 0,1, a nie 10.</li>
+<li>Na ryzyko są cztery odpowiedzi: unikać (<em>avoid</em>), przenieść (<em>transfer</em>, np. ubezpieczenie), przyjąć (<em>accept</em>) albo ograniczyć (<em>mitigate</em>). To, co zostaje po zabezpieczeniach, to ryzyko rezydualne.</li>
+<li>RPO patrzy wstecz: ile danych możemy stracić. RTO patrzy w przód: jak szybko system ma wstać. MTD to granica, po której firma nie przeżyje przestoju.</li>
+<li>MTBF to średni czas między awariami (im dłuższy, tym lepiej), MTTR to średni czas naprawy (im krótszy, tym lepiej).</li>
+<li>Kopia przyrostowa jest szybka, ale odtworzenie wymaga wszystkich kopii od ostatniej pełnej. Różnicowa rośnie każdego dnia, ale do odtworzenia wystarczą dwie.</li>
+<li>Ośrodek gorący jest gotowy w minuty i najdroższy, ciepły ma sprzęt bez aktualnych danych, zimny to puste pomieszczenie z prądem.</li>
+</ul>
+</div>
+
+<h2>1. Ryzyko jako proces</h2>
+
+<p>W artykule o aktorach zagrożeń było proste równanie: słabość plus ktoś, kto chce ją wykorzystać, daje ryzyko. Tutaj idziemy krok dalej. <strong>Ryzyko (risk)</strong> to połączenie dwóch rzeczy: jak bardzo prawdopodobne jest zdarzenie (<em>likelihood</em>, prawdopodobieństwo) i jak bardzo zaboli, gdy się zdarzy (<em>impact</em>, wpływ). Kierowca, który jeździ codziennie, ma większe prawdopodobieństwo stłuczki niż ktoś, kto jeździ raz w miesiącu. Za to wypadek cysterny z paliwem ma dużo poważniejsze skutki niż wypadek rowerzysty. Ubezpieczyciel liczy jedno i drugie, i bezpieczeństwo robi dokładnie to samo.</p>
+
+<p><strong>Zarządzanie ryzykiem (risk management)</strong> to nie jednorazowy raport, tylko pętla. Materiały kursu opisują pięć kroków: znaleźć funkcje krytyczne dla firmy, znaleźć ich podatności, znaleźć zagrożenia, przeanalizować wpływ na biznes i wybrać reakcję. Trzy słowa często się mylą. <strong>Identyfikacja ryzyka</strong> to spisanie, co może pójść źle. <strong>Analiza ryzyka</strong> to opisanie każdej pozycji: jak prawdopodobna, jak groźna. <strong>Ocena ryzyka (risk assessment)</strong> to wynik: które ryzyka są istotne i w jakiej kolejności się nimi zająć.</p>
+
+<figure>
+<svg viewBox="0 0 900 230" role="img" aria-labelledby="r1t" xmlns="http://www.w3.org/2000/svg">
+<title id="r1t">Pięć kroków zarządzania ryzykiem w pętli: funkcje krytyczne, podatności, zagrożenia, wpływ na biznes, reakcja, a potem przegląd</title>
+<defs><marker id="r1a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+<g font-size="12.5">
+<rect x="20" y="30" width="150" height="120" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<text x="34" y="56" font-size="13" font-weight="800" fill="#1e3a8a">Krok 1</text>
+<text x="34" y="80" font-weight="700" fill="#1e3a8a">funkcje krytyczne</text>
+<text x="34" y="104" fill="#1e293b">co musi działać,</text>
+<text x="34" y="122" fill="#1e293b">żeby firma żyła</text>
+<rect x="197" y="30" width="150" height="120" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="211" y="56" font-size="13" font-weight="800" fill="#78350f">Krok 2</text>
+<text x="211" y="80" font-weight="700" fill="#78350f">podatności</text>
+<text x="211" y="104" fill="#1e293b">słabe punkty tych</text>
+<text x="211" y="122" fill="#1e293b">funkcji i systemów</text>
+<rect x="374" y="30" width="150" height="120" rx="12" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+<text x="388" y="56" font-size="13" font-weight="800" fill="#7f1d1d">Krok 3</text>
+<text x="388" y="80" font-weight="700" fill="#7f1d1d">zagrożenia</text>
+<text x="388" y="104" fill="#1e293b">kto lub co może</text>
+<text x="388" y="122" fill="#1e293b">w nie uderzyć</text>
+<rect x="551" y="30" width="150" height="120" rx="12" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+<text x="565" y="56" font-size="13" font-weight="800" fill="#4c1d95">Krok 4</text>
+<text x="565" y="80" font-weight="700" fill="#4c1d95">wpływ na biznes</text>
+<text x="565" y="104" fill="#1e293b">ile kosztuje</text>
+<text x="565" y="122" fill="#1e293b">przestój (BIA)</text>
+<rect x="728" y="30" width="150" height="120" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="742" y="56" font-size="13" font-weight="800" fill="#14532d">Krok 5</text>
+<text x="742" y="80" font-weight="700" fill="#14532d">reakcja</text>
+<text x="742" y="104" fill="#1e293b">unikać, przenieść,</text>
+<text x="742" y="122" fill="#1e293b">przyjąć, ograniczyć</text>
+</g>
+<g stroke="#475569" stroke-width="2" fill="none" marker-end="url(#r1a)">
+<line x1="172" y1="90" x2="194" y2="90"/>
+<line x1="349" y1="90" x2="371" y2="90"/>
+<line x1="526" y1="90" x2="548" y2="90"/>
+<line x1="703" y1="90" x2="725" y2="90"/>
+<path d="M803,152 L803,180 L95,180 L95,155"/>
+</g>
+<text x="450" y="206" font-size="12.5" text-anchor="middle" fill="#334155">wyniki trafiają do rejestru ryzyka, a pętla wraca: przegląd cykliczny i po każdej dużej zmianie</text>
+</svg>
+<figcaption>Rys. 1. Zarządzanie ryzykiem to pętla, a nie jednorazowy dokument. Krok 4 to analiza wpływu na biznes (BIA), opisana w sekcji 5.</figcaption>
+</figure>
+
+<p>Ocena może być <strong>jednorazowa (one-time)</strong>, na przykład przed wdrożeniem nowego systemu, <strong>doraźna (ad hoc)</strong>, gdy coś się wydarzyło, <strong>cykliczna (recurring)</strong>, na przykład co roku, albo <strong>ciągła (continuous)</strong>, gdy narzędzia na bieżąco mierzą wskaźniki. Ważne jest też rozróżnienie dwóch poziomów. <strong>Ryzyko inherentne (inherent risk)</strong> to ryzyko „na surowo”, zanim cokolwiek zrobimy. <strong>Ryzyko rezydualne (residual risk)</strong> to to, co zostaje po wdrożeniu zabezpieczeń. Ryzyka nie da się sprowadzić do zera, więc rezydualne zawsze istnieje.</p>
+
+<h2>2. Analiza jakościowa: ryzyko w kolorach</h2>
+
+<p>Najszybszy sposób oceny to <strong>analiza jakościowa (qualitative)</strong>. Zamiast liczyć złotówki, zespół ocenia prawdopodobieństwo i wpływ w prostej skali: niski, umiarkowany, wysoki. Wynik ląduje na <strong>mapie cieplnej (heat map)</strong>, w kolorach jak sygnalizacja świetlna. To działa jak triaż na izbie przyjęć: nie trzeba znać dokładnej diagnozy, żeby wiedzieć, kim zająć się najpierw.</p>
+
+<figure>
+<svg viewBox="0 0 900 340" role="img" aria-labelledby="r2t" xmlns="http://www.w3.org/2000/svg">
+<title id="r2t">Mapa cieplna 3 na 3: prawdopodobieństwo w poziomie, wpływ w pionie, pięć ryzyk Firmy SA umieszczonych w komórkach</title>
+<g stroke="#ffffff" stroke-width="3">
+<rect x="140" y="20" width="150" height="80" fill="#fef9c3"/>
+<rect x="290" y="20" width="150" height="80" fill="#fed7aa"/>
+<rect x="440" y="20" width="150" height="80" fill="#fecaca"/>
+<rect x="140" y="100" width="150" height="80" fill="#dcfce7"/>
+<rect x="290" y="100" width="150" height="80" fill="#fef9c3"/>
+<rect x="440" y="100" width="150" height="80" fill="#fed7aa"/>
+<rect x="140" y="180" width="150" height="80" fill="#dcfce7"/>
+<rect x="290" y="180" width="150" height="80" fill="#dcfce7"/>
+<rect x="440" y="180" width="150" height="80" fill="#fef9c3"/>
+</g>
+<g font-size="12.5" fill="#334155" text-anchor="end">
+<text x="130" y="64">wysoki</text>
+<text x="130" y="144">umiarkowany</text>
+<text x="130" y="224">niski</text>
+</g>
+<g font-size="12.5" fill="#334155" text-anchor="middle">
+<text x="215" y="280">rzadko</text>
+<text x="365" y="280">możliwe</text>
+<text x="515" y="280">często</text>
+<text x="365" y="310" font-weight="700">prawdopodobieństwo (likelihood)</text>
+</g>
+<text transform="translate(30,140) rotate(-90)" font-size="12.5" font-weight="700" fill="#334155" text-anchor="middle">wpływ (impact)</text>
+<g font-size="12" font-weight="800" text-anchor="middle" fill="#0f172a">
+<circle cx="215" cy="60" r="17" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/><text x="215" y="64">R4</text>
+<circle cx="365" cy="60" r="17" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/><text x="365" y="64">R1</text>
+<circle cx="515" cy="140" r="17" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/><text x="515" y="144">R2</text>
+<circle cx="365" cy="220" r="17" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/><text x="365" y="224">R5</text>
+<circle cx="515" cy="220" r="17" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/><text x="515" y="224">R3</text>
+</g>
+<rect x="620" y="20" width="260" height="240" rx="12" fill="#f8fafc" stroke="#94a3b8"/>
+<g font-size="12.5" fill="#1e293b">
+<text x="636" y="46" font-weight="800">Ryzyka Firmy SA</text>
+<text x="636" y="74"><tspan font-weight="700">R1</tspan> ransomware na serwerze sklepu</text>
+<text x="636" y="98"><tspan font-weight="700">R2</tspan> konto przejęte phishingiem</text>
+<text x="636" y="122"><tspan font-weight="700">R3</tspan> kradzież laptopa</text>
+<text x="636" y="146"><tspan font-weight="700">R4</tspan> zalanie magazynu</text>
+<text x="636" y="170"><tspan font-weight="700">R5</tspan> awaria dysku w serwerze</text>
+<text x="636" y="206" fill="#475569">kolor = prawdopodobieństwo × wpływ</text>
+<text x="636" y="228" fill="#475569">czerwone i pomarańczowe najpierw</text>
+</g>
+</svg>
+<figcaption>Rys. 2. Mapa cieplna Firmy SA. Ransomware (R1) i przejęte konta (R2) trafiają na pierwszy plan. Zalanie magazynu (R4) jest rzadkie, ale bardzo kosztowne, więc też nie jest zielone.</figcaption>
+</figure>
+
+<p>Zaleta jest oczywista: szybko, bez danych finansowych, zrozumiale dla każdego. Wada też: ocena jest subiektywna. Dwie osoby mogą tę samą sytuację nazwać „możliwą” i „częstą”, a ktoś, kto właśnie przeżył incydent, będzie go przeceniał. Materiały kursu nazywają to ryzykiem stronniczości i niespójności.</p>
+
+<h2>3. Analiza ilościowa: ryzyko w złotówkach</h2>
+
+<p><strong>Analiza ilościowa (quantitative)</strong> przypisuje ryzyku konkretną kwotę. Na egzaminie to jedyne miejsce, gdzie trzeba coś policzyć, więc warto opanować pięć skrótów.</p>
+
+<ul>
+<li><strong>AV (asset value)</strong>, wartość zasobu: ile wart jest serwer razem z danymi i usługą, którą świadczy.</li>
+<li><strong>EF (exposure factor)</strong>, współczynnik narażenia: jaka część wartości przepada przy jednym zdarzeniu, w procentach. Kradzież laptopa to 100%, zalanie połowy magazynu to 50%.</li>
+<li><strong>SLE (single loss expectancy)</strong>, strata z jednego zdarzenia: <strong>SLE = AV × EF</strong>.</li>
+<li><strong>ARO (annualized rate of occurrence)</strong>, ile razy w roku spodziewamy się zdarzenia.</li>
+<li><strong>ALE (annualized loss expectancy)</strong>, oczekiwana strata w skali roku: <strong>ALE = SLE × ARO</strong>.</li>
+</ul>
+
+<p>Przykład Firmy SA. Serwer sklepu z danymi i obrotami jest wart 400 000 zł. Atak ransomware niszczy mniej więcej jedną czwartą tej wartości (dane da się częściowo odtworzyć, ale sklep stoi i trzeba płacić za pracę). Firma szacuje, że taki atak zdarza się raz na dwa lata.</p>
+
+<figure>
+<svg viewBox="0 0 900 290" role="img" aria-labelledby="r3t" xmlns="http://www.w3.org/2000/svg">
+<title id="r3t">Obliczenie: AV 400 000 zł razy EF 25 procent daje SLE 100 000 zł, a SLE razy ARO 0,5 daje ALE 50 000 zł rocznie. Obok ściąga zamiany opisu na ARO</title>
+<g font-size="12.5">
+<rect x="20" y="20" width="190" height="105" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<text x="36" y="46" font-weight="800" fill="#1e3a8a">AV, wartość</text>
+<text x="36" y="76" font-size="18" font-weight="800" fill="#0f172a">400 000 zł</text>
+<text x="36" y="104" fill="#334155">serwer, dane, obroty</text>
+<text x="230" y="82" font-size="26" font-weight="800" fill="#475569">×</text>
+<rect x="260" y="20" width="190" height="105" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="276" y="46" font-weight="800" fill="#78350f">EF, narażenie</text>
+<text x="276" y="76" font-size="18" font-weight="800" fill="#0f172a">25%</text>
+<text x="276" y="104" fill="#334155">tyle przepada naraz</text>
+<text x="468" y="82" font-size="26" font-weight="800" fill="#475569">=</text>
+<rect x="500" y="20" width="190" height="105" rx="12" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+<text x="516" y="46" font-weight="800" fill="#7f1d1d">SLE, jedno zdarzenie</text>
+<text x="516" y="76" font-size="18" font-weight="800" fill="#0f172a">100 000 zł</text>
+<text x="516" y="104" fill="#334155">strata z jednego ataku</text>
+<rect x="20" y="155" width="190" height="105" rx="12" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+<text x="36" y="181" font-weight="800" fill="#7f1d1d">SLE</text>
+<text x="36" y="211" font-size="18" font-weight="800" fill="#0f172a">100 000 zł</text>
+<text x="36" y="239" fill="#334155">z górnego wiersza</text>
+<text x="230" y="217" font-size="26" font-weight="800" fill="#475569">×</text>
+<rect x="260" y="155" width="190" height="105" rx="12" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+<text x="276" y="181" font-weight="800" fill="#4c1d95">ARO, częstość</text>
+<text x="276" y="211" font-size="18" font-weight="800" fill="#0f172a">0,5</text>
+<text x="276" y="239" fill="#334155">raz na dwa lata</text>
+<text x="468" y="217" font-size="26" font-weight="800" fill="#475569">=</text>
+<rect x="500" y="155" width="190" height="105" rx="12" fill="#fecaca" stroke="#b91c1c" stroke-width="2.5"/>
+<text x="516" y="181" font-weight="800" fill="#7f1d1d">ALE, rocznie</text>
+<text x="516" y="211" font-size="18" font-weight="800" fill="#0f172a">50 000 zł</text>
+<text x="516" y="239" fill="#334155">oczekiwana strata na rok</text>
+<rect x="715" y="20" width="165" height="240" rx="12" fill="#f8fafc" stroke="#94a3b8"/>
+<text x="730" y="46" font-weight="800" fill="#0f172a">Opis → ARO</text>
+<text x="730" y="78" fill="#1e293b">4 razy w roku: 4</text>
+<text x="730" y="104" fill="#1e293b">raz w roku: 1</text>
+<text x="730" y="130" fill="#1e293b">raz na 2 lata: 0,5</text>
+<text x="730" y="156" fill="#1e293b">raz na 5 lat: 0,2</text>
+<text x="730" y="182" fill="#1e293b">raz na 10 lat: 0,1</text>
+<text x="730" y="208" fill="#1e293b">raz na 50 lat: 0,02</text>
+<text x="730" y="240" font-size="12" fill="#b91c1c">ARO = 1 ÷ liczba lat</text>
+</g>
+</svg>
+<figcaption>Rys. 3. Dwa wzory, które trzeba znać na pamięć. Najpierw strata z jednego zdarzenia, potem pomnożenie przez to, ile razy w roku się zdarza.</figcaption>
+</figure>
+
+<p>Po co ta liczba? Żeby porównać ją z ceną zabezpieczenia. Zasada jest prosta: <strong>zabezpieczenie nie powinno kosztować rocznie więcej niż strata, której ma zapobiec</strong>. Firma SA rozważa dwie opcje. EDR na serwerach kosztuje 20 000 zł rocznie i według szacunków zmniejsza częstość udanego ataku do raz na dziesięć lat (ARO 0,1). Drugi, w pełni zapasowy serwer w innej lokalizacji kosztuje 80 000 zł rocznie.</p>
+
+<figure>
+<svg viewBox="0 0 900 270" role="img" aria-labelledby="r4t" xmlns="http://www.w3.org/2000/svg">
+<title id="r4t">Porównanie rocznych kosztów: bez zabezpieczeń 50 000 zł straty, z EDR 20 000 zł kosztu plus 10 000 zł straty, z drugim serwerem 80 000 zł kosztu</title>
+<g font-size="12.5" fill="#1e293b">
+<text x="20" y="56" font-weight="700">nic nie robimy</text>
+<text x="20" y="74" fill="#475569">ALE 50 000 zł</text>
+<text x="20" y="126" font-weight="700">EDR za 20 000 zł</text>
+<text x="20" y="144" fill="#475569">ALE spada do 10 000 zł</text>
+<text x="20" y="196" font-weight="700">drugi serwer</text>
+<text x="20" y="214" fill="#475569">80 000 zł rocznie</text>
+</g>
+<rect x="230" y="40" width="300" height="40" rx="4" fill="#f87171"/>
+<text x="542" y="65" font-size="13" font-weight="800" fill="#7f1d1d">50 000 zł</text>
+<rect x="230" y="110" width="120" height="40" rx="4" fill="#60a5fa"/>
+<rect x="350" y="110" width="60" height="40" rx="4" fill="#f87171"/>
+<text x="422" y="135" font-size="13" font-weight="800" fill="#14532d">30 000 zł, opłaca się</text>
+<rect x="230" y="180" width="480" height="40" rx="4" fill="#60a5fa"/>
+<text x="722" y="205" font-size="13" font-weight="800" fill="#7f1d1d">80 000 zł, za drogo</text>
+<line x1="230" y1="30" x2="230" y2="232" stroke="#334155" stroke-width="1.5"/>
+<g font-size="12" fill="#334155">
+<rect x="230" y="246" width="14" height="14" fill="#f87171"/><text x="252" y="257">oczekiwana strata w roku (ALE)</text>
+<rect x="470" y="246" width="14" height="14" fill="#60a5fa"/><text x="492" y="257">roczny koszt zabezpieczenia</text>
+</g>
+</svg>
+<figcaption>Rys. 4. Rachunek, który przekonuje zarząd. EDR obniża całkowity roczny koszt z 50 000 do 30 000 zł. Drugi serwer kosztuje więcej niż cała strata, której miałby zapobiec, chyba że firma ma inne powody (np. wymogi klienta).</figcaption>
+</figure>
+
+<p>Analiza ilościowa wygląda na obiektywną, ale wszystkie liczby są szacunkami. Skąd wiadomo, że atak zdarza się raz na dwa lata? Z danych branżowych, z historii firmy, z ubezpieczeń. Dlatego w praktyce łączy się obie metody: kolory do szybkiego przeglądu wszystkiego, złotówki dla kilku najważniejszych ryzyk.</p>
+
+<h2>4. Cztery odpowiedzi na ryzyko</h2>
+
+<p>Gdy ryzyko jest już ocenione, trzeba zdecydować, co z nim zrobić. Odpowiedzi są tylko cztery i egzamin bardzo lubi pytać, którą z nich opisuje scenariusz.</p>
+
+<figure>
+<svg viewBox="0 0 900 250" role="img" aria-labelledby="r5t" xmlns="http://www.w3.org/2000/svg">
+<title id="r5t">Cztery reakcje na ryzyko z przykładami Firmy SA: unikanie, przeniesienie, akceptacja i ograniczenie</title>
+<g font-size="12.5">
+<rect x="20" y="20" width="200" height="210" rx="14" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="36" y="48" font-size="15" font-weight="800" fill="#334155">Unikanie</text>
+<text x="36" y="66" font-size="12" fill="#475569">avoid</text>
+<text x="36" y="96" fill="#1e293b">rezygnujesz z działania,</text>
+<text x="36" y="114" fill="#1e293b">które tworzy ryzyko</text>
+<text x="36" y="150" font-weight="700" fill="#334155">Firma SA:</text>
+<text x="36" y="170" fill="#1e293b">porzuca plan aplikacji</text>
+<text x="36" y="188" fill="#1e293b">mobilnej, której nie</text>
+<text x="36" y="206" fill="#1e293b">umie zabezpieczyć</text>
+<rect x="240" y="20" width="200" height="210" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<text x="256" y="48" font-size="15" font-weight="800" fill="#1e3a8a">Przeniesienie</text>
+<text x="256" y="66" font-size="12" fill="#1e3a8a">transfer</text>
+<text x="256" y="96" fill="#1e293b">skutki finansowe ponosi</text>
+<text x="256" y="114" fill="#1e293b">ktoś inny</text>
+<text x="256" y="150" font-weight="700" fill="#1e3a8a">Firma SA:</text>
+<text x="256" y="170" fill="#1e293b">polisa cyber, płatności</text>
+<text x="256" y="188" fill="#1e293b">u operatora kart</text>
+<text x="256" y="206" fill="#1e293b">(odpowiedzialność zostaje)</text>
+<rect x="460" y="20" width="200" height="210" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="476" y="48" font-size="15" font-weight="800" fill="#78350f">Akceptacja</text>
+<text x="476" y="66" font-size="12" fill="#78350f">accept</text>
+<text x="476" y="96" fill="#1e293b">świadoma decyzja na</text>
+<text x="476" y="114" fill="#1e293b">piśmie, że ryzyko zostaje</text>
+<text x="476" y="150" font-weight="700" fill="#78350f">Firma SA:</text>
+<text x="476" y="170" fill="#1e293b">stary skaner w magazynie,</text>
+<text x="476" y="188" fill="#1e293b">wyjątek (exception)</text>
+<text x="476" y="206" fill="#1e293b">do czasu wymiany</text>
+<rect x="680" y="20" width="200" height="210" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="696" y="48" font-size="15" font-weight="800" fill="#14532d">Ograniczenie</text>
+<text x="696" y="66" font-size="12" fill="#14532d">mitigate</text>
+<text x="696" y="96" fill="#1e293b">zabezpieczenia zmniejszają</text>
+<text x="696" y="114" fill="#1e293b">szansę albo skutek</text>
+<text x="696" y="150" font-weight="700" fill="#14532d">Firma SA:</text>
+<text x="696" y="170" fill="#1e293b">EDR, MFA, kopie</text>
+<text x="696" y="188" fill="#1e293b">zapasowe, szkolenia</text>
+</g>
+</svg>
+<figcaption>Rys. 5. Cztery odpowiedzi na ryzyko. Najczęstszy błąd na egzaminie: ubezpieczenie to przeniesienie, a nie ograniczenie. Polisa nie zmniejsza szansy ataku, tylko płaci za jego skutki.</figcaption>
+</figure>
+
+<p>Dwie rzeczy wymagają komentarza. Przy <strong>przeniesieniu</strong> przenosisz koszty, a nie odpowiedzialność. Jeśli wyciekną dane klientów, kara od urzędu i utrata zaufania i tak spadną na Firmę SA, nawet jeśli ubezpieczyciel zapłaci za odtworzenie systemów. Przy <strong>akceptacji</strong> nie chodzi o zapomnienie. Akceptacja to podpisana decyzja kogoś uprawnionego, często w formie <strong>wyjątku (exception)</strong> od polityki dla jednego systemu albo <strong>zwolnienia (exemption)</strong> z wymogu. Ryzyko, którego nikt nie zauważył, nie jest zaakceptowane, tylko po prostu nieznane.</p>
+
+<p>Ile ryzyka wolno zostawić? To zależy od <strong>apetytu na ryzyko (risk appetite)</strong>, czyli tego, ile ryzyka firma jest gotowa podjąć, żeby osiągać swoje cele. Startup, który chce szybko rosnąć, ma apetyt <strong>ekspansywny (expansionary)</strong>. Bank ma apetyt <strong>konserwatywny (conservative)</strong>. Pomiędzy jest <strong>neutralny (neutral)</strong>. Blisko apetytu leży <strong>tolerancja ryzyka (risk tolerance)</strong>, czyli dopuszczalne odchylenie w konkretnej sprawie, oraz <strong>próg ryzyka (risk threshold)</strong>, czyli granica, po której przekroczeniu trzeba działać.</p>
+
+<figure>
+<svg viewBox="0 0 900 270" role="img" aria-labelledby="r6t" xmlns="http://www.w3.org/2000/svg">
+<title id="r6t">Ryzyko inherentne powyżej progu, po zabezpieczeniach ryzyko rezydualne poniżej progu apetytu na ryzyko. Obok trzy rodzaje apetytu</title>
+<defs><marker id="r6a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker></defs>
+<line x1="60" y1="220" x2="620" y2="220" stroke="#334155" stroke-width="1.5"/>
+<rect x="110" y="40" width="130" height="180" rx="6" fill="#f87171"/>
+<text x="175" y="88" font-size="13" font-weight="800" fill="#ffffff" text-anchor="middle">inherentne</text>
+<rect x="420" y="160" width="130" height="60" rx="6" fill="#fb923c"/>
+<text x="485" y="195" font-size="13" font-weight="800" fill="#ffffff" text-anchor="middle">rezydualne</text>
+<line x1="60" y1="130" x2="620" y2="130" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="600" y="120" font-size="12.5" font-weight="700" fill="#1d4ed8" text-anchor="end">próg ryzyka (apetyt firmy)</text>
+<path d="M250,70 C330,70 380,110 412,150" fill="none" stroke="#16a34a" stroke-width="2.5" marker-end="url(#r6a)"/>
+<text x="300" y="58" font-size="12.5" font-weight="700" fill="#14532d">zabezpieczenia</text>
+<g font-size="12.5" fill="#334155" text-anchor="middle">
+<text x="175" y="242">przed działaniem</text>
+<text x="485" y="242">po działaniu</text>
+</g>
+<rect x="650" y="20" width="230" height="230" rx="12" fill="#f8fafc" stroke="#94a3b8"/>
+<g font-size="12.5" fill="#1e293b">
+<text x="666" y="46" font-weight="800">Apetyt na ryzyko</text>
+<text x="666" y="78" font-weight="700" fill="#b91c1c">ekspansywny</text>
+<text x="666" y="96">więcej ryzyka dla wzrostu,</text>
+<text x="666" y="114">np. młody startup</text>
+<text x="666" y="146" font-weight="700" fill="#334155">neutralny</text>
+<text x="666" y="164">równowaga ryzyka i zysku</text>
+<text x="666" y="196" font-weight="700" fill="#1d4ed8">konserwatywny</text>
+<text x="666" y="214">jak najmniej ryzyka,</text>
+<text x="666" y="232">np. bank, szpital</text>
+</g>
+</svg>
+<figcaption>Rys. 6. Zabezpieczenia sprowadzają ryzyko inherentne do rezydualnego. Jeśli rezydualne mieści się pod progiem, firma je akceptuje. Jeśli nie, potrzeba kolejnych działań.</figcaption>
+</figure>
+
+<h3>Rejestr ryzyka</h3>
+
+<p>Wszystko to ląduje w jednym dokumencie: <strong>rejestrze ryzyka (risk register)</strong>. To zwykła tabela, w której każde ryzyko ma opis, ocenę, <strong>właściciela (risk owner)</strong>, czyli osobę odpowiedzialną za decyzję, oraz zaplanowane działania. Rejestr jest regularnie przeglądany i pokazywany zarządowi. Fragment rejestru Firmy SA mógłby wyglądać tak:</p>
+
+<table>
+<thead><tr><th>Ryzyko</th><th>Ocena</th><th>Właściciel</th><th>Reakcja</th><th>KRI</th></tr></thead>
+<tbody>
+<tr><td>R1 ransomware na serwerze sklepu</td><td>wysokie, ALE 50 000 zł</td><td>dyrektor IT</td><td>ograniczenie: EDR, kopie offline</td><td>liczba serwerów bez EDR</td></tr>
+<tr><td>R2 konto przejęte phishingiem</td><td>wysokie</td><td>kierownik bezpieczeństwa</td><td>ograniczenie: MFA, szkolenia</td><td>odsetek kliknięć w testowym phishingu</td></tr>
+<tr><td>R4 zalanie magazynu</td><td>średnie</td><td>dyrektor logistyki</td><td>przeniesienie: ubezpieczenie</td><td>stan polisy, prognozy powodziowe</td></tr>
+</tbody>
+</table>
+
+<p>Ostatnia kolumna to <strong>kluczowe wskaźniki ryzyka (KRI, key risk indicators)</strong>. To liczby, które ostrzegają, zanim stanie się coś złego. Jeśli odsetek pracowników klikających w testowy phishing rośnie z 5% do 15%, ryzyko R2 rośnie, choć żaden atak jeszcze się nie udał. <strong>Raportowanie ryzyka (risk reporting)</strong> pokazuje zarządowi cały ten obraz i to, czy program zarządzania ryzykiem działa.</p>
+
+<h2>5. Analiza wpływu na biznes: ile wytrzymamy</h2>
+
+<p><strong>Analiza wpływu na biznes (BIA, business impact analysis)</strong> odpowiada na pytanie: co się stanie, jeśli dana funkcja przestanie działać, i jak długo firma to zniesie? Najpierw trzeba wskazać <strong>funkcje krytyczne dla misji (mission essential functions)</strong>. Dla Firmy SA to przyjmowanie zamówień i wysyłka z magazynu. Strona „O nas” krytyczna nie jest. Potem dla każdej funkcji ustala się kilka liczb. Najłatwiej zrozumieć je na jednej osi czasu.</p>
+
+<figure>
+<svg viewBox="0 0 900 300" role="img" aria-labelledby="r7t" xmlns="http://www.w3.org/2000/svg">
+<title id="r7t">Oś czasu awarii sklepu: kopia o 22:00, awaria o 2:00, system działa o 8:00, dane sprawdzone o 11:00, granica MTD o 14:00. Pod osią RPO 4 godziny, RTO 6 godzin, WRT 3 godziny i MTD 12 godzin</title>
+<defs>
+<marker id="r7a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker>
+</defs>
+<line x1="30" y1="140" x2="870" y2="140" stroke="#334155" stroke-width="2"/>
+<g stroke-width="2">
+<line x1="80" y1="68" x2="80" y2="148" stroke="#2563eb"/>
+<line x1="260" y1="68" x2="260" y2="148" stroke="#dc2626"/>
+<line x1="530" y1="68" x2="530" y2="148" stroke="#16a34a"/>
+<line x1="665" y1="68" x2="665" y2="148" stroke="#7c3aed"/>
+<line x1="800" y1="68" x2="800" y2="148" stroke="#0f172a" stroke-dasharray="5 4"/>
+</g>
+<g font-size="12.5" text-anchor="middle">
+<text x="80" y="40" font-weight="800" fill="#1e3a8a">22:00</text><text x="80" y="58" fill="#334155">ostatnia kopia</text>
+<text x="260" y="40" font-weight="800" fill="#7f1d1d">02:00</text><text x="260" y="58" fill="#334155">awaria</text>
+<text x="530" y="40" font-weight="800" fill="#14532d">08:00</text><text x="530" y="58" fill="#334155">system działa</text>
+<text x="665" y="40" font-weight="800" fill="#4c1d95">11:00</text><text x="665" y="58" fill="#334155">dane sprawdzone</text>
+<text x="800" y="40" font-weight="800" fill="#0f172a">14:00</text><text x="800" y="58" fill="#334155">granica MTD</text>
+</g>
+<rect x="80" y="120" width="180" height="20" fill="#fed7aa" opacity="0.8"/>
+<rect x="260" y="120" width="270" height="20" fill="#fecaca" opacity="0.8"/>
+<rect x="530" y="120" width="135" height="20" fill="#ede9fe" opacity="0.9"/>
+<g stroke="#334155" stroke-width="1.5" marker-start="url(#r7a)" marker-end="url(#r7a)">
+<line x1="84" y1="168" x2="256" y2="168"/>
+<line x1="264" y1="168" x2="526" y2="168"/>
+<line x1="534" y1="168" x2="661" y2="168"/>
+<line x1="264" y1="238" x2="796" y2="238"/>
+</g>
+<g font-size="12.5" text-anchor="middle">
+<text x="170" y="192" font-weight="800" fill="#9a3412">RPO: 4 h</text>
+<text x="170" y="210" fill="#334155">tyle danych tracimy</text>
+<text x="395" y="192" font-weight="800" fill="#991b1b">RTO: 6 h</text>
+<text x="395" y="210" fill="#334155">tyle trwa przywrócenie systemu</text>
+<text x="598" y="192" font-weight="800" fill="#5b21b6">WRT: 3 h</text>
+<text x="598" y="210" fill="#334155">sprawdzanie danych</text>
+<text x="530" y="262" font-weight="800" fill="#0f172a">MTD: 12 h</text>
+<text x="530" y="280" fill="#334155">najdłuższy przestój, który firma przeżyje: RTO + WRT musi się w nim zmieścić</text>
+</g>
+</svg>
+<figcaption>Rys. 7. Jedna awaria, cztery skróty. RPO liczymy wstecz od awarii do ostatniej kopii, RTO i WRT w przód. Tu 6 h + 3 h = 9 h, czyli mieści się w MTD 12 h.</figcaption>
+</figure>
+
+<ul>
+<li><strong>MTD (maximum tolerable downtime)</strong>, maksymalny tolerowany przestój: po tym czasie szkody są nie do odrobienia. Klienci odchodzą do konkurencji, kary z umów przekraczają możliwości firmy.</li>
+<li><strong>RTO (recovery time objective)</strong>, docelowy czas przywrócenia: ile może trwać postawienie systemu na nogi. To cel, który się ustala z góry, a nie czas zmierzony po fakcie.</li>
+<li><strong>WRT (work recovery time)</strong>, czas odtworzenia pracy: system już działa, ale trzeba sprawdzić dane, uzupełnić braki, przetestować. Dopiero potem ludzie wracają do normalnej pracy.</li>
+<li><strong>RPO (recovery point objective)</strong>, docelowy punkt odtworzenia: ile danych, liczonych w czasie, firma może stracić. RPO 4 h oznacza, że zamówienia z ostatnich czterech godzin mogą przepaść.</li>
+</ul>
+
+<p>RPO ma bezpośredni związek z kopiami zapasowymi. Jeśli Firma SA robi kopię raz na dobę, to w najgorszym razie traci prawie 24 godziny zamówień. Jeśli zarząd mówi „możemy stracić najwyżej 15 minut”, to kopia raz dziennie nie wystarczy. Potrzebna jest replikacja albo dziennik transakcji kopiowany co kilka minut. Podobnie z RTO: im krótsze, tym droższe rozwiązanie, co wróci przy ośrodkach zapasowych.</p>
+
+<h3>MTBF i MTTR: jak często się psuje i jak szybko naprawiamy</h3>
+
+<p>Dwa kolejne skróty opisują niezawodność sprzętu i procesów. <strong>MTBF (mean time between failures)</strong> to średni czas między awariami. <strong>MTTR (mean time to repair)</strong> to średni czas naprawy. Dobra analogia to samochód: MTBF mówi, co ile kilometrów coś się psuje, a MTTR, ile dni auto stoi u mechanika.</p>
+
+<figure>
+<svg viewBox="0 0 900 230" role="img" aria-labelledby="r8t" xmlns="http://www.w3.org/2000/svg">
+<title id="r8t">Pasek pracy serwera: długie zielone okresy działania przerywane krótkimi czerwonymi naprawami. MTBF to długość zielonego okresu, MTTR to długość czerwonego</title>
+<defs><marker id="r8a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker></defs>
+<rect x="40" y="80" width="260" height="40" fill="#86efac"/>
+<rect x="300" y="80" width="40" height="40" fill="#f87171"/>
+<rect x="340" y="80" width="260" height="40" fill="#86efac"/>
+<rect x="600" y="80" width="40" height="40" fill="#f87171"/>
+<rect x="640" y="80" width="220" height="40" fill="#86efac"/>
+<g font-size="12.5" font-weight="700" fill="#14532d" text-anchor="middle">
+<text x="170" y="105">działa</text><text x="470" y="105">działa</text><text x="750" y="105">działa</text>
+</g>
+<g stroke="#334155" stroke-width="1.5" marker-start="url(#r8a)" marker-end="url(#r8a)">
+<line x1="344" y1="62" x2="596" y2="62"/>
+<line x1="302" y1="138" x2="338" y2="138"/>
+</g>
+<text x="470" y="48" font-size="12.5" font-weight="800" fill="#14532d" text-anchor="middle">MTBF: średni czas między awariami (dłuższy = lepiej)</text>
+<text x="320" y="160" font-size="12.5" font-weight="800" fill="#991b1b" text-anchor="middle">MTTR</text>
+<text x="320" y="178" font-size="12.5" fill="#334155" text-anchor="middle">średni czas naprawy</text>
+<text x="320" y="196" font-size="12.5" fill="#334155" text-anchor="middle">(krótszy = lepiej)</text>
+<text x="860" y="170" font-size="12.5" fill="#334155" text-anchor="end">Przykład: MTBF 2000 h i MTTR 4 h</text>
+<text x="860" y="190" font-size="12.5" fill="#334155" text-anchor="end">dają dostępność ok. 99,8%</text>
+</svg>
+<figcaption>Rys. 8. Dostępność rośnie, gdy przerwy między awariami są długie, a naprawy krótkie. MTBF poprawia lepszy sprzęt i redundancja, MTTR poprawiają części na miejscu, procedury i dyżury.</figcaption>
+</figure>
+
+<p>Te metryki pomagają w zakupach i umowach. Jeśli dostawca w umowie SLA obiecuje naprawę w 4 godziny, a RTO sklepu to 2 godziny, umowa nie wystarczy i trzeba mieć zapas na miejscu.</p>
+
+<h2>6. Kopie zapasowe: jedyne, co ratuje po ransomware</h2>
+
+<p>Wszystkie wskaźniki z poprzedniej sekcji zależą od kopii zapasowych. Materiały kursu wymieniają cztery typy:</p>
+
+<ul>
+<li><strong>Pełna (full)</strong>: wszystkie dane. Najprostsza do odtworzenia, najwolniejsza i największa.</li>
+<li><strong>Przyrostowa (incremental)</strong>: tylko to, co zmieniło się od ostatniej kopii dowolnego typu. Szybka i mała, ale do odtworzenia potrzebna jest ostatnia pełna i wszystkie kolejne przyrostowe.</li>
+<li><strong>Różnicowa (differential)</strong>: wszystko, co zmieniło się od ostatniej pełnej. Z każdym dniem rośnie, ale do odtworzenia wystarczy pełna i ostatnia różnicowa.</li>
+<li><strong>Syntetyczna pełna (synthetic full)</strong>: system sam skleja ostatnią pełną z przyrostowymi w nową pełną kopię, bez ponownego czytania danych z serwera.</li>
+</ul>
+
+<figure>
+<svg viewBox="0 0 900 310" role="img" aria-labelledby="r9t" xmlns="http://www.w3.org/2000/svg">
+<title id="r9t">Tydzień kopii: niedziela pełna, od poniedziałku do czwartku przyrostowe albo różnicowe, w piątek awaria. Zaznaczono kopie potrzebne do odtworzenia w każdym wariancie</title>
+<g font-size="12.5" font-weight="700" fill="#334155" text-anchor="middle">
+<text x="232" y="30">niedziela</text><text x="349" y="30">poniedziałek</text><text x="466" y="30">wtorek</text><text x="583" y="30">środa</text><text x="700" y="30">czwartek</text><text x="817" y="30">piątek</text>
+</g>
+<g font-size="12.5">
+<text x="20" y="74" font-weight="800" fill="#0f172a">Przyrostowa</text>
+<text x="20" y="92" fill="#475569">zmiany od ostatniej</text>
+<text x="20" y="108" fill="#475569">kopii, każda mała</text>
+<rect x="180" y="45" width="105" height="70" rx="8" fill="#bfdbfe" stroke="#16a34a" stroke-width="3"/>
+<text x="232" y="85" text-anchor="middle" font-weight="700" fill="#1e3a8a">pełna</text>
+<rect x="297" y="62" width="105" height="36" rx="8" fill="#e0e7ff" stroke="#16a34a" stroke-width="3"/>
+<text x="349" y="85" text-anchor="middle" fill="#1e293b">pn</text>
+<rect x="414" y="62" width="105" height="36" rx="8" fill="#e0e7ff" stroke="#16a34a" stroke-width="3"/>
+<text x="466" y="85" text-anchor="middle" fill="#1e293b">wt</text>
+<rect x="531" y="62" width="105" height="36" rx="8" fill="#e0e7ff" stroke="#16a34a" stroke-width="3"/>
+<text x="583" y="85" text-anchor="middle" fill="#1e293b">śr</text>
+<rect x="648" y="62" width="105" height="36" rx="8" fill="#e0e7ff" stroke="#16a34a" stroke-width="3"/>
+<text x="700" y="85" text-anchor="middle" fill="#1e293b">czw</text>
+<rect x="765" y="45" width="105" height="70" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+<text x="817" y="85" text-anchor="middle" font-weight="800" fill="#991b1b">awaria</text>
+<text x="180" y="138" font-weight="700" fill="#14532d">Odtworzenie: pełna + pn + wt + śr + czw, czyli 5 kopii, wszystkie muszą być całe</text>
+
+<text x="20" y="194" font-weight="800" fill="#0f172a">Różnicowa</text>
+<text x="20" y="212" fill="#475569">zmiany od ostatniej</text>
+<text x="20" y="228" fill="#475569">pełnej, każda większa</text>
+<rect x="180" y="165" width="105" height="70" rx="8" fill="#bfdbfe" stroke="#16a34a" stroke-width="3"/>
+<text x="232" y="205" text-anchor="middle" font-weight="700" fill="#1e3a8a">pełna</text>
+<rect x="297" y="190" width="105" height="20" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/>
+<text x="349" y="205" text-anchor="middle" font-size="12" fill="#64748b">pn</text>
+<rect x="414" y="185" width="105" height="30" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/>
+<text x="466" y="205" text-anchor="middle" font-size="12" fill="#64748b">pn do wt</text>
+<rect x="531" y="180" width="105" height="40" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/>
+<text x="583" y="205" text-anchor="middle" font-size="12" fill="#64748b">pn do śr</text>
+<rect x="648" y="172" width="105" height="56" rx="8" fill="#e0e7ff" stroke="#16a34a" stroke-width="3"/>
+<text x="700" y="205" text-anchor="middle" fill="#1e293b">pn do czw</text>
+<rect x="765" y="165" width="105" height="70" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+<text x="817" y="205" text-anchor="middle" font-weight="800" fill="#991b1b">awaria</text>
+<text x="180" y="258" font-weight="700" fill="#14532d">Odtworzenie: pełna + czwartkowa różnicowa, czyli 2 kopie</text>
+<text x="180" y="290" fill="#475569">zielona ramka = kopia potrzebna do odtworzenia</text>
+</g>
+</svg>
+<figcaption>Rys. 9. Ten sam tydzień w dwóch wariantach. Przyrostowe robią się najszybciej, ale odtworzenie wymaga całego łańcucha. Różnicowe rosną z dnia na dzień, za to odtworzenie jest szybsze i prostsze.</figcaption>
+</figure>
+
+<p>Sam typ kopii to nie wszystko. Liczy się też <strong>gdzie</strong> leży kopia: <strong>na miejscu (on-site)</strong> odtwarza się szybko, ale pożar budynku zabierze ją razem z serwerem. <strong>Poza siedzibą (off-site)</strong>, w innym budynku albo w chmurze, przetrwa katastrofę. Materiały kursu podkreślają, że ransomware często atakuje właśnie system kopii zapasowych, bo przestępcy wiedzą, że bez kopii ofiara zapłaci. Dlatego kopie powinny być <strong>niezmienne (immutable)</strong>, czyli takie, których nie da się skasować ani nadpisać przez określony czas, nawet z kontem administratora. Polityka kopii określa też <strong>retencję (retention)</strong>, czyli jak długo je trzymamy, oraz <strong>zakres (scope)</strong>, czyli co w ogóle kopiujemy.</p>
+
+<p>Najważniejsza zasada brzmi: <strong>kopia, której nikt nie odtworzył, to nadzieja, a nie kopia</strong>. Testy przywracania bywają częściowe (jeden plik, jedna baza) albo pełne (cały serwer na czystej maszynie).</p>
+
+<h3>Kopia to nie to samo co replikacja</h3>
+
+<p>Moduł 7 wymienia kilka technik pokrewnych. <strong>Migawka (snapshot)</strong> zapisuje stan maszyny wirtualnej, systemu plików lub macierzy SAN w danej chwili. <strong>Replikacja (replication)</strong> utrzymuje na bieżąco dokładną kopię danych w drugim miejscu, a <strong>mirroring bazy danych</strong> trzyma połączoną bazę główną i zapasową. <strong>Dziennikowanie (journaling)</strong> zapisuje każdą zmianę w osobnym dzienniku, co pozwala cofnąć się do konkretnej chwili. <strong>RAID</strong> łączy kilka dysków tak, by awaria jednego nie zatrzymała serwera.</p>
+
+<p>Pułapka: replikacja i RAID chronią przed awarią sprzętu, a nie przed błędem człowieka czy ransomware. Jeśli ktoś skasuje tabelę albo ransomware zaszyfruje pliki, replikacja posłusznie skopiuje to samo w drugie miejsce w ciągu sekund. Przed tym chroni tylko kopia z przeszłości, najlepiej offline albo niezmienna.</p>
+
+<h2>7. Wysoka dostępność: żeby awaria nie była przestojem</h2>
+
+<p><strong>Wysoka dostępność (high availability)</strong> oznacza, że system jest dostępny prawie zawsze, często mierzone „dziewiątkami”: 99,9% to niecałe 9 godzin przestoju w roku, 99,99% to niecała godzina. Osiąga się ją przez <strong>redundancję</strong>, czyli zdublowanie wszystkiego, co może się zepsuć, tak żeby nie było <strong>pojedynczego punktu awarii (single point of failure)</strong>.</p>
+
+<h3>Klastry i skalowanie</h3>
+
+<p><strong>Klaster</strong> to kilka serwerów udających jeden, z jednym wirtualnym adresem IP. W układzie <strong>Active/Passive</strong> jeden węzeł pracuje, a drugi czeka i przejmuje ruch po awarii. W układzie <strong>Active/Active</strong> pracują wszystkie i dzielą się obciążeniem, ale przy awarii jednego pozostałe muszą udźwignąć całość. Materiały wspominają też <strong>N+1</strong> (jeden zapasowy węzeł na N pracujących) i <strong>N+M</strong> (kilka zapasowych). <strong>Skalowalność (scalability)</strong> to możliwość dokładania zasobów, a <strong>elastyczność (elasticity)</strong> to robienie tego automatycznie, w górę i w dół, zależnie od ruchu. Sklep Firmy SA przed świętami potrzebuje trzy razy więcej mocy niż w lutym.</p>
+
+<h3>Ośrodki zapasowe</h3>
+
+<p>Gdy pada cała serwerownia, na przykład przez powódź albo pożar, potrzebny jest <strong>ośrodek zapasowy (alternate site)</strong> w innym miejscu. Wybór zależy od RTO i budżetu.</p>
+
+<figure>
+<svg viewBox="0 0 900 290" role="img" aria-labelledby="r10t" xmlns="http://www.w3.org/2000/svg">
+<title id="r10t">Cztery rodzaje ośrodków zapasowych: gorący, ciepły, zimny i chmura, z tym, co mają, ile trwa przełączenie i jaki jest koszt</title>
+<defs><linearGradient id="r10g" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#dc2626"/><stop offset="0.66" stop-color="#60a5fa"/><stop offset="1" stop-color="#94a3b8"/></linearGradient></defs>
+<rect x="20" y="18" width="860" height="10" rx="5" fill="url(#r10g)"/>
+<text x="20" y="50" font-size="12" font-weight="700" fill="#991b1b">krótkie RTO, wysoki koszt</text>
+<text x="660" y="50" font-size="12" font-weight="700" fill="#1e3a8a" text-anchor="end">długie RTO, niski koszt</text>
+<g font-size="12.5">
+<rect x="20" y="65" width="200" height="200" rx="14" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+<text x="36" y="92" font-size="15" font-weight="800" fill="#7f1d1d">Gorący</text>
+<text x="36" y="110" font-size="12" fill="#7f1d1d">hot site</text>
+<text x="36" y="138" fill="#1e293b">sprzęt, łącza</text>
+<text x="36" y="156" fill="#1e293b">i aktualne dane</text>
+<text x="36" y="192" font-weight="700" fill="#7f1d1d">start: minuty, godziny</text>
+<text x="36" y="226" font-weight="700" fill="#7f1d1d">koszt: najwyższy</text>
+<rect x="240" y="65" width="200" height="200" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="256" y="92" font-size="15" font-weight="800" fill="#78350f">Ciepły</text>
+<text x="256" y="110" font-size="12" fill="#78350f">warm site</text>
+<text x="256" y="138" fill="#1e293b">sprzęt i łącza, dane</text>
+<text x="256" y="156" fill="#1e293b">trzeba odtworzyć z kopii</text>
+<text x="256" y="192" font-weight="700" fill="#78350f">start: godziny, dni</text>
+<text x="256" y="226" font-weight="700" fill="#78350f">koszt: średni</text>
+<rect x="460" y="65" width="200" height="200" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<text x="476" y="92" font-size="15" font-weight="800" fill="#1e3a8a">Zimny</text>
+<text x="476" y="110" font-size="12" fill="#1e3a8a">cold site</text>
+<text x="476" y="138" fill="#1e293b">pomieszczenie z prądem</text>
+<text x="476" y="156" fill="#1e293b">i chłodzeniem, bez sprzętu</text>
+<text x="476" y="192" font-weight="700" fill="#1e3a8a">start: dni, tygodnie</text>
+<text x="476" y="226" font-weight="700" fill="#1e3a8a">koszt: najniższy</text>
+<rect x="680" y="65" width="200" height="200" rx="14" fill="#f1f5f9" stroke="#64748b" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="696" y="92" font-size="15" font-weight="800" fill="#334155">Chmura</text>
+<text x="696" y="110" font-size="12" fill="#334155">cloud jako DR</text>
+<text x="696" y="138" fill="#1e293b">maszyny uruchamiane</text>
+<text x="696" y="156" fill="#1e293b">dopiero w razie potrzeby</text>
+<text x="696" y="192" font-weight="700" fill="#334155">start: zależy od</text>
+<text x="696" y="210" font-weight="700" fill="#334155">przygotowania</text>
+<text x="696" y="244" font-weight="700" fill="#334155">płacisz głównie za użycie</text>
+</g>
+</svg>
+<figcaption>Rys. 10. Im krótsze RTO, tym cieplejszy ośrodek i wyższy koszt. Ośrodek powinien leżeć daleko od głównego (geographic dispersion), żeby jedna powódź albo awaria sieci energetycznej nie zabrała obu.</figcaption>
+</figure>
+
+<p>Z tym samym myśleniem wiąże się <strong>różnorodność platform i dostawców (platform diversity, vendor diversity)</strong>. Jeśli wszystkie serwery działają na tym samym systemie, jedna luka albo jedna wadliwa aktualizacja kładzie wszystko naraz. Strategia <strong>multi-cloud</strong> rozkłada usługi między kilku dostawców chmury, co zmniejsza ryzyko pojedynczego punktu awarii i uzależnienia od dostawcy (<em>vendor lock-in</em>), choć kosztuje więcej pracy.</p>
+
+<h3>Zasilanie</h3>
+
+<p>Serwer bez prądu jest równie bezużyteczny jak serwer bez danych. Redundancja zasilania to łańcuch kilku urządzeń, a każde odpowiada na inne pytanie.</p>
+
+<figure>
+<svg viewBox="0 0 900 270" role="img" aria-labelledby="r11t" xmlns="http://www.w3.org/2000/svg">
+<title id="r11t">Droga prądu do serwera: sieć, ochronnik przepięć, UPS, zarządzalna listwa PDU, serwer z dwoma zasilaczami. Agregat zasila UPS przy długiej przerwie</title>
+<defs><marker id="r11a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+<g font-size="12.5">
+<rect x="20" y="30" width="150" height="110" rx="12" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="34" y="58" font-weight="800" fill="#334155">Sieć</text>
+<text x="34" y="84" fill="#1e293b">zasilanie</text>
+<text x="34" y="102" fill="#1e293b">z zewnątrz</text>
+<rect x="197" y="30" width="150" height="110" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="211" y="58" font-weight="800" fill="#78350f">Ochronnik</text>
+<text x="211" y="76" font-size="12" fill="#78350f">surge protector</text>
+<text x="211" y="102" fill="#1e293b">tnie skoki</text>
+<text x="211" y="120" fill="#1e293b">napięcia</text>
+<rect x="374" y="30" width="150" height="110" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="388" y="58" font-weight="800" fill="#14532d">UPS</text>
+<text x="388" y="76" font-size="12" fill="#14532d">zasilacz awaryjny</text>
+<text x="388" y="102" fill="#1e293b">bateria: od sekund</text>
+<text x="388" y="120" fill="#1e293b">do kilkunastu minut</text>
+<rect x="551" y="30" width="150" height="110" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<text x="565" y="58" font-weight="800" fill="#1e3a8a">PDU</text>
+<text x="565" y="76" font-size="12" fill="#1e3a8a">zarządzalna listwa</text>
+<text x="565" y="102" fill="#1e293b">pomiar poboru,</text>
+<text x="565" y="120" fill="#1e293b">zdalny restart</text>
+<rect x="728" y="30" width="150" height="110" rx="12" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+<text x="742" y="58" font-weight="800" fill="#4c1d95">Serwer</text>
+<text x="742" y="76" font-size="12" fill="#4c1d95">RPS</text>
+<text x="742" y="102" fill="#1e293b">dwa zasilacze,</text>
+<text x="742" y="120" fill="#1e293b">każdy z innej linii</text>
+<rect x="374" y="185" width="150" height="70" rx="12" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+<text x="388" y="210" font-weight="800" fill="#7f1d1d">Agregat</text>
+<text x="388" y="230" fill="#1e293b">godziny i dni,</text>
+<text x="388" y="246" fill="#1e293b">paliwo w zbiorniku</text>
+</g>
+<g stroke="#475569" stroke-width="2" fill="none" marker-end="url(#r11a)">
+<line x1="172" y1="85" x2="194" y2="85"/>
+<line x1="349" y1="85" x2="371" y2="85"/>
+<line x1="526" y1="85" x2="548" y2="85"/>
+<line x1="703" y1="85" x2="725" y2="85"/>
+<line x1="449" y1="183" x2="449" y2="143"/>
+</g>
+<text x="540" y="214" font-size="12.5" fill="#334155">UPS trzyma prąd, aż agregat ruszy.</text>
+<text x="540" y="232" font-size="12.5" fill="#334155">Potrzebne są oba: UPS na chwilę,</text>
+<text x="540" y="250" font-size="12.5" fill="#334155">agregat na długą przerwę.</text>
+</svg>
+<figcaption>Rys. 11. Redundancja zasilania warstwa po warstwie. Na egzaminie najczęściej trzeba odróżnić UPS (krótko, natychmiast) od agregatu (długo, ale startuje z opóźnieniem).</figcaption>
+</figure>
+
+<h2>8. Ciągłość działania i testy</h2>
+
+<p>Trzy pojęcia brzmią podobnie. <strong>Ciągłość działania (BC, business continuity)</strong> to zdolność całej firmy do działania mimo zakłóceń, nie tylko IT: także łańcuch dostaw, bezpieczeństwo ludzi, zgodność z prawem i reputacja. <strong>Odtwarzanie po awarii (DR, disaster recovery)</strong> to węższa, techniczna część: jak przywrócić systemy i dane. <strong>COOP (continuity of operations)</strong> to w materiałach kursu utrzymanie albo szybkie wznowienie funkcji krytycznych po zakłóceniu, z naciskiem na priorytety i zasoby.</p>
+
+<p>Częścią ciągłości jest <strong>planowanie pojemności (capacity planning)</strong>, czyli prognoza, czego firma będzie potrzebować. Dotyczy trzech rzeczy: ludzi, technologii i infrastruktury. Ryzyko ludzkie to na przykład jeden administrator, który jako jedyny wie, jak działa system płatności. Na to pomagają <strong>szkolenia krzyżowe (cross-training)</strong>, czyli uczenie zastępców, plany pracy zdalnej i zapasowe struktury raportowania.</p>
+
+<p>Każdy plan trzeba sprawdzić, zanim przyjdzie prawdziwa katastrofa. Materiały kursu wymieniają kilka rodzajów testów, od najtańszych do najbardziej realistycznych.</p>
+
+<figure>
+<svg viewBox="0 0 900 270" role="img" aria-labelledby="r12t" xmlns="http://www.w3.org/2000/svg">
+<title id="r12t">Schody testów ciągłości: ćwiczenie tabletop, symulacja, przetwarzanie równoległe, test failover. Im wyżej, tym więcej realizmu, kosztu i ryzyka</title>
+<defs><marker id="r12a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+<g font-size="12.5">
+<rect x="20" y="160" width="200" height="90" rx="12" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="36" y="186" font-weight="800" fill="#334155">Tabletop</text>
+<text x="36" y="208" fill="#1e293b">rozmowa przy stole:</text>
+<text x="36" y="226" fill="#1e293b">„co robimy, gdy…”</text>
+<rect x="240" y="125" width="200" height="125" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<text x="256" y="151" font-weight="800" fill="#1e3a8a">Symulacja</text>
+<text x="256" y="173" fill="#1e293b">ludzie wykonują kroki</text>
+<text x="256" y="191" fill="#1e293b">na scenariuszu, bez</text>
+<text x="256" y="209" fill="#1e293b">ruszania produkcji</text>
+<rect x="460" y="90" width="200" height="160" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="476" y="116" font-weight="800" fill="#78350f">Przetwarzanie</text>
+<text x="476" y="134" font-weight="800" fill="#78350f">równoległe</text>
+<text x="476" y="158" fill="#1e293b">system zapasowy liczy</text>
+<text x="476" y="176" fill="#1e293b">to samo co główny,</text>
+<text x="476" y="194" fill="#1e293b">wyniki się porównuje</text>
+<rect x="680" y="55" width="200" height="195" rx="12" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+<text x="696" y="81" font-weight="800" fill="#7f1d1d">Test failover</text>
+<text x="696" y="105" fill="#1e293b">prawdziwe przełączenie</text>
+<text x="696" y="123" fill="#1e293b">na zapas: najbliżej</text>
+<text x="696" y="141" fill="#1e293b">rzeczywistości,</text>
+<text x="696" y="159" fill="#1e293b">ale i najbardziej</text>
+<text x="696" y="177" fill="#1e293b">ryzykowny</text>
+</g>
+<path d="M40,140 L640,40" fill="none" stroke="#475569" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#r12a)"/>
+<text transform="translate(150,104) rotate(-9.5)" font-size="12.5" font-weight="700" fill="#334155">więcej realizmu, kosztu i ryzyka</text>
+</svg>
+<figcaption>Rys. 12. Testy planów ciągłości. Tabletop sprawdza, czy ludzie znają plan. Failover sprawdza, czy technika naprawdę działa. Wyniki każdego testu trzeba zapisać i poprawić plan.</figcaption>
+</figure>
+
+<p>Do tego dochodzą testy samej wysokiej dostępności: <strong>testy obciążeniowe (load testing)</strong>, czyli czy sklep wytrzyma ruch z Black Friday, oraz sprawdzenie, czy monitoring w ogóle wysyła alerty. Rzetelna dokumentacja testów przydaje się przy zewnętrznych ocenach, na przykład według ISO 22301, normy o ciągłości działania.</p>
+
+<h2>9. Ryzyko i ciągłość w Security+: scenariusze i pułapki</h2>
+
+<p>Pytania z tych modułów są zwykle krótkimi scenariuszami. Trzeba rozpoznać pojęcie albo coś policzyć.</p>
+
+<table>
+<thead><tr><th>Co widzisz w pytaniu</th><th>Odpowiedź</th></tr></thead>
+<tbody>
+<tr><td>laptop za 5 000 zł, kradzione 3 razy w roku</td><td>SLE 5&nbsp;000&nbsp;zł, ARO 3, ALE 15&nbsp;000&nbsp;zł</td></tr>
+<tr><td>budynek wart 2 mln zł, pożar niszczy 40%, raz na 20 lat</td><td>SLE 800&nbsp;000&nbsp;zł, ARO 0,05, ALE 40&nbsp;000&nbsp;zł</td></tr>
+<tr><td>firma wykupiła ubezpieczenie od cyberataków</td><td>przeniesienie (transfer)</td></tr>
+<tr><td>firma zrezygnowała z usługi, bo była zbyt ryzykowna</td><td>unikanie (avoid)</td></tr>
+<tr><td>zarząd podpisał wyjątek dla starego systemu</td><td>akceptacja (accept), exception</td></tr>
+<tr><td>wdrożono MFA, żeby zmniejszyć ryzyko przejęcia kont</td><td>ograniczenie (mitigate)</td></tr>
+<tr><td>ryzyko, które zostało po wdrożeniu zabezpieczeń</td><td>ryzyko rezydualne</td></tr>
+<tr><td>ile danych firma może stracić</td><td>RPO</td></tr>
+<tr><td>jak szybko system ma znowu działać</td><td>RTO</td></tr>
+<tr><td>po jakim czasie przestój zagraża istnieniu firmy</td><td>MTD</td></tr>
+<tr><td>średni czas między awariami dysków</td><td>MTBF</td></tr>
+<tr><td>średni czas od awarii do naprawy</td><td>MTTR</td></tr>
+<tr><td>wszystko od ostatniej pełnej kopii, odtwarzanie z dwóch kopii</td><td>kopia różnicowa</td></tr>
+<tr><td>ośrodek ze sprzętem i aktualnymi danymi, przejęcie w minuty</td><td>hot site</td></tr>
+<tr><td>pusta sala z prądem i klimatyzacją</td><td>cold site</td></tr>
+<tr><td>przerwa w zasilaniu na kilka sekund</td><td>UPS</td></tr>
+<tr><td>dyskusja zespołu nad scenariuszem awarii, bez dotykania systemów</td><td>tabletop exercise</td></tr>
+<tr><td>liczba wskazująca, że ryzyko rośnie, zanim dojdzie do incydentu</td><td>KRI</td></tr>
+</tbody>
+</table>
+
+<p>Typowe pułapki:</p>
+
+<ul>
+<li><strong>ARO przy rzadkich zdarzeniach.</strong> Raz na 10 lat to 0,1, a nie 10. Jeśli wyliczony ALE wychodzi większy niż wartość budynku, to znak, że ARO jest odwrócone.</li>
+<li><strong>SLE a ALE.</strong> SLE to jedno zdarzenie, ALE to cały rok. Pytanie „ile maksymalnie warto wydawać rocznie na zabezpieczenie” dotyczy ALE.</li>
+<li><strong>Ubezpieczenie to transfer.</strong> Nie mitygacja, bo polisa nie zmienia szansy ataku. I nie przenosi odpowiedzialności prawnej.</li>
+<li><strong>RPO a RTO.</strong> RPO to dane (patrzy wstecz, wiąże się z częstością kopii), RTO to czas (patrzy w przód, wiąże się z ośrodkiem i procedurą).</li>
+<li><strong>MTBF w górę, MTTR w dół.</strong> Wysoki MTBF jest dobry, wysoki MTTR jest zły.</li>
+<li><strong>Przyrostowa a różnicowa.</strong> Przyrostowa: najszybsza kopia, najwolniejsze odtworzenie. Różnicowa: odwrotnie.</li>
+<li><strong>Replikacja i RAID to nie kopia zapasowa.</strong> Chronią przed awarią sprzętu, ale skasowanie i szyfrowanie powielą w sekundę.</li>
+<li><strong>Akceptacja wymaga decyzji.</strong> Ryzyko pominięte w rejestrze nie jest zaakceptowane, tylko nieznane.</li>
+</ul>
+
+<h2>10. Słowniczek PL / EN</h2>
+
+<table>
+<thead><tr><th>Polski</th><th>English</th><th>W jednym zdaniu</th></tr></thead>
+<tbody>
+<tr><td>prawdopodobieństwo / wpływ</td><td>likelihood / impact</td><td>jak często / jak boleśnie</td></tr>
+<tr><td>ryzyko inherentne / rezydualne</td><td>inherent / residual risk</td><td>przed zabezpieczeniami / po nich</td></tr>
+<tr><td>analiza jakościowa / ilościowa</td><td>qualitative / quantitative</td><td>kolory i skale / kwoty</td></tr>
+<tr><td>mapa cieplna</td><td>heat map</td><td>macierz prawdopodobieństwa i wpływu w kolorach</td></tr>
+<tr><td>wartość zasobu / współczynnik narażenia</td><td>asset value (AV) / exposure factor (EF)</td><td>ile wart / jaka część przepada</td></tr>
+<tr><td>strata jednorazowa</td><td>single loss expectancy (SLE)</td><td>AV × EF</td></tr>
+<tr><td>roczna częstość</td><td>annualized rate of occurrence (ARO)</td><td>ile razy w roku</td></tr>
+<tr><td>oczekiwana strata roczna</td><td>annualized loss expectancy (ALE)</td><td>SLE × ARO</td></tr>
+<tr><td>unikanie / przeniesienie</td><td>avoid / transfer</td><td>rezygnacja / ktoś inny płaci</td></tr>
+<tr><td>akceptacja / ograniczenie</td><td>accept / mitigate</td><td>świadoma zgoda / zabezpieczenia</td></tr>
+<tr><td>wyjątek / zwolnienie</td><td>exception / exemption</td><td>formalna zgoda na odstępstwo od polityki</td></tr>
+<tr><td>apetyt / tolerancja / próg ryzyka</td><td>risk appetite / tolerance / threshold</td><td>ile ryzyka firma przyjmuje i gdzie trzeba działać</td></tr>
+<tr><td>rejestr ryzyka / właściciel ryzyka</td><td>risk register / risk owner</td><td>tabela ryzyk / osoba odpowiedzialna za decyzję</td></tr>
+<tr><td>kluczowy wskaźnik ryzyka</td><td>key risk indicator (KRI)</td><td>sygnał, że ryzyko rośnie</td></tr>
+<tr><td>analiza wpływu na biznes</td><td>business impact analysis (BIA)</td><td>co i jak długo firma wytrzyma bez danej funkcji</td></tr>
+<tr><td>funkcje krytyczne</td><td>mission essential functions</td><td>to, bez czego firma staje</td></tr>
+<tr><td>maks. tolerowany przestój</td><td>maximum tolerable downtime (MTD)</td><td>granica przetrwania</td></tr>
+<tr><td>docelowy czas / punkt odtworzenia</td><td>RTO / RPO</td><td>jak szybko wstajemy / ile danych tracimy</td></tr>
+<tr><td>czas odtworzenia pracy</td><td>work recovery time (WRT)</td><td>sprawdzanie danych po przywróceniu</td></tr>
+<tr><td>średni czas między awariami / naprawy</td><td>MTBF / MTTR</td><td>niezawodność / szybkość naprawy</td></tr>
+<tr><td>kopia pełna / przyrostowa / różnicowa</td><td>full / incremental / differential</td><td>wszystko / od ostatniej kopii / od ostatniej pełnej</td></tr>
+<tr><td>kopia niezmienna</td><td>immutable backup</td><td>nie da się jej skasować przez ustalony czas</td></tr>
+<tr><td>migawka / replikacja</td><td>snapshot / replication</td><td>stan z chwili / bieżąca kopia w innym miejscu</td></tr>
+<tr><td>wysoka dostępność</td><td>high availability</td><td>działa prawie zawsze dzięki redundancji</td></tr>
+<tr><td>pojedynczy punkt awarii</td><td>single point of failure</td><td>element, którego awaria zatrzymuje całość</td></tr>
+<tr><td>ośrodek gorący / ciepły / zimny</td><td>hot / warm / cold site</td><td>gotowy / ze sprzętem / puste pomieszczenie</td></tr>
+<tr><td>rozproszenie geograficzne</td><td>geographic dispersion</td><td>ośrodki daleko od siebie</td></tr>
+<tr><td>zasilacz awaryjny / agregat</td><td>UPS / generator</td><td>na chwilę / na długo</td></tr>
+<tr><td>ciągłość działania / odtwarzanie po awarii</td><td>business continuity (BC) / disaster recovery (DR)</td><td>cała firma / systemy IT</td></tr>
+<tr><td>planowanie pojemności</td><td>capacity planning</td><td>prognoza potrzeb: ludzie, technologia, infrastruktura</td></tr>
+<tr><td>ćwiczenie przy stole</td><td>tabletop exercise</td><td>omówienie scenariusza bez dotykania systemów</td></tr>
+</tbody>
+</table>

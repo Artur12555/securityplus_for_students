@@ -1,0 +1,763 @@
+<p class="lead">Atak prawie zawsze zostawia ślady: nieudane logowania, nowe konto administratora, dziwny ruch o trzeciej w nocy. Problem w tym, że te ślady leżą w setkach różnych dzienników i giną w milionach zwykłych wpisów. Ten tekst tłumaczy od zera, czym jest wpis w logu, skąd firma bierze dane, jak działa <strong>SIEM</strong>, czym różni się <strong>EDR</strong> od <strong>XDR</strong> i po czym poznać typowe ataki: zatruwanie ARP i DNS, atak on-path, zgadywanie haseł, wyciek danych. Przykładem jest znów fikcyjna <strong>Firma SA</strong> i jej analityczka bezpieczeństwa Ewa. To materiał do modułów 9, 10, 12 i 13. Nie trzeba niczego umieć wcześniej, choć przyda się artykuł <a href="/artykuly/siec-od-podstaw">„Sieć od podstaw”</a>.</p>
+
+<div class="tldr">
+<p><strong>W skrócie, zanim zaczniesz</strong></p>
+<ul>
+<li><em>Log</em> to dziennik zdarzeń. Każdy wpis mówi, kiedy, gdzie, kto, co i skąd. Bez wspólnego czasu (NTP) wpisów z różnych maszyn nie da się złożyć w całość.</li>
+<li><em>SIEM</em> zbiera logi z całej firmy, sprowadza je do jednego formatu i <em>koreluje</em>, czyli łączy pojedyncze zdarzenia w podejrzane historie. <em>SOAR</em> automatycznie wykonuje reakcję.</li>
+<li><em>NetFlow</em> to billing rozmów (kto, z kim, ile), <em>pcap</em> to nagranie rozmowy (co dokładnie powiedziano).</li>
+<li><em>False positive</em> to fałszywy alarm, <em>false negative</em> to przeoczony atak. Dostrajanie reguł ma ograniczyć te pierwsze bez dokładania drugich.</li>
+<li><em>EDR</em> pilnuje komputerów i serwerów, <em>XDR</em> łączy do tego sieć, pocztę, chmurę i tożsamość, <em>UEBA</em> szuka nietypowego zachowania ludzi i kont.</li>
+<li>Typowe wskaźniki ataku: niemożliwa podróż, seria blokad kont, dwa adresy IP z jednym MAC, długie losowe nazwy w zapytaniach DNS, brakujące lub wyczyszczone logi.</li>
+</ul>
+</div>
+
+<h2>1. Po co monitorować, skoro są zabezpieczenia</h2>
+
+<p>Biurowiec Firmy SA ma zamki, przepustki i ochronę na wejściu. Mimo to ma też kamery, czujniki dymu i książkę wejść u portiera. Zamki zatrzymują większość intruzów, ale nie wszystkich. Kamery i książka wejść nie zatrzymują nikogo. Pozwalają za to zauważyć, że coś jest nie tak, i odtworzyć, co się stało.</p>
+
+<p>W sieci jest tak samo. Firewall, MFA i aktualizacje to zamki. <strong>Monitorowanie (monitoring)</strong> to kamery i książka wejść. Każde urządzenie i program zapisuje, co robi, w <strong>logach</strong>, czyli dziennikach zdarzeń. Logi z całej firmy trafiają do centrali, którą jest system <strong>SIEM</strong>. Tam patrzą na nie analitycy z <strong>SOC (Security Operations Center)</strong>, czyli zespołu, który pilnuje bezpieczeństwa na co dzień. Część reakcji wykonuje automat, czyli <strong>SOAR</strong>.</p>
+
+<figure>
+<svg viewBox="0 0 900 300" role="img" aria-labelledby="m1t" xmlns="http://www.w3.org/2000/svg">
+<title id="m1t">Droga zdarzenia: źródła logów wysyłają dane do SIEM, SIEM podnosi alert, analityk ocenia go, a SOAR wykonuje reakcję na źródłach</title>
+<defs>
+<marker id="m1a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker>
+<marker id="m1g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#15803d"/></marker>
+</defs>
+<g font-size="11.5" fill="#334155">
+<rect x="20" y="30" width="210" height="46" rx="10" fill="#f1f5f9" stroke="#64748b"/>
+<text x="34" y="50" font-size="13" font-weight="700" fill="#0f172a">Serwery i komputery</text>
+<text x="34" y="67">logowania, zmiany kont</text>
+<rect x="20" y="86" width="210" height="46" rx="10" fill="#f1f5f9" stroke="#64748b"/>
+<text x="34" y="106" font-size="13" font-weight="700" fill="#0f172a">Firewall, IDS i IPS</text>
+<text x="34" y="123">ruch, blokady, alerty</text>
+<rect x="20" y="142" width="210" height="46" rx="10" fill="#f1f5f9" stroke="#64748b"/>
+<text x="34" y="162" font-size="13" font-weight="700" fill="#0f172a">Aplikacje i chmura</text>
+<text x="34" y="179">logi WWW, poczty, usług</text>
+<rect x="20" y="198" width="210" height="46" rx="10" fill="#f1f5f9" stroke="#64748b"/>
+<text x="34" y="218" font-size="13" font-weight="700" fill="#0f172a">EDR na laptopach</text>
+<text x="34" y="235">procesy, pliki, połączenia</text>
+</g>
+<g stroke="#334155" stroke-width="1.8">
+<line x1="232" y1="53" x2="316" y2="100" marker-end="url(#m1a)"/>
+<line x1="232" y1="109" x2="316" y2="125" marker-end="url(#m1a)"/>
+<line x1="232" y1="165" x2="316" y2="150" marker-end="url(#m1a)"/>
+<line x1="232" y1="221" x2="316" y2="175" marker-end="url(#m1a)"/>
+</g>
+<rect x="320" y="70" width="190" height="130" rx="14" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+<g text-anchor="middle" fill="#1e3a8a">
+<text x="415" y="108" font-size="17" font-weight="800">SIEM</text>
+<text x="415" y="132" font-size="12">zbiera i ujednolica logi,</text>
+<text x="415" y="150" font-size="12">łączy zdarzenia</text>
+<text x="415" y="168" font-size="12">(korelacja)</text>
+<text x="415" y="186" font-size="12">i podnosi alert</text>
+</g>
+<g stroke="#334155" stroke-width="1.8">
+<line x1="512" y1="112" x2="586" y2="88" marker-end="url(#m1a)"/>
+<line x1="512" y1="160" x2="586" y2="186" marker-end="url(#m1a)"/>
+</g>
+<rect x="590" y="40" width="290" height="76" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="606" y="66" font-size="14" font-weight="800" fill="#78350f">Analityczka SOC (Ewa)</text>
+<text x="606" y="88" font-size="12" fill="#78350f">sprawdza alert: prawdziwy</text>
+<text x="606" y="105" font-size="12" fill="#78350f">czy fałszywy? co dalej?</text>
+<rect x="590" y="150" width="290" height="76" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="606" y="176" font-size="14" font-weight="800" fill="#14532d">SOAR (automatyzacja)</text>
+<text x="606" y="198" font-size="12" fill="#14532d">playbook: zablokuj adres IP,</text>
+<text x="606" y="215" font-size="12" fill="#14532d">odizoluj laptop, zgłoś</text>
+<path d="M735,228 L735,262 L125,262 L125,250" fill="none" stroke="#15803d" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#m1g)"/>
+<text x="450" y="284" font-size="12" text-anchor="middle" fill="#15803d">reakcja wraca do źródeł: blokada na firewallu, izolacja laptopa przez EDR</text>
+</svg>
+<figcaption>Rys. 1. Od zdarzenia do reakcji. Źródła to portierzy i czujniki, SIEM to centrala monitoringu, analityk to dyżurny, a SOAR to drzwi, które same się zamykają, gdy dyżurny naciśnie przycisk.</figcaption>
+</figure>
+
+<p>Monitorowanie ma trzy zadania. Po pierwsze <strong>wykryć</strong> atak możliwie wcześnie, najlepiej zanim atakujący dotrze do danych. Po drugie <strong>odtworzyć</strong>, co się stało, gdy do incydentu już doszło. Po trzecie <strong>udowodnić</strong>, na przykład audytorowi albo sądowi, że firma pilnuje systemów i że zapis jest wiarygodny.</p>
+
+<h2>2. Wpis w logu: kiedy, gdzie, kto, co i skąd</h2>
+
+<p>Log to zwykły plik tekstowy albo baza, do której program dopisuje linijkę przy każdym ważnym zdarzeniu. Wygląda groźnie, bo jest gęsty, ale prawie każdy wpis odpowiada na te same pytania. Materiały kursu dzielą go na dwie części: <strong>komunikat zdarzenia (event message)</strong>, czyli co się stało, oraz <strong>metadane zdarzenia</strong>, czyli skąd i kiedy pochodzi wpis.</p>
+
+<figure>
+<svg viewBox="0 0 900 370" role="img" aria-labelledby="m2t" xmlns="http://www.w3.org/2000/svg">
+<title id="m2t">Budowa wpisu w logu: linia syslog z Linuksa rozłożona na części oraz to samo zdarzenie w Podglądzie zdarzeń Windows z listą ważnych identyfikatorów</title>
+<text x="20" y="26" font-size="13" font-weight="700" fill="#0f172a">Linux, plik /var/log/auth.log (format syslog)</text>
+<g font-family="ui-monospace, Consolas, monospace" font-size="12" text-anchor="middle">
+<rect x="20" y="40" width="200" height="34" rx="7" fill="#e0f2fe" stroke="#0284c7"/><text x="120" y="62" fill="#075985">2026-12-03T02:14:22+01:00</text>
+<rect x="230" y="40" width="86" height="34" rx="7" fill="#f1f5f9" stroke="#64748b"/><text x="273" y="62" fill="#334155">srv-vpn01</text>
+<rect x="326" y="40" width="100" height="34" rx="7" fill="#ede9fe" stroke="#7c3aed"/><text x="376" y="62" fill="#5b21b6">sshd[4182]:</text>
+<rect x="436" y="40" width="130" height="34" rx="7" fill="#fee2e2" stroke="#dc2626"/><text x="501" y="62" fill="#991b1b">Failed password</text>
+<rect x="576" y="40" width="90" height="34" rx="7" fill="#fef3c7" stroke="#d97706"/><text x="621" y="62" fill="#78350f">for celina</text>
+<rect x="676" y="40" width="124" height="34" rx="7" fill="#dcfce7" stroke="#16a34a"/><text x="738" y="62" fill="#14532d">from 203.0.113.50</text>
+<rect x="810" y="40" width="70" height="34" rx="7" fill="#f1f5f9" stroke="#64748b"/><text x="845" y="62" fill="#334155">port 51122</text>
+</g>
+<g text-anchor="middle" font-size="12">
+<text x="120" y="96" font-weight="700" fill="#075985">kiedy</text><text x="120" y="112" font-size="11" fill="#475569">znacznik czasu i strefa</text>
+<text x="273" y="96" font-weight="700" fill="#334155">gdzie</text><text x="273" y="112" font-size="11" fill="#475569">nazwa hosta</text>
+<text x="376" y="96" font-weight="700" fill="#5b21b6">kto pisze</text><text x="376" y="112" font-size="11" fill="#475569">program i PID</text>
+<text x="501" y="96" font-weight="700" fill="#991b1b">co</text><text x="501" y="112" font-size="11" fill="#475569">zdarzenie i wynik</text>
+<text x="621" y="96" font-weight="700" fill="#78350f">kogo</text><text x="621" y="112" font-size="11" fill="#475569">konto</text>
+<text x="738" y="96" font-weight="700" fill="#14532d">skąd</text><text x="738" y="112" font-size="11" fill="#475569">adres źródłowy</text>
+<text x="845" y="96" font-weight="700" fill="#334155">port</text><text x="845" y="112" font-size="11" fill="#475569">źródłowy</text>
+</g>
+<rect x="20" y="140" width="420" height="170" rx="12" fill="#f8fafc" stroke="#94a3b8"/>
+<text x="36" y="166" font-size="13" font-weight="700" fill="#0f172a">Windows, Podgląd zdarzeń, dziennik Zabezpieczenia</text>
+<g font-size="12" fill="#334155">
+<text x="36" y="192"><tspan font-weight="700">Identyfikator zdarzenia:</tspan> 4625</text>
+<text x="36" y="214"><tspan font-weight="700">Opis:</tspan> logowanie konta nie powiodło się</text>
+<text x="36" y="236"><tspan font-weight="700">Konto:</tspan> celina</text>
+<text x="36" y="258"><tspan font-weight="700">Adres sieci źródłowej:</tspan> 203.0.113.50</text>
+<text x="36" y="280"><tspan font-weight="700">Zarejestrowano:</tspan> 03.12.2026 02:14:22</text>
+</g>
+<rect x="460" y="140" width="420" height="170" rx="12" fill="#eff6ff" stroke="#1d4ed8"/>
+<text x="476" y="166" font-size="13" font-weight="700" fill="#1e3a8a">Identyfikatory, które warto rozpoznać</text>
+<g font-size="12" fill="#1e3a8a">
+<text x="476" y="190"><tspan font-weight="700" font-family="ui-monospace, Consolas, monospace">4624</tspan>  udane logowanie</text>
+<text x="476" y="210"><tspan font-weight="700" font-family="ui-monospace, Consolas, monospace">4625</tspan>  nieudane logowanie</text>
+<text x="476" y="230"><tspan font-weight="700" font-family="ui-monospace, Consolas, monospace">4740</tspan>  konto zablokowane</text>
+<text x="476" y="250"><tspan font-weight="700" font-family="ui-monospace, Consolas, monospace">4720</tspan>  utworzono konto użytkownika</text>
+<text x="476" y="270"><tspan font-weight="700" font-family="ui-monospace, Consolas, monospace">4732</tspan>  dodano członka do grupy lokalnej</text>
+<text x="476" y="290" fill="#b91c1c"><tspan font-weight="700" font-family="ui-monospace, Consolas, monospace">1102</tspan>  wyczyszczono dziennik zabezpieczeń</text>
+</g>
+<text x="450" y="342" font-size="12" text-anchor="middle" fill="#334155">Wpisy z wielu maszyn da się ułożyć w jedną oś czasu tylko wtedy, gdy wszystkie mają zsynchronizowany zegar (NTP).</text>
+</svg>
+<figcaption>Rys. 2. To samo nieudane logowanie w dwóch systemach. Linux zapisuje je jedną linijką, Windows jako zdarzenie 4625 z polami. Pytania są te same: kiedy, gdzie, kto, co i skąd.</figcaption>
+</figure>
+
+<p>Na egzaminie nie trzeba znać numerów zdarzeń Windows na pamięć, ale warto umieć przeczytać taki wpis. Kilka rzeczy jest ważnych zawsze:</p>
+<ul>
+<li><strong>Czas.</strong> Wszystkie urządzenia muszą mieć ten sam, poprawny zegar, zwykle z serwera <strong>NTP (Network Time Protocol)</strong>. Jeśli zegar serwera spieszy się o siedem minut, wpis z firewalla i wpis z serwera ułożą się w złej kolejności. Materiały kursu mówią wprost: rzetelne logowanie wymaga zsynchronizowanej daty i czasu na wszystkich hostach.</li>
+<li><strong>Logi dostępu i logi rozliczalności.</strong> <em>Access log</em> odpowiada na pytanie „kto wszedł?”, <em>accounting log</em> na pytanie „co zrobił?”. Razem dają oś czasu ataku. Dotyczy to też świata fizycznego: czytnik kart przy drzwiach też prowadzi log dostępu.</li>
+<li><strong>Syslog.</strong> To standardowy sposób przesyłania logów przez sieć do jednego miejsca, używany przez routery, przełączniki, firewalle i serwery Linux. Komunikat syslog ma wartość priorytetu (jak ważne jest zdarzenie), nagłówek (czas i host) oraz treść. Klasycznie leci przez UDP na port 514, w wersji szyfrowanej przez TLS. W nowszych Linuksach obok plików w <code>/var/log</code> działa też <em>journald</em>, a macOS ma <em>unified logging</em>.</li>
+<li><strong>Parsowanie (log parsing).</strong> Program wyciąga z surowej linijki pola: czas, konto, adres IP, typ zdarzenia. Dopiero wtedy da się wyszukiwać, liczyć i budować oś czasu.</li>
+</ul>
+
+<h2>3. Skąd brać dane: host, sieć i cała reszta</h2>
+
+<p>Detektyw nie rozwiązuje sprawy jednym odciskiem palca. Składa zeznania świadków, nagrania z kamer, billingi i paragony. Analityk robi to samo z różnymi źródłami danych. Każde widzi inny kawałek prawdy.</p>
+
+<figure>
+<svg viewBox="0 0 900 310" role="img" aria-labelledby="m3t" xmlns="http://www.w3.org/2000/svg">
+<title id="m3t">Trzy grupy źródeł danych: host, sieć i pozostałe, z przykładami i pytaniem, na które odpowiada każda grupa</title>
+<rect x="20" y="20" width="280" height="270" rx="14" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+<text x="40" y="50" font-size="15" font-weight="800" fill="#1e3a8a">Host</text>
+<text x="40" y="70" font-size="11.5" fill="#1e3a8a">komputer, serwer, telefon</text>
+<g font-size="12.5" fill="#1e293b">
+<text x="40" y="104">• logi zabezpieczeń (logowania)</text>
+<text x="40" y="128">• logi systemu i aplikacji</text>
+<text x="40" y="152">• EDR: procesy, pliki, rejestr</text>
+<text x="40" y="176">• zrzut pamięci RAM</text>
+<text x="40" y="200">• integralność plików (hash)</text>
+</g>
+<rect x="34" y="226" width="252" height="48" rx="9" fill="#ffffff" stroke="#93c5fd"/>
+<text x="160" y="246" font-size="12" text-anchor="middle" font-weight="700" fill="#1e3a8a">Co działo się na tej maszynie?</text>
+<text x="160" y="264" font-size="11" text-anchor="middle" fill="#1e3a8a">kto się zalogował, co uruchomił</text>
+<rect x="310" y="20" width="280" height="270" rx="14" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+<text x="330" y="50" font-size="15" font-weight="800" fill="#14532d">Sieć</text>
+<text x="330" y="70" font-size="11.5" fill="#14532d">to, co płynie między maszynami</text>
+<g font-size="12.5" fill="#1e293b">
+<text x="330" y="104">• logi firewalla (allow, deny)</text>
+<text x="330" y="128">• alerty IDS i IPS</text>
+<text x="330" y="152">• NetFlow, IPFIX: kto, z kim, ile</text>
+<text x="330" y="176">• pełne pakiety (pcap)</text>
+<text x="330" y="200">• logi DNS i proxy</text>
+</g>
+<rect x="324" y="226" width="252" height="48" rx="9" fill="#ffffff" stroke="#86efac"/>
+<text x="450" y="246" font-size="12" text-anchor="middle" font-weight="700" fill="#14532d">Kto z kim rozmawiał?</text>
+<text x="450" y="264" font-size="11" text-anchor="middle" fill="#14532d">ile danych, kiedy, jakim protokołem</text>
+<rect x="600" y="20" width="280" height="270" rx="14" fill="#faf5ff" stroke="#7c3aed" stroke-width="2"/>
+<text x="620" y="50" font-size="15" font-weight="800" fill="#5b21b6">Pozostałe</text>
+<text x="620" y="70" font-size="11.5" fill="#5b21b6">metadane, skany, świat fizyczny</text>
+<g font-size="12.5" fill="#1e293b">
+<text x="620" y="104">• nagłówki e-mail (trasa MTA)</text>
+<text x="620" y="128">• metadane plików (autor, daty)</text>
+<text x="620" y="152">• wyniki skanów podatności</text>
+<text x="620" y="176">• logi kart dostępu i kamery</text>
+<text x="620" y="200">• logi chmury i usług SaaS</text>
+</g>
+<rect x="614" y="226" width="252" height="48" rx="9" fill="#ffffff" stroke="#c4b5fd"/>
+<text x="740" y="246" font-size="12" text-anchor="middle" font-weight="700" fill="#5b21b6">Skąd to przyszło?</text>
+<text x="740" y="264" font-size="11" text-anchor="middle" fill="#5b21b6">i kto był wtedy w budynku</text>
+</svg>
+<figcaption>Rys. 3. Trzy grupy źródeł danych. Najmocniejsze wnioski powstają wtedy, gdy wpis z hosta zgadza się z zapisem z sieci i z metadanymi.</figcaption>
+</figure>
+
+<h3>Logi hosta i aplikacji</h3>
+
+<p>System operacyjny prowadzi kilka dzienników. W Windows to przede wszystkim <strong>Zabezpieczenia (Security)</strong> z logowaniami i zmianami uprawnień, <strong>System</strong> z pracą usług i sterowników oraz <strong>Aplikacja</strong>. Linux trzyma logi w katalogu <code>/var/log</code> albo w journald. Do tego dochodzą logi samych aplikacji: serwera WWW, bazy danych, poczty. Logi programów ochronnych na komputerach (antywirus, EDR) pokazują wykryte zagrożenia. Ich liczba w czasie służy jako wskaźnik poziomu zagrożenia.</p>
+
+<h3>Dane sieciowe: billing czy nagranie</h3>
+
+<p>Z sieci można zbierać dane na dwa bardzo różne sposoby. <strong>NetFlow</strong> (i jego standardowa wersja <strong>IPFIX</strong>) zapisuje tylko metadane przepływu: adres źródłowy i docelowy, porty, protokół, liczbę bajtów i czas. To jak billing rozmów telefonicznych. Wiesz, kto do kogo dzwonił i jak długo, ale nie wiesz, o czym mówili. <strong>Przechwytywanie pakietów (packet capture, pcap)</strong> zapisuje całą treść, jak nagranie rozmowy. Do analizy pakietów służy na przykład Wireshark.</p>
+
+<p>Żeby sensor mógł zobaczyć ruch, trzeba mu go dostarczyć. <strong>Port mirroring</strong> (u Cisco nazywany SPAN) każe przełącznikowi kopiować ruch z wybranych portów na port, do którego podłączono sensor. <strong>TAP</strong> to osobne urządzenie wpięte w kabel, które kopiuje wszystko i nie gubi pakietów pod obciążeniem. Pełne pakiety zbiera się zwykle wtedy, gdy firewall albo IDS wyzwoli regułę. Analityk przechodzi wtedy od alertu do konkretnych pakietów.</p>
+
+<figure>
+<svg viewBox="0 0 900 330" role="img" aria-labelledby="m4t" xmlns="http://www.w3.org/2000/svg">
+<title id="m4t">Porównanie rekordu NetFlow, który przypomina billing, z pełnym przechwyceniem pakietów, które przypomina nagranie rozmowy</title>
+<rect x="20" y="20" width="420" height="210" rx="14" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+<text x="38" y="48" font-size="14" font-weight="800" fill="#14532d">NetFlow / IPFIX = billing rozmów</text>
+<g font-size="12.5" fill="#1e293b">
+<text x="38" y="80">źródło</text><text x="180" y="80" font-family="ui-monospace, Consolas, monospace">10.0.5.23 : 50412</text>
+<text x="38" y="104">cel</text><text x="180" y="104" font-family="ui-monospace, Consolas, monospace">198.51.100.80 : 80</text>
+<text x="38" y="128">protokół</text><text x="180" y="128" font-family="ui-monospace, Consolas, monospace">TCP</text>
+<text x="38" y="152">wysłane bajty</text><text x="180" y="152" font-family="ui-monospace, Consolas, monospace" fill="#b91c1c" font-weight="700">2,4 GB</text>
+<text x="38" y="176">czas</text><text x="180" y="176" font-family="ui-monospace, Consolas, monospace">23:40 do 23:55</text>
+</g>
+<text x="38" y="210" font-size="12" fill="#14532d">Treści nie ma. Widać tylko, że wieczorem wyszło dużo danych.</text>
+<rect x="460" y="20" width="420" height="210" rx="14" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+<text x="478" y="48" font-size="14" font-weight="800" fill="#1e3a8a">Pełne pakiety (pcap) = nagranie rozmowy</text>
+<rect x="478" y="62" width="384" height="112" rx="8" fill="#0f172a"/>
+<g font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#e2e8f0">
+<text x="492" y="86">POST /upload HTTP/1.1</text>
+<text x="492" y="106">Host: pliki.example.net</text>
+<text x="492" y="126">Content-Type: application/zip</text>
+<text x="492" y="148" fill="#fca5a5">PK... klienci_2026.xlsx ...</text>
+</g>
+<text x="478" y="198" font-size="12" fill="#1e3a8a">Widać, co dokładnie wyszło, o ile ruch</text>
+<text x="478" y="215" font-size="12" fill="#1e3a8a">nie był szyfrowany. Przy HTTPS treść jest ukryta.</text>
+<g font-size="12.5">
+<rect x="20" y="246" width="420" height="66" rx="10" fill="#ffffff" stroke="#86efac"/>
+<text x="38" y="270" font-weight="700" fill="#14532d">mało miejsca, można trzymać miesiącami</text>
+<text x="38" y="292" fill="#334155">dobre do wykrywania anomalii i trendów</text>
+<rect x="460" y="246" width="420" height="66" rx="10" fill="#ffffff" stroke="#93c5fd"/>
+<text x="478" y="270" font-weight="700" fill="#1e3a8a">dużo miejsca, trzyma się krótko</text>
+<text x="478" y="292" fill="#334155">dobre do szczegółowej analizy jednego zdarzenia</text>
+</g>
+</svg>
+<figcaption>Rys. 4. Ten sam wyciek danych widziany dwa razy. NetFlow mówi, że laptop 10.0.5.23 wysłał późnym wieczorem 2,4 GB na obcy serwer. Pcap pokazuje, że był to plik z danymi klientów, bo poszedł zwykłym HTTP, bez szyfrowania.</figcaption>
+</figure>
+
+
+
+<h3>Metadane</h3>
+
+<p><strong>Metadane (metadata)</strong> to dane o danych. Plik ma datę utworzenia i zmiany, autora, czasem współrzędne GPS zdjęcia. Strona WWW ma nagłówki żądania i odpowiedzi. E-mail ma nagłówek z listą serwerów pocztowych (MTA), przez które przeszedł. Z nagłówka widać, czy wiadomość „od prezesa” naprawdę wyszła z firmowego serwera, czy z zupełnie innego miejsca.</p>
+
+<h2>4. SIEM: centrala, która łączy kropki</h2>
+
+<p>Firma SA ma kilkaset komputerów, kilkadziesiąt serwerów, dwa firewalle i usługi w chmurze. Razem produkują miliony wpisów dziennie. Nikt nie przeczyta ich ręcznie. Do tego służy <strong>SIEM (Security Information and Event Management)</strong>. Przykładami są Splunk, Microsoft Sentinel albo otwarty Wazuh, ale nazwy produktów nie są potrzebne na egzaminie.</p>
+
+<figure>
+<svg viewBox="0 0 900 330" role="img" aria-labelledby="m5t" xmlns="http://www.w3.org/2000/svg">
+<title id="m5t">Pięć etapów pracy SIEM: zbieranie, agregacja i normalizacja, korelacja, alert oraz pulpity i raporty, z przykładem normalizacji trzech formatów adresu IP do jednego pola</title>
+<defs><marker id="m5a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker></defs>
+<g font-size="12" fill="#1e293b">
+<rect x="20" y="30" width="160" height="116" rx="12" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="34" y="54" font-size="13" font-weight="800">1. Zbieranie</text>
+<text x="34" y="78">agent na hoście,</text>
+<text x="34" y="96">odbiornik syslog,</text>
+<text x="34" y="114">sensor sieciowy</text>
+<rect x="195" y="30" width="160" height="116" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+<text x="209" y="54" font-size="13" font-weight="800">2. Agregacja</text>
+<text x="209" y="78">jeden magazyn,</text>
+<text x="209" y="96">normalizacja pól,</text>
+<text x="209" y="114">wspólny czas</text>
+<rect x="370" y="30" width="160" height="116" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="384" y="54" font-size="13" font-weight="800">3. Korelacja</text>
+<text x="384" y="78">reguły łączą</text>
+<text x="384" y="96">zdarzenia z wielu</text>
+<text x="384" y="114">źródeł w historię</text>
+<rect x="545" y="30" width="160" height="116" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+<text x="559" y="54" font-size="13" font-weight="800">4. Reakcja reguły</text>
+<text x="559" y="78">tylko log,</text>
+<text x="559" y="96">alert,</text>
+<text x="559" y="114">alarm</text>
+<rect x="720" y="30" width="160" height="116" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+<text x="734" y="54" font-size="13" font-weight="800">5. Wyniki</text>
+<text x="734" y="78">pulpit analityka,</text>
+<text x="734" y="96">raporty, archiwum</text>
+<text x="734" y="114">dla audytu</text>
+</g>
+<g stroke="#334155" stroke-width="1.6">
+<line x1="181" y1="88" x2="193" y2="88" marker-end="url(#m5a)"/>
+<line x1="356" y1="88" x2="368" y2="88" marker-end="url(#m5a)"/>
+<line x1="531" y1="88" x2="543" y2="88" marker-end="url(#m5a)"/>
+<line x1="706" y1="88" x2="718" y2="88" marker-end="url(#m5a)"/>
+</g>
+<text x="20" y="184" font-size="13" font-weight="700" fill="#0f172a">Normalizacja w praktyce: trzy źródła, trzy zapisy tego samego adresu</text>
+<g font-family="ui-monospace, Consolas, monospace" font-size="12">
+<rect x="20" y="196" width="400" height="30" rx="7" fill="#f8fafc" stroke="#cbd5e1"/><text x="32" y="216" fill="#334155">Windows: Adres sieci źródłowej: 203.0.113.50</text>
+<rect x="20" y="234" width="400" height="30" rx="7" fill="#f8fafc" stroke="#cbd5e1"/><text x="32" y="254" fill="#334155">Linux:   from 203.0.113.50 port 51122</text>
+<rect x="20" y="272" width="400" height="30" rx="7" fill="#f8fafc" stroke="#cbd5e1"/><text x="32" y="292" fill="#334155">Firewall: SRC=203.0.113.50 DST=10.0.1.5</text>
+</g>
+<g stroke="#334155" stroke-width="1.6" fill="none">
+<path d="M422,211 C470,211 480,248 520,248" marker-end="url(#m5a)"/>
+<line x1="422" y1="249" x2="518" y2="249" marker-end="url(#m5a)"/>
+<path d="M422,287 C470,287 480,250 520,250" marker-end="url(#m5a)"/>
+</g>
+<rect x="526" y="220" width="354" height="58" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="542" y="244" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="700" fill="#1e3a8a">src_ip = 203.0.113.50</text>
+<text x="542" y="266" font-size="12" fill="#1e3a8a">jedno pole, można szukać we wszystkich logach</text>
+</svg>
+<figcaption>Rys. 5. Jak pracuje SIEM. Bez normalizacji każde źródło zapisuje adres inaczej i reguła korelacji musiałaby znać wszystkie formaty. Po normalizacji wystarczy jedno pole.</figcaption>
+</figure>
+
+<p>Po kolei:</p>
+<ul>
+<li><strong>Zbieranie logów (log collection).</strong> Trzy sposoby z materiałów kursu: <em>agent</em> zainstalowany na hoście, który sam wysyła logi, <em>listener (kolektor)</em>, który odbiera logi wysyłane przez urządzenia na przykład syslogiem, oraz <em>sensor</em>, który podsłuchuje ruch i tworzy z niego zapisy przepływów. Urządzenia, na których nie da się zainstalować agenta (router, drukarka), obsługuje się bez agenta.</li>
+<li><strong>Agregacja i normalizacja.</strong> Wszystko trafia do jednego magazynu, a pola dostają wspólne nazwy i jeden format czasu.</li>
+<li><strong>Korelacja (correlation).</strong> To serce SIEM. Pojedyncze nieudane logowanie nic nie znaczy. Trzydzieści nieudanych logowań z jednego adresu, a zaraz potem udane logowanie z tego samego adresu, to już historia warta alarmu. Regułę korelacji można czytać jak zdanie: „jeśli A, potem B, w ciągu X minut, to podnieś alert”.</li>
+<li><strong>Tylko log, alert, alarm.</strong> Reguła może jedynie zapisać zdarzenie (log only), wyświetlić alert analitykowi albo podnieść alarm o wysokim priorytecie. Alerty o niskim znaczeniu obniża się do poziomu „tylko log”, żeby nie zasłaniały ważnych.</li>
+<li><strong>Pulpity i raporty.</strong> Pulpit analityka pokazuje alerty do zbadania. Pulpit menedżera pokazuje ogólne wskaźniki. Raporty trafiają do kierownictwa, właścicieli systemów i działu zgodności. Archiwum przechowuje dane na potrzeby dochodzeń i przepisów.</li>
+</ul>
+
+<p>Logi są dowodem tylko wtedy, gdy nikt ich nie zmienił. Dlatego materiały kursu każą chronić ich integralność: centralne logowanie (atakujący, który wyczyści log na serwerze, nie wyczyści kopii w SIEM), kontrola dostępu, pamięć tylko do zapisu (WORM), znaczniki czasu i hashe, na przykład SHA-256.</p>
+
+<div class="tldr">
+<p><strong>W skrócie:</strong> SIEM zbiera, normalizuje i koreluje logi, a potem podnosi alerty i tworzy raporty. Sam niczego nie blokuje. Blokuje firewall, IPS, EDR albo automat SOAR, który dostał polecenie.</p>
+</div>
+
+<h2>5. Dobry alert, fałszywy alarm i przeoczony atak</h2>
+
+<p>Czujnik dymu w kuchni czasem piszczy przy przypalonych tostach. To irytuje, ale jest mniej groźne niż czujnik, który milczy w czasie pożaru. Alerty bezpieczeństwa mają dokładnie te same cztery wyniki, a egzamin bardzo lubi o nie pytać.</p>
+
+<figure>
+<svg viewBox="0 0 900 340" role="img" aria-labelledby="m6t" xmlns="http://www.w3.org/2000/svg">
+<title id="m6t">Tabela czterech wyników alertu: true positive, false positive, false negative i true negative, z analogią czujnika dymu</title>
+<g font-size="12.5" text-anchor="middle" font-weight="700" fill="#0f172a">
+<text x="245" y="34">atak był</text><text x="390" y="34">ataku nie było</text>
+<text x="80" y="92">jest alert</text><text x="80" y="182">brak alertu</text>
+</g>
+<rect x="175" y="48" width="140" height="84" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="245" y="80" font-size="13" font-weight="800" text-anchor="middle" fill="#14532d">true positive</text>
+<text x="245" y="100" font-size="11.5" text-anchor="middle" fill="#14532d">trafiony alarm</text>
+<rect x="320" y="48" width="140" height="84" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="390" y="80" font-size="13" font-weight="800" text-anchor="middle" fill="#78350f">false positive</text>
+<text x="390" y="100" font-size="11.5" text-anchor="middle" fill="#78350f">fałszywy alarm, szum</text>
+<rect x="175" y="138" width="140" height="84" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2.5"/>
+<text x="245" y="170" font-size="13" font-weight="800" text-anchor="middle" fill="#991b1b">false negative</text>
+<text x="245" y="190" font-size="11.5" text-anchor="middle" fill="#991b1b">przeoczony atak,</text>
+<text x="245" y="206" font-size="11.5" text-anchor="middle" fill="#991b1b">najgroźniejszy</text>
+<rect x="320" y="138" width="140" height="84" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="390" y="170" font-size="13" font-weight="800" text-anchor="middle" fill="#334155">true negative</text>
+<text x="390" y="190" font-size="11.5" text-anchor="middle" fill="#334155">cisza, słusznie</text>
+<rect x="490" y="48" width="390" height="174" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="508" y="74" font-size="13" font-weight="700" fill="#0f172a">Czujnik dymu w kuchni</text>
+<g font-size="12.5" fill="#334155">
+<text x="508" y="102"><tspan font-weight="700" fill="#15803d">TP:</tspan> pali się zasłona, czujnik piszczy</text>
+<text x="508" y="128"><tspan font-weight="700" fill="#b45309">FP:</tspan> przypalone tosty, czujnik piszczy</text>
+<text x="508" y="154"><tspan font-weight="700" fill="#b91c1c">FN:</tspan> pali się zasłona, czujnik milczy</text>
+<text x="508" y="180"><tspan font-weight="700" fill="#475569">TN:</tspan> nic się nie pali, czujnik milczy</text>
+</g>
+<text x="508" y="206" font-size="11.5" fill="#475569">Nazwę czyta się od końca: „positive” = był alarm.</text>
+<rect x="20" y="246" width="860" height="76" rx="12" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="38" y="272" font-size="13" font-weight="700" fill="#1e3a8a">Dostrajanie alertów (alert tuning)</text>
+<text x="38" y="294" font-size="12.5" fill="#1e3a8a">Za dużo FP: analitycy toną w szumie i zaczynają ignorować alerty (alert fatigue).</text>
+<text x="38" y="312" font-size="12.5" fill="#1e3a8a">Za ostre wyciszanie: rośnie liczba FN. Celem jest mniej szumu bez przeoczonych ataków.</text>
+</svg>
+<figcaption>Rys. 6. Cztery wyniki alertu. Drugie słowo mówi, czy system podniósł alarm (positive) czy milczał (negative). Pierwsze mówi, czy miał rację (true) czy nie (false).</figcaption>
+</figure>
+
+<p>Jak zmniejszyć liczbę fałszywych alarmów, nie gubiąc ataków? Materiały kursu wymieniają kilka technik <strong>dostrajania (alert tuning)</strong>: doprecyzować reguły i obniżyć poziom alertów o niskim znaczeniu, przekierować nagłe „zalewy” alertów i alerty o awariach infrastruktury do innych osób, stale patrzeć na liczbę alertów i na opinie analityków, a do tego użyć analizy opartej na uczeniu maszynowym.</p>
+
+<h3>Sygnatura czy anomalia</h3>
+
+<p>Systemy wykrywania (IDS, IPS, SIEM, antywirus) szukają ataków na dwa główne sposoby. <strong>Wykrywanie sygnaturowe (signature-based)</strong> porównuje ruch albo plik z bazą znanych wzorców ataków. Działa szybko i daje mało fałszywych alarmów, ale nie widzi ataku, którego nikt jeszcze nie opisał. <strong>Wykrywanie anomalii (anomaly-based)</strong> najpierw uczy się, jak wygląda normalna praca, czyli <strong>baseline</strong>, a potem alarmuje przy odchyleniach. Widzi nowe ataki, ale łatwiej o fałszywy alarm, bo nietypowe nie zawsze znaczy złośliwe. Do tego dochodzi <strong>analiza trendów (trend analysis)</strong>, która patrzy na zmiany w dłuższym czasie, na przykład powoli rosnącą liczbę połączeń do jednego kraju.</p>
+
+<h2>6. Ochrona komputerów i automatyzacja: EDR, XDR, UEBA i SOAR</h2>
+
+<p>Klasyczny <strong>antywirus</strong> porównuje pliki z listą znanych złośliwych programów. To jak ochroniarz z listą twarzy poszukiwanych przestępców. Kogoś spoza listy wpuści. Nowoczesny atak często nie ma pliku, który dałoby się rozpoznać: używa wbudowanych narzędzi systemu, na przykład PowerShella (to tak zwane <em>living off the land</em>).</p>
+
+<figure>
+<svg viewBox="0 0 900 330" role="img" aria-labelledby="m7t" xmlns="http://www.w3.org/2000/svg">
+<title id="m7t">Zasięg narzędzi: antywirus widzi znane pliki na hoście, EDR całe zachowanie hosta, XDR łączy host, sieć, pocztę, chmurę i tożsamość, UEBA analizuje zachowanie kont</title>
+<g font-size="12.5" font-weight="700" fill="#0f172a" text-anchor="middle">
+<text x="280" y="36">komputer, serwer</text><text x="414" y="36">sieć</text><text x="548" y="36">poczta</text><text x="682" y="36">chmura</text><text x="816" y="36">tożsamość</text>
+</g>
+<g stroke="#e2e8f0" stroke-width="1"><line x1="347" y1="46" x2="347" y2="286"/><line x1="481" y1="46" x2="481" y2="286"/><line x1="615" y1="46" x2="615" y2="286"/><line x1="749" y1="46" x2="749" y2="286"/></g>
+<g font-size="13" font-weight="800">
+<text x="20" y="82" fill="#475569">Antywirus</text>
+<text x="20" y="142" fill="#1e3a8a">EDR</text>
+<text x="20" y="202" fill="#5b21b6">XDR</text>
+<text x="20" y="262" fill="#9a3412">UEBA</text>
+</g>
+<g font-size="11" fill="#475569">
+<text x="20" y="98">znane pliki</text>
+<text x="20" y="158" fill="#1e3a8a">agent na hoście</text>
+<text x="20" y="218" fill="#5b21b6">EDR rozszerzony</text>
+<text x="20" y="278" fill="#9a3412">ludzie i konta</text>
+</g>
+<rect x="214" y="58" width="130" height="46" rx="9" fill="#f1f5f9" stroke="#64748b"/>
+<text x="279" y="78" font-size="11.5" text-anchor="middle" fill="#334155">sygnatury plików,</text>
+<text x="279" y="94" font-size="11.5" text-anchor="middle" fill="#334155">kwarantanna</text>
+<rect x="214" y="118" width="130" height="46" rx="9" fill="#dbeafe" stroke="#1d4ed8"/>
+<text x="279" y="138" font-size="11.5" text-anchor="middle" fill="#1e3a8a">zachowanie, historia,</text>
+<text x="279" y="154" font-size="11.5" text-anchor="middle" fill="#1e3a8a">izolacja hosta</text>
+<rect x="214" y="178" width="664" height="46" rx="9" fill="#ede9fe" stroke="#7c3aed"/>
+<text x="546" y="198" font-size="12" text-anchor="middle" fill="#5b21b6">jeden obraz ataku: ten sam incydent widziany na laptopie, w sieci,</text>
+<text x="546" y="215" font-size="12" text-anchor="middle" fill="#5b21b6">w skrzynce pocztowej, w chmurze i na koncie użytkownika</text>
+<rect x="618" y="238" width="260" height="46" rx="9" fill="#ffedd5" stroke="#ea580c"/>
+<text x="748" y="258" font-size="11.5" text-anchor="middle" fill="#9a3412">baseline dla każdego konta i hosta,</text>
+<text x="748" y="274" font-size="11.5" text-anchor="middle" fill="#9a3412">alarm przy nietypowym zachowaniu</text>
+<text x="450" y="314" font-size="12" text-anchor="middle" fill="#334155">HIDS i HIPS też działają na jednym hoście: wykrywają (HIDS) albo blokują (HIPS) podejrzane działania.</text>
+</svg>
+<figcaption>Rys. 7. Zasięg narzędzi. EDR widzi wszystko na jednym komputerze, XDR łączy to z innymi warstwami. UEBA nie patrzy na pliki, tylko na to, czy konto zachowuje się jak zwykle.</figcaption>
+</figure>
+
+<ul>
+<li><strong>EDR (Endpoint Detection and Response).</strong> Agent na komputerze lub serwerze zapisuje, co się dzieje: jakie procesy startują, kto je uruchomił, jakie pliki i klucze rejestru zmieniają, z kim się łączą. Wykrywa po zachowaniu, a nie tylko po sygnaturze. Potrafi zareagować, na przykład zabić proces albo odizolować komputer od sieci jednym kliknięciem, zostawiając łączność tylko z konsolą EDR.</li>
+<li><strong>XDR (Extended Detection and Response).</strong> Rozszerza EDR na sieć, chmurę, pocztę i tożsamość. Mail z załącznikiem, uruchomienie makra na laptopie i nietypowe logowanie do chmury widać jako jeden incydent, a nie trzy luźne alerty.</li>
+<li><strong>UEBA (User and Entity Behavior Analytics, też UBA).</strong> Tworzy baseline dla każdego użytkownika i urządzenia i szuka odchyleń: księgowa, która nagle pobiera tysiące plików z działu badań, albo konto serwisowe logujące się interaktywnie. Dobrze wyłapuje zagrożenia wewnętrzne i przejęte konta.</li>
+<li><strong>SOAR (Security Orchestration, Automation and Response).</strong> Wykonuje <strong>playbooki</strong>, czyli zapisane z góry procedury reakcji. Przykład z Firmy SA: alert „malware na laptopie” uruchamia playbook, który izoluje laptop przez EDR, blokuje adres serwera C2 na firewallu, otwiera zgłoszenie i powiadamia Ewę. Skraca to czas reakcji i ogranicza ludzkie błędy.</li>
+</ul>
+
+<h3>Monitorowanie infrastruktury i konfiguracji</h3>
+
+<p>Nie każdy alert dotyczy ataku. <strong>SNMP</strong> pozwala urządzeniom sieciowym zgłaszać awarię portu, zasilania, przegrzanie albo przeciążenie procesora (zgłoszenie wysyłane przez samo urządzenie to <em>trap</em>). Komunikat <strong>heartbeat</strong> co jakiś czas potwierdza, że urządzenie żyje. <strong>NMS (Network Management System)</strong> zbiera te dane i alarmuje przy nietypowych warunkach. Z kolei skanery konfiguracji porównują systemy z <strong>benchmarkami bezpieczeństwa</strong>, na przykład CIS. Standard <strong>SCAP (Security Content Automation Protocol)</strong> opisuje, co i jak sprawdzać, tak żeby różne narzędzia rozumiały te same reguły. Skanowanie może działać z agentem na hoście albo bez agenta, zdalnie przez sieć.</p>
+
+<h2>7. Wskaźniki na hoście i na koncie</h2>
+
+<p>Ślady ataku mają swoją nazwę. <strong>IoC (Indicator of Compromise)</strong> to oznaka, że system albo sieć zostały skutecznie zaatakowane: hash złośliwego pliku, adres serwera C2, nazwa podejrzanej usługi. Szerzej patrzy się na <strong>TTP (Tactics, Techniques and Procedures)</strong>, czyli na to, jak dany atakujący działa. Taktyka to cel etapu (na przykład utrzymanie dostępu), technika to sposób (nowe konto administratora), procedura to konkretne wykonanie. Opisy TTP i IoC zbiera publiczna baza <strong>MITRE ATT&amp;CK</strong>. Hash pliku atakujący zmieni w minutę. Nawyki zmienić mu trudniej, dlatego wykrywanie po TTP jest trwalsze.</p>
+
+<p>Materiały kursu wymieniają takie wskaźniki złośliwej aktywności:</p>
+<ul>
+<li><strong>Zasoby i procesy:</strong> nietypowe zużycie procesora, pamięci albo dysku (koparka kryptowalut, szyfrowanie przez ransomware), nieznane procesy, nowe pliki i usługi w dziwnych miejscach.</li>
+<li><strong>Konta:</strong> seria blokad kont, <strong>równoległe sesje (concurrent session usage)</strong> tego samego użytkownika z dwóch miejsc naraz i <strong>niemożliwa podróż (impossible travel)</strong>.</li>
+<li><strong>Niedostępność zasobów:</strong> nagle niedostępne pliki albo usługa mogą oznaczać DoS albo ransomware.</li>
+<li><strong>Manipulacja logami:</strong> brakujące wpisy, przerwy w logach, zmienione znaczniki czasu, wpisy przerobione tak, żeby złośliwa aktywność wyglądała na zwykłą. Brak logów to też ślad.</li>
+<li><strong>Ciągi znaków w postaci jawnej (plaintext strings):</strong> w pliku, zrzucie pamięci albo przechwyconym ruchu mogą ujawnić adres serwera C2 albo polecenia złośliwego programu.</li>
+<li><strong>Ruch do złośliwych adresów i domen</strong>, także do domen podobnych do prawdziwych (typosquatting). Zainfekowane komputery często łączą się z serwerem C2 w regularnych odstępach. To <strong>beaconing</strong>, widoczny w NetFlow i w logach proxy jako równe „tyknięcia” co kilka minut.</li>
+</ul>
+
+<figure>
+<svg viewBox="0 0 900 330" role="img" aria-labelledby="m8t" xmlns="http://www.w3.org/2000/svg">
+<title id="m8t">Niemożliwa podróż: konto Celiny loguje się z Poznania o 18:05 i z Singapuru o 02:14 tej samej nocy, a obok inne wskaźniki dotyczące kont</title>
+<defs><marker id="m8a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker></defs>
+<rect x="20" y="20" width="540" height="290" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="40" y="50" font-size="13" font-weight="700" fill="#0f172a">Niemożliwa podróż (impossible travel)</text>
+<path d="M135,176 C210,70 370,70 445,170" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="7 5" marker-end="url(#m8a)"/>
+<text x="290" y="132" font-size="12.5" font-weight="700" text-anchor="middle" fill="#b91c1c">około 9 700 km</text>
+<text x="290" y="150" font-size="12" text-anchor="middle" fill="#b91c1c">w kilka nocnych godzin</text>
+<circle cx="125" cy="186" r="9" fill="#1d4ed8"/>
+<rect x="40" y="206" width="170" height="80" rx="10" fill="#dbeafe" stroke="#1d4ed8"/>
+<text x="54" y="230" font-size="13" font-weight="800" fill="#1e3a8a">Poznań, 18:05</text>
+<text x="54" y="250" font-size="11.5" fill="#1e3a8a">laptop Celiny, VPN,</text>
+<text x="54" y="268" font-size="11.5" fill="#1e3a8a">ostatnie logowanie dnia</text>
+<circle cx="455" cy="186" r="9" fill="#dc2626"/>
+<rect x="370" y="206" width="170" height="90" rx="10" fill="#fee2e2" stroke="#dc2626"/>
+<text x="384" y="228" font-size="13" font-weight="800" fill="#7f1d1d">Singapur, 02:14</text>
+<text x="384" y="247" font-size="11.5" fill="#7f1d1d">konto celina,</text>
+<text x="384" y="264" font-size="11.5" fill="#7f1d1d">adres 203.0.113.50,</text>
+<text x="384" y="281" font-size="11.5" fill="#7f1d1d">obcy komputer</text>
+<rect x="580" y="20" width="300" height="290" rx="14" fill="#fff7ed" stroke="#ea580c"/>
+<text x="598" y="48" font-size="13" font-weight="700" fill="#9a3412">Inne wskaźniki na kontach</text>
+<g font-size="12.5" fill="#1e293b">
+<text x="598" y="78">• seria blokad wielu kont</text>
+<text x="598" y="104">• dwie sesje naraz z dwóch miejsc</text>
+<text x="598" y="130">• logowanie o nietypowej porze</text>
+<text x="598" y="156">• nowe konto z prawami admina</text>
+<text x="598" y="182">• wyczyszczony dziennik (1102)</text>
+</g>
+<rect x="594" y="204" width="272" height="94" rx="9" fill="#ffffff" stroke="#fdba74"/>
+<text x="608" y="228" font-size="12" font-weight="700" fill="#9a3412">Uwaga na fałszywe alarmy</text>
+<text x="608" y="250" font-size="11.5" fill="#334155">VPN albo serwer proxy w innym kraju</text>
+<text x="608" y="268" font-size="11.5" fill="#334155">też „przenosi” użytkownika. Najpierw</text>
+<text x="608" y="286" font-size="11.5" fill="#334155">sprawdź, skąd naprawdę łączy się konto.</text>
+</svg>
+<figcaption>Rys. 8. Niemożliwa podróż. Ten sam człowiek nie może zalogować się wieczorem w Poznaniu, a kilka godzin później z komputera w Singapurze, gdy według kalendarza śpi w domu. Najprostsze wyjaśnienie: ktoś inny zna hasło Celiny.</figcaption>
+</figure>
+
+<h2>8. Ślady ataków sieciowych: ARP, DNS, on-path i DDoS</h2>
+
+<h3>On-path i zatruwanie ARP</h3>
+
+<p>Atak <strong>on-path</strong> (dawniej man-in-the-middle, dziś też <em>adversary-in-the-middle</em>) polega na tym, że atakujący staje między dwiema stronami rozmowy, przechwytuje ją i przekazuje dalej. Ofiara niczego nie zauważa, bo rozmowa działa. W sieci lokalnej najprostszy sposób to <strong>zatruwanie ARP (ARP poisoning)</strong>. Komputer, który chce wysłać coś do bramy, pyta przez ARP: „kto ma adres 10.0.5.1?”. Atakujący rozsyła niezamawiane odpowiedzi „to ja” ze swoim adresem MAC. Od tej chwili cały ruch ofiary do internetu idzie przez jego komputer. Jak działa ARP, opisuje artykuł „Sieć od podstaw”.</p>
+
+<figure>
+<svg viewBox="0 0 900 330" role="img" aria-labelledby="m9t" xmlns="http://www.w3.org/2000/svg">
+<title id="m9t">Tablica ARP laptopa przed i po zatruciu: po ataku adres bramy wskazuje na MAC atakującego, ten sam co jego własny adres, a obok wskaźniki i obrona</title>
+<text x="20" y="30" font-size="13" font-weight="700" fill="#0f172a">Tablica ARP laptopa Ewy (polecenie arp -a)</text>
+<rect x="20" y="44" width="420" height="110" rx="10" fill="#f8fafc" stroke="#94a3b8"/>
+<text x="36" y="68" font-size="12.5" font-weight="700" fill="#15803d">przed atakiem</text>
+<g font-family="ui-monospace, Consolas, monospace" font-size="12.5" fill="#1e293b">
+<text x="36" y="96">10.0.5.1   (brama)</text><text x="236" y="96">00-1a-2b-3c-4d-01</text>
+<text x="36" y="122">10.0.5.66</text><text x="236" y="122">08-00-27-5e-9a-42</text>
+</g>
+<rect x="20" y="170" width="420" height="110" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+<text x="36" y="194" font-size="12.5" font-weight="700" fill="#b91c1c">po zatruciu</text>
+<g font-family="ui-monospace, Consolas, monospace" font-size="12.5" fill="#1e293b">
+<text x="36" y="222">10.0.5.1   (brama)</text><text x="236" y="222" fill="#b91c1c" font-weight="700">08-00-27-5e-9a-42</text>
+<text x="36" y="248">10.0.5.66</text><text x="236" y="248" fill="#b91c1c" font-weight="700">08-00-27-5e-9a-42</text>
+</g>
+<text x="230" y="306" font-size="12.5" font-weight="700" text-anchor="middle" fill="#b91c1c">dwa różne adresy IP, jeden adres MAC: to znak rozpoznawczy</text>
+<rect x="470" y="44" width="410" height="148" rx="12" fill="#fff7ed" stroke="#ea580c"/>
+<text x="488" y="70" font-size="13" font-weight="700" fill="#9a3412">Wskaźniki</text>
+<g font-size="12.5" fill="#1e293b">
+<text x="488" y="96">• seria niezamawianych odpowiedzi ARP</text>
+<text x="488" y="120">• adres MAC bramy nagle się zmienił</text>
+<text x="488" y="144">• retransmisje TCP, opóźnienia, zrywane sesje</text>
+<text x="488" y="168">• ostrzeżenia przeglądarki o certyfikacie</text>
+</g>
+<rect x="470" y="204" width="410" height="112" rx="12" fill="#f0fdf4" stroke="#16a34a"/>
+<text x="488" y="230" font-size="13" font-weight="700" fill="#14532d">Obrona</text>
+<g font-size="12.5" fill="#1e293b">
+<text x="488" y="254">• DAI (Dynamic ARP Inspection) i DHCP snooping</text>
+<text x="488" y="278">• port security na przełącznikach</text>
+<text x="488" y="302">• szyfrowanie: HTTPS, TLS, SSH, VPN</text>
+</g>
+</svg>
+<figcaption>Rys. 9. Zatrucie ARP widziane w tablicy ofiary. Brama i komputer 10.0.5.66 mają ten sam adres MAC, więc cały ruch do internetu płynie przez komputer atakującego.</figcaption>
+</figure>
+
+<p>Szyfrowanie nie zatrzyma przekierowania ruchu, ale sprawi, że atakujący zobaczy tylko szyfrogram. Jeśli spróbuje podstawić własny certyfikat, przeglądarka pokaże ostrzeżenie. Dlatego „użytkownicy nagle widzą błędy certyfikatu” to w pytaniach egzaminacyjnych częsty sygnał ataku on-path.</p>
+
+<h3>Ataki na DNS</h3>
+
+<p><strong>Zatruwanie DNS (DNS poisoning)</strong> polega na wstrzyknięciu fałszywego rekordu tak, żeby nazwa, na przykład <code>bank.example.com</code>, prowadziła na adres atakującego. Materiały kursu wymieniają kilka dróg: atak on-path, który przechwytuje zapytania DNS, nieautoryzowany serwer DHCP, który podaje klientom fałszywy serwer DNS, zatruta pamięć podręczna klienta albo serwera oraz wpis w lokalnym pliku <strong>HOSTS</strong>. Zatruty serwer DNS jest gorszy niż zatruty laptop, bo przekierowuje wszystkich swoich użytkowników.</p>
+
+<p>Osobny problem to <strong>tunelowanie DNS (DNS tunneling)</strong>. Zapytania DNS prawie zawsze mogą wyjść z firmy, więc złośliwy program ukrywa w nich dane albo polecenia. Wysyła je jako długie, losowo wyglądające nazwy poddomen do domeny, której serwer DNS należy do atakującego. To przykład <strong>ukrytego kanału (covert channel)</strong>.</p>
+
+<figure>
+<svg viewBox="0 0 900 350" role="img" aria-labelledby="m10t" xmlns="http://www.w3.org/2000/svg">
+<title id="m10t">Dwa ataki na DNS: zatruta pamięć podręczna zwraca fałszywy adres banku, a tunelowanie DNS ukrywa wyciekające dane w długich nazwach poddomen</title>
+<rect x="20" y="20" width="420" height="310" rx="14" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+<text x="38" y="48" font-size="14" font-weight="800" fill="#7f1d1d">Zatruwanie DNS</text>
+<g font-family="ui-monospace, Consolas, monospace" font-size="12.5" fill="#1e293b">
+<text x="38" y="80">bank.example.com</text>
+<text x="38" y="104">  prawdziwy adres:</text><text x="200" y="104" fill="#15803d" font-weight="700">192.0.2.10</text>
+<text x="38" y="128">  w zatrutej pamięci:</text><text x="200" y="128" fill="#b91c1c" font-weight="700">198.51.100.66</text>
+</g>
+<text x="38" y="164" font-size="12.5" font-weight="700" fill="#7f1d1d">Wskaźniki</text>
+<g font-size="12" fill="#1e293b">
+<text x="38" y="186">• znana nazwa prowadzi pod nowy, obcy adres</text>
+<text x="38" y="206">• nieoczekiwana zmiana serwera DNS na hostach</text>
+<text x="38" y="226">• zmieniony plik HOSTS</text>
+<text x="38" y="246">• błędy certyfikatu na znanych stronach</text>
+</g>
+<rect x="34" y="262" width="392" height="54" rx="9" fill="#ffffff" stroke="#86efac"/>
+<text x="48" y="284" font-size="12" font-weight="700" fill="#14532d">Obrona: DNSSEC podpisuje odpowiedzi,</text>
+<text x="48" y="302" font-size="12" fill="#14532d">ochrona serwerów DNS, monitorowanie pliku HOSTS</text>
+<rect x="460" y="20" width="420" height="310" rx="14" fill="#faf5ff" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="478" y="48" font-size="14" font-weight="800" fill="#5b21b6">Tunelowanie DNS</text>
+<rect x="478" y="60" width="384" height="96" rx="8" fill="#0f172a"/>
+<g font-family="ui-monospace, Consolas, monospace" font-size="11.5" fill="#e2e8f0">
+<text x="490" y="82">02:31:07 TXT? a9f3kq0zlm2x7c.t.lab.example</text>
+<text x="490" y="102">02:31:07 TXT? b0d8w2rp5yq1vn.t.lab.example</text>
+<text x="490" y="122">02:31:08 TXT? c7h1e4mx9ta3ks.t.lab.example</text>
+<text x="490" y="142">... 4 000 takich zapytań w godzinę</text>
+</g>
+<text x="478" y="186" font-size="12.5" font-weight="700" fill="#5b21b6">Wskaźniki</text>
+<g font-size="12" fill="#1e293b">
+<text x="478" y="208">• długie, losowe nazwy poddomen</text>
+<text x="478" y="228">• tysiące zapytań do jednej domeny</text>
+<text x="478" y="248">• nietypowe typy rekordów (np. dużo TXT)</text>
+<text x="478" y="268">• jeden host pyta o wiele więcej niż inne</text>
+</g>
+<text x="478" y="296" font-size="12" fill="#5b21b6">Obrona: tylko firmowy DNS, analiza logów DNS,</text>
+<text x="478" y="313" font-size="12" fill="#5b21b6">blokada połączeń z ominięciem firmowego DNS</text>
+</svg>
+<figcaption>Rys. 10. Dwa różne ataki na DNS. Zatruwanie podmienia odpowiedź, więc użytkownik trafia na fałszywą stronę. Tunelowanie nadużywa zwykłych zapytań, żeby wynieść dane albo odbierać polecenia.</figcaption>
+</figure>
+
+<h3>DDoS i inne wskaźniki sieciowe</h3>
+
+<p>Atak <strong>DDoS (Distributed Denial of Service)</strong> to zalanie usługi ruchem z wielu przejętych komputerów naraz, zwykle z botnetu. Materiały kursu dzielą go na trzy rodzaje. <strong>Ataki na protokoły</strong>, na przykład <em>SYN flood</em>, wyczerpują tablicę połączeń serwera. Śladem jest mnóstwo połączeń półotwartych, w których klient nigdy nie dokończył uzgadniania TCP. <strong>Ataki wolumetryczne</strong> zapychają łącze. Często korzystają z odbicia i wzmocnienia (DRDoS, <em>amplification</em>): małe zapytanie z podrobionym adresem ofiary wywołuje dużą odpowiedź, która trafia do ofiary. <strong>Ataki na aplikacje</strong> to <em>HTTP flood</em> albo <em>Slowloris</em>, który otwiera wiele połączeń i trzyma je jak najdłużej. Wskaźniki to niewyjaśnione skoki ruchu, wysoka przepustowość, połączenia półotwarte, duże opóźnienia i przerwy. Obrona to rate limiting, filtrowanie przez ACL, load balancery i nadmiarowość, WAF i CDN, a w razie potrzeby czyszczenie ruchu u dostawcy (scrubbing) albo kierowanie go w nicość (blackholing).</p>
+
+<p>Inne sieciowe sygnały z materiałów kursu: ruch do podejrzanych adresów, nieoczekiwane protokoły (na przykład SMB wychodzące do internetu), zduplikowane adresy IP lub MAC oraz ostrzeżenia przeglądarki o certyfikatach. W sieci bezprzewodowej dochodzą obce punkty dostępowe (<em>rogue AP</em>), podszywające się pod firmową sieć <em>evil twin</em> oraz nagłe fale rozłączeń klientów (<em>disassociation</em>), które wykrywa <strong>WIDS</strong> i blokuje <strong>WIPS</strong>.</p>
+
+<h2>9. Ataki na hasła w logach</h2>
+
+<p>Ataki na hasła dzielą się na <strong>online</strong>, gdy atakujący próbuje logować się do działającej usługi, i <strong>offline</strong>, gdy ukradł plik z hashami i łamie je u siebie. Atak offline nie zostawia śladów w logach logowania i nie blokuje kont. Widać najwyżej moment kradzieży hashy. Ataki online są za to dobrze widoczne, a każdy ma swój charakterystyczny wzór. Na egzaminie trzeba je odróżniać po opisie logu.</p>
+
+<figure>
+<svg viewBox="0 0 900 340" role="img" aria-labelledby="m11t" xmlns="http://www.w3.org/2000/svg">
+<title id="m11t">Trzy wzory ataków na hasła w logach: brute force na jedno konto, password spraying z jednym hasłem na wielu kontach i credential stuffing z parami z wycieku</title>
+<g font-size="12">
+<rect x="20" y="20" width="280" height="300" rx="14" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+<text x="36" y="46" font-size="14" font-weight="800" fill="#7f1d1d">Brute force</text>
+<text x="36" y="66" font-size="11.5" fill="#7f1d1d">jedno konto, wiele haseł</text>
+<g font-family="ui-monospace, Consolas, monospace" font-size="11.5" fill="#1e293b">
+<text x="36" y="98">anna</text><text x="110" y="98">123456</text><text x="236" y="98" fill="#b91c1c">błąd</text>
+<text x="36" y="120">anna</text><text x="110" y="120">qwerty</text><text x="236" y="120" fill="#b91c1c">błąd</text>
+<text x="36" y="142">anna</text><text x="110" y="142">Haslo1</text><text x="236" y="142" fill="#b91c1c">błąd</text>
+<text x="36" y="164">anna</text><text x="110" y="164">Haslo2</text><text x="236" y="164" fill="#b91c1c">błąd</text>
+<text x="36" y="186">anna</text><text x="110" y="186">Haslo3</text><text x="236" y="186" fill="#b91c1c">błąd</text>
+</g>
+<rect x="34" y="206" width="252" height="100" rx="9" fill="#ffffff" stroke="#fca5a5"/>
+<text x="48" y="228" font-weight="700" fill="#7f1d1d">W logu:</text>
+<text x="48" y="248" fill="#334155">dziesiątki prób na jedno konto</text>
+<text x="48" y="266" fill="#334155">w krótkim czasie, szybko</text>
+<text x="48" y="284" fill="#334155">blokada konta (4740)</text>
+<rect x="310" y="20" width="280" height="300" rx="14" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+<text x="326" y="46" font-size="14" font-weight="800" fill="#9a3412">Password spraying</text>
+<text x="326" y="66" font-size="11.5" fill="#9a3412">jedno hasło, wiele kont</text>
+<g font-family="ui-monospace, Consolas, monospace" font-size="11.5" fill="#1e293b">
+<text x="326" y="98">anna</text><text x="400" y="98">Zima2026!</text><text x="530" y="98" fill="#b91c1c">błąd</text>
+<text x="326" y="120">bartek</text><text x="400" y="120">Zima2026!</text><text x="530" y="120" fill="#b91c1c">błąd</text>
+<text x="326" y="142">celina</text><text x="400" y="142">Zima2026!</text><text x="530" y="142" fill="#15803d" font-weight="700">OK</text>
+<text x="326" y="164">darek</text><text x="400" y="164">Zima2026!</text><text x="530" y="164" fill="#b91c1c">błąd</text>
+<text x="326" y="186">ewa</text><text x="400" y="186">Zima2026!</text><text x="530" y="186" fill="#b91c1c">błąd</text>
+</g>
+<rect x="324" y="206" width="252" height="100" rx="9" fill="#ffffff" stroke="#fdba74"/>
+<text x="338" y="228" font-weight="700" fill="#9a3412">W logu:</text>
+<text x="338" y="248" fill="#334155">po jednej próbie na konto,</text>
+<text x="338" y="266" fill="#334155">wiele kont, to samo źródło,</text>
+<text x="338" y="284" fill="#334155">brak blokad, jedno trafienie</text>
+<rect x="600" y="20" width="280" height="300" rx="14" fill="#faf5ff" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="616" y="46" font-size="14" font-weight="800" fill="#5b21b6">Credential stuffing</text>
+<text x="616" y="66" font-size="11.5" fill="#5b21b6">pary login i hasło z wycieku</text>
+<g font-family="ui-monospace, Consolas, monospace" font-size="11.5" fill="#1e293b">
+<text x="616" y="98">anna</text><text x="690" y="98">Kot!2019</text><text x="820" y="98" fill="#b91c1c">błąd</text>
+<text x="616" y="120">marek</text><text x="690" y="120">Lato77</text><text x="820" y="120" fill="#15803d" font-weight="700">OK</text>
+<text x="616" y="142">ola</text><text x="690" y="142">Pies#12</text><text x="820" y="142" fill="#b91c1c">błąd</text>
+<text x="616" y="164">jan</text><text x="690" y="164">Sloneczko5</text><text x="820" y="164" fill="#b91c1c">błąd</text>
+<text x="616" y="186">piotr</text><text x="690" y="186">Rower2020</text><text x="820" y="186" fill="#15803d" font-weight="700">OK</text>
+</g>
+<rect x="614" y="206" width="252" height="100" rx="9" fill="#ffffff" stroke="#c4b5fd"/>
+<text x="628" y="228" font-weight="700" fill="#5b21b6">W logu:</text>
+<text x="628" y="248" fill="#334155">każde konto z innym hasłem,</text>
+<text x="628" y="266" fill="#334155">wiele adresów IP, sporo</text>
+<text x="628" y="284" fill="#334155">trafień od pierwszej próby</text>
+</g>
+</svg>
+<figcaption>Rys. 11. Trzy ataki na hasła, trzy wzory w logu. Brute force kończy się blokadą konta. Spraying omija blokady, bo każde konto dostaje jedną próbę. Credential stuffing trafia, gdy ktoś używa tego samego hasła w wielu serwisach.</figcaption>
+</figure>
+
+<ul>
+<li><strong>Brute force</strong> sprawdza kolejne hasła dla jednego konta. <strong>Atak słownikowy (dictionary)</strong> bierze hasła z listy popularnych, a <strong>hybrydowy</strong> dokleja do nich warianty (Haslo1, Haslo2, Haslo2026!).</li>
+<li><strong>Password spraying</strong> sprawdza jedno popularne hasło na wielu kontach, zwykle powoli, żeby nie wywołać blokady. Wcześniej atakujący ustala listę kont (<em>user enumeration</em>), na przykład ze schematu adresów e-mail albo z komunikatów błędów, które zdradzają, że konto istnieje.</li>
+<li><strong>Credential stuffing</strong> używa par login i hasło z wycieku innego serwisu. Działa, bo ludzie powtarzają hasła.</li>
+</ul>
+
+<p>Obrona to przede wszystkim MFA, a do tego wolne haszowanie z solą (utrudnia łamanie offline) i blokada albo spowolnienie po kilku nieudanych próbach. Samo MFA też bywa atakowane. <strong>MFA fatigue</strong> zasypuje użytkownika powiadomieniami, aż ze zmęczenia kliknie „zatwierdź”. W logu widać wtedy serię odrzuconych powiadomień, a po niej jedno przyjęte. Phishing potrafi przechwycić kod jednorazowy. Lepszą ochronę dają klucze sprzętowe i aplikacje uwierzytelniające.</p>
+
+<p>Osobna rodzina to <strong>credential replay</strong>, czyli ponowne użycie przechwyconego tokenu bez znajomości hasła: <em>pass-the-hash</em> (hash NTLM), <em>pass-the-ticket</em> (skradziony bilet Kerberos), <em>golden ticket</em> (podrobiony TGT dający dostęp do całej domeny) i <em>silver ticket</em> (podrobiony bilet do jednej usługi). Opisuje je artykuł „Wprowadzenie do Active Directory”. Do obrony materiały kursu wymieniają Credential Guard, ochronę procesu LSASS i EDR.</p>
+
+<h2>10. Jak czytać ślady: jedna noc w Firmie SA</h2>
+
+<p>Złóżmy wszystko w jedną historię. Rano Ewa dostaje alarm z SIEM. Otwiera oś czasu zdarzeń z nocy i czyta ją od góry. Każdy wpis osobno mógłby być niewinny. Razem opowiadają pełny atak.</p>
+
+<figure>
+<svg viewBox="0 0 900 380" role="img" aria-labelledby="m12t" xmlns="http://www.w3.org/2000/svg">
+<title id="m12t">Oś czasu nocnego incydentu w SIEM: spraying na VPN, udane logowanie z obcego kraju, nowe konto administratora, wyciek 2,4 GB i wyczyszczenie dziennika, z interpretacją każdego wpisu</title>
+<rect x="20" y="20" width="560" height="262" rx="12" fill="#0f172a"/>
+<text x="38" y="46" font-size="12" font-weight="700" fill="#94a3b8">SIEM, oś czasu, 03.12.2026</text>
+<g font-family="ui-monospace, Consolas, monospace" font-size="11.5" fill="#e2e8f0">
+<text x="38" y="76">02:10</text><text x="90" y="76">vpn</text>
+<text x="140" y="76">40 kont, po 1 nieudanej próbie</text>
+<text x="140" y="94" fill="#94a3b8">źródło 203.0.113.50</text>
+<text x="38" y="120" fill="#fca5a5">02:14</text><text x="90" y="120" fill="#fca5a5">vpn</text>
+<text x="140" y="120" fill="#fca5a5">celina: udane logowanie</text>
+<text x="140" y="138" fill="#94a3b8">źródło 203.0.113.50 (Singapur)</text>
+<text x="38" y="164" fill="#fcd34d">02:20</text><text x="90" y="164" fill="#fcd34d">srv01</text>
+<text x="140" y="164" fill="#fcd34d">4720 utworzono konto svc_kopia2</text>
+<text x="38" y="190" fill="#fcd34d">02:21</text><text x="90" y="190" fill="#fcd34d">srv01</text>
+<text x="140" y="190" fill="#fcd34d">4732 svc_kopia2 -&gt; Administratorzy</text>
+<text x="38" y="216" fill="#fca5a5">02:40</text><text x="90" y="216" fill="#fca5a5">flow</text>
+<text x="140" y="216" fill="#fca5a5">10.0.1.5 -&gt; 198.51.100.77:443 2,4 GB</text>
+<text x="38" y="242" fill="#fca5a5">02:58</text><text x="90" y="242" fill="#fca5a5">srv01</text>
+<text x="140" y="242" fill="#fca5a5">1102 wyczyszczono dziennik</text>
+<text x="38" y="266" fill="#94a3b8">03:00</text><text x="90" y="266" fill="#94a3b8">srv01</text>
+<text x="140" y="266" fill="#94a3b8">brak wpisów do 07:00</text>
+</g>
+<g font-size="12">
+<line x1="586" y1="78" x2="600" y2="78" stroke="#ea580c" stroke-width="2"/><text x="606" y="82" font-weight="700" fill="#9a3412">password spraying</text>
+<line x1="586" y1="124" x2="600" y2="124" stroke="#dc2626" stroke-width="2"/><text x="606" y="120" font-weight="700" fill="#b91c1c">trafienie i niemożliwa podróż</text><text x="606" y="136" fill="#475569">Celina była w Poznaniu o 18:05</text>
+<line x1="586" y1="176" x2="600" y2="176" stroke="#d97706" stroke-width="2"/><text x="606" y="172" font-weight="700" fill="#92400e">utrzymanie dostępu i eskalacja</text><text x="606" y="188" fill="#475569">nowe konto z prawami admina</text>
+<line x1="586" y1="216" x2="600" y2="216" stroke="#dc2626" stroke-width="2"/><text x="606" y="220" font-weight="700" fill="#b91c1c">wyciek danych (NetFlow)</text>
+<line x1="586" y1="244" x2="600" y2="244" stroke="#dc2626" stroke-width="2"/><text x="606" y="248" font-weight="700" fill="#b91c1c">zacieranie śladów</text>
+<line x1="586" y1="266" x2="600" y2="266" stroke="#64748b" stroke-width="2"/><text x="606" y="270" fill="#475569">brak logów to też wskaźnik</text>
+</g>
+<rect x="20" y="298" width="860" height="66" rx="12" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="38" y="322" font-size="12.5" font-weight="700" fill="#1e3a8a">Reguła korelacji, która podniosła alarm:</text>
+<text x="38" y="344" font-size="12.5" fill="#1e3a8a">ponad 20 nieudanych logowań z jednego adresu, a potem udane logowanie z tego samego adresu w ciągu 15 minut.</text>
+</svg>
+<figcaption>Rys. 12. Jedna noc w logach. Dzięki kopii w SIEM wyczyszczenie dziennika na serwerze niczego nie ukryło. Brak wpisów po 03:00 jest kolejnym śladem, a nie dowodem, że nic się nie działo.</figcaption>
+</figure>
+
+<p>Ewa czyta wpisy w kolejności i za każdym razem pyta „co to znaczy” i „co z tego wynika”:</p>
+<ol>
+<li><strong>02:10.</strong> Czterdzieści kont, każde po jednej nieudanej próbie, jedno źródło. To wzór password spraying, a nie brute force.</li>
+<li><strong>02:14.</strong> Jedno z kont zalogowało się z tego samego adresu. Spraying trafił. Celina kilka godzin wcześniej pracowała z Poznania, więc to także niemożliwa podróż.</li>
+<li><strong>02:20 i 02:21.</strong> Nowe konto o niewinnej nazwie, od razu dodane do Administratorów. Atakujący zapewnia sobie trwały dostęp i wyższe uprawnienia.</li>
+<li><strong>02:40.</strong> NetFlow pokazuje 2,4 GB wysłane w nocy na obcy serwer. Treści nie widać, bo to HTTPS, ale wielkość i pora wystarczą, żeby podejrzewać wyciek.</li>
+<li><strong>02:58 i dalej.</strong> Wyczyszczony dziennik i cisza w logach. Atakujący zacierał ślady, ale kopia trafiła już do SIEM.</li>
+</ol>
+
+<p>Co dalej? Zaczyna się <strong>reagowanie na incydent</strong> z modułu 12. Najpierw <strong>powstrzymanie (containment)</strong>: zablokować konto celina i svc_kopia2, odizolować serwer przez EDR, zablokować adresy 203.0.113.50 i 198.51.100.77. Potem zabezpieczenie dowodów. Kolejność zbierania wyznacza <strong>kolejność ulotności (order of volatility)</strong>: najpierw rejestry procesora, cache i pamięć RAM, potem dyski, potem zdalne logi i dane z monitoringu, potem fizyczna konfiguracja i topologia sieci, na końcu archiwa i wydruki. Każdy dowód dostaje hash i wpis w <strong>łańcuchu dowodowym (chain of custody)</strong>. Na końcu przychodzi usunięcie zagrożenia, przywrócenie systemów i wnioski: tu najważniejszy jest brak MFA na VPN.</p>
+
+<div class="tldr">
+<p><strong>W skrócie:</strong> pojedynczy wpis rzadko coś przesądza. O ataku mówi sekwencja: wzór logowań, a potem nowe uprawnienia, nietypowy ruch i zacieranie śladów. SIEM łączy ją w jedną historię, analityk ją weryfikuje, a SOAR i EDR pomagają szybko zareagować.</p>
+</div>
+
+<h2>11. Monitorowanie w Security+: scenariusze i pułapki</h2>
+
+<table>
+<thead><tr><th>Co widzisz w pytaniu</th><th>Odpowiedź</th></tr></thead>
+<tbody>
+<tr><td>trzeba zebrać logi z całej firmy, korelować je i podnosić alerty</td><td>SIEM</td></tr>
+<tr><td>alert ma automatycznie uruchomić blokadę IP i izolację hosta według playbooka</td><td>SOAR</td></tr>
+<tr><td>agent na laptopach zapisuje procesy i potrafi odizolować komputer</td><td>EDR</td></tr>
+<tr><td>jedno narzędzie łączy dane z hostów, sieci, poczty, chmury i tożsamości</td><td>XDR</td></tr>
+<tr><td>trzeba wykryć, że konto zachowuje się inaczej niż zwykle</td><td>UEBA</td></tr>
+<tr><td>wystarczy wiedzieć, kto z kim rozmawiał i ile danych wysłał, bez treści</td><td>NetFlow / IPFIX</td></tr>
+<tr><td>trzeba zobaczyć dokładną zawartość ruchu, który wywołał alert IDS</td><td>packet capture (pcap)</td></tr>
+<tr><td>sensor musi dostać kopię ruchu z portów przełącznika</td><td>port mirroring (SPAN) albo TAP</td></tr>
+<tr><td>wpisy z różnych serwerów układają się w złej kolejności</td><td>brak synchronizacji czasu (NTP)</td></tr>
+<tr><td>legalna aktywność wywołuje alert</td><td>false positive</td></tr>
+<tr><td>atak przeszedł i nie było alertu</td><td>false negative</td></tr>
+<tr><td>logowanie z dwóch odległych krajów w odstępie godziny</td><td>impossible travel</td></tr>
+<tr><td>jedno hasło na wielu kontach, brak blokad</td><td>password spraying</td></tr>
+<tr><td>wiele prób na jedno konto, konto zablokowane</td><td>brute force</td></tr>
+<tr><td>pary login i hasło z wycieku innego serwisu</td><td>credential stuffing</td></tr>
+<tr><td>dwa adresy IP z tym samym adresem MAC, MAC bramy się zmienił</td><td>ARP poisoning (on-path)</td></tr>
+<tr><td>znana domena prowadzi pod nowy adres, zmieniony plik HOSTS</td><td>DNS poisoning</td></tr>
+<tr><td>tysiące zapytań DNS z długimi losowymi poddomenami</td><td>DNS tunneling, wyciek danych</td></tr>
+<tr><td>mnóstwo połączeń półotwartych, serwer przestaje odpowiadać</td><td>SYN flood (DDoS)</td></tr>
+<tr><td>regularne połączenia co kilka minut do jednej domeny</td><td>beaconing do serwera C2</td></tr>
+<tr><td>brakujące wpisy, przerwa w logach, wyczyszczony dziennik</td><td>manipulacja logami, zacieranie śladów</td></tr>
+<tr><td>systemy trzeba porównać z benchmarkiem konfiguracji</td><td>SCAP, skan zgodności</td></tr>
+</tbody>
+</table>
+
+<p>Typowe pułapki:</p>
+<ul>
+<li><strong>SIEM a SOAR.</strong> SIEM wykrywa i pokazuje, SOAR automatycznie działa. Jeśli w pytaniu jest „automatycznie”, „playbook” albo „bez udziału analityka”, chodzi o SOAR.</li>
+<li><strong>EDR a XDR a antywirus.</strong> Antywirus szuka znanych plików. EDR obserwuje zachowanie jednego komputera i reaguje. XDR łączy wiele warstw.</li>
+<li><strong>False positive a false negative.</strong> Najgroźniejszy jest false negative, bo nikt nie wie o ataku. Zbyt mocne wyciszanie alertów zamienia fałszywe alarmy w przeoczone ataki.</li>
+<li><strong>Sygnatura a anomalia.</strong> Nowy, nieznany atak (zero-day) wykryje anomalia, nie sygnatura. Anomalia wymaga dobrego baseline.</li>
+<li><strong>NetFlow a pcap.</strong> NetFlow nie ma treści. Pcap ma treść, ale przy szyfrowanym ruchu też jej nie pokaże.</li>
+<li><strong>Spraying a brute force.</strong> Słowa „unikanie blokady kont” i „jedno hasło na wielu kontach” oznaczają spraying.</li>
+<li><strong>Ataki offline</strong> na skradzione hashe nie wywołują blokad i nie widać ich w logach logowania. Chroni sól i wolne haszowanie.</li>
+<li><strong>Brak logów</strong> nie oznacza braku ataku. Luka w dzienniku albo zdarzenie „wyczyszczono dziennik” to wskaźnik.</li>
+<li><strong>Błędy certyfikatu</strong> na znanych stronach w całej sieci wskazują na on-path albo zatruty DNS, a nie na awarię przeglądarki.</li>
+<li><strong>Kolejność ulotności:</strong> najpierw RAM, potem dysk. Wyłączenie komputera przed zrzutem pamięci niszczy dowody.</li>
+</ul>
+
+<h2>12. Słowniczek PL / EN</h2>
+
+<table>
+<thead><tr><th>Polski</th><th>English</th><th>W jednym zdaniu</th></tr></thead>
+<tbody>
+<tr><td>dziennik zdarzeń, log</td><td>log, event log</td><td>zapis tego, co zrobił system albo program</td></tr>
+<tr><td>komunikat / metadane zdarzenia</td><td>event message / event metadata</td><td>co się stało / skąd i kiedy pochodzi wpis</td></tr>
+<tr><td>log dostępu / rozliczalności</td><td>access log / accounting log</td><td>kto wszedł / co zrobił</td></tr>
+<tr><td>parsowanie logów</td><td>log parsing</td><td>wyciąganie pól z surowych wpisów</td></tr>
+<tr><td>synchronizacja czasu</td><td>time synchronization, NTP</td><td>wspólny zegar wszystkich urządzeń</td></tr>
+<tr><td>centrum operacji bezpieczeństwa</td><td>Security Operations Center (SOC)</td><td>zespół, który na co dzień pilnuje bezpieczeństwa</td></tr>
+<tr><td>system SIEM</td><td>Security Information and Event Management</td><td>zbiera, normalizuje i koreluje logi, podnosi alerty</td></tr>
+<tr><td>agregacja / normalizacja</td><td>log aggregation / normalization</td><td>jeden magazyn / jeden format pól</td></tr>
+<tr><td>korelacja</td><td>correlation</td><td>łączenie zdarzeń z wielu źródeł w jedną historię</td></tr>
+<tr><td>dostrajanie alertów</td><td>alert tuning</td><td>poprawianie reguł, żeby było mniej szumu</td></tr>
+<tr><td>fałszywy alarm / przeoczony atak</td><td>false positive / false negative</td><td>alarm bez ataku / atak bez alarmu</td></tr>
+<tr><td>wykrywanie sygnaturowe / anomalii</td><td>signature-based / anomaly-based detection</td><td>znane wzorce / odchylenia od normy</td></tr>
+<tr><td>wzorzec normalnej pracy</td><td>baseline</td><td>to, jak system i ludzie zachowują się zwykle</td></tr>
+<tr><td>EDR / XDR</td><td>Endpoint / Extended Detection and Response</td><td>ochrona hosta / wielu warstw naraz</td></tr>
+<tr><td>analiza zachowań</td><td>UEBA</td><td>wykrywa nietypowe zachowanie kont i urządzeń</td></tr>
+<tr><td>orkiestracja i automatyzacja</td><td>SOAR, playbook</td><td>automatyczna reakcja według zapisanej procedury</td></tr>
+<tr><td>rekord przepływu</td><td>NetFlow, IPFIX</td><td>kto, z kim, ile danych, bez treści</td></tr>
+<tr><td>przechwytywanie pakietów</td><td>packet capture, pcap</td><td>zapis pełnej treści ruchu</td></tr>
+<tr><td>kopiowanie ruchu z portu</td><td>port mirroring, SPAN, TAP</td><td>dostarczenie kopii ruchu do sensora</td></tr>
+<tr><td>wskaźnik naruszenia</td><td>Indicator of Compromise (IoC)</td><td>ślad udanego ataku, np. hash albo adres C2</td></tr>
+<tr><td>taktyki, techniki i procedury</td><td>TTP, MITRE ATT&amp;CK</td><td>jak działa atakujący / publiczna baza takich opisów</td></tr>
+<tr><td>niemożliwa podróż</td><td>impossible travel</td><td>logowania z miejsc, między którymi nie da się przejechać</td></tr>
+<tr><td>regularne „tyknięcia” do C2</td><td>beaconing</td><td>połączenia malware do serwera w równych odstępach</td></tr>
+<tr><td>atak „człowiek pośrodku”</td><td>on-path, adversary-in-the-middle</td><td>przechwycenie i przekazywanie cudzej rozmowy</td></tr>
+<tr><td>zatruwanie ARP / DNS</td><td>ARP poisoning / DNS poisoning</td><td>fałszywe powiązanie IP z MAC / nazwy z adresem</td></tr>
+<tr><td>tunelowanie DNS</td><td>DNS tunneling, covert channel</td><td>ukrywanie danych w zapytaniach DNS</td></tr>
+<tr><td>rozproszona odmowa usługi</td><td>DDoS, SYN flood, amplification</td><td>zalanie usługi ruchem z wielu źródeł</td></tr>
+<tr><td>rozpylanie haseł / upychanie danych logowania</td><td>password spraying / credential stuffing</td><td>jedno hasło na wielu kontach / pary z wycieku</td></tr>
+<tr><td>kolejność ulotności</td><td>order of volatility</td><td>najpierw zbiera się to, co znika najszybciej</td></tr>
+<tr><td>łańcuch dowodowy</td><td>chain of custody</td><td>zapis, kto i kiedy miał w ręku dowód</td></tr>
+</tbody>
+</table>

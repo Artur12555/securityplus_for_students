@@ -1,0 +1,163 @@
+{
+  "modules": {
+    "m01": "Omówienie podstawowych pojęć bezpieczeństwa",
+    "m02": "Porównanie typów zagrożeń",
+    "m03": "Omówienie rozwiązań kryptograficznych",
+    "m04": "Zarządzanie tożsamością i dostępem",
+    "m05": "Bezpieczna architektura sieci przedsiębiorstwa",
+    "m06": "Bezpieczna architektura sieci w chmurze",
+    "m07": "Omówienie koncepcji odporności i bezpieczeństwa obiektów",
+    "m08": "Omówienie zarządzania podatnościami",
+    "m09": "Ocena możliwości zabezpieczeń sieci",
+    "m10": "Ocena możliwości zabezpieczeń punktów końcowych",
+    "m11": "Rozszerzanie możliwości zabezpieczeń aplikacji",
+    "m12": "Omówienie koncepcji alertowania i monitorowania",
+    "m13": "Analiza wskaźników złośliwej aktywności",
+    "m14": "Omówienie koncepcji ładu i nadzoru nad bezpieczeństwem",
+    "m15": "Omówienie procesów zarządzania ryzykiem",
+    "m16": "Omówienie koncepcji ochrony danych i zgodności"
+  },
+  "lessons": {
+    "1.1": {
+      "title": "Security Concepts"
+    },
+    "1.2": {
+      "title": "Security Controls"
+    },
+    "2.1": {
+      "title": "Threat Actors"
+    },
+    "2.2": {
+      "title": "Attack Vectors and Sources"
+    },
+    "2.3": {
+      "title": "Social Engineering"
+    },
+    "3.1": {
+      "title": "Cryptographic Algorithms"
+    },
+    "3.2": {
+      "title": "Cryptographic Solutions"
+    },
+    "3.3": {
+      "title": "Public Key Infrastructure"
+    },
+    "4.1": {
+      "title": "Access Control Models"
+    },
+    "4.2": {
+      "title": "Active Directory Overview"
+    },
+    "4.3": {
+      "title": "Authentication"
+    },
+    "4.4": {
+      "title": "Authorization"
+    },
+    "4.5": {
+      "title": "Identity Management"
+    },
+    "5.1": {
+      "title": "Enterprise Network Architecture"
+    },
+    "5.2": {
+      "title": "Network Security Appliances"
+    },
+    "5.3": {
+      "title": "Virtual Private Networks"
+    },
+    "6.1": {
+      "title": "Cloud Infrastructure"
+    },
+    "6.2": {
+      "title": "Embedded Systems and Zero Trust Architecture"
+    },
+    "7.1": {
+      "title": "Asset Management"
+    },
+    "7.2": {
+      "title": "Physical Security"
+    },
+    "7.3": {
+      "title": "Redundancy Strategies"
+    },
+    "8.1": {
+      "title": "Device and OS Vulnerabilities"
+    },
+    "8.2": {
+      "title": "Application and Cloud Vulnerabilities"
+    },
+    "8.3": {
+      "title": "Vulnerability Identification Methods"
+    },
+    "8.4": {
+      "title": "Vulnerability Analysis and Remediation"
+    },
+    "8.5": {
+      "title": "Artificial Intelligence"
+    },
+    "9.1": {
+      "title": "Network Security Baselines"
+    },
+    "9.2": {
+      "title": "Network Security Capability Enhancement"
+    },
+    "10.1": {
+      "title": "Endpoint Security"
+    },
+    "10.2": {
+      "title": "Mobile Device Hardening"
+    },
+    "11.1": {
+      "title": "Application Protocol Security Baselines"
+    },
+    "11.2": {
+      "title": "Cloud and Web Application Security"
+    },
+    "12.1": {
+      "title": "Incident Response"
+    },
+    "12.2": {
+      "title": "Digital Forensics"
+    },
+    "12.3": {
+      "title": "Data Sources"
+    },
+    "12.4": {
+      "title": "Alerting and Monitoring Tools"
+    },
+    "13.1": {
+      "title": "Malware Attack Indicators"
+    },
+    "13.2": {
+      "title": "Physical and Network Attack Indicators"
+    },
+    "13.3": {
+      "title": "Application Attack Indicators"
+    },
+    "14.1": {
+      "title": "Policies, Standards, and Procedures"
+    },
+    "14.2": {
+      "title": "Change Management"
+    },
+    "14.3": {
+      "title": "Automation and Orchestration"
+    },
+    "15.1": {
+      "title": "Risk Management Processes and Concepts"
+    },
+    "15.2": {
+      "title": "Vendor Management Concepts"
+    },
+    "15.3": {
+      "title": "Audits and Assessments"
+    },
+    "16.1": {
+      "title": "Data Classification and Compliance"
+    },
+    "16.2": {
+      "title": "Personnel Policies"
+    }
+  }
+}

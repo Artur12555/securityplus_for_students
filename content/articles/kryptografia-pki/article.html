@@ -1,0 +1,711 @@
+<p class="lead">Kryptografia brzmi jak matematyka, ale na egzaminie Security+ nie trzeba liczyć ani jednego wzoru. Trzeba za to wiedzieć, który klucz do czego służy, czym hash różni się od szyfrowania, po co jest sól i jak przeglądarka sprawdza certyfikat. Ten tekst tłumaczy to na przykładach z życia jednej fikcyjnej firmy, <strong>Firma SA</strong>: Anna z księgowości wysyła umowę Bartkowi z firmy partnerskiej, a dział IT stawia stronę <code>www.firma.pl</code>. To materiał do modułu 3, przydatny też w modułach 9 i 11. Nie trzeba nic wcześniej wiedzieć o szyfrowaniu.</p>
+
+<div class="tldr">
+<p><strong>W skrócie, zanim zaczniesz</strong></p>
+<ul>
+<li><em>Szyfrowanie symetryczne</em> (AES) używa jednego klucza do zamykania i otwierania. Jest szybkie, ale klucz trzeba jakoś bezpiecznie przekazać.</li>
+<li><em>Szyfrowanie asymetryczne</em> (RSA, ECC) używa pary kluczy: publiczny dla wszystkich, prywatny tylko dla właściciela. Jest wolne, więc służy głównie do wymiany kluczy i podpisów.</li>
+<li><em>Hash</em> to jednokierunkowy odcisk palca danych. Nie szyfruje, tylko pozwala sprawdzić, czy coś się zmieniło.</li>
+<li>Hasła przechowuje się jako hash z <em>solą</em>, liczony celowo wolno (<em>key stretching</em>).</li>
+<li><em>Podpis cyfrowy</em> to hash zaszyfrowany kluczem prywatnym nadawcy. Daje integralność, uwierzytelnienie i niezaprzeczalność.</li>
+<li><em>Certyfikat</em> to klucz publiczny z danymi właściciela, podpisany przez urząd certyfikacji (CA). Na tym opiera się HTTPS.</li>
+<li>Klucz zgubiony bez kopii oznacza utracone dane. Dlatego istnieje <em>key escrow</em>, czyli depozyt kluczy.</li>
+</ul>
+</div>
+
+<h2>1. Po co szyfrować i jak o tym mówić</h2>
+
+<p><strong>Kryptografia (cryptography)</strong> to sposób na zmianę danych tak, żeby osoba nieuprawniona nie mogła ich zrozumieć ani niezauważenie zmienić. W bezpieczeństwie służy czterem celom:</p>
+<ul>
+<li><strong>poufność (confidentiality)</strong>: nikt obcy nie przeczyta umowy,</li>
+<li><strong>integralność (integrity)</strong>: nikt nie zmieni kwoty w umowie bez wykrycia,</li>
+<li><strong>uwierzytelnienie (authentication)</strong>: Bartek wie, że umowę naprawdę wysłała Anna,</li>
+<li><strong>niezaprzeczalność (non-repudiation)</strong>: Anna nie może później twierdzić, że to nie ona podpisała.</li>
+</ul>
+
+<p>Słowniczek podstawowy jest krótki. <strong>Tekst jawny (plaintext)</strong> to wiadomość przed zaszyfrowaniem. <strong>Szyfrogram (ciphertext)</strong> to wiadomość po zaszyfrowaniu. <strong>Szyfr (cipher)</strong> to algorytm, który zamienia jedno w drugie, a <strong>klucz (key)</strong> to tajna wartość, od której zależy wynik. W podręcznikach nadawca to zwykle Alice, odbiorca Bob, a podsłuchujący napastnik Mallory. U nas to Anna, Bartek i napastnik.</p>
+
+<figure>
+<svg viewBox="0 0 900 270" role="img" aria-labelledby="k1t" xmlns="http://www.w3.org/2000/svg">
+<title id="k1t">Szyfrowanie i deszyfrowanie: tekst jawny, szyfr z kluczem, szyfrogram, deszyfrowanie tym samym lub drugim kluczem, tekst jawny</title>
+<defs><marker id="k1a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+<g text-anchor="middle">
+<rect x="15" y="40" width="160" height="76" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="95" y="64" font-size="13" font-weight="700" fill="#14532d">tekst jawny</text>
+<text x="95" y="82" font-size="11.5" fill="#14532d">(plaintext)</text>
+<text x="95" y="104" font-size="12.5" fill="#0f172a">„Umowa: 120 000 zł”</text>
+<rect x="210" y="40" width="150" height="76" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+<text x="285" y="70" font-size="13" font-weight="700" fill="#1e3a8a">szyfrowanie</text>
+<text x="285" y="92" font-size="12" fill="#1e3a8a">algorytm, np. AES</text>
+<rect x="395" y="40" width="160" height="76" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="2"/>
+<text x="475" y="64" font-size="13" font-weight="700" fill="#0f172a">szyfrogram</text>
+<text x="475" y="82" font-size="11.5" fill="#334155">(ciphertext)</text>
+<text x="475" y="104" font-size="12.5" font-family="ui-monospace, Consolas, monospace" fill="#0f172a">8f3a e1c9 07b2…</text>
+<rect x="590" y="40" width="150" height="76" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+<text x="665" y="70" font-size="13" font-weight="700" fill="#1e3a8a">deszyfrowanie</text>
+<text x="665" y="92" font-size="12" fill="#1e3a8a">ten sam algorytm</text>
+<rect x="775" y="40" width="110" height="76" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="830" y="70" font-size="13" font-weight="700" fill="#14532d">tekst</text>
+<text x="830" y="88" font-size="13" font-weight="700" fill="#14532d">jawny</text>
+</g>
+<g stroke="#475569" stroke-width="2"><line x1="177" y1="78" x2="206" y2="78" marker-end="url(#k1a)"/><line x1="362" y1="78" x2="391" y2="78" marker-end="url(#k1a)"/><line x1="557" y1="78" x2="586" y2="78" marker-end="url(#k1a)"/><line x1="742" y1="78" x2="771" y2="78" marker-end="url(#k1a)"/></g>
+<g fill="#d97706"><circle cx="272" cy="150" r="11"/><rect x="281" y="146" width="26" height="8" rx="2"/><rect x="298" y="154" width="5" height="7"/><circle cx="272" cy="150" r="4.5" fill="#ffffff"/>
+<circle cx="652" cy="150" r="11"/><rect x="661" y="146" width="26" height="8" rx="2"/><rect x="678" y="154" width="5" height="7"/><circle cx="652" cy="150" r="4.5" fill="#ffffff"/></g>
+<g stroke="#d97706" stroke-width="2" stroke-dasharray="4 3"><line x1="285" y1="136" x2="285" y2="118"/><line x1="665" y1="136" x2="665" y2="118"/></g>
+<text x="285" y="182" font-size="12.5" font-weight="700" text-anchor="middle" fill="#92400e">klucz</text>
+<text x="665" y="182" font-size="12.5" font-weight="700" text-anchor="middle" fill="#92400e">klucz</text>
+<rect x="15" y="204" width="870" height="56" rx="12" fill="#fffbeb" stroke="#f59e0b"/>
+<text x="35" y="228" font-size="12.5" fill="#0f172a"><tspan font-weight="700">Algorytm jest jawny</tspan> i może go znać każdy, także napastnik.</text>
+<text x="35" y="248" font-size="12.5" fill="#0f172a"><tspan font-weight="700">Tajny jest tylko klucz.</tspan> Dlatego mówimy o „długości klucza”, a nie o „tajności algorytmu” (zasada Kerckhoffsa).</text>
+</svg>
+<figcaption>Rys. 1. Szyfrowanie w jednym obrazku. Algorytm robi zawsze to samo. Wynik zależy od klucza, więc bez klucza szyfrogram jest bezużyteczny.</figcaption>
+</figure>
+
+<p>Na egzaminie pojawiają się trzy rodziny narzędzi: <strong>szyfry symetryczne</strong>, <strong>szyfry asymetryczne</strong> i <strong>funkcje skrótu (hash)</strong>. Prawie każde prawdziwe rozwiązanie, od HTTPS po BitLockera, składa się z wszystkich trzech.</p>
+
+<h2>2. Szyfrowanie symetryczne: jeden klucz do wszystkiego</h2>
+
+<p>W <strong>szyfrowaniu symetrycznym (symmetric encryption)</strong> ten sam klucz zamyka i otwiera. Działa to jak skrytka w szatni z jednym kluczem: kto ma klucz, ten otworzy. Najważniejszy dziś szyfr symetryczny to <strong>AES (Advanced Encryption Standard)</strong> z kluczem 128 albo 256 bitów. Starsze DES, 3DES i RC4 są uznane za przestarzałe i na egzaminie zawsze wypadają jako zła odpowiedź.</p>
+
+<p>Szyfry symetryczne są bardzo szybkie, więc nadają się do szyfrowania dużych ilości danych (<em>bulk encryption</em>): dysków, plików, baz danych i ruchu sieciowego. Mają jednak dwie słabości.</p>
+<ul>
+<li><strong>Dystrybucja klucza.</strong> Anna musi przekazać klucz Bartkowi, zanim prześle mu zaszyfrowaną umowę. Jeśli wyśle klucz mailem, napastnik, który czyta pocztę, przechwyci jedno i drugie.</li>
+<li><strong>Skala.</strong> Każda para osób potrzebuje własnego klucza. Dla <em>n</em> osób to n(n−1)/2 kluczy. Dla 5 osób 10 kluczy, dla 100 osób już 4950.</li>
+</ul>
+
+<figure>
+<svg viewBox="0 0 900 330" role="img" aria-labelledby="k2t" xmlns="http://www.w3.org/2000/svg">
+<title id="k2t">Szyfrowanie symetryczne: Anna i Bartek mają ten sam klucz, problem przekazania klucza oraz liczba kluczy rosnąca z liczbą osób</title>
+<defs><marker id="k2a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1d4ed8"/></marker>
+<marker id="k2r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker></defs>
+<text x="20" y="28" font-size="14" font-weight="800" fill="#1e3a8a">Ten sam klucz u obu stron</text>
+<g text-anchor="middle">
+<rect x="20" y="50" width="140" height="64" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="90" y="77" font-size="13.5" font-weight="700" fill="#14532d">Anna</text>
+<text x="90" y="97" font-size="11.5" fill="#14532d">szyfruje kluczem K</text>
+<rect x="320" y="50" width="140" height="64" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="390" y="77" font-size="13.5" font-weight="700" fill="#14532d">Bartek</text>
+<text x="390" y="97" font-size="11.5" fill="#14532d">odszyfrowuje kluczem K</text>
+</g>
+<line x1="162" y1="72" x2="316" y2="72" stroke="#1d4ed8" stroke-width="2.4" marker-end="url(#k2a)"/>
+<text x="240" y="63" font-size="12" text-anchor="middle" fill="#1e3a8a">szyfrogram</text>
+<g fill="#d97706"><circle cx="60" cy="140" r="10"/><rect x="68" y="136" width="24" height="8" rx="2"/><rect x="84" y="144" width="5" height="6"/><circle cx="60" cy="140" r="4" fill="#ffffff"/>
+<circle cx="360" cy="140" r="10"/><rect x="368" y="136" width="24" height="8" rx="2"/><rect x="384" y="144" width="5" height="6"/><circle cx="360" cy="140" r="4" fill="#ffffff"/></g>
+<text x="105" y="145" font-size="12" font-weight="700" fill="#92400e">K</text><text x="405" y="145" font-size="12" font-weight="700" fill="#92400e">K</text>
+<path d="M90,165 C150,215 330,215 390,165" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="7 4" marker-end="url(#k2r)"/>
+<text x="240" y="230" font-size="20" font-weight="800" text-anchor="middle" fill="#dc2626">?</text>
+<text x="240" y="252" font-size="12.5" font-weight="700" text-anchor="middle" fill="#b91c1c">Jak przekazać klucz K, żeby nikt go nie przechwycił?</text>
+<text x="240" y="272" font-size="12" text-anchor="middle" fill="#475569">To problem dystrybucji klucza. Rozwiązuje go szyfrowanie asymetryczne.</text>
+<line x1="490" y1="15" x2="490" y2="315" stroke="#cbd5e1" stroke-width="2"/>
+<text x="520" y="28" font-size="14" font-weight="800" fill="#1e3a8a">Każda para osób = osobny klucz</text>
+<g stroke="#d97706" stroke-width="1.8">
+<line x1="690" y1="65" x2="780" y2="131"/><line x1="690" y1="65" x2="746" y2="237"/><line x1="690" y1="65" x2="634" y2="237"/><line x1="690" y1="65" x2="600" y2="131"/>
+<line x1="780" y1="131" x2="746" y2="237"/><line x1="780" y1="131" x2="634" y2="237"/><line x1="780" y1="131" x2="600" y2="131"/>
+<line x1="746" y1="237" x2="634" y2="237"/><line x1="746" y1="237" x2="600" y2="131"/><line x1="634" y1="237" x2="600" y2="131"/>
+</g>
+<g font-size="13" font-weight="700" text-anchor="middle" fill="#14532d">
+<circle cx="690" cy="65" r="20" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="690" y="70">A</text>
+<circle cx="780" cy="131" r="20" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="780" y="136">B</text>
+<circle cx="746" cy="237" r="20" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="746" y="242">C</text>
+<circle cx="634" cy="237" r="20" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="634" y="242">D</text>
+<circle cx="600" cy="131" r="20" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="600" y="136">E</text>
+</g>
+<text x="690" y="285" font-size="12.5" text-anchor="middle" fill="#0f172a"><tspan font-weight="700">5 osób: 10 kluczy.</tspan> 100 osób: 4950 kluczy.</text>
+<text x="690" y="306" font-size="12" text-anchor="middle" fill="#475569">liczba kluczy = n(n−1)/2</text>
+</svg>
+<figcaption>Rys. 2. Dwie słabości szyfrowania symetrycznego. Po lewej problem przekazania klucza. Po prawej liczba kluczy, która rośnie dużo szybciej niż liczba osób.</figcaption>
+</figure>
+
+<h3>Długość klucza</h3>
+
+<p>Napastnik, który nie zna klucza, może próbować wszystkich po kolei. To <strong>atak siłowy (brute force)</strong>. Zbiór wszystkich możliwych kluczy to <strong>przestrzeń kluczy (keyspace)</strong>. Każdy dodatkowy bit podwaja tę przestrzeń, więc AES-256 nie jest „dwa razy” mocniejszy od AES-128, tylko 2<sup>128</sup> razy. Ceną dłuższego klucza jest trochę więcej pracy procesora i energii, co ma znaczenie w małych urządzeniach IoT.</p>
+
+<h2>3. Szyfrowanie asymetryczne: kłódka dla każdego, klucz dla jednego</h2>
+
+<p>W <strong>szyfrowaniu asymetrycznym (asymmetric encryption)</strong>, nazywanym też kryptografią klucza publicznego, każdy ma <strong>parę kluczy (key pair)</strong>. <strong>Klucz publiczny (public key)</strong> można rozdawać wszystkim. <strong>Klucz prywatny (private key)</strong> zna tylko właściciel. Co zamknie jeden klucz z pary, otworzy tylko drugi. Z klucza publicznego nie da się w praktyce wyliczyć prywatnego.</p>
+
+<p>Najlepsza analogia to otwarte kłódki. Bartek rozdaje wszystkim otwarte kłódki (klucz publiczny), a klucz do nich trzyma w kieszeni (klucz prywatny). Anna wkłada umowę do skrzynki i zatrzaskuje kłódkę Bartka. Od tej chwili nawet ona nie otworzy skrzynki. Otworzy ją tylko Bartek.</p>
+
+<figure>
+<svg viewBox="0 0 900 340" role="img" aria-labelledby="k3t" xmlns="http://www.w3.org/2000/svg">
+<title id="k3t">Bartek rozsyła klucz publiczny, Anna szyfruje nim umowę, napastnik przechwytuje szyfrogram, ale tylko klucz prywatny Bartka go otwiera</title>
+<defs><marker id="k3a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#15803d"/></marker>
+<marker id="k3b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1d4ed8"/></marker>
+<marker id="k3r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker></defs>
+<g text-anchor="middle">
+<rect x="20" y="30" width="230" height="110" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="135" y="56" font-size="14" font-weight="700" fill="#14532d">Anna</text>
+<text x="135" y="80" font-size="12" fill="#0f172a">ma klucz publiczny Bartka</text>
+<text x="135" y="100" font-size="12" fill="#0f172a">szyfruje nim umowę</text>
+<text x="135" y="124" font-size="11.5" fill="#475569">nie może jej potem odszyfrować</text>
+<rect x="650" y="30" width="230" height="110" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="765" y="56" font-size="14" font-weight="700" fill="#14532d">Bartek</text>
+<text x="765" y="80" font-size="12" fill="#15803d"><tspan font-weight="700">publiczny</tspan>: rozdaje wszystkim</text>
+<text x="765" y="100" font-size="12" fill="#b91c1c"><tspan font-weight="700">prywatny</tspan>: tylko u niego</text>
+<text x="765" y="124" font-size="11.5" fill="#475569">odszyfrowuje umowę</text>
+</g>
+<line x1="646" y1="50" x2="254" y2="50" stroke="#15803d" stroke-width="2.2" stroke-dasharray="7 4" marker-end="url(#k3a)"/>
+<rect x="355" y="36" width="190" height="24" rx="6" fill="#ffffff"/>
+<text x="450" y="53" font-size="12" text-anchor="middle" fill="#15803d"><tspan font-weight="700">1.</tspan> klucz publiczny Bartka</text>
+<line x1="254" y1="112" x2="646" y2="112" stroke="#1d4ed8" stroke-width="2.6" marker-end="url(#k3b)"/>
+<rect x="335" y="98" width="230" height="24" rx="6" fill="#ffffff"/>
+<text x="450" y="115" font-size="12" text-anchor="middle" fill="#1e3a8a"><tspan font-weight="700">2.</tspan> umowa zaszyfrowana tym kluczem</text>
+<path d="M450,116 L450,200" stroke="#dc2626" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#k3r)"/>
+<rect x="330" y="205" width="240" height="70" rx="12" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+<text x="450" y="230" font-size="13.5" font-weight="700" text-anchor="middle" fill="#7f1d1d">napastnik</text>
+<text x="450" y="250" font-size="12" text-anchor="middle" fill="#7f1d1d">przechwycił szyfrogram i ma klucz</text>
+<text x="450" y="267" font-size="12" text-anchor="middle" fill="#7f1d1d">publiczny, ale to mu nic nie daje</text>
+<rect x="20" y="290" width="860" height="42" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="450" y="316" font-size="12.5" text-anchor="middle" fill="#0f172a">Szyfrujesz <tspan font-weight="700" fill="#15803d">kluczem publicznym odbiorcy</tspan>, odbiorca odszyfrowuje <tspan font-weight="700" fill="#b91c1c">swoim kluczem prywatnym</tspan>.</text>
+</svg>
+<figcaption>Rys. 3. Szyfrowanie kluczem publicznym. Klucz publiczny może trafić w ręce napastnika i nic się nie stanie. Groźny jest tylko wyciek klucza prywatnego.</figcaption>
+</figure>
+
+<p>To rozwiązuje problem dystrybucji klucza. Bartek może opublikować klucz publiczny na stronie albo w stopce maila. Na egzaminie spotkasz dwa algorytmy asymetryczne:</p>
+<ul>
+<li><strong>RSA</strong> (od nazwisk autorów: Rivest, Shamir, Adleman), z kluczem co najmniej 2048-bitowym,</li>
+<li><strong>ECC (Elliptic Curve Cryptography)</strong>, kryptografia krzywych eliptycznych, z kluczem co najmniej 256-bitowym. Daje podobne bezpieczeństwo jak dużo dłuższy klucz RSA, więc lepiej sprawdza się w telefonach i urządzeniach IoT.</li>
+</ul>
+<p>Do wymiany kluczy służy też rodzina <strong>Diffie-Hellman</strong> (DH, a w wersji na krzywych eliptycznych ECDH). Pozwala dwóm stronom ustalić wspólny tajny klucz przez otwarte łącze tak, że podsłuchujący go nie pozna.</p>
+
+<h3>Szyfrowanie hybrydowe: najlepsze z obu światów</h3>
+
+<p>Szyfrowanie asymetryczne jest setki razy wolniejsze od symetrycznego i nadaje się tylko do małych porcji danych. Dlatego w praktyce oba łączy się w <strong>szyfrowanie hybrydowe</strong>. Duże dane szyfruje szybki AES losowym <strong>kluczem sesji (session key)</strong>. Sam klucz sesji, mały, szyfruje się kluczem publicznym odbiorcy. W materiałach kursu klucz, który szyfruje dane, to <strong>klucz szyfrowania danych (data encryption key, DEK)</strong>, a klucz, który chroni inny klucz, to <strong>klucz szyfrowania kluczy (key encryption key, KEK)</strong>.</p>
+
+<figure>
+<svg viewBox="0 0 900 360" role="img" aria-labelledby="k4t" xmlns="http://www.w3.org/2000/svg">
+<title id="k4t">Szyfrowanie hybrydowe: plik szyfrowany AES kluczem sesji, klucz sesji szyfrowany kluczem publicznym Bartka, Bartek odwraca proces</title>
+<defs><marker id="k4a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+<text x="20" y="26" font-size="13" font-weight="700" fill="#475569">U ANNY</text>
+<text x="640" y="26" font-size="13" font-weight="700" fill="#475569">U BARTKA</text>
+<g text-anchor="middle" font-size="12.5">
+<rect x="20" y="40" width="150" height="60" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+<text x="95" y="66" font-weight="700" fill="#14532d">umowa + skany</text><text x="95" y="86" fill="#14532d">200 MB</text>
+<rect x="225" y="40" width="130" height="60" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+<text x="290" y="66" font-weight="700" fill="#1e3a8a">AES</text><text x="290" y="86" fill="#1e3a8a">szybki, symetryczny</text>
+<rect x="410" y="40" width="160" height="60" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>
+<text x="490" y="66" font-weight="700" fill="#0f172a">zaszyfrowany plik</text><text x="490" y="86" fill="#334155">200 MB</text>
+<rect x="20" y="140" width="150" height="60" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+<text x="95" y="166" font-weight="700" fill="#78350f">klucz sesji</text><text x="95" y="186" fill="#78350f">losowy, 256 bitów (DEK)</text>
+<rect x="225" y="140" width="130" height="60" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+<text x="290" y="166" font-weight="700" fill="#1e3a8a">RSA albo ECC</text><text x="290" y="186" fill="#1e3a8a">wolny, asymetryczny</text>
+<rect x="410" y="140" width="160" height="60" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>
+<text x="490" y="166" font-weight="700" fill="#0f172a">zaszyfrowany klucz</text><text x="490" y="186" fill="#334155">sesji, kilkaset bajtów</text>
+<rect x="225" y="236" width="130" height="52" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+<text x="290" y="258" font-weight="700" fill="#14532d">klucz publiczny</text><text x="290" y="276" fill="#14532d">Bartka (KEK)</text>
+</g>
+<g stroke="#475569" stroke-width="2"><line x1="172" y1="70" x2="221" y2="70" marker-end="url(#k4a)"/><line x1="357" y1="70" x2="406" y2="70" marker-end="url(#k4a)"/>
+<line x1="172" y1="170" x2="221" y2="170" marker-end="url(#k4a)"/><line x1="357" y1="170" x2="406" y2="170" marker-end="url(#k4a)"/><line x1="290" y1="234" x2="290" y2="204" marker-end="url(#k4a)"/>
+<path d="M95,138 C95,120 200,118 260,103" fill="none" marker-end="url(#k4a)"/></g>
+<text x="168" y="135" font-size="11.5" fill="#92400e">tym kluczem</text>
+<rect x="600" y="36" width="280" height="252" rx="14" fill="#f8fafc" stroke="#16a34a" stroke-width="2"/>
+<g font-size="12.5" fill="#0f172a">
+<text x="620" y="66"><tspan font-weight="700">1.</tspan> Dostaje oba pliki.</text>
+<text x="620" y="100"><tspan font-weight="700">2.</tspan> Swoim <tspan font-weight="700" fill="#b91c1c">kluczem prywatnym</tspan></text>
+<text x="638" y="120">odszyfrowuje klucz sesji.</text>
+<text x="620" y="154"><tspan font-weight="700">3.</tspan> Kluczem sesji odszyfrowuje</text>
+<text x="638" y="174">AES-em cały plik.</text>
+<text x="620" y="208"><tspan font-weight="700">4.</tspan> Klucz sesji jest jednorazowy.</text>
+<text x="638" y="228">Następna umowa dostanie nowy.</text>
+<text x="620" y="268" font-size="12" fill="#475569">Tak działa też HTTPS i szyfrowana poczta.</text>
+</g>
+<line x1="572" y1="120" x2="596" y2="120" stroke="#475569" stroke-width="2" marker-end="url(#k4a)"/>
+<path d="M572,70 L584,70 L584,170 L572,170" fill="none" stroke="#475569" stroke-width="2"/>
+<rect x="20" y="306" width="860" height="44" rx="10" fill="#eff6ff" stroke="#93c5fd"/>
+<text x="450" y="333" font-size="12.5" text-anchor="middle" fill="#0f172a">AES szyfruje <tspan font-weight="700">dane</tspan> (szybko), RSA lub ECC szyfruje tylko <tspan font-weight="700">mały klucz</tspan> (wolno, ale to tylko kilkaset bajtów).</text>
+</svg>
+<figcaption>Rys. 4. Szyfrowanie hybrydowe. Klucz publiczny Bartka nie dotyka danych, chroni tylko klucz sesji. Dane szyfruje szybki AES.</figcaption>
+</figure>
+
+<div class="tldr">
+<p><strong>W skrócie:</strong> symetryczne (AES) = jeden klucz, szybkie, problem z przekazaniem klucza. Asymetryczne (RSA, ECC) = para kluczy, wolne, rozwiązuje przekazanie klucza. W praktyce oba razem: AES szyfruje dane, RSA lub ECC chroni klucz AES.</p>
+</div>
+
+<h2>4. Hash: odcisk palca danych</h2>
+
+<p><strong>Funkcja skrótu (hash function)</strong> zamienia dane dowolnej długości w krótki wynik o stałej długości, nazywany <strong>skrótem (hash, digest)</strong>. Działa jak odcisk palca: z odcisku nie odtworzysz człowieka, ale łatwo sprawdzisz, czy dwa odciski należą do tej samej osoby. Hash ma cztery cechy, które warto umieć wymienić:</p>
+<ul>
+<li><strong>stała długość</strong>: SHA-256 daje zawsze 256 bitów, niezależnie od tego, czy liczysz go z jednego słowa, czy z filmu,</li>
+<li><strong>jednokierunkowość (one-way)</strong>: z wyniku nie da się odtworzyć danych wejściowych,</li>
+<li><strong>efekt lawiny</strong>: zmiana jednego znaku zmienia cały wynik,</li>
+<li><strong>odporność na kolizje (collision resistance)</strong>: praktycznie nie da się znaleźć dwóch różnych danych z tym samym wynikiem.</li>
+</ul>
+
+<figure>
+<svg viewBox="0 0 900 320" role="img" aria-labelledby="k5t" xmlns="http://www.w3.org/2000/svg">
+<title id="k5t">Dwa polecenia przelewu różniące się jedną cyfrą dają zupełnie inne skróty SHA-256</title>
+<defs><marker id="k5a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+<g font-size="13">
+<rect x="20" y="30" width="280" height="70" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+<text x="40" y="58" font-weight="700" fill="#14532d">dane wejściowe</text>
+<text x="40" y="82" fill="#0f172a">Przelew <tspan font-weight="700">1</tspan>000 zł na konto 12</text>
+<rect x="20" y="130" width="280" height="70" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+<text x="40" y="158" font-weight="700" fill="#14532d">jedna cyfra inna</text>
+<text x="40" y="182" fill="#0f172a">Przelew <tspan font-weight="700" fill="#dc2626">9</tspan>000 zł na konto 12</text>
+</g>
+<g text-anchor="middle">
+<circle cx="380" cy="65" r="34" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/><text x="380" y="70" font-size="12.5" font-weight="700" fill="#1e3a8a">SHA-256</text>
+<circle cx="380" cy="165" r="34" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/><text x="380" y="170" font-size="12.5" font-weight="700" fill="#1e3a8a">SHA-256</text>
+</g>
+<g stroke="#475569" stroke-width="2"><line x1="302" y1="65" x2="342" y2="65" marker-end="url(#k5a)"/><line x1="302" y1="165" x2="342" y2="165" marker-end="url(#k5a)"/><line x1="416" y1="65" x2="456" y2="65" marker-end="url(#k5a)"/><line x1="416" y1="165" x2="456" y2="165" marker-end="url(#k5a)"/></g>
+<g font-size="13" font-family="ui-monospace, Consolas, monospace" fill="#0f172a">
+<rect x="460" y="30" width="420" height="70" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="478" y="58">a6f32f7e14473431c2a119c876cbe05e</text><text x="478" y="80">66c256590737f9c7d13a110673166a33</text>
+<rect x="460" y="130" width="420" height="70" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="478" y="158">141e3741346602656a159ce06996f96e</text><text x="478" y="180">57e7e4bc5d166c950a2e3b7c690c8698</text>
+</g>
+<path d="M670,212 C600,250 300,250 230,212" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#k5a)"/>
+<circle cx="450" cy="241" r="12" fill="#dc2626"/><path d="M444,235 L456,247 M456,235 L444,247" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round"/>
+<text x="450" y="274" font-size="12.5" font-weight="700" text-anchor="middle" fill="#b91c1c">z hasha nie da się odtworzyć danych</text>
+<text x="450" y="304" font-size="12.5" text-anchor="middle" fill="#0f172a">Zawsze 64 znaki szesnastkowe (256 bitów). Jedna inna cyfra na wejściu zmienia cały wynik.</text>
+</svg>
+<figcaption>Rys. 5. Prawdziwe skróty SHA-256 dwóch poleceń przelewu. Różnią się jedną cyfrą, a wyniki nie mają ze sobą nic wspólnego. Dlatego hash świetnie wykrywa każdą zmianę.</figcaption>
+</figure>
+
+<p>Hash służy do sprawdzania <strong>integralności</strong>. Producent publikuje skrót pliku instalacyjnego, a Ty po pobraniu liczysz skrót u siebie. Jeśli wyniki są identyczne, plik nie został zmieniony. Algorytmy do zapamiętania:</p>
+<ul>
+<li><strong>SHA-2</strong> (SHA-256, SHA-512) i nowszy <strong>SHA-3</strong>: obecny standard,</li>
+<li><strong>MD5</strong> (128 bitów) i <strong>SHA-1</strong> (160 bitów): złamane, znaleziono dla nich kolizje. Nie nadają się do zabezpieczeń, MD5 bywa tylko sumą kontrolną przeciw przypadkowym błędom.</li>
+</ul>
+
+<blockquote><p><strong>Nie myl:</strong> hash to nie szyfrowanie. Szyfrogram da się odszyfrować kluczem, hasha nie da się „odhashować” w ogóle. Jeśli pytanie mówi o odzyskaniu danych, odpowiedzią jest szyfrowanie. Jeśli o wykryciu zmiany albo o przechowywaniu haseł, odpowiedzią jest hash.</p></blockquote>
+
+<p>Sam hash nie dowodzi, kto go policzył. Napastnik, który zmienił plik, może przeliczyć skrót. Dlatego istnieje <strong>HMAC (Hash-based Message Authentication Code)</strong>: hash liczony z danych razem z tajnym kluczem znanym obu stronom. Bez klucza nie da się policzyć poprawnego HMAC, więc odbiorca wie, że dane przyszły od kogoś, kto zna klucz, i że nikt ich nie zmienił po drodze. HMAC zabezpiecza na przykład każdy pakiet w IPsec.</p>
+
+<h2>5. Hasła: sól i celowe spowalnianie</h2>
+
+<p>Systemy nie przechowują haseł, tylko ich skróty. Przy logowaniu liczą hash z wpisanego hasła i porównują z zapisanym. Problem w tym, że ludzie wybierają przewidywalne hasła, a napastnik, który ukradnie bazę, może liczyć hashe miliardów kandydatów offline albo sięgnąć po gotowe <strong>tablice tęczowe (rainbow tables)</strong>, czyli wcześniej policzone pary „hasło i jego hash”. Na to są dwa lekarstwa.</p>
+
+<ul>
+<li><strong>Sól (salt)</strong> to losowa wartość, inna dla każdego konta, doklejana do hasła przed liczeniem hasha. Sól przechowuje się jawnie obok hasha, bo nie musi być tajna. Jej zadaniem jest sprawić, żeby dwa takie same hasła miały różne hashe, a gotowe tablice stały się bezużyteczne.</li>
+<li><strong>Rozciąganie klucza (key stretching)</strong> to liczenie hasha nie raz, lecz dziesiątki tysięcy razy z rzędu. Użytkownik czeka ułamek sekundy dłużej przy logowaniu, a napastnik musi wykonać tę samą pracę dla każdej z miliardów prób. Służą do tego algorytmy <strong>PBKDF2</strong>, <strong>bcrypt</strong>, <strong>scrypt</strong> i <strong>Argon2</strong>.</li>
+</ul>
+
+<figure>
+<svg viewBox="0 0 900 370" role="img" aria-labelledby="k6t" xmlns="http://www.w3.org/2000/svg">
+<title id="k6t">Bez soli dwa takie same hasła mają ten sam hash, z solą mają różne hashe, a rozciąganie klucza powtarza hashowanie wiele razy</title>
+<text x="20" y="28" font-size="14" font-weight="800" fill="#b91c1c">Bez soli</text>
+<text x="470" y="28" font-size="14" font-weight="800" fill="#15803d">Z solą (inna dla każdego konta)</text>
+<line x1="450" y1="12" x2="450" y2="225" stroke="#cbd5e1" stroke-width="2"/>
+<g font-size="12.5" fill="#0f172a">
+<rect x="20" y="44" width="410" height="54" rx="10" fill="#fef2f2" stroke="#fca5a5"/>
+<text x="36" y="66"><tspan font-weight="700">Anna</tspan>: Zima2026!</text>
+<text x="36" y="87" font-family="ui-monospace, Consolas, monospace" font-size="12">39167ab9a29c7e8b4f6e1569…</text>
+<rect x="20" y="108" width="410" height="54" rx="10" fill="#fef2f2" stroke="#fca5a5"/>
+<text x="36" y="130"><tspan font-weight="700">Kasia</tspan>: Zima2026!</text>
+<text x="36" y="151" font-family="ui-monospace, Consolas, monospace" font-size="12">39167ab9a29c7e8b4f6e1569…</text>
+<text x="36" y="188" font-weight="700" fill="#b91c1c">Identyczne hashe: widać, że hasła są takie same,</text>
+<text x="36" y="208" fill="#b91c1c">a tablica tęczowa zna ten wynik od dawna.</text>
+<rect x="470" y="44" width="410" height="54" rx="10" fill="#f0fdf4" stroke="#86efac"/>
+<text x="486" y="66"><tspan font-weight="700">Anna</tspan>: sól <tspan font-family="ui-monospace, Consolas, monospace">k9Qe2x</tspan> + Zima2026!</text>
+<text x="486" y="87" font-family="ui-monospace, Consolas, monospace" font-size="12">c6905b91aea18677f7145720…</text>
+<rect x="470" y="108" width="410" height="54" rx="10" fill="#f0fdf4" stroke="#86efac"/>
+<text x="486" y="130"><tspan font-weight="700">Kasia</tspan>: sól <tspan font-family="ui-monospace, Consolas, monospace">R4tz8m</tspan> + Zima2026!</text>
+<text x="486" y="151" font-family="ui-monospace, Consolas, monospace" font-size="12">0e6d6211c1dda5fd0eb5aa6f…</text>
+<text x="486" y="188" font-weight="700" fill="#15803d">Różne hashe. Tablice tęczowe nie działają,</text>
+<text x="486" y="208" fill="#15803d">każde konto trzeba łamać osobno.</text>
+</g>
+<rect x="20" y="236" width="860" height="124" rx="12" fill="#eff6ff" stroke="#93c5fd"/>
+<text x="40" y="262" font-size="14" font-weight="800" fill="#1e3a8a">Rozciąganie klucza (key stretching)</text>
+<g font-size="12" text-anchor="middle" fill="#1e3a8a">
+<rect x="40" y="280" width="120" height="36" rx="8" fill="#ffffff" stroke="#1d4ed8"/><text x="100" y="303">sól + hasło</text>
+<rect x="200" y="280" width="70" height="36" rx="8" fill="#dbeafe" stroke="#1d4ed8"/><text x="235" y="303">hash</text>
+<rect x="290" y="280" width="70" height="36" rx="8" fill="#dbeafe" stroke="#1d4ed8"/><text x="325" y="303">hash</text>
+<rect x="380" y="280" width="70" height="36" rx="8" fill="#dbeafe" stroke="#1d4ed8"/><text x="415" y="303">hash</text>
+<text x="490" y="303" font-size="16" font-weight="700">…</text>
+<rect x="530" y="280" width="90" height="36" rx="8" fill="#1d4ed8"/><text x="575" y="303" fill="#ffffff" font-weight="700">wynik</text>
+</g>
+<g stroke="#1d4ed8" stroke-width="1.8"><line x1="162" y1="298" x2="198" y2="298"/><line x1="272" y1="298" x2="288" y2="298"/><line x1="362" y1="298" x2="378" y2="298"/><line x1="452" y1="298" x2="470" y2="298"/><line x1="508" y1="298" x2="528" y2="298"/></g>
+<text x="335" y="340" font-size="12" text-anchor="middle" fill="#334155">np. 600 000 powtórzeń (PBKDF2), bcrypt, scrypt, Argon2</text>
+<text x="650" y="292" font-size="12.5" fill="#0f172a">Logowanie: ułamek sekundy.</text>
+<text x="650" y="314" font-size="12.5" fill="#0f172a">Łamanie offline: każda próba</text>
+<text x="650" y="334" font-size="12.5" fill="#0f172a">kosztuje tyle samo pracy.</text>
+</svg>
+<figcaption>Rys. 6. Sól i rozciąganie klucza. Skróty to prawdziwe SHA-256 (ucięte). Prawdziwy system użyłby bcrypt albo Argon2, które robią oba kroki naraz.</figcaption>
+</figure>
+
+<p>Zapamiętaj podział ról, bo egzamin go sprawdza. Sól chroni przed <strong>gotowymi tablicami</strong> i przed tym, że jednakowe hasła zdradzają się jednakowym hashem. Rozciąganie klucza chroni przed <strong>szybkim zgadywaniem</strong> (brute force, atak słownikowy). Żadne z nich nie pomoże, jeśli hasło brzmi „123456”, bo takie napastnik sprawdzi jako pierwsze.</p>
+
+<div class="tldr">
+<p><strong>W skrócie:</strong> hash (SHA-256) sprawdza integralność i jest jednokierunkowy. MD5 i SHA-1 są złamane. HMAC to hash z tajnym kluczem. Hasła: hash + sól (przeciw tablicom tęczowym) + rozciąganie klucza, czyli PBKDF2, bcrypt, Argon2 (przeciw zgadywaniu).</p>
+</div>
+
+<h2>6. Podpis cyfrowy: kto to napisał i czy nikt nie zmienił</h2>
+
+<p>W rozdziale 3 Anna szyfrowała <em>kluczem publicznym Bartka</em>, żeby tylko Bartek mógł przeczytać. Para kluczy działa też w drugą stronę. To, co Anna zaszyfruje <em>swoim kluczem prywatnym</em>, każdy odszyfruje jej kluczem publicznym. Nie daje to tajności, ale dowodzi, że autorem jest właścicielka klucza prywatnego, czyli Anna. Na tym opiera się <strong>podpis cyfrowy (digital signature)</strong>.</p>
+
+<p>Żeby nie szyfrować całego dokumentu, Anna podpisuje tylko jego skrót. Bartek liczy skrót otrzymanego dokumentu sam i porównuje go ze skrótem odczytanym z podpisu.</p>
+
+<figure>
+<svg viewBox="0 0 900 400" role="img" aria-labelledby="k7t" xmlns="http://www.w3.org/2000/svg">
+<title id="k7t">Podpis cyfrowy: Anna liczy hash umowy i szyfruje go swoim kluczem prywatnym, Bartek liczy hash ponownie, odszyfrowuje podpis kluczem publicznym Anny i porównuje</title>
+<defs><marker id="k7a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+<rect x="10" y="10" width="880" height="140" rx="14" fill="#f0fdf4" stroke="#86efac"/>
+<text x="28" y="36" font-size="14" font-weight="800" fill="#14532d">Anna podpisuje</text>
+<g text-anchor="middle" font-size="12.5">
+<rect x="28" y="54" width="130" height="62" rx="9" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/><text x="93" y="81" font-weight="700" fill="#0f172a">umowa</text><text x="93" y="100" fill="#475569">120 000 zł</text>
+<rect x="198" y="64" width="90" height="42" rx="9" fill="#dbeafe" stroke="#1d4ed8"/><text x="243" y="90" font-weight="700" fill="#1e3a8a">SHA-256</text>
+<rect x="328" y="64" width="110" height="42" rx="9" fill="#ffffff" stroke="#94a3b8"/><text x="383" y="90" font-family="ui-monospace, Consolas, monospace" fill="#0f172a">a6f3…6a33</text>
+<rect x="478" y="56" width="170" height="58" rx="9" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/><text x="563" y="80" font-weight="700" fill="#7f1d1d">Anna szyfruje skrót</text><text x="563" y="99" fill="#7f1d1d">kluczem PRYWATNYM</text>
+<rect x="688" y="54" width="185" height="62" rx="9" fill="#fef3c7" stroke="#d97706" stroke-width="2"/><text x="780" y="81" font-weight="700" fill="#78350f">podpis</text><text x="780" y="100" fill="#78350f">dołączony do umowy</text>
+</g>
+<g stroke="#475569" stroke-width="2"><line x1="160" y1="85" x2="194" y2="85" marker-end="url(#k7a)"/><line x1="290" y1="85" x2="324" y2="85" marker-end="url(#k7a)"/><line x1="440" y1="85" x2="474" y2="85" marker-end="url(#k7a)"/><line x1="650" y1="85" x2="684" y2="85" marker-end="url(#k7a)"/></g>
+<text x="450" y="138" font-size="12" text-anchor="middle" fill="#475569">Wysyła umowę (jawnie) i podpis. Podpis nie ukrywa treści.</text>
+<rect x="10" y="164" width="880" height="164" rx="14" fill="#eff6ff" stroke="#93c5fd"/>
+<text x="28" y="190" font-size="14" font-weight="800" fill="#1e3a8a">Bartek sprawdza</text>
+<g text-anchor="middle" font-size="12.5">
+<rect x="28" y="204" width="130" height="44" rx="9" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/><text x="93" y="231" font-weight="700" fill="#0f172a">otrzymana umowa</text>
+<rect x="198" y="205" width="90" height="42" rx="9" fill="#dbeafe" stroke="#1d4ed8"/><text x="243" y="231" font-weight="700" fill="#1e3a8a">SHA-256</text>
+<rect x="328" y="205" width="110" height="42" rx="9" fill="#ffffff" stroke="#94a3b8"/><text x="383" y="231" font-family="ui-monospace, Consolas, monospace" fill="#0f172a">a6f3…6a33</text>
+<rect x="28" y="266" width="130" height="44" rx="9" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/><text x="93" y="293" font-weight="700" fill="#78350f">podpis</text>
+<rect x="183" y="262" width="250" height="52" rx="9" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/><text x="308" y="284" font-weight="700" fill="#14532d">odszyfrowuje kluczem</text><text x="308" y="302" fill="#14532d">PUBLICZNYM Anny</text>
+<rect x="473" y="266" width="110" height="42" rx="9" fill="#ffffff" stroke="#94a3b8"/><text x="528" y="292" font-family="ui-monospace, Consolas, monospace" fill="#0f172a">a6f3…6a33</text>
+<rect x="640" y="226" width="230" height="64" rx="12" fill="#16a34a"/><text x="755" y="253" font-weight="800" font-size="14" fill="#ffffff">równe = podpis ważny</text><text x="755" y="275" fill="#dcfce7">różne = zmiana albo fałszerstwo</text>
+</g>
+<g stroke="#475569" stroke-width="2"><line x1="160" y1="226" x2="194" y2="226" marker-end="url(#k7a)"/><line x1="290" y1="226" x2="324" y2="226" marker-end="url(#k7a)"/><line x1="160" y1="288" x2="179" y2="288" marker-end="url(#k7a)"/><line x1="435" y1="288" x2="469" y2="288" marker-end="url(#k7a)"/>
+<line x1="440" y1="226" x2="636" y2="250" marker-end="url(#k7a)"/><line x1="585" y1="287" x2="636" y2="270" marker-end="url(#k7a)"/></g>
+<rect x="10" y="342" width="880" height="50" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="450" y="364" font-size="12.5" text-anchor="middle" fill="#0f172a">Podpis daje <tspan font-weight="700">integralność, uwierzytelnienie i niezaprzeczalność</tspan>. Nie daje poufności.</text>
+<text x="450" y="383" font-size="12.5" text-anchor="middle" fill="#0f172a">Żeby treść była też tajna, Anna musi dodatkowo zaszyfrować umowę kluczem publicznym Bartka.</text>
+</svg>
+<figcaption>Rys. 7. Podpis cyfrowy. Podpisuje się kluczem prywatnym nadawcy, sprawdza kluczem publicznym nadawcy. Jeśli ktokolwiek zmieni choć jeden znak umowy, skróty nie będą równe.</figcaption>
+</figure>
+
+<p>Tę parę reguł warto mieć w małym palcu, bo pytania o nią padają w każdej wersji egzaminu:</p>
+
+<table>
+<thead><tr><th>Cel</th><th>Kto czego używa</th><th>Co to daje</th></tr></thead>
+<tbody>
+<tr><td>zaszyfrować wiadomość</td><td>nadawca: <strong>klucz publiczny odbiorcy</strong><br>odbiorca: swój klucz prywatny</td><td>poufność</td></tr>
+<tr><td>podpisać wiadomość</td><td>nadawca: <strong>swój klucz prywatny</strong><br>odbiorca: klucz publiczny nadawcy</td><td>integralność, uwierzytelnienie, niezaprzeczalność</td></tr>
+</tbody>
+</table>
+
+<h2>7. Certyfikaty i PKI: skąd wiadomo, czyj to klucz</h2>
+
+<p>Został jeden problem. Anna dostaje mailem „klucz publiczny Bartka”. Skąd ma wiedzieć, że nie podsunął go napastnik? Gdyby podsunął, Anna zaszyfrowałaby umowę dla napastnika, myśląc, że pisze do Bartka. Potrzebny jest ktoś zaufany, kto poręczy, że dany klucz publiczny naprawdę należy do danej osoby albo serwera.</p>
+
+<p>Tym kimś jest <strong>urząd certyfikacji (Certificate Authority, CA)</strong>, a jego poręczenie to <strong>certyfikat cyfrowy (digital certificate)</strong>. Cały system urzędów, certyfikatów, zasad i procedur to <strong>infrastruktura klucza publicznego (Public Key Infrastructure, PKI)</strong>. Certyfikat przypomina dowód osobisty: zawiera dane właściciela, nazwę urzędu, który go wydał, datę ważności, numer i zabezpieczenie przed podrobieniem, którym jest podpis cyfrowy CA. Standard, w którym zapisuje się certyfikaty, to <strong>X.509</strong>.</p>
+
+<figure>
+<svg viewBox="0 0 900 400" role="img" aria-labelledby="k8t" xmlns="http://www.w3.org/2000/svg">
+<title id="k8t">Zawartość certyfikatu X.509 dla www.firma.pl porównana z dowodem osobistym</title>
+<rect x="20" y="20" width="520" height="370" rx="16" fill="#ffffff" stroke="#1d4ed8" stroke-width="2.5"/>
+<rect x="20" y="20" width="520" height="46" rx="16" fill="#1d4ed8"/><rect x="20" y="50" width="520" height="16" fill="#1d4ed8"/>
+<text x="40" y="50" font-size="15" font-weight="800" fill="#ffffff">Certyfikat X.509: www.firma.pl</text>
+<g font-size="12.5" fill="#0f172a">
+<text x="40" y="94" font-weight="700" fill="#475569">Podmiot (Subject)</text><text x="230" y="94">CN = www.firma.pl</text>
+<text x="40" y="122" font-weight="700" fill="#475569">Nazwy alternatywne (SAN)</text><text x="230" y="122">www.firma.pl, firma.pl,</text><text x="230" y="140">sklep.firma.pl</text>
+<text x="40" y="168" font-weight="700" fill="#475569">Wystawca (Issuer)</text><text x="230" y="168">Zaufane Centrum TLS R2</text>
+<text x="40" y="196" font-weight="700" fill="#475569">Ważny od / do</text><text x="230" y="196">01.12.2026 / 18.06.2027</text>
+<text x="40" y="224" font-weight="700" fill="#475569">Numer seryjny</text><text x="230" y="224" font-family="ui-monospace, Consolas, monospace" font-size="12">04:a1:7c:…:9e</text>
+<text x="40" y="252" font-weight="700" fill="#475569">Klucz publiczny</text><text x="230" y="252">ECC P-256: 04 6b 17 d1 …</text>
+<text x="40" y="280" font-weight="700" fill="#475569">Przeznaczenie</text><text x="230" y="280">uwierzytelnienie serwera (TLS)</text>
+<text x="40" y="308" font-weight="700" fill="#475569">Punkty sprawdzenia</text><text x="230" y="308">adres listy CRL, adres OCSP</text>
+</g>
+<rect x="36" y="326" width="488" height="50" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+<text x="52" y="348" font-size="12.5" font-weight="700" fill="#78350f">Podpis cyfrowy CA</text>
+<text x="52" y="366" font-size="12" fill="#78350f">wystawca podpisał wszystkie pola powyżej swoim kluczem prywatnym</text>
+<g font-size="12.5" fill="#0f172a">
+<text x="570" y="44" font-size="13" font-weight="700" fill="#475569">W DOWODZIE OSOBISTYM TO…</text>
+<rect x="570" y="76" width="310" height="26" rx="7" fill="#f1f5f9"/><text x="586" y="94">imię i nazwisko właściciela</text>
+<rect x="570" y="104" width="310" height="26" rx="7" fill="#f1f5f9"/><text x="586" y="122">inne nazwy, pod którymi go znasz</text>
+<rect x="570" y="150" width="310" height="26" rx="7" fill="#f1f5f9"/><text x="586" y="168">urząd, który wydał dowód</text>
+<rect x="570" y="178" width="310" height="26" rx="7" fill="#f1f5f9"/><text x="586" y="196">termin ważności</text>
+<rect x="570" y="206" width="310" height="26" rx="7" fill="#f1f5f9"/><text x="586" y="224">numer dowodu</text>
+<rect x="570" y="234" width="310" height="26" rx="7" fill="#f1f5f9"/><text x="586" y="252">zdjęcie, po którym cię poznają</text>
+<rect x="570" y="333" width="310" height="36" rx="8" fill="#fef3c7"/><text x="586" y="356">hologram i pieczęć urzędu</text>
+</g>
+</svg>
+<figcaption>Rys. 8. Co jest w certyfikacie. Najważniejszy jest klucz publiczny razem z nazwą właściciela oraz podpis CA, który wiąże jedno z drugim. Dane są fikcyjne.</figcaption>
+</figure>
+
+<h3>Nazwy w certyfikacie: CN, SAN i wildcard</h3>
+
+<p>Dawniej nazwę serwera wpisywano w polu <strong>Common Name (CN)</strong>. Dziś przeglądarki patrzą na pole <strong>Subject Alternative Name (SAN)</strong>, które może zawierać wiele nazw domen i adresów IP naraz. <strong>Certyfikat wieloznaczny (wildcard)</strong> <code>*.firma.pl</code> pasuje do <code>www.firma.pl</code> i <code>sklep.firma.pl</code>, ale tylko na jednym poziomie: nie obejmie <code>test.sklep.firma.pl</code> ani samego <code>firma.pl</code>. Wygoda wildcardu ma cenę. Jeśli jego klucz prywatny wycieknie z jednego serwera, napastnik może podszyć się pod wszystkie nazwy w domenie.</p>
+
+<h3>Łańcuch zaufania</h3>
+
+<p>Skąd przeglądarka wie, że może ufać urzędowi „Zaufane Centrum TLS R2”? Bo jego certyfikat jest podpisany przez urząd wyżej, a ten przez jeszcze wyższy. Na szczycie stoi <strong>główny urząd certyfikacji (root CA)</strong>. Jego certyfikat jest <strong>samopodpisany (self-signed)</strong>, bo nikt nad nim nie stoi. Zaufanie do niego bierze się z tego, że producent systemu operacyjnego albo przeglądarki wpisał go do <strong>magazynu zaufanych certyfikatów (trust store)</strong> po audycie procedur tego urzędu. To jest <strong>kotwica zaufania (root of trust)</strong>.</p>
+
+<figure>
+<svg viewBox="0 0 900 400" role="img" aria-labelledby="k9t" xmlns="http://www.w3.org/2000/svg">
+<title id="k9t">Łańcuch zaufania: root CA w magazynie zaufanych certyfikatów podpisuje pośredni CA, ten podpisuje certyfikat serwera www.firma.pl, obok certyfikat samopodpisany bez łańcucha</title>
+<defs><marker id="k9a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#d97706"/></marker>
+<marker id="k9g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#15803d"/></marker></defs>
+<g text-anchor="middle">
+<rect x="40" y="20" width="300" height="80" rx="12" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+<text x="190" y="46" font-size="14" font-weight="800" fill="#7f1d1d">Root CA</text>
+<text x="190" y="66" font-size="12" fill="#7f1d1d">Zaufane Centrum Root</text>
+<text x="190" y="86" font-size="11.5" fill="#7f1d1d">samopodpisany, trzymany offline</text>
+<rect x="40" y="150" width="300" height="80" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="190" y="176" font-size="14" font-weight="800" fill="#78350f">Pośredni CA (intermediate)</text>
+<text x="190" y="196" font-size="12" fill="#78350f">Zaufane Centrum TLS R2</text>
+<text x="190" y="216" font-size="11.5" fill="#78350f">wydaje certyfikaty na co dzień</text>
+<rect x="40" y="280" width="300" height="80" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="190" y="306" font-size="14" font-weight="800" fill="#14532d">Certyfikat serwera (leaf)</text>
+<text x="190" y="326" font-size="12" fill="#14532d">www.firma.pl</text>
+<text x="190" y="346" font-size="11.5" fill="#14532d">to pokazuje serwer przeglądarce</text>
+</g>
+<g stroke="#d97706" stroke-width="2.4"><line x1="190" y1="102" x2="190" y2="146" marker-end="url(#k9a)"/><line x1="190" y1="232" x2="190" y2="276" marker-end="url(#k9a)"/></g>
+<text x="205" y="129" font-size="12" fill="#92400e">podpisuje</text><text x="205" y="259" font-size="12" fill="#92400e">podpisuje</text>
+<path d="M345,320 C410,320 410,60 345,60" fill="none" stroke="#15803d" stroke-width="2.2" stroke-dasharray="7 4" marker-end="url(#k9g)"/>
+<text x="420" y="196" font-size="12" font-weight="700" fill="#15803d">przeglądarka</text><text x="420" y="212" font-size="12" font-weight="700" fill="#15803d">sprawdza</text><text x="420" y="228" font-size="12" font-weight="700" fill="#15803d">od dołu</text>
+<rect x="510" y="20" width="370" height="196" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+<g font-size="12.5" fill="#0f172a">
+<text x="528" y="46" font-weight="700">Przeglądarka sprawdza po kolei:</text>
+<text x="528" y="72"><tspan font-weight="700">1.</tspan> Czy nazwa w SAN to adres, który wpisałam?</text>
+<text x="528" y="96"><tspan font-weight="700">2.</tspan> Czy certyfikat jest w terminie ważności?</text>
+<text x="528" y="120"><tspan font-weight="700">3.</tspan> Czy podpis pośredniego CA jest poprawny?</text>
+<text x="528" y="144"><tspan font-weight="700">4.</tspan> Czy pośredni CA jest podpisany przez root?</text>
+<text x="528" y="168"><tspan font-weight="700">5.</tspan> Czy ten root jest w moim magazynie zaufania?</text>
+<text x="528" y="192"><tspan font-weight="700">6.</tspan> Czy żaden z nich nie jest unieważniony?</text>
+</g>
+<rect x="510" y="236" width="370" height="124" rx="12" fill="#fff7ed" stroke="#fb923c" stroke-width="1.5"/>
+<text x="528" y="262" font-size="13.5" font-weight="800" fill="#9a3412">Certyfikat samopodpisany serwera</text>
+<text x="528" y="286" font-size="12.5" fill="#0f172a">Szyfruje tak samo dobrze, ale nikt</text>
+<text x="528" y="306" font-size="12.5" fill="#0f172a">za niego nie ręczy. Przeglądarka pokaże</text>
+<text x="528" y="326" font-size="12.5" fill="#0f172a">ostrzeżenie. Dobry do testów i labu,</text>
+<text x="528" y="346" font-size="12.5" fill="#0f172a">nie do publicznej strony.</text>
+</svg>
+<figcaption>Rys. 9. Łańcuch zaufania. Root CA podpisuje pośredni CA, pośredni podpisuje certyfikat serwera. Przeglądarka idzie od dołu do góry i kończy na root, któremu ufa z góry.</figcaption>
+</figure>
+
+<p>Root CA jest tak cenny, że zwykle trzyma się go wyłączonego, w sejfie, i używa tylko do podpisywania urzędów pośrednich. Jeśli wycieknie klucz pośredniego CA, unieważnia się tylko ten jeden urząd, a root zostaje. Firmy często mają też własne, prywatne PKI (na przykład w Active Directory Certificate Services) do certyfikatów wewnętrznych: dla serwerów w sieci firmy, dla Wi-Fi z EAP-TLS, dla kart logowania. Takim certyfikatom ufają tylko komputery firmy, do których rozesłano firmowy root, zwykle przez GPO.</p>
+
+<h3>Jak dostać certyfikat: CSR</h3>
+
+<p>Dział IT Firmy SA potrzebuje certyfikatu dla <code>www.firma.pl</code>. Najpierw na serwerze generuje <strong>parę kluczy</strong>. Klucz prywatny nigdy nie opuszcza serwera. Potem tworzy <strong>żądanie podpisania certyfikatu (Certificate Signing Request, CSR)</strong>: plik z kluczem publicznym i danymi do certyfikatu, sam podpisany kluczem prywatnym, co dowodzi, że wnioskodawca ten klucz ma. CA sprawdza, czy Firma SA naprawdę kontroluje domenę (a przy droższych certyfikatach także, czy firma istnieje), podpisuje certyfikat i odsyła go.</p>
+
+<figure>
+<svg viewBox="0 0 900 414" role="img" aria-labelledby="k10t" xmlns="http://www.w3.org/2000/svg">
+<title id="k10t">Cykl życia certyfikatu: para kluczy, CSR, weryfikacja przez CA, wydanie, używanie i odnowienie, oraz unieważnienie sprawdzane przez CRL albo OCSP</title>
+<defs><marker id="k10a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+<marker id="k10r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker></defs>
+<g text-anchor="middle" font-size="12">
+<rect x="15" y="30" width="155" height="92" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+<text x="92" y="54" font-size="13" font-weight="700" fill="#14532d">1. Para kluczy</text><text x="92" y="76" fill="#0f172a">na serwerze firmy</text><text x="92" y="96" fill="#b91c1c" font-weight="700">prywatny zostaje</text><text x="92" y="112" fill="#b91c1c" font-weight="700">na serwerze</text>
+<rect x="195" y="30" width="155" height="92" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="272" y="54" font-size="13" font-weight="700" fill="#1e3a8a">2. CSR do CA</text><text x="272" y="76" fill="#0f172a">klucz publiczny</text><text x="272" y="94" fill="#0f172a">+ nazwy (SAN)</text><text x="272" y="112" fill="#475569">podpisany prywatnym</text>
+<rect x="375" y="30" width="155" height="92" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+<text x="452" y="54" font-size="13" font-weight="700" fill="#78350f">3. CA sprawdza</text><text x="452" y="76" fill="#0f172a">kontrolę nad domeną,</text><text x="452" y="94" fill="#0f172a">czasem dane firmy</text>
+<rect x="555" y="30" width="155" height="92" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+<text x="632" y="54" font-size="13" font-weight="700" fill="#78350f">4. CA podpisuje</text><text x="632" y="76" fill="#0f172a">i odsyła certyfikat</text><text x="632" y="94" fill="#0f172a">(bez klucza</text><text x="632" y="110" fill="#0f172a">prywatnego)</text>
+<rect x="735" y="30" width="150" height="92" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+<text x="810" y="54" font-size="13" font-weight="700" fill="#14532d">5. Instalacja</text><text x="810" y="76" fill="#0f172a">i odnowienie</text><text x="810" y="94" fill="#0f172a">przed końcem</text><text x="810" y="112" fill="#0f172a">ważności</text>
+</g>
+<g stroke="#475569" stroke-width="2"><line x1="172" y1="76" x2="191" y2="76" marker-end="url(#k10a)"/><line x1="352" y1="76" x2="371" y2="76" marker-end="url(#k10a)"/><line x1="532" y1="76" x2="551" y2="76" marker-end="url(#k10a)"/><line x1="712" y1="76" x2="731" y2="76" marker-end="url(#k10a)"/></g>
+<line x1="810" y1="124" x2="810" y2="168" stroke="#dc2626" stroke-width="2.2" marker-end="url(#k10r)"/>
+<rect x="560" y="172" width="325" height="64" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+<text x="722" y="198" font-size="13" font-weight="700" text-anchor="middle" fill="#7f1d1d">Klucz prywatny wyciekł?</text>
+<text x="722" y="220" font-size="12" text-anchor="middle" fill="#7f1d1d">CA <tspan font-weight="700">unieważnia</tspan> certyfikat przed końcem ważności</text>
+<line x1="558" y1="215" x2="460" y2="262" stroke="#dc2626" stroke-width="2" marker-end="url(#k10r)"/>
+<rect x="15" y="250" width="420" height="154" rx="12" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="33" y="276" font-size="13.5" font-weight="800" fill="#0f172a">Jak klient sprawdza unieważnienie</text>
+<g font-size="12.5" fill="#0f172a">
+<text x="33" y="302"><tspan font-weight="700">CRL</tspan>: lista wszystkich unieważnionych numerów,</text>
+<text x="33" y="320">publikowana co jakiś czas, pobierana w całości.</text>
+<text x="33" y="346"><tspan font-weight="700">OCSP</tspan>: pytanie o jeden certyfikat, odpowiedź</text>
+<text x="33" y="364">od razu: ważny, unieważniony albo nieznany.</text>
+<text x="33" y="384" font-size="12" fill="#475569">OCSP stapling: odpowiedź dołącza sam serwer.</text>
+</g>
+<rect x="460" y="262" width="425" height="142" rx="12" fill="#fffbeb" stroke="#f59e0b"/>
+<g font-size="12.5" fill="#0f172a">
+<text x="478" y="288"><tspan font-weight="700">Unieważnienie (revocation)</tspan> jest ostateczne.</text>
+<text x="478" y="310"><tspan font-weight="700">Zawieszenie (suspension)</tspan> można cofnąć,</text>
+<text x="478" y="328">np. gdy pracownik jest na długim urlopie.</text>
+<text x="478" y="354"><tspan font-weight="700">Wygaśnięcie (expiration)</tspan>: koniec ważności.</text>
+<text x="478" y="372">Publiczne certyfikaty TLS od 15.03.2026 żyją</text>
+<text x="478" y="388" font-size="12">najwyżej 200 dni, więc odnawia się je automatycznie.</text>
+</g>
+</svg>
+<figcaption>Rys. 10. Cykl życia certyfikatu. Klucz prywatny nie wędruje do CA ani z powrotem. Jeśli wycieknie, certyfikat trzeba unieważnić, a klienci dowiadują się o tym z listy CRL albo przez OCSP.</figcaption>
+</figure>
+
+<p>Krótki okres ważności to świadoma decyzja branży. Wspólne zasady przeglądarek i urzędów (CA/Browser Forum) skracają maksymalną ważność publicznych certyfikatów TLS stopniowo: od 15 marca 2026 do 200 dni, od marca 2027 do 100 dni, a od marca 2029 do 47 dni. Ręczne odnawianie przestaje mieć sens, więc firmy automatyzują je protokołem <strong>ACME</strong>, tym samym, z którego korzysta Let's Encrypt.</p>
+
+<div class="tldr">
+<p><strong>W skrócie:</strong> certyfikat = klucz publiczny + dane właściciela + podpis CA (standard X.509). Łańcuch: root (samopodpisany, offline) → pośredni → serwer. CSR zawiera klucz publiczny, nigdy prywatny. Unieważnienie sprawdza się przez CRL (lista) albo OCSP (pytanie o jeden certyfikat).</p>
+</div>
+
+<h2>8. TLS: wszystko naraz w jednym połączeniu</h2>
+
+<p>Kiedy otwierasz stronę <code>https://www.firma.pl</code>, w ułamku sekundy dzieje się wszystko, co opisałem wyżej. Protokół <strong>TLS (Transport Layer Security)</strong>, następca dawnego SSL, łączy certyfikat, wymianę kluczy, szyfrowanie symetryczne i sprawdzanie integralności. Moduł 11 każe używać tylko TLS 1.3 (ewentualnie jeszcze 1.2), a SSL 2.0, 3.0 oraz TLS 1.0 i 1.1 wyłączyć. Inaczej napastnik może zmusić obie strony do starszej, słabszej wersji. To <strong>atak na obniżenie wersji (downgrade attack)</strong>.</p>
+
+<figure>
+<svg viewBox="0 0 900 430" role="img" aria-labelledby="k11t" xmlns="http://www.w3.org/2000/svg">
+<title id="k11t">Uproszczony przebieg połączenia TLS 1.3 między przeglądarką a serwerem www.firma.pl</title>
+<defs><marker id="k11b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1e3a8a"/></marker>
+<marker id="k11g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#15803d"/></marker></defs>
+<g text-anchor="middle" font-size="13" font-weight="700">
+<rect x="30" y="16" width="180" height="40" rx="9" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="120" y="41" fill="#14532d">przeglądarka Anny</text>
+<rect x="690" y="16" width="180" height="40" rx="9" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/><text x="780" y="41" fill="#5b21b6">www.firma.pl</text>
+</g>
+<g stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 5"><line x1="120" y1="56" x2="120" y2="330"/><line x1="780" y1="56" x2="780" y2="330"/></g>
+<g font-size="12.5" text-anchor="middle" fill="#0f172a">
+<line x1="122" y1="100" x2="776" y2="100" stroke="#1e3a8a" stroke-width="2.2" marker-end="url(#k11b)"/>
+<text x="450" y="80"><tspan font-weight="700">1. ClientHello</tspan>: obsługuję TLS 1.3, takie zestawy szyfrów,</text>
+<text x="450" y="94">a to moja połowa jednorazowej wymiany kluczy (ECDHE)</text>
+<line x1="778" y1="170" x2="124" y2="170" stroke="#15803d" stroke-width="2.2" marker-end="url(#k11g)"/>
+<text x="450" y="122"><tspan font-weight="700">2. ServerHello</tspan>: wybieram TLS_AES_256_GCM_SHA384,</text>
+<text x="450" y="138">moja połowa wymiany kluczy, <tspan font-weight="700">mój certyfikat</tspan></text>
+<text x="450" y="154">i podpis kluczem prywatnym, że to naprawdę ja</text>
+<rect x="135" y="186" width="300" height="52" rx="9" fill="#fffbeb" stroke="#f59e0b"/>
+<text x="285" y="207" font-weight="700" fill="#78350f">3. przeglądarka sprawdza certyfikat</text>
+<text x="285" y="226" fill="#78350f">(nazwa, ważność, łańcuch, rys. 9)</text>
+<rect x="465" y="186" width="300" height="52" rx="9" fill="#eff6ff" stroke="#93c5fd"/>
+<text x="615" y="207" font-weight="700" fill="#1e3a8a">obie strony liczą ten sam</text>
+<text x="615" y="226" fill="#1e3a8a">klucz sesji, nikt go nie przesyła</text>
+<line x1="122" y1="268" x2="776" y2="268" stroke="#1e3a8a" stroke-width="2.2" marker-end="url(#k11b)"/>
+<text x="450" y="260"><tspan font-weight="700">4. Finished</tspan>: wszystko się zgadza</text>
+<line x1="122" y1="305" x2="776" y2="305" stroke="#7c3aed" stroke-width="4"/>
+<line x1="778" y1="320" x2="124" y2="320" stroke="#7c3aed" stroke-width="4"/>
+<text x="450" y="296" font-weight="700" fill="#5b21b6">5. dane strony szyfrowane symetrycznie (AES-GCM) kluczem sesji</text>
+</g>
+<rect x="20" y="342" width="860" height="80" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+<g font-size="12.5" fill="#0f172a">
+<text x="40" y="366"><tspan font-weight="700">Asymetryczne</tspan>: certyfikat i podpis serwera (tożsamość) oraz ECDHE (uzgodnienie klucza).</text>
+<text x="40" y="388"><tspan font-weight="700">Symetryczne</tspan>: AES-GCM dla wszystkich danych. <tspan font-weight="700">Hash</tspan>: SHA-384 do sprawdzania integralności.</text>
+<text x="40" y="410"><tspan font-weight="700">Klucze ECDHE są jednorazowe</tspan>, więc nawet późniejsza kradzież klucza serwera nie odszyfruje tej sesji (PFS).</text>
+</g>
+</svg>
+<figcaption>Rys. 11. TLS 1.3 w uproszczeniu. W jednym połączeniu pracują wszystkie trzy rodziny: asymetryczna do tożsamości i uzgodnienia klucza, symetryczna do danych, hash do integralności.</figcaption>
+</figure>
+
+<p>Nazwa <code>TLS_AES_256_GCM_SHA384</code> to <strong>zestaw szyfrów (cipher suite)</strong>: lista algorytmów, na które umówiły się strony. Ostatni punkt podpisu pod rysunkiem to <strong>doskonała poufność przekazywania (Perfect Forward Secrecy, PFS)</strong>. Starsze konfiguracje szyfrowały klucz sesji kluczem publicznym serwera. Napastnik, który nagrał ruch, a po roku ukradł klucz prywatny serwera, mógł wtedy odszyfrować wszystko wstecz. Przy jednorazowych kluczach Diffie-Hellmana (DHE, ECDHE) taki klucz prywatny służy tylko do udowodnienia tożsamości, a stare sesje pozostają bezpieczne. TLS 1.3 zawsze działa w ten sposób.</p>
+
+<h2>9. Gdzie żyją klucze: dyski, sprzęt i depozyt</h2>
+
+<h3>Trzy stany danych</h3>
+
+<p>Moduł 3 dzieli dane na trzy stany, a każdy chroni się innym narzędziem:</p>
+<ul>
+<li><strong>dane w spoczynku (data at rest)</strong>, czyli zapisane na dysku albo w bazie: szyfrowanie całego dysku (<em>full disk encryption</em>, np. BitLocker), partycji, pojedynczych plików (np. EFS) albo kolumn i rekordów w bazie danych,</li>
+<li><strong>dane w ruchu (data in transit)</strong>, czyli przesyłane siecią: TLS, IPsec, WPA3 w Wi-Fi,</li>
+<li><strong>dane w użyciu (data in use)</strong>, czyli otwarte w pamięci: tu pomagają bezpieczne enklawy procesora, opisane niżej.</li>
+</ul>
+
+<h3>Sprzęt do kluczy: TPM, HSM, enklawa</h3>
+
+<p>Klucz zapisany w zwykłym pliku można skopiować. Dlatego ważne klucze trzyma się w sprzęcie, który ich nie wypuszcza. Taki sprzęt wykonuje operacje kryptograficzne u siebie i oddaje tylko wynik.</p>
+
+<table>
+<thead><tr><th>Rozwiązanie</th><th>Gdzie jest</th><th>Do czego typowo</th></tr></thead>
+<tbody>
+<tr><td><strong>TPM</strong> (Trusted Platform Module)</td><td>układ na płycie głównej albo w procesorze jednego komputera</td><td>klucz BitLockera, bezpieczny rozruch, Windows Hello</td></tr>
+<tr><td><strong>HSM</strong> (Hardware Security Module)</td><td>osobne urządzenie, karta albo usługa w chmurze, odporne na manipulację</td><td>klucze CA, banków, płatności, podpisy kodu, dla wielu serwerów naraz</td></tr>
+<tr><td><strong>bezpieczna enklawa</strong> (secure enclave)</td><td>wydzielony obszar procesora i pamięci</td><td>ochrona kluczy i danych w trakcie użycia, w telefonach i serwerach</td></tr>
+<tr><td><strong>system zarządzania kluczami</strong> (KMS)</td><td>centralny serwer albo usługa w chmurze</td><td>tworzenie, rotacja, unieważnianie kluczy w całej firmie (standard KMIP)</td></tr>
+</tbody>
+</table>
+
+<p>Klucz ma swój <strong>cykl życia (key lifecycle)</strong>: wygenerowanie (z dobrym źródłem losowości), przechowywanie, używanie, rotacja, unieważnienie, wygaśnięcie i zniszczenie. Każdy etap może pójść źle. Słaby generator liczb losowych daje przewidywalne klucze, a klucz, którego nikt nie rotuje, po latach zna pół działu IT.</p>
+
+<h3>Depozyt klucza (key escrow)</h3>
+
+<p>Ten temat wypadł najsłabiej w testach grupy, więc warto poświęcić mu chwilę. Wyobraź sobie, że Anna zaszyfrowała dysk z dokumentami księgowymi i odeszła z firmy, albo jej laptop się spalił, a dane trzeba odzyskać z kopii. Bez klucza dane przepadły. Dlatego firmy robią <strong>kopię zapasową kluczy (key backup)</strong>. Kopię można powierzyć zaufanej stronie trzeciej i to właśnie jest <strong>depozyt klucza (key escrow)</strong>. Tak samo działa klucz odzyskiwania BitLockera zapisany w Active Directory albo w chmurze firmy.</p>
+
+<p>Kopia klucza to jednak broń obosieczna. Kto ma do niej dostęp, może odszyfrować dane albo podszyć się pod właściciela klucza. Dlatego dostęp do depozytu dzieli się między kilka osób. Kontrola <strong>M z N (M-of-N control)</strong> oznacza, że klucz odzyskiwania jest podzielony na N części u różnych osób (agentów odzyskiwania, <em>key recovery agents</em>), a do odtworzenia potrzeba dowolnych M z nich. Żaden pojedynczy administrator nie odzyska klucza sam.</p>
+
+<figure>
+<svg viewBox="0 0 900 330" role="img" aria-labelledby="k12t" xmlns="http://www.w3.org/2000/svg">
+<title id="k12t">Kontrola 3 z 5: klucz odzyskiwania podzielony na pięć części u pięciu osób, trzy dowolne części wystarczą do odtworzenia</title>
+<defs><marker id="k12g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#15803d"/></marker></defs>
+<rect x="340" y="20" width="220" height="70" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="450" y="48" font-size="14" font-weight="800" text-anchor="middle" fill="#78350f">klucz odzyskiwania</text>
+<text x="450" y="70" font-size="12" text-anchor="middle" fill="#78350f">podzielony na 5 części</text>
+<g stroke="#d97706" stroke-width="1.6" stroke-dasharray="4 4"><line x1="400" y1="92" x2="110" y2="138"/><line x1="425" y1="92" x2="280" y2="138"/><line x1="450" y1="92" x2="450" y2="138"/><line x1="475" y1="92" x2="620" y2="138"/><line x1="500" y1="92" x2="790" y2="138"/></g>
+<g text-anchor="middle" font-size="12.5">
+<rect x="40" y="140" width="140" height="62" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="110" y="166" font-weight="700" fill="#14532d">część 1</text><text x="110" y="186" fill="#0f172a">dyrektor IT</text>
+<rect x="210" y="140" width="140" height="62" rx="10" fill="#f1f5f9" stroke="#94a3b8"/><text x="280" y="166" font-weight="700" fill="#475569">część 2</text><text x="280" y="186" fill="#475569">kierownik SOC</text>
+<rect x="380" y="140" width="140" height="62" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="450" y="166" font-weight="700" fill="#14532d">część 3</text><text x="450" y="186" fill="#0f172a">audytor wewn.</text>
+<rect x="550" y="140" width="140" height="62" rx="10" fill="#f1f5f9" stroke="#94a3b8"/><text x="620" y="166" font-weight="700" fill="#475569">część 4</text><text x="620" y="186" fill="#475569">dział prawny</text>
+<rect x="720" y="140" width="140" height="62" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="790" y="166" font-weight="700" fill="#14532d">część 5</text><text x="790" y="186" fill="#0f172a">depozyt zewn.</text>
+</g>
+<g stroke="#15803d" stroke-width="2.4"><line x1="110" y1="204" x2="372" y2="250" marker-end="url(#k12g)"/><line x1="450" y1="204" x2="450" y2="240" marker-end="url(#k12g)"/><line x1="790" y1="204" x2="528" y2="250" marker-end="url(#k12g)"/></g>
+<rect x="300" y="244" width="300" height="52" rx="12" fill="#16a34a"/>
+<text x="450" y="267" font-size="14" font-weight="800" text-anchor="middle" fill="#ffffff">3 z 5 części: klucz odtworzony</text>
+<text x="450" y="286" font-size="12" text-anchor="middle" fill="#dcfce7">dowolne trzy, żadna osoba sama</text>
+<text x="450" y="320" font-size="12.5" text-anchor="middle" fill="#0f172a">Jedna osoba to za mało, a choroba dwóch osób nie blokuje odzyskania danych.</text>
+</svg>
+<figcaption>Rys. 12. Kontrola M z N (tu 3 z 5) przy depozycie klucza. Chroni przed nadużyciem przez jednego administratora i przed utratą klucza, gdy ktoś jest nieosiągalny.</figcaption>
+</figure>
+
+<h3>Ukrywanie danych bez szyfrowania</h3>
+
+<p>Moduł 3 opisuje też techniki, które ukrywają lub zastępują dane, ale nie są klasycznym szyfrowaniem. Łatwo je pomylić:</p>
+<ul>
+<li><strong>steganografia (steganography)</strong> ukrywa sam fakt istnienia wiadomości, na przykład w pikselach zdjęcia,</li>
+<li><strong>maskowanie danych (data masking)</strong> zakrywa część wartości, na przykład <code>**** **** **** 4821</code> na wydruku,</li>
+<li><strong>tokenizacja (tokenization)</strong> zastępuje wartość losowym tokenem. Prawdziwą wartość zna tylko serwer tokenów, więc da się ją odzyskać, ale tylko przez ten serwer. Tak sklepy przechowują karty płatnicze,</li>
+<li><strong>usuwanie identyfikatorów (de-identification)</strong> zdejmuje z danych to, co pozwala wskazać konkretną osobę.</li>
+</ul>
+
+<h2>10. Kryptografia w Security+: ataki i pułapki</h2>
+
+<h3>Ataki, które warto rozpoznać po opisie</h3>
+
+<ul>
+<li><strong>Atak siłowy (brute force)</strong>: próbowanie wszystkich kluczy albo haseł. Obrona: długie klucze, długie hasła, rozciąganie klucza, blokady kont przy próbach online.</li>
+<li><strong>Atak słownikowy i tablice tęczowe</strong>: zgadywanie haseł z listy popularnych albo z gotowych tablic hashy. Obrona: sól i wolne algorytmy (bcrypt, Argon2).</li>
+<li><strong>Kolizja (collision)</strong>: dwa różne dokumenty z tym samym hashem. Pozwala podmienić podpisany dokument. <strong>Atak urodzinowy (birthday attack)</strong> to sposób szukania kolizji, szybszy, niż podpowiada intuicja. Obrona: SHA-256 zamiast MD5 i SHA-1.</li>
+<li><strong>Obniżenie wersji (downgrade)</strong>: zmuszenie stron do słabszego protokołu lub szyfru. Obrona: wyłączenie starych wersji SSL i TLS oraz słabych zestawów szyfrów.</li>
+<li><strong>Atak on-path z fałszywym certyfikatem</strong>: napastnik pośredniczy w połączeniu i pokazuje własny certyfikat. Przeglądarka ostrzega, bo certyfikat nie prowadzi do zaufanego root. Ostrzeżenia nie wolno klikać „mimo to”.</li>
+<li><strong>Kradzież klucza prywatnego</strong>: wszystko, co ten klucz chronił, przestaje być bezpieczne. Obrona: HSM, unieważnienie certyfikatu, PFS dla dawnych sesji.</li>
+</ul>
+
+<h3>Typowe pułapki w pytaniach</h3>
+
+<ul>
+<li><strong>Do szyfrowania dla kogoś używasz jego klucza publicznego. Do podpisu swojego prywatnego.</strong> Klucz prywatny nigdy nie trafia do CSR, do CA ani do odbiorcy.</li>
+<li><strong>Hash nie szyfruje.</strong> Integralność to hash, poufność to szyfrowanie, niezaprzeczalność to podpis cyfrowy.</li>
+<li><strong>Szybkie dane to AES</strong>, mały klucz albo podpis to RSA lub ECC. „Szyfrowanie dużej ilości danych” w pytaniu prawie zawsze oznacza szyfr symetryczny.</li>
+<li><strong>Sól nie jest tajna</strong> i jest inna dla każdego konta. Rozciąganie klucza spowalnia, sól unieważnia gotowe tablice.</li>
+<li><strong>Samopodpisany certyfikat szyfruje poprawnie</strong>, brakuje mu tylko zaufania. Problemem jest tożsamość, nie siła szyfrowania.</li>
+<li><strong>CRL kontra OCSP:</strong> lista pobierana okresowo kontra zapytanie o jeden certyfikat w czasie rzeczywistym.</li>
+<li><strong>Key escrow to nie key stretching.</strong> Escrow = kopia klucza w depozycie. Stretching = wielokrotne hashowanie hasła.</li>
+<li><strong>TPM jest w jednym komputerze, HSM obsługuje wiele systemów</strong> i jest osobnym, odpornym na manipulację urządzeniem.</li>
+</ul>
+
+<blockquote><p><strong>Na egzaminie:</strong> dwa takie same hasła z różnymi hashami = sól. Celowo wolne hashowanie hasła (PBKDF2, bcrypt) = key stretching. Kopia klucza u zaufanej strony trzeciej = key escrow. Odzyskanie klucza tylko przez kilka osób naraz = M of N. Stara sesja bezpieczna mimo kradzieży klucza serwera = perfect forward secrecy. Sprawdzenie jednego certyfikatu w czasie rzeczywistym = OCSP. Dowód autorstwa, którego nie można się wyprzeć = podpis cyfrowy, niezaprzeczalność.</p></blockquote>
+
+<h2>11. Słowniczek PL / EN</h2>
+
+<table>
+<thead><tr><th>Polski</th><th>English</th><th>W jednym zdaniu</th></tr></thead>
+<tbody>
+<tr><td>tekst jawny, szyfrogram, szyfr</td><td>plaintext, ciphertext, cipher</td><td>wiadomość przed i po zaszyfrowaniu oraz algorytm, który to robi</td></tr>
+<tr><td>przestrzeń kluczy</td><td>keyspace</td><td>liczba wszystkich możliwych kluczy</td></tr>
+<tr><td>szyfrowanie symetryczne</td><td>symmetric encryption</td><td>jeden klucz do szyfrowania i deszyfrowania, np. AES</td></tr>
+<tr><td>szyfrowanie asymetryczne</td><td>asymmetric encryption</td><td>para kluczy publiczny i prywatny, np. RSA, ECC</td></tr>
+<tr><td>klucz publiczny / prywatny</td><td>public / private key</td><td>publiczny dla wszystkich, prywatny tylko dla właściciela</td></tr>
+<tr><td>klucz sesji</td><td>session key</td><td>jednorazowy klucz symetryczny jednego połączenia</td></tr>
+<tr><td>klucz szyfrowania danych / kluczy</td><td>DEK / KEK</td><td>klucz, który szyfruje dane, i klucz, który chroni inny klucz</td></tr>
+<tr><td>wymiana kluczy</td><td>key exchange (Diffie-Hellman)</td><td>uzgodnienie wspólnego klucza przez otwarte łącze</td></tr>
+<tr><td>funkcja skrótu, skrót</td><td>hash function, digest</td><td>jednokierunkowy odcisk palca danych</td></tr>
+<tr><td>kolizja</td><td>collision</td><td>dwa różne wejścia z tym samym skrótem</td></tr>
+<tr><td>kod uwierzytelniający wiadomości</td><td>HMAC</td><td>hash liczony razem z tajnym kluczem</td></tr>
+<tr><td>sól</td><td>salt</td><td>losowa wartość doklejana do hasła przed hashowaniem</td></tr>
+<tr><td>rozciąganie klucza</td><td>key stretching</td><td>wielokrotne hashowanie spowalniające łamanie haseł</td></tr>
+<tr><td>tablica tęczowa</td><td>rainbow table</td><td>gotowe pary hasło i hash</td></tr>
+<tr><td>podpis cyfrowy</td><td>digital signature</td><td>skrót zaszyfrowany kluczem prywatnym nadawcy</td></tr>
+<tr><td>niezaprzeczalność</td><td>non-repudiation</td><td>nadawca nie może wyprzeć się autorstwa</td></tr>
+<tr><td>infrastruktura klucza publicznego</td><td>Public Key Infrastructure (PKI)</td><td>urzędy, certyfikaty i zasady potwierdzania kluczy</td></tr>
+<tr><td>urząd certyfikacji</td><td>Certificate Authority (CA)</td><td>poświadcza, do kogo należy klucz publiczny</td></tr>
+<tr><td>główny / pośredni urząd</td><td>root / intermediate CA</td><td>szczyt łańcucha i urząd wydający na co dzień</td></tr>
+<tr><td>certyfikat samopodpisany, kotwica zaufania</td><td>self-signed certificate, root of trust</td><td>certyfikat podpisany własnym kluczem, root, któremu ufa się z góry</td></tr>
+<tr><td>żądanie podpisania certyfikatu</td><td>Certificate Signing Request (CSR)</td><td>wniosek do CA z kluczem publicznym</td></tr>
+<tr><td>nazwa alternatywna podmiotu</td><td>Subject Alternative Name (SAN)</td><td>lista nazw, dla których certyfikat jest ważny</td></tr>
+<tr><td>certyfikat wieloznaczny</td><td>wildcard certificate</td><td>certyfikat na *.domena, jeden poziom w dół</td></tr>
+<tr><td>lista unieważnionych certyfikatów</td><td>Certificate Revocation List (CRL)</td><td>publikowana lista numerów unieważnionych certyfikatów</td></tr>
+<tr><td>protokół stanu certyfikatu</td><td>OCSP, OCSP stapling</td><td>sprawdzenie jednego certyfikatu w czasie rzeczywistym</td></tr>
+<tr><td>zestaw szyfrów</td><td>cipher suite</td><td>algorytmy uzgodnione dla połączenia TLS</td></tr>
+<tr><td>doskonała poufność przekazywania</td><td>Perfect Forward Secrecy (PFS)</td><td>kradzież klucza serwera nie odszyfruje starych sesji</td></tr>
+<tr><td>atak na obniżenie wersji</td><td>downgrade attack</td><td>wymuszenie słabszego protokołu lub szyfru</td></tr>
+<tr><td>moduł TPM / moduł HSM</td><td>TPM / HSM</td><td>sprzęt przechowujący klucze: w komputerze / osobne urządzenie</td></tr>
+<tr><td>bezpieczna enklawa</td><td>secure enclave</td><td>chroniony obszar procesora dla danych w użyciu</td></tr>
+<tr><td>depozyt klucza</td><td>key escrow</td><td>kopia klucza u zaufanej strony trzeciej</td></tr>
+<tr><td>kontrola M z N</td><td>M-of-N control</td><td>odzyskanie klucza wymaga M z N osób</td></tr>
+<tr><td>tokenizacja, maskowanie, steganografia</td><td>tokenization, data masking, steganography</td><td>zastąpienie wartości tokenem, zakrycie jej części, ukrycie wiadomości w innym pliku</td></tr>
+</tbody>
+</table>

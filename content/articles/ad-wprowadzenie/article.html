@@ -1,0 +1,425 @@
+<p class="lead">Prawie każda firma, która pracuje na Windows, ma Active Directory. To w nim są konta pracowników, komputery, grupy i zasady bezpieczeństwa. Dlatego AD jest pierwszym celem atakujących i ważnym tematem egzaminu Security+ (moduł 4, zarządzanie tożsamością i dostępem). Ten tekst prowadzi przez podstawy na przykładzie jednej fikcyjnej firmy, <strong>Firma SA</strong>. Nie trzeba wcześniej znać Windows Server.</p>
+
+<div class="tldr">
+<p><strong>W skrócie, zanim zaczniesz</strong></p>
+<ul>
+<li>AD to centralna baza wszystkich kont i komputerów w firmie, z której korzystają wszystkie systemy.</li>
+<li>Struktura: <em>las</em> zawiera <em>drzewa</em>, drzewa zawierają <em>domeny</em>, a domeny dzielimy na <em>jednostki organizacyjne (OU)</em>.</li>
+<li>Bazę trzymają <em>kontrolery domeny</em>. Kto przejmie kontroler, przejmuje całą firmę.</li>
+<li>Logowanie w domenie działa na biletach Kerberosa. Starszy NTLM nadal istnieje i jest słabszy.</li>
+<li>Zasady grupy (GPO) ustawiają tysiące komputerów naraz.</li>
+<li>Najważniejsza obrona: najmniejsze uprawnienia i osobne konta administratorów.</li>
+</ul>
+</div>
+
+<h2>1. Po co jest Active Directory</h2>
+
+<p>Wyobraź sobie firmę na 500 osób bez wspólnego katalogu. Każdy komputer ma własną listę kont, każdy serwer też. Nowa księgowa potrzebuje konta na swoim laptopie, na serwerze plików, w systemie kadrowym i na drukarce. Kiedy odchodzi, ktoś musi pamiętać, żeby usunąć je wszędzie. W praktyce zawsze o czymś się zapomina.</p>
+
+<p><strong>Usługa katalogowa (directory service)</strong> rozwiązuje ten problem. To jedna, scentralizowana baza, w której zapisane są osoby, komputery, grupy i informacje o bezpieczeństwie. Wszystkie systemy w firmie pytają ją: „kim jest ten użytkownik i co mu wolno?”. Działa to jak recepcja w biurowcu z jednym rejestrem pracowników. Przepustkę wydaje się raz, a pokazuje przy każdych drzwiach.</p>
+
+<p><strong>Active Directory (AD)</strong> to usługa katalogowa firmy Microsoft. Materiały CompTIA opisują ją jako hierarchiczną, scentralizowaną bazę kont użytkowników i informacji o bezpieczeństwie. Jej zalety ze slajdów kursu to:</p>
+<ul>
+<li>łatwe porządkowanie kont w strukturę odpowiadającą firmie,</li>
+<li>replikacja, czyli automatyczne kopiowanie bazy na kilka serwerów,</li>
+<li>delegowanie, czyli oddanie części bazy do zarządzania innym osobom (np. helpdeskowi oddziału),</li>
+<li>skalowalność, bo baza rośnie razem z firmą.</li>
+</ul>
+
+<p>Do katalogu programy zaglądają protokołem <strong>LDAP (Lightweight Directory Access Protocol)</strong>, czyli lekką wersją starszego standardu X.500. Każdy obiekt ma unikalny adres, tak zwaną <strong>nazwę wyróżniającą (Distinguished Name, DN)</strong>. Czyta się ją od najbardziej szczegółowego elementu do najogólniejszego:</p>
+
+<pre><code>CN=Anna Nowak,OU=Ksiegowosc,OU=Warszawa,DC=firma,DC=pl</code></pre>
+
+<p>CN (Common Name) to nazwa samego obiektu, OU to jednostka organizacyjna, a DC (Domain Component) to kolejne części nazwy domeny. Standardowy LDAP działa na porcie 389/TCP. Wersja szyfrowana certyfikatem, <strong>LDAPS</strong>, działa na porcie 636/TCP.</p>
+
+<blockquote><p><strong>Nie myl:</strong> Active Directory działa w sieci firmy. Microsoft Entra ID (dawniej Azure AD) to usługa tożsamości w chmurze. Wiele firm ma oba i synchronizuje je ze sobą.</p></blockquote>
+
+<h2>2. Struktura: las, drzewo, domena, OU i obiekty</h2>
+
+<p>AD układa wszystko w hierarchię. Najłatwiej zrozumieć ją od środka na zewnątrz.</p>
+
+<ul>
+<li><strong>Obiekt (object)</strong> to każdy pojedynczy element katalogu: konto użytkownika, konto komputera, grupa, drukarka. Każdy obiekt ma atrybuty, na przykład imię, nazwisko, numer telefonu, a przede wszystkim <strong>identyfikator zabezpieczeń (Security Identifier, SID)</strong>. Uprawnienia Windows przypisuje do SID, nie do nazwy, dlatego zmiana nazwy konta nie odbiera mu dostępu.</li>
+<li><strong>Jednostka organizacyjna (Organizational Unit, OU)</strong> to folder wewnątrz domeny. Służy do porządkowania obiektów, na przykład według oddziałów albo działów. OU można zagnieżdżać. Do OU podpina się zasady grupy (GPO) i nadaje prawa do zarządzania jej zawartością.</li>
+<li><strong>Domena (domain)</strong> to zbiór zasobów, które mają wspólną bazę katalogu i wspólne zasady bezpieczeństwa, na przykład <code>firma.pl</code>.</li>
+<li><strong>Drzewo (tree)</strong> to grupa powiązanych domen we wspólnej przestrzeni nazw DNS, na przykład <code>firma.pl</code>, <code>eu.firma.pl</code> i <code>us.firma.pl</code>.</li>
+<li><strong>Las (forest)</strong> to zbiór powiązanych drzew. Firma SA kupiła spółkę z domeną <code>spolka.com</code>. Ta domena ma inną nazwę DNS, więc tworzy osobne drzewo, ale nadal może być w tym samym lesie.</li>
+</ul>
+
+<figure>
+<svg viewBox="0 0 900 470" role="img" aria-labelledby="f1t" xmlns="http://www.w3.org/2000/svg">
+<title id="f1t">Las z dwoma drzewami domen oraz wnętrze domeny firma.pl z jednostkami organizacyjnymi i obiektami</title>
+<defs><marker id="f1a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker></defs>
+<rect x="10" y="10" width="500" height="450" rx="18" fill="#f1f5f9" stroke="#475569" stroke-width="2"/>
+<text x="30" y="40" font-size="17" font-weight="700" fill="#0f172a">LAS (forest)</text>
+<text x="30" y="60" font-size="12.5" fill="#475569">granica bezpieczeństwa całego AD</text>
+<rect x="30" y="75" width="300" height="250" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+<text x="45" y="98" font-size="14" font-weight="700" fill="#075985">Drzewo 1 (tree)</text>
+<text x="45" y="116" font-size="12" fill="#0369a1">wspólna przestrzeń nazw firma.pl</text>
+<rect x="115" y="135" width="130" height="40" rx="9" fill="#ffffff" stroke="#0369a1" stroke-width="2"/>
+<text x="180" y="160" font-size="14" font-weight="700" text-anchor="middle" fill="#0f172a">firma.pl</text>
+<line x1="180" y1="175" x2="105" y2="225" stroke="#0369a1" stroke-width="2"/>
+<line x1="180" y1="175" x2="255" y2="225" stroke="#0369a1" stroke-width="2"/>
+<rect x="45" y="225" width="120" height="38" rx="9" fill="#ffffff" stroke="#0369a1" stroke-width="1.5"/>
+<text x="105" y="249" font-size="13" text-anchor="middle" fill="#0f172a">eu.firma.pl</text>
+<rect x="195" y="225" width="120" height="38" rx="9" fill="#ffffff" stroke="#0369a1" stroke-width="1.5"/>
+<text x="255" y="249" font-size="13" text-anchor="middle" fill="#0f172a">us.firma.pl</text>
+<text x="180" y="300" font-size="12" text-anchor="middle" fill="#0369a1">domena główna i domeny podrzędne</text>
+<rect x="345" y="75" width="150" height="250" rx="14" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="360" y="98" font-size="14" font-weight="700" fill="#5b21b6">Drzewo 2</text>
+<text x="360" y="116" font-size="12" fill="#6d28d9">inna nazwa DNS</text>
+<rect x="360" y="135" width="120" height="40" rx="9" fill="#ffffff" stroke="#6d28d9" stroke-width="2"/>
+<text x="420" y="160" font-size="14" font-weight="700" text-anchor="middle" fill="#0f172a">spolka.com</text>
+<line x1="247" y1="155" x2="358" y2="155" stroke="#64748b" stroke-width="2" stroke-dasharray="6 4" marker-start="url(#f1a)" marker-end="url(#f1a)"/>
+<text x="300" y="196" font-size="11.5" text-anchor="middle" fill="#334155">zaufanie</text>
+<text x="300" y="210" font-size="11.5" text-anchor="middle" fill="#334155">(trust)</text>
+<text x="30" y="358" font-size="13" fill="#0f172a"><tspan font-weight="700">Domena</tspan>: wspólna baza katalogu i zasady bezpieczeństwa</text>
+<text x="30" y="384" font-size="13" fill="#0f172a"><tspan font-weight="700">Drzewo</tspan>: domeny w jednej przestrzeni nazw DNS</text>
+<text x="30" y="410" font-size="13" fill="#0f172a"><tspan font-weight="700">Las</tspan>: zbiór powiązanych drzew</text>
+<text x="30" y="440" font-size="12" fill="#b91c1c">Admin domeny podrzędnej może przejąć cały las.</text>
+<line x1="515" y1="155" x2="535" y2="155" stroke="#94a3b8" stroke-width="2"/>
+<rect x="530" y="10" width="360" height="450" rx="18" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+<text x="550" y="40" font-size="16" font-weight="700" fill="#1e3a8a">Wnętrze domeny firma.pl</text>
+<rect x="548" y="55" width="324" height="270" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+<text x="562" y="78" font-size="14" font-weight="700" fill="#92400e">OU Warszawa</text>
+<rect x="760" y="63" width="98" height="22" rx="11" fill="#d97706"/>
+<text x="809" y="78" font-size="11.5" font-weight="700" text-anchor="middle" fill="#ffffff">GPO podpięte</text>
+<rect x="562" y="95" width="296" height="125" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5"/>
+<text x="575" y="116" font-size="13" font-weight="700" fill="#92400e">OU Księgowość</text>
+<g font-size="11.5" text-anchor="middle" fill="#0f172a">
+<rect x="574" y="130" width="88" height="76" rx="8" fill="#dcfce7" stroke="#16a34a"/>
+<circle cx="618" cy="148" r="8" fill="#16a34a"/><path d="M604,170 a14,11 0 0 1 28,0 z" fill="#16a34a"/>
+<text x="618" y="188" font-weight="700">użytkownik</text><text x="618" y="201">Anna</text>
+<rect x="666" y="130" width="88" height="76" rx="8" fill="#dcfce7" stroke="#16a34a"/>
+<circle cx="702" cy="148" r="7" fill="#16a34a"/><circle cx="718" cy="148" r="7" fill="#15803d"/><path d="M690,170 a12,10 0 0 1 24,0 z M706,170 a12,10 0 0 1 24,0 z" fill="#16a34a"/>
+<text x="710" y="188" font-weight="700">grupa</text><text x="710" y="201">G-Ksiegowosc</text>
+<rect x="758" y="130" width="88" height="76" rx="8" fill="#dcfce7" stroke="#16a34a"/>
+<rect x="788" y="139" width="28" height="20" rx="2" fill="#16a34a"/><rect x="796" y="161" width="12" height="5" fill="#16a34a"/>
+<text x="802" y="188" font-weight="700">komputer</text><text x="802" y="201">WAW-KS-01</text>
+</g>
+<rect x="562" y="232" width="296" height="80" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5"/>
+<text x="575" y="253" font-size="13" font-weight="700" fill="#92400e">OU Serwery</text>
+<rect x="574" y="263" width="120" height="38" rx="8" fill="#dcfce7" stroke="#16a34a"/>
+<text x="634" y="287" font-size="11.5" text-anchor="middle" fill="#0f172a">komputer FS01</text>
+<text x="710" y="287" font-size="11.5" fill="#92400e">OU można zagnieżdżać</text>
+<rect x="548" y="340" width="324" height="46" rx="10" fill="#ffffff" stroke="#1d4ed8" stroke-width="2"/>
+<text x="710" y="360" font-size="13" font-weight="700" text-anchor="middle" fill="#1e3a8a">DC01, DC02: kontrolery domeny</text>
+<text x="710" y="377" font-size="11.5" text-anchor="middle" fill="#334155">każdy ma pełną kopię bazy (NTDS.dit)</text>
+<text x="550" y="415" font-size="12.5" fill="#0f172a"><tspan font-weight="700">OU</tspan> porządkuje obiekty i przyjmuje GPO.</text>
+<text x="550" y="437" font-size="12.5" fill="#0f172a"><tspan font-weight="700">Grupa</tspan> nadaje uprawnienia do zasobów.</text>
+</svg>
+<figcaption>Rys. 1. Po lewej las Firmy SA z dwoma drzewami. Po prawej to samo od środka: domena firma.pl podzielona na OU, w których są obiekty.</figcaption>
+</figure>
+
+<p>Na egzaminie łatwo pomylić OU z grupą. <strong>OU porządkuje</strong> obiekty i służy do podpinania zasad. <strong>Grupa nadaje uprawnienia</strong> do zasobów, na przykład do folderu. Anna może siedzieć w OU Księgowość i jednocześnie należeć do kilku grup.</p>
+
+<p>Druga ważna rzecz z praktyki: <strong>granicą bezpieczeństwa jest las, nie domena</strong>. Domeny w jednym lesie automatycznie sobie ufają. Administrator domeny <code>eu.firma.pl</code> ma techniczne możliwości, żeby przejąć cały las. Jeśli dwie części firmy naprawdę muszą być od siebie odizolowane, potrzebują dwóch lasów.</p>
+
+<div class="tldr">
+<p><strong>W skrócie:</strong> obiekty leżą w OU, OU w domenie, domeny w drzewach, drzewa w lesie. OU to porządek i zasady, grupa to uprawnienia. Granicą bezpieczeństwa jest las.</p>
+</div>
+
+<h2>3. Kontroler domeny, replikacja i lokacje</h2>
+
+<p><strong>Kontroler domeny (Domain Controller, DC)</strong> to serwer, który przechowuje kopię bazy AD i obsługuje logowanie. Pozostałe serwery w domenie, na przykład serwer plików, to <strong>serwery członkowskie (member servers)</strong>. Należą do domeny, ale nie mają kopii bazy.</p>
+
+<p>Baza AD leży na kontrolerze w pliku <code>NTDS.dit</code>. Są w nim między innymi skróty (hashe) haseł wszystkich kont. Dlatego kontroler domeny to najcenniejszy serwer w firmie. Jego kopie zapasowe trzeba chronić tak samo jak sam serwer.</p>
+
+<p>Firma ma zwykle co najmniej dwa kontrolery, żeby awaria jednego nie zatrzymała logowania. <strong>Replikacja (replication)</strong> to proces kopiowania zmian między kontrolerami. Zmiany można wprowadzać na każdym kontrolerze, a AD sam roześle je do pozostałych. Przykład: administrator zmienia hasło Anny na DC01, a po chwili nowe hasło działa także przy logowaniu przez DC02. Ma to też ciemną stronę. Złośliwa zmiana na jednym kontrolerze rozejdzie się po wszystkich równie sprawnie.</p>
+
+<p><strong>Lokacja (site)</strong> opisuje fizyczne położenie sieci, na przykład „Warszawa” i „Gdańsk”, połączone wolniejszym łączem. Dzięki lokacjom komputer loguje się przez najbliższy kontroler, a replikacja między miastami odbywa się w zaplanowanych odstępach, żeby nie zapchać łącza. Lokacja pojawi się jeszcze raz przy zasadach grupy, bo GPO można podpiąć także do niej.</p>
+
+<div class="tldr">
+<p><strong>W skrócie:</strong> DC ma kopię bazy AD z hashami haseł, serwer członkowski nie. Replikacja synchronizuje kontrolery. Lokacje odwzorowują fizyczne biura.</p>
+</div>
+
+<h2>4. Uwierzytelnianie: Kerberos i NTLM</h2>
+
+<p>Kiedy Anna wpisuje rano hasło, jej komputer musi udowodnić kontrolerowi domeny, że to naprawdę ona. Systemy nie przechowują haseł, tylko ich skróty (hashe). W domenie Windows są dwa sposoby logowania sieciowego: nowszy <strong>Kerberos</strong> i starszy <strong>NTLM</strong>.</p>
+
+<h3>Kerberos, czyli bilety</h3>
+
+<p>Kerberos działa jak festiwal muzyczny. Przy wejściu raz pokazujesz dowód i dostajesz opaskę na cały dzień. Potem przy każdej scenie pokazujesz już tylko opaskę i dostajesz wejściówkę na konkretny koncert. W Kerberosie dowód to hasło, opaska to <strong>TGT (Ticket Granting Ticket)</strong>, a wejściówka to <strong>bilet usługi (service ticket)</strong>.</p>
+
+<p>Biletami zarządza <strong>KDC (Key Distribution Center)</strong>. W AD rolę KDC pełni każdy kontroler domeny. KDC ma dwie części: <strong>Authentication Service (AS)</strong>, która wydaje TGT, oraz <strong>Ticket Granting Service (TGS)</strong>, która wydaje bilety do usług. Tylko KDC zna klucze (pochodne haseł) wszystkich stron. Klient nie zna hasła serwera aplikacji, a serwer nie zna hasła klienta.</p>
+
+<figure>
+<svg viewBox="0 0 900 520" role="img" aria-labelledby="f2t" xmlns="http://www.w3.org/2000/svg">
+<title id="f2t">Logowanie Kerberos krok po kroku między klientem, AS, TGS i serwerem aplikacji</title>
+<defs>
+<marker id="f2a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1e3a8a"/></marker>
+<marker id="f2b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#15803d"/></marker>
+</defs>
+<rect x="280" y="8" width="380" height="96" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="470" y="26" font-size="12.5" font-weight="700" text-anchor="middle" fill="#1e3a8a">Kontroler domeny = KDC</text>
+<g font-size="13" font-weight="700" text-anchor="middle">
+<rect x="35" y="38" width="170" height="54" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="120" y="61" fill="#14532d">Klient</text><text x="120" y="80" font-size="11.5" font-weight="400" fill="#14532d">komputer Anny</text>
+<rect x="295" y="38" width="165" height="54" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+<text x="377" y="61" fill="#1e3a8a">AS</text><text x="377" y="80" font-size="11.5" font-weight="400" fill="#1e3a8a">Authentication Service</text>
+<rect x="480" y="38" width="165" height="54" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+<text x="562" y="61" fill="#1e3a8a">TGS</text><text x="562" y="80" font-size="11.5" font-weight="400" fill="#1e3a8a">Ticket Granting Service</text>
+<rect x="695" y="38" width="180" height="54" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="785" y="61" fill="#78350f">Serwer aplikacji</text><text x="785" y="80" font-size="11.5" font-weight="400" fill="#78350f">np. udział plików FS01</text>
+</g>
+<g stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 5">
+<line x1="120" y1="92" x2="120" y2="430"/><line x1="377" y1="104" x2="377" y2="430"/><line x1="562" y1="104" x2="562" y2="430"/><line x1="785" y1="92" x2="785" y2="430"/>
+</g>
+<g font-size="12.5" fill="#0f172a">
+<line x1="122" y1="145" x2="373" y2="145" stroke="#1e3a8a" stroke-width="2.2" marker-end="url(#f2a)"/>
+<text x="248" y="137" text-anchor="middle"><tspan font-weight="700">1.</tspan> login + dowód znajomości hasła</text>
+<line x1="375" y1="195" x2="124" y2="195" stroke="#15803d" stroke-width="2.2" marker-end="url(#f2b)"/>
+<text x="248" y="187" text-anchor="middle"><tspan font-weight="700">2.</tspan> TGT (opaska na cały dzień)</text>
+<line x1="122" y1="255" x2="558" y2="255" stroke="#1e3a8a" stroke-width="2.2" marker-end="url(#f2a)"/>
+<text x="340" y="247" text-anchor="middle"><tspan font-weight="700">3.</tspan> TGT + nazwa usługi, do której chce wejść</text>
+<line x1="560" y1="305" x2="124" y2="305" stroke="#15803d" stroke-width="2.2" marker-end="url(#f2b)"/>
+<text x="340" y="297" text-anchor="middle"><tspan font-weight="700">4.</tspan> bilet usługi, zaszyfrowany kluczem serwera</text>
+<line x1="122" y1="365" x2="781" y2="365" stroke="#1e3a8a" stroke-width="2.2" marker-end="url(#f2a)"/>
+<text x="450" y="357" text-anchor="middle"><tspan font-weight="700">5.</tspan> bilet usługi (bez ponownego hasła)</text>
+<line x1="783" y1="410" x2="124" y2="410" stroke="#15803d" stroke-width="2" stroke-dasharray="7 4" marker-end="url(#f2b)"/>
+<text x="450" y="402" text-anchor="middle"><tspan font-weight="700">6.</tspan> opcjonalnie: serwer potwierdza swoją tożsamość</text>
+</g>
+<rect x="35" y="445" width="840" height="64" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="55" y="470" font-size="12.5" fill="#0f172a"><tspan font-weight="700">Hasło nie leci przez sieć.</tspan> Tylko KDC zna klucze klienta i serwera. Serwer ufa biletowi, bo mógł go wystawić tylko KDC.</text>
+<text x="55" y="494" font-size="12.5" fill="#0f172a"><tspan font-weight="700">Wymagania:</tspan> zgodny czas (domyślnie maks. 5 minut różnicy) i port 88. Kroki 1–2 raz dziennie, kroki 3–5 przy każdej nowej usłudze.</text>
+</svg>
+<figcaption>Rys. 2. Kerberos krok po kroku. Kroki 1 i 2 to uwierzytelnienie (rano, raz). Kroki 3–5 to dostęp do konkretnej usługi, za każdym razem bez wpisywania hasła.</figcaption>
+</figure>
+
+<p>Dzięki Kerberosowi działa <strong>jednokrotne logowanie (Single Sign-On, SSO)</strong> w sieci firmowej. Anna wpisuje hasło raz, a potem otwiera udziały, pocztę i intranet bez kolejnych pytań. W aplikacjach webowych i w chmurze tę samą rolę pełnią SAML oraz OAuth z OpenID Connect.</p>
+
+<h3>NTLM, czyli starszy sposób</h3>
+
+<p><strong>NTLM (NT LAN Manager)</strong> działa na zasadzie wyzwania i odpowiedzi (challenge-response). Serwer wysyła losową liczbę, a klient odsyła ją przekształconą za pomocą hasha swojego hasła. Haczyk w tym, że do poprawnej odpowiedzi wystarczy sam hash. Hasło nie jest potrzebne. NTLM zostaje w sieciach dla zgodności ze starszymi systemami i przy połączeniach po adresie IP zamiast po nazwie. Jest podatny na atak <strong>pass the hash</strong> (opisany niżej), więc w audytach zaleca się ograniczanie NTLM, a docelowo jego wyłączenie.</p>
+
+<div class="tldr">
+<p><strong>W skrócie:</strong> Kerberos: od AS dostajesz TGT, z TGT w TGS dostajesz bilet usługi, z biletem idziesz do serwera. NTLM: wyzwanie i odpowiedź liczona z hasha, dlatego sam hash wystarczy atakującemu.</p>
+</div>
+
+<h2>5. Zasady grupy (GPO): jak ustawić tysiąc komputerów naraz</h2>
+
+<p><strong>Zasady grupy (Group Policy)</strong> to centralne narzędzie do konfiguracji systemów, aplikacji i ustawień użytkowników w AD. Ustawienia zapisuje się w <strong>obiekcie zasad grupy (Group Policy Object, GPO)</strong>, a ten podpina (linkuje) do lokacji, domeny albo OU. Każdy komputer pobiera ustawienia z GPO i zapisuje je w swoim rejestrze. Przykłady ze slajdów: polityki haseł, prawa użytkowników, ograniczenia kont, ustawienia Windows Firewall, aktualizacje systemu, blokada instalowania programów.</p>
+
+<p>Każde GPO ma dwie części: <strong>Computer</strong> (działa na komputer, niezależnie od tego, kto się loguje) i <strong>User</strong> (działa na użytkownika, niezależnie od tego, gdzie się loguje).</p>
+
+<p>Skoro GPO może być podpięte w kilku miejscach, ustawienia mogą się wykluczać. Rozstrzyga to kolejność <strong>LSDOU</strong>: najpierw polityka lokalna komputera (Local), potem lokacja (Site), domena (Domain) i na końcu OU, od nadrzędnej do najbardziej zagnieżdżonej. Obowiązują dwie reguły:</p>
+<ul>
+<li>jeśli ustawienie jest skonfigurowane w dwóch GPO, <strong>wygrywa to zastosowane później</strong>, czyli bliżej obiektu,</li>
+<li>ustawienie zdefiniowane zawsze wygrywa z niezdefiniowanym („nie skonfigurowano” niczego nie nadpisuje).</li>
+</ul>
+
+<figure>
+<svg viewBox="0 0 900 470" role="img" aria-labelledby="f3t" xmlns="http://www.w3.org/2000/svg">
+<title id="f3t">Kolejność stosowania GPO LSDOU i wynik dla komputera w OU Inżynierowie</title>
+<defs><marker id="f3a" viewBox="0 0 10 10" refX="5" refY="9" markerWidth="9" markerHeight="9" orient="auto"><path d="M0,0 L10,0 L5,10 z" fill="#475569"/></marker></defs>
+<text x="40" y="28" font-size="13" font-weight="700" fill="#475569">KOLEJNOŚĆ (L → S → D → OU)</text>
+<text x="470" y="28" font-size="13" font-weight="700" fill="#475569">CO USTAWIA GPO NA TYM POZIOMIE</text>
+<g font-size="14">
+<rect x="40" y="42" width="380" height="56" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="60" y="66" font-weight="700" fill="#0f172a">1. Lokalne (Local)</text><text x="60" y="86" font-size="12" fill="#475569">polityka zapisana na samym komputerze</text>
+<rect x="40" y="128" width="380" height="56" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+<text x="60" y="152" font-weight="700" fill="#0c4a6e">2. Lokacja (Site)</text><text x="60" y="172" font-size="12" fill="#075985">np. biuro Warszawa</text>
+<rect x="40" y="214" width="380" height="56" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="60" y="238" font-weight="700" fill="#1e3a8a">3. Domena (Domain)</text><text x="60" y="258" font-size="12" fill="#1e40af">firma.pl</text>
+<rect x="40" y="300" width="380" height="56" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="60" y="324" font-weight="700" fill="#78350f">4. OU (najbliżej komputera)</text><text x="60" y="344" font-size="12" fill="#92400e">OU Inżynierowie</text>
+</g>
+<g stroke="#475569" stroke-width="2"><line x1="230" y1="99" x2="230" y2="122" marker-end="url(#f3a)"/><line x1="230" y1="185" x2="230" y2="208" marker-end="url(#f3a)"/><line x1="230" y1="271" x2="230" y2="294" marker-end="url(#f3a)"/></g>
+<g font-size="12.5" fill="#0f172a">
+<rect x="470" y="42" width="400" height="56" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="488" y="75">Pamięci USB: <tspan fill="#64748b">nie skonfigurowano</tspan></text>
+<rect x="470" y="128" width="400" height="56" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="488" y="161"><tspan fill="#64748b">brak GPO podpiętego do lokacji</tspan></text>
+<rect x="470" y="214" width="400" height="56" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="488" y="237">Pamięci USB: <tspan font-weight="700" fill="#b91c1c">zablokowane</tspan></text>
+<text x="488" y="257">Wygaszacz ekranu: <tspan font-weight="700">po 10 minutach</tspan></text>
+<rect x="470" y="300" width="400" height="56" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="488" y="323">Pamięci USB: <tspan font-weight="700" fill="#15803d">dozwolone</tspan></text>
+<text x="488" y="343">Wygaszacz ekranu: <tspan fill="#64748b">nie skonfigurowano</tspan></text>
+</g>
+<rect x="40" y="386" width="830" height="74" rx="12" fill="#ecfdf5" stroke="#16a34a" stroke-width="2"/>
+<text x="60" y="410" font-size="13.5" font-weight="700" fill="#14532d">Wynik dla komputera w OU Inżynierowie</text>
+<text x="60" y="432" font-size="12.5" fill="#14532d">USB dozwolone, bo OU zastosowano jako ostatnie i jego ustawienie nadpisało domenę.</text>
+<text x="60" y="451" font-size="12.5" fill="#14532d">Wygaszacz po 10 minutach, bo OU go nie definiuje, więc zostaje ustawienie z domeny.</text>
+</svg>
+<figcaption>Rys. 3. Zasady spływają z góry na dół. Ostatnie zastosowane (najbliżej komputera) wygrywa, a „nie skonfigurowano” niczego nie zmienia.</figcaption>
+</figure>
+
+<p>Od tej reguły są dwa wyjątki. Link GPO oznaczony jako <strong>wymuszony (Enforced)</strong> wygrywa z ustawieniami niżej, nawet z OU. Z kolei OU może <strong>zablokować dziedziczenie (Block Inheritance)</strong> i nie przyjmować zasad z góry, chyba że są wymuszone. Polityka haseł dla kont domenowych działa tylko z poziomu domeny (zwykle w Default Domain Policy). Inne wymagania dla wybranych grup ustawia się osobnym mechanizmem, tak zwanymi szczegółowymi zasadami haseł (fine-grained password policy).</p>
+
+<p>Dla obrońcy GPO to potężne narzędzie: jednym obiektem włączysz firewall, zablokujesz makra i wymusisz aktualizacje na wszystkich stacjach. Atakujący też o tym wie. Przejęte uprawnienie do edycji GPO pozwala rozesłać złośliwe zadanie, na przykład ransomware, po całej domenie. Dlatego trzeba pilnować, kto może edytować i linkować GPO.</p>
+
+<h2>6. Grupy, uprawnienia i konta uprzywilejowane</h2>
+
+<p>Uprawnienia w Windows i NTFS działają w modelu <strong>uznaniowej kontroli dostępu (Discretionary Access Control, DAC)</strong>. Właściciel zasobu decyduje, komu nada prawa, a prawa zapisuje się na <strong>liście kontroli dostępu (Access Control List, ACL)</strong>. Gdyby nadawać je każdemu użytkownikowi z osobna, po roku nikt nie wiedziałby, kto ma do czego dostęp. Dlatego nadaje się je grupom, a do grup dodaje ludzi. To <strong>kontrola dostępu oparta na rolach (Role-Based Access Control, RBAC)</strong> w praktyce AD.</p>
+
+<p>Microsoft zaleca do tego model <strong>AGDLP</strong>, który ćwiczycie w labie Apply Access Controls:</p>
+
+<figure>
+<svg viewBox="0 0 900 230" role="img" aria-labelledby="f4t" xmlns="http://www.w3.org/2000/svg">
+<title id="f4t">Model AGDLP: konta, grupa globalna, grupa lokalna domeny, uprawnienie</title>
+<defs><marker id="f4a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+<g font-size="12" text-anchor="middle">
+<rect x="15" y="40" width="180" height="120" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="105" y="75" font-size="26" font-weight="800" fill="#15803d">A</text>
+<text x="105" y="98" font-size="13" font-weight="700" fill="#14532d">Accounts</text>
+<text x="105" y="117" fill="#14532d">konta: Rene, Kim</text>
+<text x="105" y="135" fill="#14532d">(osoby, komputery, usługi)</text>
+<rect x="240" y="40" width="190" height="120" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+<text x="335" y="75" font-size="26" font-weight="800" fill="#1d4ed8">G</text>
+<text x="335" y="98" font-size="13" font-weight="700" fill="#1e3a8a">grupa globalna</text>
+<text x="335" y="117" fill="#1e3a8a">= ROLA, np. „Kadry”</text>
+<text x="335" y="135" font-family="ui-monospace, Consolas, monospace" font-size="11" fill="#1e3a8a">sec-glo-hr</text>
+<rect x="475" y="40" width="200" height="120" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="575" y="75" font-size="26" font-weight="800" fill="#b45309">DL</text>
+<text x="575" y="98" font-size="13" font-weight="700" fill="#78350f">grupa lokalna domeny</text>
+<text x="575" y="117" fill="#78350f">= POZIOM DOSTĘPU</text>
+<text x="575" y="135" font-family="ui-monospace, Consolas, monospace" font-size="11" fill="#78350f">sec-dlc-share-hr-rw</text>
+<rect x="720" y="40" width="165" height="120" rx="12" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+<text x="802" y="75" font-size="26" font-weight="800" fill="#b91c1c">P</text>
+<text x="802" y="98" font-size="13" font-weight="700" fill="#7f1d1d">Permissions</text>
+<text x="802" y="117" fill="#7f1d1d">prawo NTFS</text>
+<text x="802" y="135" fill="#7f1d1d">do folderu Kadry</text>
+</g>
+<g stroke="#475569" stroke-width="2.2"><line x1="197" y1="100" x2="236" y2="100" marker-end="url(#f4a)"/><line x1="432" y1="100" x2="471" y2="100" marker-end="url(#f4a)"/><line x1="677" y1="100" x2="716" y2="100" marker-end="url(#f4a)"/></g>
+<g font-size="11.5" text-anchor="middle" fill="#334155"><text x="217" y="185">członek</text><text x="452" y="185">członek</text><text x="697" y="185">ma prawo</text></g>
+<text x="450" y="216" font-size="12.5" text-anchor="middle" fill="#0f172a">Nowa osoba w kadrach? Dodajesz ją tylko do grupy „Kadry”. Uprawnień do folderu nie ruszasz.</text>
+</svg>
+<figcaption>Rys. 4. AGDLP: konta trafiają do grup globalnych (role), te do grup lokalnych domeny (poziom dostępu), a dopiero te dostają uprawnienia do zasobu. Nazwy grup pochodzą z labu.</figcaption>
+</figure>
+
+<p>Grupy z AD pojawiają się w kilku zasadach z Security+:</p>
+<ul>
+<li><strong>Zasada najmniejszych uprawnień (principle of least privilege):</strong> konto dostaje tylko tyle uprawnień, ile potrzeba do pracy, i ani trochę więcej. Za mało uprawnień blokuje pracę, za dużo zwiększa szkody po przejęciu konta.</li>
+<li><strong>Narastanie uprawnień (authorization creep):</strong> pracownik zmienia dział trzy razy i ma prawa ze wszystkich. Lekarstwem są okresowe przeglądy (audyty) uprawnień.</li>
+<li><strong>Cykl życia konta:</strong> nadanie konta przy zatrudnieniu (provisioning) i odebranie przy odejściu albo zmianie roli (deprovisioning), najlepiej powiązane z procesem kadrowym.</li>
+</ul>
+
+<p><strong>Konta uprzywilejowane (privileged accounts)</strong> to konta, które mogą zmienić model bezpieczeństwa. W AD najważniejsze są członkowie grup <code>Domain Admins</code> i <code>Enterprise Admins</code>, wbudowane konto <code>Administrator</code>, ale też konta usług z szerokim dostępem. Chroni je <strong>zarządzanie dostępem uprzywilejowanym (Privileged Access Management, PAM)</strong>. Według materiałów kursu obejmuje ono:</p>
+<ul>
+<li><strong>bezpieczną stację administracyjną (Secure Administrative Workstation, SAW)</strong>, czyli osobny komputer tylko do administracji, bez poczty i przeglądania internetu,</li>
+<li><strong>brak stałych uprawnień (zero standing privileges)</strong> i ich tymczasowe podnoszenie, czyli <strong>dostęp na żądanie (Just-in-Time, JIT)</strong>,</li>
+<li><strong>sejf haseł (password vaulting)</strong>, który wydaje hasło na czas zadania i potem je zmienia,</li>
+<li><strong>poświadczenia jednorazowe (ephemeral credentials)</strong>, które wygasają po sesji.</li>
+</ul>
+
+<p>W praktyce firmy dzielą też środowisko AD na warstwy (tiering). Zasada jest prosta: konto administratora loguje się tylko do systemów swojej warstwy. Hasło albo hash, który zostaje w pamięci komputera po zalogowaniu, nie może więc wyciec ze zwykłej stacji roboczej i posłużyć do przejęcia kontrolera domeny.</p>
+
+<figure>
+<svg viewBox="0 0 900 470" role="img" aria-labelledby="f5t" xmlns="http://www.w3.org/2000/svg">
+<title id="f5t">Model warstwowy kont administratorów: warstwa 0, 1 i 2 oraz zakaz logowania konta warstwy 0 na stację warstwy 2</title>
+<defs><marker id="f5a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker></defs>
+<rect x="20" y="20" width="560" height="120" rx="14" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+<text x="40" y="50" font-size="16" font-weight="800" fill="#7f1d1d">Warstwa 0 (Tier 0): tożsamość</text>
+<text x="40" y="74" font-size="12.5" fill="#7f1d1d">kontrolery domeny, baza AD, PKI, synchronizacja z chmurą</text>
+<text x="40" y="96" font-size="12.5" fill="#7f1d1d">przejęcie = przejęcie całej firmy</text>
+<rect x="40" y="106" width="130" height="24" rx="6" fill="#ffffff" stroke="#dc2626"/><text x="105" y="123" font-size="12" text-anchor="middle" fill="#7f1d1d">DC01, DC02</text>
+<rect x="20" y="170" width="560" height="120" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="40" y="200" font-size="16" font-weight="800" fill="#78350f">Warstwa 1 (Tier 1): serwery i aplikacje</text>
+<text x="40" y="224" font-size="12.5" fill="#78350f">serwery plików, bazy danych, aplikacje firmowe</text>
+<rect x="40" y="256" width="130" height="24" rx="6" fill="#ffffff" stroke="#d97706"/><text x="105" y="273" font-size="12" text-anchor="middle" fill="#78350f">FS01, SQL01</text>
+<rect x="20" y="320" width="560" height="120" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="40" y="350" font-size="16" font-weight="800" fill="#14532d">Warstwa 2 (Tier 2): stacje robocze</text>
+<text x="40" y="374" font-size="12.5" fill="#14532d">laptopy i komputery pracowników, poczta, internet</text>
+<text x="40" y="396" font-size="12.5" fill="#14532d">najbardziej narażona: phishing, złośliwe pliki</text>
+<rect x="40" y="406" width="130" height="24" rx="6" fill="#ffffff" stroke="#16a34a"/><text x="105" y="423" font-size="12" text-anchor="middle" fill="#14532d">WAW-KS-01</text>
+<g font-size="12" text-anchor="middle">
+<rect x="620" y="40" width="260" height="80" rx="12" fill="#ffffff" stroke="#dc2626" stroke-width="2"/>
+<text x="750" y="66" font-weight="700" fill="#7f1d1d">konto adm0-anna</text>
+<text x="750" y="86" fill="#334155">tylko z SAW, tylko na warstwę 0</text>
+<text x="750" y="106" fill="#334155">członek Domain Admins</text>
+<rect x="620" y="190" width="260" height="80" rx="12" fill="#ffffff" stroke="#d97706" stroke-width="2"/>
+<text x="750" y="216" font-weight="700" fill="#78350f">konto adm1-anna</text>
+<text x="750" y="236" fill="#334155">administruje tylko serwerami</text>
+<text x="750" y="256" fill="#334155">bez praw do kontrolerów</text>
+<rect x="620" y="340" width="260" height="80" rx="12" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
+<text x="750" y="366" font-weight="700" fill="#14532d">konto anna (codzienne)</text>
+<text x="750" y="386" fill="#334155">poczta, przeglądarka, praca</text>
+<text x="750" y="406" fill="#334155">bez uprawnień administratora</text>
+</g>
+<g stroke-width="2.5"><line x1="618" y1="80" x2="584" y2="80" stroke="#16a34a"/><line x1="618" y1="230" x2="584" y2="230" stroke="#16a34a"/><line x1="618" y1="380" x2="584" y2="380" stroke="#16a34a"/></g>
+<path d="M500,140 C520,230 520,300 470,360" fill="none" stroke="#dc2626" stroke-width="3" stroke-dasharray="8 5" marker-end="url(#f5a)"/>
+<circle cx="514" cy="250" r="17" fill="#dc2626"/>
+<path d="M505,241 L523,259 M523,241 L505,259" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+<text x="310" y="152" font-size="12" font-weight="700" fill="#b91c1c" text-anchor="middle">NIGDY: konto warstwy 0 na stacji warstwy 2</text>
+<text x="310" y="310" font-size="12" fill="#b91c1c" text-anchor="middle">hash admina zostałby w pamięci laptopa (LSASS)</text>
+</svg>
+<figcaption>Rys. 5. Model warstwowy. Jedna osoba ma osobne konta do każdej warstwy, a każde konto loguje się tylko do swojej. Admin domeny nie loguje się na zwykły laptop, nawet „na chwilę”.</figcaption>
+</figure>
+
+<div class="tldr">
+<p><strong>W skrócie:</strong> uprawnienia nadajesz grupom (AGDLP), nie ludziom. Każdy ma minimum potrzebnych praw. Administratorzy mają osobne konta, pracują z SAW, a uprawnienia dostają na chwilę (JIT).</p>
+</div>
+
+<h2>7. AD w Security+: typowe ataki i podstawowy hardening</h2>
+
+<p>Raporty z testów penetracyjnych często kończą się zdaniem „uzyskano uprawnienia Domain Admin”. Droga zwykle wygląda podobnie: przejęte zwykłe konto, potem ruch boczny (lateral movement) po kolejnych komputerach, aż do konta administratora domeny. Poniżej ataki, które trzeba znać na egzamin i w pracy.</p>
+
+<h3>Password spraying</h3>
+<p>Atakujący nie zgaduje wielu haseł do jednego konta, bo to szybko zablokowałoby konto. Zamiast tego próbuje <strong>jednego popularnego hasła na wielu kontach</strong>, na przykład „Zima2026!” na 3000 kontach, po jednej próbie co kilka godzin. Blokada konta po kilku błędach (lockout) nie zadziała, bo żadne konto nie przekroczy progu. Pomaga MFA, zakaz popularnych haseł i wykrywanie wielu nieudanych logowań z jednego źródła na różne konta. Nie myl z <strong>credential stuffing</strong>, który używa par login i hasło z cudzych wycieków.</p>
+
+<h3>Kerberoasting</h3>
+<p>Każdy zalogowany użytkownik domeny może poprosić TGS o bilet do dowolnej usługi (krok 3 z rysunku 2). Część takiego biletu jest zaszyfrowana kluczem pochodzącym z hasła <strong>konta usługi (service account)</strong>. Atakujący pobiera bilet i łamie go <strong>offline</strong>, na własnym sprzęcie, bez limitu prób i bez blokad. Jeśli konto usługi ma słabe hasło, atakujący je pozna, a konta usług często mają szerokie uprawnienia. Obrona: długie, losowe hasła kont usług (najlepiej zarządzane przez system konta gMSA, które same zmieniają hasło), silne szyfrowanie AES zamiast RC4 i najmniejsze uprawnienia dla kont usług.</p>
+
+<h3>Pass the hash i kradzież biletów</h3>
+<p>W ataku <strong>pass the hash</strong> atakujący nie zna hasła, tylko jego hash, na przykład wyciągnięty z pamięci procesu LSASS na przejętym komputerze. Ponieważ NTLM liczy odpowiedź z samego hasha, to wystarczy do zalogowania się na inne maszyny. To rodzaj <strong>ataku powtórzeniowego na poświadczenia (credential replay)</strong>. Kerberos ma własne odmiany:</p>
+<ul>
+<li><strong>pass the ticket</strong>: kradzież i ponowne użycie biletu Kerberosa,</li>
+<li><strong>overpass the hash</strong>: użycie hasha NTLM, żeby dostać prawdziwe bilety Kerberosa od KDC,</li>
+<li><strong>Golden Ticket</strong>: sfałszowany TGT, który daje dostęp w całej domenie. Wymaga klucza specjalnego konta <code>krbtgt</code>, którym KDC podpisuje TGT,</li>
+<li><strong>Silver Ticket</strong>: sfałszowany bilet do jednej konkretnej usługi.</li>
+</ul>
+<p>Dlatego konto administratora domeny nie może logować się na zwykłe stacje (rysunek 5). Jeśli tam się zaloguje, jego hash zostaje w pamięci i czeka na atakującego.</p>
+
+<h3>Podstawowy hardening AD</h3>
+<p>Lista na początek, od najważniejszych:</p>
+<ol>
+<li><strong>MFA</strong>, zwłaszcza dla dostępu zdalnego i kont uprzywilejowanych. Najlepiej klucze FIDO2, odporne na phishing.</li>
+<li><strong>Osobne konta administratorów</strong> według warstw, praca z SAW, brak stałych uprawnień (JIT, PAM). Mało osób w Domain Admins.</li>
+<li><strong>Ochrona poświadczeń</strong>: Credential Guard, ochrona procesu LSASS i EDR (wymienione na slajdach jako ochrona przed pass the hash). Unikalne hasło lokalnego administratora na każdym komputerze (Windows LAPS).</li>
+<li><strong>Ograniczenie NTLM</strong>, a docelowo jego wyłączenie. Wymuszenie LDAPS albo podpisywania LDAP zamiast prostego wiązania (simple bind), w którym hasło idzie otwartym tekstem.</li>
+<li><strong>Polityka haseł i blokad</strong> ustawiona w GPO domeny: długie hasła, lista zakazanych haseł, rozsądny próg blokady.</li>
+<li><strong>Konta usług</strong> jako gMSA albo z długimi losowymi hasłami i najmniejszymi uprawnieniami (obrona przed Kerberoastingiem).</li>
+<li><strong>Kontrola GPO i delegacji</strong>: kto może edytować GPO i zarządzać OU. Okresowe przeglądy uprawnień i członkostwa w grupach.</li>
+<li><strong>Monitorowanie</strong> logów kontrolerów domeny w SIEM: nieudane logowania na wiele kont, nowe konta w grupach administracyjnych, nietypowe żądania biletów.</li>
+<li><strong>Kopie zapasowe kontrolerów domeny</strong>, chronione jak sam DC i odłączone od sieci. Ransomware często celuje w kopie.</li>
+</ol>
+
+<blockquote><p><strong>Na egzaminie:</strong> jedno hasło na wielu kontach, bez blokad = password spraying. Skradziony hash użyty bez hasła = pass the hash. Sfałszowany TGT i dostęp do całej domeny = Golden Ticket. Bilet do jednej usługi = Silver Ticket. Hasło szyfrowane certyfikatem na porcie 636 = LDAPS.</p></blockquote>
+
+<h2>8. Słowniczek PL / EN</h2>
+
+<table>
+<thead><tr><th>Polski</th><th>English</th><th>W jednym zdaniu</th></tr></thead>
+<tbody>
+<tr><td>usługa katalogowa</td><td>directory service</td><td>centralna baza użytkowników, komputerów i grup</td></tr>
+<tr><td>las</td><td>forest</td><td>zbiór drzew domen, granica bezpieczeństwa AD</td></tr>
+<tr><td>drzewo</td><td>tree</td><td>domeny we wspólnej przestrzeni nazw DNS</td></tr>
+<tr><td>domena</td><td>domain</td><td>zasoby ze wspólną bazą katalogu i zasadami</td></tr>
+<tr><td>jednostka organizacyjna</td><td>Organizational Unit (OU)</td><td>folder w domenie, do którego podpina się GPO</td></tr>
+<tr><td>obiekt</td><td>object</td><td>pojedynczy element katalogu: konto, komputer, grupa</td></tr>
+<tr><td>identyfikator zabezpieczeń</td><td>Security Identifier (SID)</td><td>unikalny numer obiektu, do którego przypisuje się prawa</td></tr>
+<tr><td>nazwa wyróżniająca</td><td>Distinguished Name (DN)</td><td>pełny adres obiektu w katalogu, np. CN=…,OU=…,DC=…</td></tr>
+<tr><td>kontroler domeny</td><td>Domain Controller (DC)</td><td>serwer z kopią bazy AD, obsługuje logowanie</td></tr>
+<tr><td>serwer członkowski</td><td>member server</td><td>serwer w domenie bez kopii bazy AD</td></tr>
+<tr><td>replikacja</td><td>replication</td><td>kopiowanie zmian między kontrolerami domeny</td></tr>
+<tr><td>lokacja</td><td>site</td><td>fizyczne miejsce sieci, np. jedno biuro</td></tr>
+<tr><td>zasady grupy</td><td>Group Policy, GPO</td><td>centralnie wymuszane ustawienia komputerów i użytkowników</td></tr>
+<tr><td>kolejność LSDOU</td><td>Local, Site, Domain, OU</td><td>porządek stosowania GPO, ostatnie wygrywa</td></tr>
+<tr><td>centrum dystrybucji kluczy</td><td>Key Distribution Center (KDC)</td><td>wydaje bilety Kerberosa, w AD to DC</td></tr>
+<tr><td>bilet do uzyskiwania biletów</td><td>Ticket Granting Ticket (TGT)</td><td>„opaska” po zalogowaniu, ważna przez dzień pracy</td></tr>
+<tr><td>bilet usługi</td><td>service ticket</td><td>przepustka do jednej konkretnej usługi</td></tr>
+<tr><td>jednokrotne logowanie</td><td>Single Sign-On (SSO)</td><td>jedno logowanie, wiele systemów</td></tr>
+<tr><td>uznaniowa kontrola dostępu</td><td>Discretionary Access Control (DAC)</td><td>o prawach decyduje właściciel zasobu</td></tr>
+<tr><td>kontrola dostępu oparta na rolach</td><td>Role-Based Access Control (RBAC)</td><td>prawa przez role, w AD przez grupy</td></tr>
+<tr><td>zasada najmniejszych uprawnień</td><td>principle of least privilege</td><td>tylko tyle praw, ile potrzeba do pracy</td></tr>
+<tr><td>narastanie uprawnień</td><td>authorization creep</td><td>zbieranie praw przy kolejnych zmianach ról</td></tr>
+<tr><td>zarządzanie dostępem uprzywilejowanym</td><td>Privileged Access Management (PAM)</td><td>ochrona kont administratorów</td></tr>
+<tr><td>dostęp na żądanie</td><td>Just-in-Time (JIT)</td><td>uprawnienia na chwilę i do jednego zadania</td></tr>
+<tr><td>bezpieczna stacja administracyjna</td><td>Secure Administrative Workstation (SAW)</td><td>osobny komputer tylko do administracji</td></tr>
+<tr><td>rozpylanie haseł</td><td>password spraying</td><td>jedno hasło na wielu kontach, omija blokady</td></tr>
+<tr><td>przekazanie skrótu</td><td>pass the hash</td><td>logowanie skradzionym hashem bez znajomości hasła</td></tr>
+<tr><td>Kerberoasting</td><td>Kerberoasting</td><td>łamanie offline biletów kont usług</td></tr>
+<tr><td>ruch boczny</td><td>lateral movement</td><td>przeskakiwanie z komputera na komputer w sieci</td></tr>
+</tbody>
+</table>

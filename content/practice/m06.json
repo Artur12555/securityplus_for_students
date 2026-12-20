@@ -1,0 +1,1359 @@
+{
+  "module": "m06",
+  "title": "Moduł 6: Bezpieczna architektura sieci w chmurze",
+  "questions": [
+    {
+      "id": "p06-001",
+      "module": "m06",
+      "lesson": "6.1",
+      "domain": 3,
+      "objective": "3.1",
+      "difficulty": 1,
+      "question": "Firma wynajmuje sprzęt przeznaczony wyłącznie dla siebie, ale stoi on w centrum danych dostawcy, a nie we własnej serwerowni. Który model wdrożenia chmury to opisuje?",
+      "options": [
+        "Multi-tenant public cloud",
+        "Community cloud",
+        "Hosted private cloud",
+        "Hybrid cloud"
+      ],
+      "correct": 2,
+      "justification": "Hosted private to sprzęt dedykowany jednemu klientowi, który stoi w centrum danych dostawcy. Public cloud jest multi-tenant, więc zasoby dzieli wielu klientów. Z community cloud korzysta wspólnie kilka organizacji o podobnych wymaganiach. Hybrid cloud łączy co najmniej dwa modele.",
+      "tags": [
+        "hosted private",
+        "deployment model"
+      ]
+    },
+    {
+      "id": "p06-002",
+      "module": "m06",
+      "lesson": "6.1",
+      "domain": 3,
+      "objective": "3.1",
+      "difficulty": 1,
+      "question": "Który model wdrożenia chmury jest z definicji multi-tenant, czyli jego zasoby dzieli wielu klientów dostawcy?",
+      "options": [
+        "Hosted private cloud",
+        "Private cloud",
+        "Public cloud",
+        "Single-tenant cloud"
+      ],
+      "correct": 2,
+      "justification": "Wśród modeli wdrożenia chmura publiczna to model multi-tenant, czyli opartą na współdzielonej infrastrukturze. Private i hosted private to modele dla jednej organizacji, a single-tenant oznacza infrastrukturę dedykowaną jednemu klientowi.",
+      "tags": [
+        "public cloud",
+        "multi-tenant",
+        "deployment model"
+      ]
+    },
+    {
+      "id": "p06-003",
+      "module": "m06",
+      "lesson": "6.1",
+      "domain": 3,
+      "objective": "3.1",
+      "difficulty": 2,
+      "question": "Bank trzyma Active Directory we własnej serwerowni, pocztę ma w Microsoft 365, a nowe aplikacje uruchamia w AWS. Który model wdrożenia opisuje to środowisko?",
+      "options": [
+        "Community cloud",
+        "Hosted private cloud",
+        "Multi-tenant public cloud",
+        "Hybrid cloud"
+      ],
+      "correct": 3,
+      "justification": "Połączenie infrastruktury lokalnej z usługami chmury publicznej to model hybrydowy, w firmach najczęstszy. Community cloud dotyczy kilku organizacji o wspólnych wymaganiach. Hosted private to dedykowany sprzęt u dostawcy. Sama chmura publiczna multi-tenant nie obejmuje zasobów lokalnych.",
+      "tags": [
+        "hybrid cloud",
+        "deployment model"
+      ]
+    },
+    {
+      "id": "p06-004",
+      "module": "m06",
+      "lesson": "6.1",
+      "domain": 3,
+      "objective": "3.1",
+      "difficulty": 2,
+      "question": "Startup ma mały budżet i akceptuje to, że jego zasoby działają na tej samej infrastrukturze co zasoby innych klientów dostawcy. Którą architekturę wybierze, aby NAJBARDZIEJ obniżyć koszty?",
+      "options": [
+        "Single-tenant architecture",
+        "Multi-tenant architecture",
+        "Hosted private cloud",
+        "On-premises private cloud"
+      ],
+      "correct": 1,
+      "justification": "Multi-tenant oznacza współdzieloną infrastrukturę, a to wychodzi taniej. Single-tenant i hosted private dają dedykowaną infrastrukturę, czyli lepszą izolację za wyższą cenę. Prywatna chmura we własnym centrum danych wymaga własnych inwestycji w sprzęt.",
+      "tags": [
+        "multi-tenant",
+        "cost"
+      ]
+    },
+    {
+      "id": "p06-005",
+      "module": "m06",
+      "lesson": "6.1",
+      "domain": 3,
+      "objective": "3.1",
+      "difficulty": 3,
+      "question": "Zespół ocenia ryzyka przeniesienia aplikacji do chmury publicznej w architekturze multi-tenant. Które ryzyko jest NAJBARDZIEJ charakterystyczne dla tej architektury?",
+      "options": [
+        "Wysoki koszt dedykowanego sprzętu",
+        "Słaba izolacja między najemcami",
+        "Brak możliwości skalowania zasobów",
+        "Obowiązek łatania hiperwizora"
+      ],
+      "correct": 1,
+      "justification": "W multi-tenant wielu klientów dzieli tę samą infrastrukturę, więc głównym ryzykiem jest słaba izolacja między najemcami. Wysoki koszt dedykowanego sprzętu dotyczy single-tenant. Multi-tenant skaluje się dobrze, a łatanie hiperwizora w chmurze publicznej należy do dostawcy.",
+      "tags": [
+        "multi-tenant",
+        "tenant isolation"
+      ]
+    },
+    {
+      "id": "p06-006",
+      "module": "m06",
+      "lesson": "6.1",
+      "domain": 3,
+      "objective": "3.1",
+      "difficulty": 2,
+      "question": "Zespół przenosi przetwarzanie zamówień do architektury serverless. Za co NADAL odpowiada ten zespół?",
+      "options": [
+        "Łatanie systemu na serwerach",
+        "Skalowanie mocy obliczeniowej",
+        "Fizyczna ochrona serwerowni",
+        "Kod funkcji i jej uprawnienia"
+      ],
+      "correct": 3,
+      "justification": "W serverless dostawca zarządza infrastrukturą i ją skaluje, a za fizyczne bezpieczeństwo odpowiada zawsze dostawca. Po stronie zespołu zostaje to, co sam wdraża i konfiguruje, czyli kod funkcji i dostęp do zasobów. Łatanie serwerów, skalowanie mocy i ochrona serwerowni należą do dostawcy.",
+      "tags": [
+        "serverless",
+        "shared responsibility"
+      ]
+    },
+    {
+      "id": "p06-007",
+      "module": "m06",
+      "lesson": "6.1",
+      "domain": 3,
+      "objective": "3.1",
+      "difficulty": 1,
+      "question": "Firma uruchamia w chmurze maszyny wirtualne z systemem operacyjnym, który sama wybrała i wdrożyła. Kto odpowiada za ochronę tego systemu operacyjnego?",
+      "options": [
+        "Klient usługi chmurowej",
+        "Dostawca usługi chmurowej",
+        "Operator centrum danych",
+        "Audytor zgodności dostawcy"
+      ],
+      "correct": 0,
+      "justification": "Lista obowiązków klienta obejmuje ochronę systemów operacyjnych, gdy to klient je wdraża. Dostawca i operator centrum danych zabezpieczają sprzęt, centra danych i infrastrukturę pod spodem, a audytor tylko ocenia zgodność.",
+      "tags": [
+        "customer responsibilities",
+        "operating system",
+        "shared responsibility"
+      ]
+    },
+    {
+      "id": "p06-008",
+      "module": "m06",
+      "lesson": "6.1",
+      "domain": 3,
+      "objective": "3.1",
+      "difficulty": 2,
+      "question": "Firma przechowuje pliki w usłudze storage dostawcy chmury. Które zadanie z tego obszaru należy do dostawcy, a nie do klienta?",
+      "options": [
+        "Konfiguracja szyfrowania i ochrona kluczy",
+        "Kontrola dostępu użytkowników do plików",
+        "Backup i odtwarzanie samego storage chmury",
+        "Wybór regionu przechowywania plików"
+      ],
+      "correct": 2,
+      "justification": "Wśród obowiązków dostawcy jest backup i odtwarzanie storage chmury. Szyfrowanie z ochroną kluczy, kontrola dostępu użytkowników i usług do zasobów oraz wybór lokalizacji geograficznej danych są na liście obowiązków klienta.",
+      "tags": [
+        "CSP responsibilities",
+        "backup",
+        "shared responsibility"
+      ]
+    },
+    {
+      "id": "p06-009",
+      "module": "m06",
+      "lesson": "6.1",
+      "domain": 3,
+      "objective": "3.1",
+      "difficulty": 3,
+      "question": "Przed migracją do chmury zespół nie ustalił, które zabezpieczenia należą do niego, a które do dostawcy. Jakie ryzyko NAJBARDZIEJ z tego wynika?",
+      "options": [
+        "Uzależnienie od jednego dostawcy",
+        "Luki, których nikt nie zabezpiecza",
+        "Utrata suwerenności nad danymi",
+        "Wyższy koszt infrastruktury"
+      ],
+      "correct": 1,
+      "justification": "Model shared responsibility dzieli odpowiedzialność za bezpieczeństwo między klienta i dostawcę, a ustalenie granicy jest konieczne, żeby nie wprowadzić podatności do środowiska. Bez tego część kontroli nie ma właściciela. Uzależnienie od dostawcy, suwerenność danych i koszt to inne kryteria wyboru architektury, które z nieznajomości granicy nie wynikają.",
+      "tags": [
+        "shared responsibility",
+        "responsibility matrix"
+      ]
+    },
+    {
+      "id": "p06-010",
+      "module": "m06",
+      "lesson": "6.1",
+      "domain": 3,
+      "objective": "3.1",
+      "difficulty": 3,
+      "question": "Atakujący wykorzystał podatność w infrastrukturze centrum danych dostawcy chmury, wspólnej dla wielu klientów. Kto odpowiada za monitoring i reagowanie na incydent w tej warstwie?",
+      "options": [
+        "Klient z największym kontem",
+        "Każdy klient osobno",
+        "Dostawca usługi chmurowej",
+        "Audytor zgodności klienta"
+      ],
+      "correct": 2,
+      "justification": "Bezpieczeństwo, monitoring i reagowanie na incydenty dotyczące infrastruktury są na liście obowiązków dostawcy, podobnie jak izolacja zasobów między najemcami. Klienci odpowiadają za swoje tożsamości, dane, konfigurację i klucze, a nie za wspólną infrastrukturę. Audytor nie prowadzi obsługi incydentów.",
+      "tags": [
+        "CSP responsibilities",
+        "incident response"
+      ]
+    },
+    {
+      "id": "p06-011",
+      "module": "m06",
+      "lesson": "6.1",
+      "domain": 3,
+      "objective": "3.1",
+      "difficulty": 2,
+      "question": "Firma z UE uruchomiła usługę w chmurze publicznej, a dane osobowe trafiły do regionu poza UE, co narusza wymagania RODO. Kto w modelu shared responsibility odpowiadał za wybór tej lokalizacji?",
+      "options": [
+        "Dostawca usługi chmurowej",
+        "Operator centrum danych",
+        "Audytor zgodności dostawcy",
+        "Klient usługi chmurowej"
+      ],
+      "correct": 3,
+      "justification": "Do obowiązków klienta należy konfigurowanie lokalizacji geograficznej przechowywania danych i uruchamiania usług. To decyzja klienta, która wpływa na suwerenność danych. Dostawca i operator centrum danych zabezpieczają regiony, ale ich nie wybierają za klienta. Audytor tylko ocenia zgodność.",
+      "tags": [
+        "shared responsibility",
+        "data sovereignty"
+      ]
+    },
+    {
+      "id": "p06-012",
+      "module": "m06",
+      "lesson": "6.1",
+      "domain": 3,
+      "objective": "3.4",
+      "difficulty": 1,
+      "question": "Dostawca gwarantuje, że usługa storage będzie dostępna przez 99,99% czasu lub dłużej. Które pojęcie odpornej architektury to opisuje?",
+      "options": [
+        "Replication",
+        "High availability",
+        "Geo-redundant storage",
+        "Scalability"
+      ],
+      "correct": 1,
+      "justification": "High availability to storage udostępniony z gwarancją dostępności 99,99% lub wyższej. Replication to automatyczne kopiowanie danych między systemami, geo-redundant storage to kopia w innym regionie, a scalability to zdolność do wzrostu.",
+      "tags": [
+        "high availability",
+        "resilience"
+      ]
+    },
+    {
+      "id": "p06-013",
+      "module": "m06",
+      "lesson": "6.1",
+      "domain": 3,
+      "objective": "3.1",
+      "difficulty": 2,
+      "question": "Dane klientów wyciekły z zasobnika storage w chmurze, który administrator firmy ustawił jako publicznie dostępny. Kto ponosi odpowiedzialność za ten incydent?",
+      "options": [
+        "Dostawca, który hostuje storage",
+        "Klient, który skonfigurował zasób",
+        "Dostawca i klient w równych częściach",
+        "Producent oprogramowania storage"
+      ],
+      "correct": 1,
+      "justification": "Konfiguracja bezpieczeństwa danych i aplikacji oraz kontrola dostępu użytkowników i usług do zasobów chmurowych należą do klienta, dlatego za wyciek z publicznie ustawionego zasobu odpowiada klient. Dostawca odpowiada za infrastrukturę, a nie za ustawienia klienta. Nie ma tu podziału po równo, a producent oprogramowania nie konfigurował zasobu.",
+      "tags": [
+        "shared responsibility",
+        "misconfiguration"
+      ]
+    },
+    {
+      "id": "p06-014",
+      "module": "m06",
+      "lesson": "6.1",
+      "domain": 3,
+      "objective": "3.1",
+      "difficulty": 1,
+      "question": "Pięć szpitali wojewódzkich chce korzystać ze wspólnej infrastruktury chmurowej jednego dostawcy, bo podlegają tym samym wymaganiom zgodności dla danych medycznych. Który model wdrożenia NAJLEPIEJ do tego pasuje?",
+      "options": [
+        "Public cloud",
+        "Hosted private cloud",
+        "Hybrid cloud",
+        "Community cloud"
+      ],
+      "correct": 3,
+      "justification": "Community cloud to infrastruktura współdzielona przez kilka organizacji o wspólnych wymaganiach, na przykład zgodności. Public cloud dzieli wielu dowolnych klientów bez wspólnych wymagań. Hosted private to sprzęt dedykowany jednej organizacji, a hybrid cloud łączy co najmniej dwa modele.",
+      "tags": [
+        "community cloud",
+        "deployment model"
+      ]
+    },
+    {
+      "id": "p06-015",
+      "module": "m06",
+      "lesson": "6.1",
+      "domain": 3,
+      "objective": "3.1",
+      "difficulty": 1,
+      "question": "Firma korzysta z poczty dostarczanej w modelu SaaS. Które DWA obszary bezpieczeństwa NADAL należą do niej, a nie do dostawcy? (Wybierz DWIE.)",
+      "options": [
+        "Łatanie systemu operacyjnego serwerów",
+        "Utrzymanie kodu aplikacji pocztowej",
+        "Dane przechowywane w skrzynkach",
+        "Konta i uprawnienia użytkowników"
+      ],
+      "correct": [
+        2,
+        3
+      ],
+      "justification": "W SaaS dostawca daje gotową aplikację, ale za dane oraz za tożsamości i dostęp klient odpowiada zawsze. Łatanie systemu operacyjnego serwerów i utrzymanie kodu aplikacji należą w tym modelu do dostawcy.",
+      "tags": [
+        "SaaS",
+        "shared responsibility"
+      ]
+    },
+    {
+      "id": "p06-016",
+      "module": "m06",
+      "lesson": "6.1",
+      "domain": 3,
+      "objective": "3.1",
+      "difficulty": 3,
+      "question": "Zespół potrzebuje w chmurze pełnej kontroli nad systemem gościa: sam instaluje Linuksa, łata go i konfiguruje usługi. Który model usługi chmurowej NAJLEPIEJ to umożliwia?",
+      "options": [
+        "Infrastructure as a Service",
+        "Platform as a Service",
+        "Software as a Service",
+        "Function as a Service"
+      ],
+      "correct": 0,
+      "justification": "W IaaS klient dostaje maszyny wirtualne i sam zarządza systemem operacyjnym, aplikacjami i danymi. W PaaS dostawca utrzymuje platformę razem z systemem, a klient wnosi kod i dane. SaaS to gotowa aplikacja, a w FaaS klient wdraża tylko pojedyncze funkcje bez dostępu do systemu.",
+      "tags": [
+        "IaaS",
+        "service model"
+      ]
+    },
+    {
+      "id": "p06-017",
+      "module": "m06",
+      "lesson": "6.1",
+      "domain": 3,
+      "objective": "3.1",
+      "difficulty": 2,
+      "question": "Zespół dzieli dużą aplikację monolityczną na kilkadziesiąt mikrousług. Który skutek dla bezpieczeństwa NAJBARDZIEJ musi uwzględnić?",
+      "options": [
+        "Jeden błąd zatrzyma całą aplikację",
+        "Dostawca przejmie odpowiedzialność za kod",
+        "Więcej interfejsów API do zabezpieczenia",
+        "Zniknie potrzeba kontroli dostępu"
+      ],
+      "correct": 2,
+      "justification": "Mikrousługi zmniejszają zasięg skutków awarii, ale każda usługa wystawia własny interfejs API, więc rośnie liczba punktów do uwierzytelnienia i ochrony. Zatrzymanie całości przez jeden błąd to cecha monolitu, a nie mikrousług. Odpowiedzialność za kod zostaje przy zespole, a kontrola dostępu jest potrzebna dla każdej usługi.",
+      "tags": [
+        "microservices",
+        "attack surface",
+        "API"
+      ]
+    },
+    {
+      "id": "p06-018",
+      "module": "m06",
+      "lesson": "6.1",
+      "domain": 3,
+      "objective": "3.4",
+      "difficulty": 2,
+      "question": "Baza danych sklepu ma być automatycznie i na bieżąco kopiowana do drugiego systemu, który przejmie pracę po awarii pierwszego. Który mechanizm to zapewnia?",
+      "options": [
+        "Edge computing",
+        "Auto-scaling",
+        "Infrastructure as Code",
+        "Replication"
+      ],
+      "correct": 3,
+      "justification": "Replication to automatyczne kopiowanie danych między dwoma systemami przetwarzania i jest podstawą odporności, czyli utrzymania działania mimo awarii. Edge computing przenosi przetwarzanie bliżej źródła danych, auto-scaling dodaje zasoby przy obciążeniu, a IaC wdraża zasoby przez skrypty.",
+      "tags": [
+        "replication",
+        "resilience"
+      ]
+    },
+    {
+      "id": "p06-019",
+      "module": "m06",
+      "lesson": "6.1",
+      "domain": 3,
+      "objective": "3.4",
+      "difficulty": 2,
+      "question": "Aplikacja i jej baza danych działają dziś w jednym centrum danych dostawcy chmury. Firma chce, by usługa przetrwała pożar tego budynku bez utraty danych. Co NAJLEPIEJ to zapewni?",
+      "options": [
+        "Replikacja do innej strefy dostępności",
+        "Snapshot dysku w tym samym centrum",
+        "Więcej pamięci RAM dla serwera bazy",
+        "Auto-scaling instancji w tej strefie"
+      ],
+      "correct": 0,
+      "justification": "Replikacja do innej strefy dostępności, czyli do innego centrum danych w regionie, kopiuje dane poza budynek i daje wysoką dostępność. Snapshot w tym samym centrum danych zginie razem z budynkiem. Więcej pamięci poprawia wydajność, a auto-scaling dodaje instancje w tej samej strefie, więc żadne z nich nie chroni przed utratą budynku.",
+      "tags": [
+        "replication",
+        "high availability",
+        "resilience"
+      ]
+    },
+    {
+      "id": "p06-020",
+      "module": "m06",
+      "lesson": "6.1",
+      "domain": 2,
+      "objective": "2.4",
+      "difficulty": 1,
+      "question": "Który typ hiperwizora działa bezpośrednio na sprzęcie, bez systemu operacyjnego gospodarza?",
+      "options": [
+        "Type 2 hypervisor",
+        "Container engine",
+        "Application virtualization",
+        "Type 1 hypervisor"
+      ],
+      "correct": 3,
+      "justification": "Hiperwizor typu 1 (bare metal) działa bezpośrednio na sprzęcie, a typ 2 jest instalowany na systemie gospodarza. Silnik kontenerów to wirtualizacja na poziomie systemu operacyjnego, a wirtualizacja aplikacji strumieniuje aplikację z serwera do klienta.",
+      "tags": [
+        "hypervisor",
+        "Type 1"
+      ]
+    },
+    {
+      "id": "p06-021",
+      "module": "m06",
+      "lesson": "6.1",
+      "domain": 3,
+      "objective": "3.1",
+      "difficulty": 2,
+      "question": "Zespół wybiera platformę open source zamiast rozwiązania własnościowego dostawcy chmury. Który skutek tej decyzji NAJBARDZIEJ musi zaplanować?",
+      "options": [
+        "Silniejsze uzależnienie od dostawcy",
+        "Własne łatanie i utrzymanie kodu",
+        "Brak wglądu w kod źródłowy",
+        "Obowiązkowa migracja do chmury community"
+      ],
+      "correct": 1,
+      "justification": "Open source daje przejrzystość kodu i mniejsze ryzyko vendor lock-in, ale łatanie i utrzymanie spadają na zespół. Silniejsze uzależnienie od dostawcy to ryzyko rozwiązań własnościowych. Kod open source jest jawny, a wybór open source nie wymusza żadnego modelu wdrożenia chmury.",
+      "tags": [
+        "proprietary vs open source",
+        "patching"
+      ]
+    },
+    {
+      "id": "p06-022",
+      "module": "m06",
+      "lesson": "6.1",
+      "domain": 2,
+      "objective": "2.4",
+      "difficulty": 3,
+      "question": "Dostawca hostingu chce uruchomić na jednym fizycznym serwerze aplikacje dwóch klientów, którzy wymagają jak najsilniejszej izolacji od siebie. Co NAJLEPIEJ spełni ten wymóg?",
+      "options": [
+        "Osobne kontenery na hoście",
+        "Osobne maszyny wirtualne",
+        "Osobne mikrousługi w klastrze",
+        "Wspólna aplikacja strumieniowana"
+      ],
+      "correct": 1,
+      "justification": "Konteneryzacja to wirtualizacja na poziomie systemu operacyjnego, więc kontenery dzielą system hosta. Maszyna wirtualna ma własny system gościa na hiperwizorze, co daje silniejszą izolację klientów. Mikrousługi to wzorzec budowy aplikacji, nie mechanizm izolacji, a wspólna aplikacja strumieniowana nie rozdziela klientów.",
+      "tags": [
+        "virtual machine",
+        "containerization",
+        "isolation"
+      ]
+    },
+    {
+      "id": "p06-023",
+      "module": "m06",
+      "lesson": "6.1",
+      "domain": 2,
+      "objective": "2.4",
+      "difficulty": 2,
+      "question": "Atakujący wykorzystał podatność w jądrze systemu hosta, na którym działa kilkanaście kontenerów. Dlaczego skutki są szczególnie poważne?",
+      "options": [
+        "Każdy ma własny system gościa",
+        "Kontenery działają na typie 1",
+        "Kontenery wymagają typu 2",
+        "Kontenery dzielą jądro hosta"
+      ],
+      "correct": 3,
+      "justification": "Konteneryzacja to wirtualizacja na poziomie systemu operacyjnego, więc kontenery korzystają ze wspólnego jądra hosta i jedna podatność w jądrze dotyka wszystkich naraz. Własny system gościa ma maszyna wirtualna. Kontenery nie są hiperwizorem typu 1 ani nie wymagają hiperwizora typu 2.",
+      "tags": [
+        "containerization",
+        "kernel",
+        "container escape"
+      ]
+    },
+    {
+      "id": "p06-024",
+      "module": "m06",
+      "lesson": "6.1",
+      "domain": 3,
+      "objective": "3.1",
+      "difficulty": 1,
+      "question": "Jak nazywa się prywatny segment sieci udostępniony jednemu klientowi w chmurze publicznej?",
+      "options": [
+        "Virtual Private Cloud",
+        "Software-defined WAN",
+        "Community cloud",
+        "Microservices architecture"
+      ],
+      "correct": 0,
+      "justification": "Virtual Private Cloud (VPC) to prywatny segment sieci jednego klienta w chmurze publicznej. SD-WAN łączy lokalizacje tunelami przez różne łącza. Community cloud to model wdrożenia dla kilku organizacji, a mikrousługi to podejście do budowy aplikacji.",
+      "tags": [
+        "VPC",
+        "cloud architecture"
+      ]
+    },
+    {
+      "id": "p06-025",
+      "module": "m06",
+      "lesson": "6.1",
+      "domain": 3,
+      "objective": "3.1",
+      "difficulty": 1,
+      "question": "Zespół buduje aplikację jako zbiór małych, niezależnych usług, z których każda realizuje jedną funkcję biznesową. Jak nazywa się to podejście?",
+      "options": [
+        "Serverless computing",
+        "Application virtualization",
+        "Microservices",
+        "Containerization"
+      ],
+      "correct": 2,
+      "justification": "Mikrousługi to podejście do budowy aplikacji jako zbioru małych, niezależnych usług skupionych na konkretnej funkcji biznesowej. Serverless to model, w którym dostawca przydziela zasoby i nalicza opłaty za użycie, application virtualization strumieniuje aplikację z serwera, a konteneryzacja to sposób wdrożenia, nie wzorzec budowy aplikacji.",
+      "tags": [
+        "microservices",
+        "cloud architecture"
+      ]
+    },
+    {
+      "id": "p06-026",
+      "module": "m06",
+      "lesson": "6.1",
+      "domain": 3,
+      "objective": "3.4",
+      "difficulty": 2,
+      "question": "W czasie wyprzedaży ruch w sklepie rośnie kilkukrotnie w ciągu godziny. Firma chce, by chmura sama dodawała instancje i usuwała je po spadku ruchu. Którą technologię NAJLEPIEJ wybrać?",
+      "options": [
+        "Edge computing",
+        "Network functions virtualization",
+        "Infrastructure as Code",
+        "Auto-scaling"
+      ],
+      "correct": 3,
+      "justification": "Auto-scaling to jedna z technologii automatyzacji chmury, które zapewniają responsywność, bo sama dopasowuje liczbę zasobów do obciążenia. Edge computing przenosi przetwarzanie bliżej źródła danych, NFV wdraża funkcje sieciowe na VM i kontenerach, a IaC tworzy zasoby ze skryptów, ale nie reaguje sam na ruch.",
+      "tags": [
+        "auto-scaling",
+        "responsiveness"
+      ]
+    },
+    {
+      "id": "p06-027",
+      "module": "m06",
+      "lesson": "6.1",
+      "domain": 3,
+      "objective": "3.1",
+      "difficulty": 1,
+      "question": "Z którymi praktykami najściślej wiąże się Infrastructure as Code (IaC)?",
+      "options": [
+        "DevOps i CI/CD",
+        "SCADA i HMI",
+        "P2P i blockchain",
+        "Policy engine i PDP"
+      ],
+      "correct": 0,
+      "justification": "IaC, czyli wdrażanie zasobów przez skrypty, automatyzację i orkiestrację, jest ściśle związane z DevOps i CI/CD, a przykładem narzędzia jest Terraform. SCADA i HMI to elementy ICS, P2P i blockchain to przykłady decentralizacji, a policy engine i PDP należą do Zero Trust.",
+      "tags": [
+        "IaC",
+        "DevOps",
+        "CI/CD"
+      ]
+    },
+    {
+      "id": "p06-028",
+      "module": "m06",
+      "lesson": "6.1",
+      "domain": 3,
+      "objective": "3.1",
+      "difficulty": 2,
+      "question": "Administratorzy zmieniają ustawienia chmury ręcznie w konsoli, przez co środowiska testowe i produkcyjne coraz bardziej się różnią, a nikt nie wie, kto co zmienił. Co NAJLEPIEJ rozwiąże ten problem?",
+      "options": [
+        "Auto-scaling",
+        "Load balancing",
+        "Virtual Private Cloud",
+        "Infrastructure as Code"
+      ],
+      "correct": 3,
+      "justification": "Infrastructure as Code wdraża zasoby ze skryptów, więc każde środowisko powstaje z tego samego wzorca, a zmiany przechodzą przez repozytorium i da się je audytować. To ogranicza dryf konfiguracji. Auto-scaling i load balancing dbają o responsywność, a VPC wydziela segment sieci, ale żadne z nich nie ujednolica konfiguracji.",
+      "tags": [
+        "IaC",
+        "configuration drift"
+      ]
+    },
+    {
+      "id": "p06-029",
+      "module": "m06",
+      "lesson": "6.1",
+      "domain": 3,
+      "objective": "3.1",
+      "difficulty": 2,
+      "question": "Przed wyborem architektury zespół spisuje, kto będzie łatał, monitorował i obsługiwał incydenty w każdej warstwie usługi: firma czy dostawca. Które kryterium techniczne w ten sposób ocenia?",
+      "options": [
+        "Ease of recovery",
+        "Responsibility",
+        "Compute",
+        "Usability"
+      ],
+      "correct": 1,
+      "justification": "Responsibility określa podział obowiązków bezpieczeństwa między klienta i dostawcę w każdej warstwie usługi. Ease of recovery dotyczy szybkości powrotu do działania po awarii, compute mocy obliczeniowej, a usability wygody korzystania z rozwiązania.",
+      "tags": [
+        "responsibility",
+        "technical considerations"
+      ]
+    },
+    {
+      "id": "p06-030",
+      "module": "m06",
+      "lesson": "6.1",
+      "domain": 3,
+      "objective": "3.1",
+      "difficulty": 1,
+      "question": "Nowy system przesyłania plików w chmurze jest bezpieczny, ale tak uciążliwy, że pracownicy zaczęli wysyłać dokumenty przez prywatne dyski. Które kryterium techniczne architektury pominięto przy wyborze?",
+      "options": [
+        "Compute",
+        "Usability",
+        "Power",
+        "Resilience"
+      ],
+      "correct": 1,
+      "justification": "Usability to wygoda korzystania z rozwiązania. Gdy jest zbyt uciążliwe, użytkownicy obchodzą je własnymi narzędziami, czyli tworzą shadow IT. Compute i power dotyczą mocy obliczeniowej i zasilania, a resilience zdolności do działania mimo awarii.",
+      "tags": [
+        "usability",
+        "shadow IT"
+      ]
+    },
+    {
+      "id": "p06-031",
+      "module": "m06",
+      "lesson": "6.1",
+      "domain": 3,
+      "objective": "3.1",
+      "difficulty": 3,
+      "question": "Firma spodziewa się dziesięciokrotnego wzrostu liczby klientów w ciągu roku i chce, by nowa architektura to udźwignęła bez przebudowy. Które kryterium biznesowe jest tu NAJWAŻNIEJSZE?",
+      "options": [
+        "Ownership",
+        "Data sovereignty",
+        "Data classification",
+        "Scalability"
+      ],
+      "correct": 3,
+      "justification": "Scalability to zdolność architektury do obsłużenia większego obciążenia bez przebudowy. Ownership mówi, kto posiada infrastrukturę, data sovereignty, prawu którego kraju podlegają dane, a data classification, które dane wolno umieścić w danej chmurze.",
+      "tags": [
+        "scalability",
+        "business considerations"
+      ]
+    },
+    {
+      "id": "p06-032",
+      "module": "m06",
+      "lesson": "6.1",
+      "domain": 3,
+      "objective": "3.1",
+      "difficulty": 1,
+      "question": "Firma chce postawić nowy klaster serwerów we własnej serwerowni, ale budynek ma ograniczony przydział mocy elektrycznej i chłodzenia. Które kryterium techniczne architektury NAJBARDZIEJ ogranicza ten plan?",
+      "options": [
+        "Power",
+        "Usability",
+        "Ownership",
+        "Responsibility"
+      ],
+      "correct": 0,
+      "justification": "Power, czyli wymagania dotyczące zasilania, przesądza przy ograniczonym przydziale mocy, czy serwerownia udźwignie nowy sprzęt. Usability dotyczy wygody korzystania, a responsibility podziału obowiązków. Ownership to kryterium biznesowe mówiące, kto posiada infrastrukturę.",
+      "tags": [
+        "power",
+        "technical considerations"
+      ]
+    },
+    {
+      "id": "p06-033",
+      "module": "m06",
+      "lesson": "6.1",
+      "domain": 3,
+      "objective": "3.1",
+      "difficulty": 2,
+      "question": "Zarząd chce, by firma była właścicielem sprzętu, na którym działa system, i sama decydowała o jego wymianie, nawet kosztem wyższych wydatków. Które kryterium biznesowe architektury opisuje to wymaganie?",
+      "options": [
+        "Cost",
+        "Scalability",
+        "Ownership",
+        "Risk"
+      ],
+      "correct": 2,
+      "justification": "Ownership dotyczy tego, kto posiada infrastrukturę i podejmuje decyzje o niej. Koszt zarząd świadomie odsuwa na dalszy plan, scalability to zdolność do wzrostu bez przebudowy, a risk to ocena zagrożeń dla organizacji, a nie wymóg posiadania sprzętu.",
+      "tags": [
+        "ownership",
+        "business considerations"
+      ]
+    },
+    {
+      "id": "p06-034",
+      "module": "m06",
+      "lesson": "6.1",
+      "domain": 3,
+      "objective": "3.1",
+      "difficulty": 2,
+      "question": "Przed migracją CISO chce ustalić, które zbiory danych w ogóle mogą trafić do chmury publicznej. Które kryterium biznesowe o tym rozstrzyga?",
+      "options": [
+        "Scalability",
+        "Environmental requirements",
+        "Data classification",
+        "Ownership"
+      ],
+      "correct": 2,
+      "justification": "Klasyfikacja danych decyduje, co można umieścić w danej chmurze. Skalowalność mówi o wzroście obciążenia, wymagania środowiskowe o warunkach pracy, a własność o tym, kto posiada infrastrukturę. Żadne z nich nie mówi, czy dane wolno tam przenieść.",
+      "tags": [
+        "data classification",
+        "business considerations"
+      ]
+    },
+    {
+      "id": "p06-035",
+      "module": "m06",
+      "lesson": "6.1",
+      "domain": 3,
+      "objective": "3.1",
+      "difficulty": 3,
+      "question": "Aplikacja do generowania raportów uruchamia się kilka razy dziennie na kilka sekund. Firma nie chce zarządzać serwerami i chce płacić tylko za faktyczne wykonanie kodu. Który model NAJLEPIEJ to spełnia?",
+      "options": [
+        "Serverless computing",
+        "Virtual Private Cloud",
+        "Hosted private cloud",
+        "Maszyny wirtualne w IaaS"
+      ],
+      "correct": 0,
+      "justification": "W serverless dostawca zarządza infrastrukturą, sam przydziela zasoby i nalicza opłaty tylko za faktyczne użycie aplikacji. VPC to prywatny segment sieci, a nie model rozliczeń. Hosted private cloud to dedykowany sprzęt opłacany niezależnie od użycia, a maszyny wirtualne w IaaS działają cały czas i wymagają zarządzania systemem.",
+      "tags": [
+        "serverless",
+        "cost"
+      ]
+    },
+    {
+      "id": "p06-036",
+      "module": "m06",
+      "lesson": "6.1",
+      "domain": 3,
+      "objective": "3.1",
+      "difficulty": 1,
+      "question": "Które z poniższych kryteriów wyboru architektury chmurowej jest TECHNICZNE, a nie biznesowe?",
+      "options": [
+        "Data sovereignty",
+        "Cost",
+        "Ownership",
+        "Ease of recovery"
+      ],
+      "correct": 3,
+      "justification": "Kryteria techniczne to między innymi availability, resilience, ease of recovery, responsibility, usability, power i compute oraz proprietary vs open source. Data sovereignty, koszt i własność należą do kryteriów biznesowych.",
+      "tags": [
+        "technical considerations",
+        "cloud architecture"
+      ]
+    },
+    {
+      "id": "p06-037",
+      "module": "m06",
+      "lesson": "6.1",
+      "domain": 3,
+      "objective": "3.1",
+      "difficulty": 2,
+      "question": "Które DWA zadania należą do klienta usługi chmurowej, a nie do dostawcy? (Wybierz DWIE.)",
+      "options": [
+        "Podstawowa ochrona sieci przed DDoS",
+        "Wybór regionu przechowywania danych",
+        "Izolacja zasobów między najemcami",
+        "Zarządzanie tożsamościami użytkowników"
+      ],
+      "correct": [
+        1,
+        3
+      ],
+      "justification": "Do klienta należy zarządzanie tożsamościami użytkowników i wybór lokalizacji geograficznej danych i usług. Podstawowa ochrona przed DDoS oraz izolacja zasobów między najemcami są na liście obowiązków dostawcy.",
+      "tags": [
+        "shared responsibility",
+        "customer responsibilities"
+      ]
+    },
+    {
+      "id": "p06-038",
+      "module": "m06",
+      "lesson": "6.1",
+      "domain": 3,
+      "objective": "3.1",
+      "difficulty": 2,
+      "question": "Którą cechę przypisuje się architekturze hybrydowej, łączącej infrastrukturę publiczną i prywatną?",
+      "options": [
+        "Najwyższe bezpieczeństwo dzięki dedykowanemu sprzętowi",
+        "Elastyczność wynikająca z połączenia obu modeli",
+        "Najniższy koszt dzięki infrastrukturze wspólnej",
+        "Dostawca sam zarządza całością i ją skaluje"
+      ],
+      "correct": 1,
+      "justification": "Architektura hybrydowa łączy infrastrukturę publiczną i prywatną i jest opisywana jako elastyczna. Najwyższe bezpieczeństwo dzięki dedykowanej infrastrukturze to cecha single-tenant, najniższy koszt dzięki współdzieleniu to multi-tenant, a zarządzanie i skalowanie całości przez dostawcę to serverless.",
+      "tags": [
+        "hybrid architecture",
+        "security considerations"
+      ]
+    },
+    {
+      "id": "p06-039",
+      "module": "m06",
+      "lesson": "6.2",
+      "domain": 2,
+      "objective": "2.4",
+      "difficulty": 1,
+      "question": "Kamery IP w biurze zostały przejęte przez botnet i użyte do ataku DDoS. Okazało się, że działały na fabrycznych loginach i hasłach. Jaka słabość umożliwiła przejęcie?",
+      "options": [
+        "Brak szyfrowania dysku kamer",
+        "Domyślne dane logowania",
+        "Zbyt krótki klucz TLS",
+        "Brak redundantnego zasilania"
+      ],
+      "correct": 1,
+      "justification": "Kamery działały na fabrycznych danych logowania, a to błędna konfiguracja, którą botnety takie jak Mirai wykorzystują masowo. Szyfrowanie dysku chroni dane w spoczynku, a nie dostęp do panelu. Długość klucza TLS nie ma znaczenia, gdy napastnik zna hasło, a redundantne zasilanie dotyczy dostępności, nie przejęcia urządzenia.",
+      "tags": [
+        "IoT",
+        "default credentials",
+        "misconfiguration"
+      ]
+    },
+    {
+      "id": "p06-040",
+      "module": "m06",
+      "lesson": "6.2",
+      "domain": 3,
+      "objective": "3.1",
+      "difficulty": 2,
+      "question": "Elektrownia, stacja uzdatniania wody i linia produkcyjna używają systemów, które sterują procesami fizycznymi, a nie tylko przetwarzają dane. Jak nazywa się tę kategorię systemów?",
+      "options": [
+        "Software as a service",
+        "Infrastructure as Code",
+        "Operational technology",
+        "Microservices architecture"
+      ],
+      "correct": 2,
+      "justification": "Operational technology (OT) to systemy sterujące procesami fizycznymi, takie jak ICS i SCADA w energetyce, wodociągach i produkcji. SaaS to gotowa aplikacja dostarczana z chmury, IaC to wdrażanie zasobów ze skryptów, a mikrousługi to sposób budowy aplikacji.",
+      "tags": [
+        "OT",
+        "ICS"
+      ]
+    },
+    {
+      "id": "p06-041",
+      "module": "m06",
+      "lesson": "6.2",
+      "domain": 2,
+      "objective": "2.3",
+      "difficulty": 1,
+      "question": "Napastnik dostał się do sieci firmy przez inteligentny czujnik temperatury w serwerowni, który miał nieaktualny firmware. Do której kategorii wektorów zagrożeń NAJLEPIEJ zaliczyć ten atak?",
+      "options": [
+        "IoT-based",
+        "Message-based",
+        "Supply chain-based",
+        "Human-based"
+      ],
+      "correct": 0,
+      "justification": "Czujnik z łącznością sieciową to urządzenie IoT, więc atak przez niego to wektor IoT-based, tak jak atak przez kamerę czy drukarkę. Message-based to e-mail, SMS i komunikatory, supply chain-based to zagrożenia od dostawców i usługodawców, a human-based to podszywanie się, goście czy kontrahenci.",
+      "tags": [
+        "IoT",
+        "threat vectors"
+      ]
+    },
+    {
+      "id": "p06-042",
+      "module": "m06",
+      "lesson": "6.2",
+      "domain": 3,
+      "objective": "3.1",
+      "difficulty": 2,
+      "question": "Audytor ocenia sieć zakładu produkcyjnego. Znajduje w niej sterowniki linii produkcyjnej, panele operatorów maszyn i serwer zbierający pomiary z czujników. Do jakiej kategorii infrastruktury należą te elementy?",
+      "options": [
+        "Security Service Edge (SSE)",
+        "Software as a Service (SaaS)",
+        "Operational technology (OT)",
+        "Infrastructure as Code (IaC)"
+      ],
+      "correct": 2,
+      "justification": "Sterowniki, panele operatorów i systemy zbierające pomiary z procesu fizycznego to technologia operacyjna (OT), która steruje maszynami, a nie przetwarza dokumentów jak klasyczne IT. SSE to chmurowy zestaw usług bezpiecznego dostępu, SaaS to aplikacja dostarczana z chmury, a IaC wdraża zasoby przez skrypty.",
+      "tags": [
+        "OT"
+      ]
+    },
+    {
+      "id": "p06-043",
+      "module": "m06",
+      "lesson": "6.2",
+      "domain": 2,
+      "objective": "2.4",
+      "difficulty": 2,
+      "question": "Sterownik bramy wjazdowej w magazynie ma znaną podatność, ale producent zakończył wsparcie tego modelu i nie wyda już poprawki. Jak NAJLEPIEJ nazwać ten typ podatności?",
+      "options": [
+        "Zero-day vulnerability",
+        "Shadow IT",
+        "Unsupported product",
+        "Race condition"
+      ],
+      "correct": 2,
+      "justification": "Produkt, dla którego producent zakończył wsparcie i nie wyda poprawek, to unsupported product. Zero-day to podatność nieznana wcześniej obrońcom i wykorzystywana, zanim powstanie poprawka, a tu luka jest znana. Shadow IT to sprzęt lub usługi wdrożone bez wiedzy działu IT, a race condition to błąd kolejności operacji w kodzie.",
+      "tags": [
+        "unsupported products",
+        "IoT"
+      ]
+    },
+    {
+      "id": "p06-044",
+      "module": "m06",
+      "lesson": "6.2",
+      "domain": 3,
+      "objective": "3.2",
+      "difficulty": 1,
+      "question": "Firma wdraża Zero Trust. Pracownik działu kadr po zalogowaniu ma widzieć tylko system kadrowy, a nie całą sieć wewnętrzną, jak to było przy klasycznym VPN. Który element architektury Zero Trust to realizuje?",
+      "options": [
+        "Application access control",
+        "Port mirroring na przełączniku",
+        "Full-tunnel remote access VPN",
+        "Płaska sieć z jedną VLAN"
+      ],
+      "correct": 0,
+      "justification": "Application access control w Zero Trust przyznaje dostęp do konkretnej aplikacji na podstawie polityki, a nie do całej sieci. Port mirroring kopiuje ruch do analizy. Full-tunnel VPN daje dostęp na poziomie sieci, a płaska sieć z jedną VLAN jest przeciwieństwem ograniczania dostępu.",
+      "tags": [
+        "Zero Trust",
+        "application access control"
+      ]
+    },
+    {
+      "id": "p06-045",
+      "module": "m06",
+      "lesson": "6.2",
+      "domain": 2,
+      "objective": "2.3",
+      "difficulty": 2,
+      "question": "Dlaczego na wielu urządzeniach IoT trudno wdrożyć rygorystyczne zabezpieczenia?",
+      "options": [
+        "Mają ograniczoną moc obliczeniową i pamięć",
+        "Nie zbierają i nie przesyłają danych wrażliwych",
+        "Projektuje się je według jednego wspólnego standardu",
+        "Działają wyłącznie w prywatnych sieciach 5G"
+      ],
+      "correct": 0,
+      "justification": "Wiele urządzeń IoT ma ograniczoną moc obliczeniową i pamięć, przez co trudno wdrożyć na nich rygorystyczne kontrole. Urządzenia IoT właśnie zbierają i przesyłają dane wrażliwe, brakuje standardów w ich projektowaniu, a 5G tylko ułatwia ich łączenie.",
+      "tags": [
+        "IoT",
+        "limited resources"
+      ]
+    },
+    {
+      "id": "p06-046",
+      "module": "m06",
+      "lesson": "6.2",
+      "domain": 2,
+      "objective": "2.3",
+      "difficulty": 2,
+      "question": "Szpital planuje zakup noszonych urządzeń medycznych IoT do monitorowania pacjentów. Co NAJBARDZIEJ wymaga uwagi jeszcze PRZED zakupem?",
+      "options": [
+        "Instalacja agenta EDR na sprzęcie",
+        "Konfiguracja tuneli SD-WAN",
+        "Georedundantna replikacja danych",
+        "Ocena dostawcy i łańcucha dostaw"
+      ],
+      "correct": 3,
+      "justification": "Przy IoT i urządzeniach noszonych ocena łańcucha dostaw ma ogromne znaczenie. Dostawców i OEM trzeba sprawdzić pod kątem tego, jak poważnie traktują bezpieczeństwo. Agent EDR zwykle nie zadziała na takim sprzęcie. SD-WAN i GRS nie rozwiązują problemu urządzeń wypuszczonych w pośpiechu bez zabezpieczeń.",
+      "tags": [
+        "IoT",
+        "supply chain",
+        "wearables"
+      ]
+    },
+    {
+      "id": "p06-047",
+      "module": "m06",
+      "lesson": "6.2",
+      "domain": 2,
+      "objective": "2.3",
+      "difficulty": 2,
+      "question": "Firma rozważa rozdanie pracownikom opasek fitness połączonych z aplikacją w chmurze. Które ryzyko IoT NAJBARDZIEJ dotyczy prywatności pracowników?",
+      "options": [
+        "Urządzenia wymagają łącza o dużej mocy",
+        "Urządzenia zbierają i przesyłają dane wrażliwe",
+        "Urządzenia działają tylko w sieci prywatnej",
+        "Urządzenia wymagają hiperwizora typu 1"
+      ],
+      "correct": 1,
+      "justification": "Lista ryzyk IoT obejmuje to, że urządzenia zbierają i przesyłają informacje wrażliwe, a opaski noszone zbierają dane o zdrowiu i aktywności. Pozostałe twierdzenia nie są ryzykami IoT: urządzenia te zwykle działają na sieciach niskiej mocy, łączą się z chmurą i nie wymagają hiperwizora.",
+      "tags": [
+        "IoT",
+        "wearables",
+        "sensitive data"
+      ]
+    },
+    {
+      "id": "p06-048",
+      "module": "m06",
+      "lesson": "6.2",
+      "domain": 3,
+      "objective": "3.2",
+      "difficulty": 1,
+      "question": "Atakujący wyłudził hasło pracownika w kampanii phishingowej i próbuje zalogować się do aplikacji firmowej. Firma wdraża Zero Trust. Który element uwierzytelniania użytkownika NAJLEPIEJ zatrzyma tę próbę?",
+      "options": [
+        "Firewall brzegowy z regułą ACL",
+        "Uwierzytelnianie wieloskładnikowe",
+        "Osobna VLAN dla użytkowników",
+        "Dłuższy czas ważności sesji"
+      ],
+      "correct": 1,
+      "justification": "MFA wymaga drugiego składnika, którego samo wyłudzone hasło nie daje, a w Zero Trust tożsamość użytkownika jest weryfikowana przy każdym dostępie. Firewall brzegowy i osobna VLAN nie odróżnią napastnika z poprawnym hasłem od pracownika. Dłuższa ważność sesji tylko wydłuża okno, w którym przejęte konto działa.",
+      "tags": [
+        "Zero Trust",
+        "MFA",
+        "user authentication"
+      ]
+    },
+    {
+      "id": "p06-049",
+      "module": "m06",
+      "lesson": "6.2",
+      "domain": 1,
+      "objective": "1.1",
+      "difficulty": 1,
+      "question": "Które założenie jest podstawą modelu Zero Trust?",
+      "options": [
+        "Ruch w LAN jest zaufany",
+        "Laptopy firmowe są zaufane",
+        "Jedno logowanie dziennie wystarcza",
+        "Nikt nie jest zaufany domyślnie"
+      ],
+      "correct": 3,
+      "justification": "Zero Trust zakłada, że wszystkie urządzenia, użytkownicy i usługi są z natury niezaufane, także wewnątrz sieci (never trust, always verify). Zaufanie do ruchu w LAN czy do firmowych laptopów to założenie modelu perymetrowego. Jednorazowe logowanie przeczy ciągłej weryfikacji.",
+      "tags": [
+        "Zero Trust",
+        "never trust always verify"
+      ]
+    },
+    {
+      "id": "p06-050",
+      "module": "m06",
+      "lesson": "6.2",
+      "domain": 3,
+      "objective": "3.2",
+      "difficulty": 2,
+      "question": "Użytkownik podał poprawne hasło, ale dostęp odrzucono, bo logowanie przyszło o 3 w nocy z nieznanego urządzenia w innym kraju. Które pojęcie Zero Trust to ilustruje?",
+      "options": [
+        "Adaptive identity",
+        "Threat scope reduction",
+        "Deperimeterization",
+        "Data sovereignty"
+      ],
+      "correct": 0,
+      "justification": "Adaptive identity oznacza, że decyzja o dostępie uwzględnia kontekst, np. urządzenie, lokalizację i porę. Threat scope reduction ogranicza zasięg ataku przez mikrosegmentację i najmniejsze uprawnienia. Deperymetryzacja to przesunięcie ochrony na zasoby, a data sovereignty dotyczy prawa właściwego dla danych.",
+      "tags": [
+        "Zero Trust",
+        "adaptive identity"
+      ]
+    },
+    {
+      "id": "p06-051",
+      "module": "m06",
+      "lesson": "6.2",
+      "domain": 1,
+      "objective": "1.1",
+      "difficulty": 2,
+      "question": "Firma wdraża mikrosegmentację i zasadę najmniejszych uprawnień, aby włamanie do jednego systemu nie dawało dostępu do pozostałych. Które pojęcie Zero Trust to opisuje?",
+      "options": [
+        "Adaptive identity",
+        "Application virtualization",
+        "Threat scope reduction",
+        "Deperimeterization"
+      ],
+      "correct": 2,
+      "justification": "Threat scope reduction to ograniczanie zasięgu ataku, w praktyce przez mikrosegmentację i najmniejsze uprawnienia. Adaptive identity ocenia kontekst logowania. Wirtualizacja aplikacji to model dostarczania oprogramowania, a deperymetryzacja to trend, nie mechanizm ograniczania zasięgu.",
+      "tags": [
+        "Zero Trust",
+        "threat scope reduction",
+        "microsegmentation"
+      ]
+    },
+    {
+      "id": "p06-052",
+      "module": "m06",
+      "lesson": "6.2",
+      "domain": 3,
+      "objective": "3.2",
+      "difficulty": 3,
+      "question": "Które DWA elementy obejmuje zarządzanie urządzeniami (device management) w architekturze Zero Trust? (Wybierz DWIE.)",
+      "options": [
+        "Inwentaryzacja urządzeń (inventory)",
+        "Kopiowanie ruchu (port mirroring)",
+        "Stan urządzeń (health)",
+        "Filtrowanie treści (content filter)"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "justification": "Zarządzanie urządzeniami w Zero Trust obejmuje inwentaryzację, czyli wiedzę o każdym urządzeniu w sieci, oraz ocenę jego stanu (health), na przykład aktualności systemu i działania ochrony. Port mirroring kopiuje ruch do sensora, a content filter blokuje niepożądane treści, ale żadne z nich nie dotyczy zarządzania urządzeniami.",
+      "tags": [
+        "Zero Trust",
+        "device management",
+        "inventory",
+        "health"
+      ]
+    },
+    {
+      "id": "p06-053",
+      "module": "m06",
+      "lesson": "6.2",
+      "domain": 3,
+      "objective": "3.2",
+      "difficulty": 3,
+      "question": "Pracownik podał poprawne hasło i potwierdził logowanie w aplikacji MFA, ale jego laptop ma wyłączony antywirus i system bez aktualizacji od pół roku. Co NAJBARDZIEJ prawdopodobnie zrobi architektura Zero Trust?",
+      "options": [
+        "Odmówi lub ograniczy dostęp z powodu stanu urządzenia",
+        "Wpuści użytkownika, bo uwierzytelnienie się powiodło",
+        "Wpuści użytkownika, bo laptop jest w sieci firmowej",
+        "Przeniesie sesję na stałe do sieci gości"
+      ],
+      "correct": 0,
+      "justification": "Zero Trust ocenia nie tylko użytkownika, ale też stan urządzenia (health), więc niezgodny laptop dostanie odmowę albo ograniczony dostęp mimo poprawnego logowania. Samo udane uwierzytelnienie nie wystarcza, a położenie w sieci firmowej nie daje zaufania. Stałe przeniesienie do sieci gości nie jest typową reakcją, bo decyzja zapada przy każdym dostępie.",
+      "tags": [
+        "Zero Trust",
+        "device health"
+      ]
+    },
+    {
+      "id": "p06-054",
+      "module": "m06",
+      "lesson": "6.2",
+      "domain": 3,
+      "objective": "3.2",
+      "difficulty": 3,
+      "question": "Atakujący przejął jedną stację roboczą w firmie wdrażającej Zero Trust. Dlaczego ta architektura NAJBARDZIEJ utrudni mu ruch boczny?",
+      "options": [
+        "Firewall brzegowy blokuje ruch z sieci",
+        "Stacje w LAN ufają sobie nawzajem",
+        "Kontroler SDN szyfruje ruch w sieci",
+        "Każde nowe połączenie jest weryfikowane"
+      ],
+      "correct": 3,
+      "justification": "Zero Trust zakłada, że wszystkie urządzenia, użytkownicy i usługi są z natury niezaufane, a strefa zaufania jest najmniejsza i najkrótsza, więc każde nowe połączenie przejętej stacji też jest weryfikowane. Firewall brzegowy nie widzi ruchu wewnętrznego. Wzajemne zaufanie stacji w LAN to cecha modelu perymetrowego, a samo szyfrowanie nie zatrzymuje ruchu bocznego.",
+      "tags": [
+        "Zero Trust",
+        "lateral movement"
+      ]
+    },
+    {
+      "id": "p06-055",
+      "module": "m06",
+      "lesson": "6.2",
+      "domain": 1,
+      "objective": "1.1",
+      "difficulty": 1,
+      "question": "Architekt projektuje dostęp do aplikacji w modelu Zero Trust. Jaka powinna być strefa zaufania (trust zone) w tej architekturze?",
+      "options": [
+        "Obejmuje całą sieć wewnętrzną",
+        "Najmniejsza i najkrócej trwająca",
+        "Stała dla urządzeń firmowych",
+        "Obejmuje wszystkie oddziały"
+      ],
+      "correct": 1,
+      "justification": "Zero Trust dąży do tego, by strefa zaufania była jak najmniejsza i trwała jak najkrócej, najlepiej tylko przez jedną sesję. Zaufanie do całej sieci wewnętrznej, stałe zaufanie do urządzeń czy objęcie wszystkich oddziałów to cechy modelu perymetrowego.",
+      "tags": [
+        "Zero Trust",
+        "trust zone"
+      ]
+    },
+    {
+      "id": "p06-056",
+      "module": "m06",
+      "lesson": "6.1",
+      "domain": 3,
+      "objective": "3.1",
+      "difficulty": 2,
+      "question": "Firma przenosi aplikację z maszyn wirtualnych w IaaS na platformę PaaS. Jak zmieni się odpowiedzialność za łatanie systemu operacyjnego, na którym działa aplikacja?",
+      "options": [
+        "Przejdzie z klienta na dostawcę",
+        "Przejdzie z dostawcy na klienta",
+        "Zostanie po stronie klienta",
+        "Zostanie podzielona po połowie"
+      ],
+      "correct": 0,
+      "justification": "W IaaS klient sam łata system operacyjny maszyn wirtualnych, a w PaaS platformę razem z systemem utrzymuje dostawca, klient odpowiada za kod i dane. Odpowiedzi, że obowiązek przejdzie na klienta albo przy nim zostanie, odwracają ten kierunek. Model shared responsibility nie dzieli łatania systemu po połowie, w PaaS przypisuje je dostawcy.",
+      "tags": [
+        "PaaS",
+        "IaaS",
+        "shared responsibility",
+        "patching"
+      ]
+    },
+    {
+      "id": "p06-057",
+      "module": "m06",
+      "lesson": "6.1",
+      "domain": 3,
+      "objective": "3.4",
+      "difficulty": 3,
+      "question": "Baza danych firmy jest na bieżąco replikowana do drugiej strefy dostępności, więc kierownik IT chce zrezygnować z kopii zapasowych. Które ryzyko NAJBARDZIEJ przemawia przeciw temu?",
+      "options": [
+        "Replikacja nie chroni przed awarią strefy",
+        "Replikacja wymaga dedykowanego sprzętu",
+        "Replikacja przeniesie skutki ransomware",
+        "Replikacja obniża dostępność poniżej 99,99%"
+      ],
+      "correct": 2,
+      "justification": "Replikacja automatycznie kopiuje każdą zmianę, także usunięcie danych i ich zaszyfrowanie przez ransomware, dlatego nie zastępuje kopii zapasowej. Replikacja do drugiej strefy właśnie chroni przed utratą jednej strefy. Nie wymaga też dedykowanego sprzętu i nie obniża dostępności, tylko ją wspiera.",
+      "tags": [
+        "replication",
+        "backup",
+        "resilience"
+      ]
+    },
+    {
+      "id": "p06-058",
+      "module": "m06",
+      "lesson": "6.1",
+      "domain": 5,
+      "objective": "5.3",
+      "difficulty": 3,
+      "question": "Klient chmury publicznej chce upewnić się, że dostawca właściwie chroni swoje centra danych, choć sam nie ma do nich dostępu. Co NAJLEPIEJ mu to umożliwi?",
+      "options": [
+        "Własny test fizyczny centrum danych",
+        "Raport z niezależnego audytu dostawcy",
+        "Skan podatności hiperwizora dostawcy",
+        "Mapowanie sieci dostawcy narzędziem nmap"
+      ],
+      "correct": 1,
+      "justification": "Na zabezpieczenia po stronie dostawcy klient nie ma wpływu, może je tylko zweryfikować w niezależnych audytach i atestacjach, na przykład w raporcie SOC 2 albo certyfikacie ISO 27001. Własny test fizyczny, skan hiperwizora i mapowanie sieci dostawcy bez jego zgody wykraczają poza uprawnienia klienta i naruszałyby warunki usługi.",
+      "tags": [
+        "compliance attestation",
+        "independent audit",
+        "CSP responsibilities"
+      ]
+    },
+    {
+      "id": "p06-059",
+      "module": "m06",
+      "lesson": "6.1",
+      "domain": 3,
+      "objective": "3.1",
+      "difficulty": 3,
+      "question": "Przegląd repozytorium z plikami Terraform wykazał, że plik main.tf zawiera wpisany na stałe klucz dostępu do konta chmurowego. Które ryzyko związane z IaC się tu zmaterializowało?",
+      "options": [
+        "Sekret trafił do repozytorium kodu",
+        "Konfiguracja odpłynęła od wzorca",
+        "Zasoby zostały założone ręcznie",
+        "Auto-scaling dodał zbędne instancje"
+      ],
+      "correct": 0,
+      "justification": "Klucz wpisany na sztywno w plik IaC trafia razem z nim do repozytorium i może go odczytać każdy, kto ma do niego dostęp. Dryf konfiguracji (configuration drift) to rozjazd środowiska ze skryptem, a IaC go właśnie ogranicza. Ręczne zakładanie zasobów jest przeciwieństwem IaC, a auto-scaling nie ma związku z zapisanym sekretem.",
+      "tags": [
+        "IaC",
+        "secrets",
+        "Terraform"
+      ]
+    },
+    {
+      "id": "p06-060",
+      "module": "m06",
+      "lesson": "6.1",
+      "domain": 3,
+      "objective": "3.1",
+      "difficulty": 2,
+      "question": "Zespół wybiera platformę dla nowej usługi. Rozwiązanie własnościowe dostawcy chmury można wdrożyć w tydzień, a wersja open source wymaga więcej własnej pracy. CISO obawia się, że za kilka lat przejście do innego dostawcy będzie bardzo trudne. Które ryzyko wskazuje CISO?",
+      "options": [
+        "Data sovereignty",
+        "Configuration drift",
+        "Vendor lock-in",
+        "Tenant isolation"
+      ],
+      "correct": 2,
+      "justification": "Rozwiązania własnościowe dostawcy szybko się wdraża, ale potem trudno z nich wyjść, co nazywa się vendor lock-in. Data sovereignty dotyczy prawa kraju, w którym leżą dane. Configuration drift to rozjazd środowiska z wzorcem, a tenant isolation to oddzielenie zasobów różnych klientów w chmurze multi-tenant.",
+      "tags": [
+        "proprietary vs open source",
+        "vendor lock-in"
+      ]
+    },
+    {
+      "id": "p06-061",
+      "module": "m06",
+      "lesson": "6.2",
+      "domain": 3,
+      "objective": "3.1",
+      "difficulty": 3,
+      "question": "Dział IT chce w zakładzie chemicznym stosować zasady z biura: natychmiastowe restarty sterowników po łataniu i automatyczne odcinanie ich od sieci przy każdym alarmie. Inżynierowie procesu protestują. Który argument NAJLEPIEJ uzasadnia ich sprzeciw?",
+      "options": [
+        "W ICS najważniejsza jest poufność danych",
+        "Sterowniki ICS mają wbudowany agent EDR",
+        "Sieci ICS są zawsze odizolowane air gapem",
+        "W ICS priorytetem jest dostępność procesu"
+      ],
+      "correct": 3,
+      "justification": "W systemach przemysłowych najważniejsza jest dostępność i bezpieczeństwo ludzi, a dopiero potem poufność, więc nieplanowany restart sterownika może kosztować więcej niż wyciek danych. Poufność nie stoi w ICS na pierwszym miejscu, triada CIA jest tam odwrócona. Na sterownikach zwykle nie da się zainstalować agenta EDR, a sieci ICS nie są z definicji odizolowane air gapem.",
+      "tags": [
+        "ICS",
+        "availability",
+        "OT"
+      ]
+    },
+    {
+      "id": "p06-062",
+      "module": "m06",
+      "lesson": "6.2",
+      "domain": 3,
+      "objective": "3.1",
+      "difficulty": 3,
+      "question": "Szpital ma pompy infuzyjne z wbudowanym oprogramowaniem producenta, który nie pozwala instalować na nich dodatkowych programów, a każda aktualizacja wymaga jego certyfikacji. Jak NAJLEPIEJ ograniczyć ryzyko związane z tymi urządzeniami?",
+      "options": [
+        "Wydzielenie ich do osobnego segmentu sieci",
+        "Instalacja agenta EDR na każdej pompie w szpitalu",
+        "Samodzielne łatanie oprogramowania pomp przez IT",
+        "Przeniesienie ich sterowania do serverless"
+      ],
+      "correct": 0,
+      "justification": "Na takim urządzeniu nie zainstaluje się agenta EDR, a aktualizacja wymaga certyfikacji producenta, dlatego chroni się je głównie segmentacją sieci. Instalacja EDR jest tu niemożliwa, a samodzielne łatanie złamałoby wymóg certyfikacji. Serverless to model chmurowy dla kodu aplikacji i nie dotyczy sterowania fizycznym urządzeniem.",
+      "tags": [
+        "IoT",
+        "segmentation"
+      ]
+    },
+    {
+      "id": "p06-063",
+      "module": "m06",
+      "lesson": "6.2",
+      "domain": 1,
+      "objective": "1.1",
+      "difficulty": 2,
+      "question": "Użytkownik zalogował się rano poprawnie, a po południu jego sesja nagle pobiera tysiące plików z adresu w innym kraju. Co zrobi dobrze wdrożona architektura Zero Trust?",
+      "options": [
+        "Utrzyma dostęp do końca sesji",
+        "Zablokuje konto dopiero po zgłoszeniu",
+        "Ponownie oceni ryzyko i ograniczy sesję",
+        "Zaufa sesji, bo zaczęła się poprawnie"
+      ],
+      "correct": 2,
+      "justification": "Zero Trust weryfikuje dostęp w sposób ciągły, więc zmiana kontekstu w trakcie sesji (lokalizacja, zachowanie) prowadzi do ponownej oceny ryzyka i ograniczenia dostępu. Utrzymanie dostępu do końca sesji i zaufanie, bo logowanie było poprawne, to logika jednorazowej weryfikacji. Czekanie na zgłoszenie oznacza reakcję dopiero po fakcie.",
+      "tags": [
+        "Zero Trust",
+        "continuous verification",
+        "adaptive identity"
+      ]
+    }
+  ]
+}

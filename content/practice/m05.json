@@ -1,0 +1,1361 @@
+{
+  "module": "m05",
+  "title": "Moduł 5: Bezpieczna architektura sieci przedsiębiorstwa",
+  "questions": [
+    {
+      "id": "p05-001",
+      "module": "m05",
+      "lesson": "5.1",
+      "domain": 3,
+      "objective": "3.1",
+      "difficulty": 1,
+      "question": "Na której warstwie modelu OSI działa klasyczny przełącznik, który przekazuje ramki na podstawie adresów MAC?",
+      "options": [
+        "Layer 2 (data link)",
+        "Layer 3 (network)",
+        "Layer 4 (transport)",
+        "Layer 7 (application)"
+      ],
+      "correct": 0,
+      "justification": "Przełącznik, punkt dostępowy, adres MAC i identyfikator VLAN należą do warstwy 2, czyli łącza danych. Warstwa 3 to router i adresacja IP, warstwa 4 to TCP i UDP, a warstwa 7 to protokoły aplikacji, takie jak HTTP czy DNS.",
+      "tags": [
+        "OSI model",
+        "switch"
+      ]
+    },
+    {
+      "id": "p05-002",
+      "module": "m05",
+      "lesson": "5.1",
+      "domain": 3,
+      "objective": "3.2",
+      "difficulty": 2,
+      "question": "Architekt przebudowuje płaską sieć kampusu na projekt hierarchiczny przełączania. Który efekt jest jednym z głównych celów takiego projektu?",
+      "options": [
+        "Szyfrowanie ruchu między przełącznikami",
+        "Uwierzytelnianie laptopów przez RADIUS",
+        "Ograniczenie rozmiaru domen rozgłoszeniowych",
+        "Kopiowanie całego ruchu do sensora IDS"
+      ],
+      "correct": 2,
+      "justification": "Hierarchiczny projekt infrastruktury przełączania ma dwa cele: ograniczenie rozmiaru domen rozgłoszeniowych i wymuszenie segmentacji. Szyfrowanie ruchu ani uwierzytelnianie przez RADIUS nie wynikają z samej topologii, a kopiowanie ruchu do IDS to zadanie portu SPAN lub TAP.",
+      "tags": [
+        "hierarchical design",
+        "broadcast domain",
+        "segmentation"
+      ]
+    },
+    {
+      "id": "p05-003",
+      "module": "m05",
+      "lesson": "5.1",
+      "domain": 3,
+      "objective": "3.2",
+      "difficulty": 2,
+      "question": "Pracownicy księgowości siedzą na trzech różnych piętrach, ale mają należeć do jednego segmentu logicznego z jedną podsiecią IP. Co NAJLEPIEJ to umożliwia?",
+      "options": [
+        "Air gap dla stacji księgowości",
+        "VLAN obejmujący porty na wszystkich piętrach",
+        "Port mirroring na przełącznikach wszystkich pięter",
+        "Osobny przełącznik rdzeniowy dla działu"
+      ],
+      "correct": 1,
+      "justification": "VLAN mapuje porty przełącznika warstwy 2 na podsieć warstwy 3 i uniezależnia topologię logiczną od fizycznej lokalizacji portu. Air gap odcina hosty od każdej innej sieci, a nie o to tu chodzi. Port mirroring kopiuje ruch do analizy, a osobny przełącznik rdzeniowy nie tworzy segmentu logicznego niezależnego od lokalizacji.",
+      "tags": [
+        "VLAN",
+        "segmentation"
+      ]
+    },
+    {
+      "id": "p05-004",
+      "module": "m05",
+      "lesson": "5.1",
+      "domain": 3,
+      "objective": "3.2",
+      "difficulty": 3,
+      "question": "Firma podzieliła płaską sieć na VLAN gości, VLAN użytkowników i VLAN serwerów. Test pokazał, że goście nadal łączą się z serwerami. Co NAJLEPIEJ rozwiąże problem?",
+      "options": [
+        "Zmniejszenie maski podsieci w VLAN gości",
+        "Włączenie MAC filtering na portach gości",
+        "Włączenie portu SPAN na przełączniku rdzenia",
+        "ACL na routerze routującym ruch między VLAN"
+      ],
+      "correct": 3,
+      "justification": "VLAN daje segmentację logiczną w warstwie 2 (zwykle osobna podsieć w warstwie 3), ale ruch między strefami trzeba jeszcze poddać kontroli dostępu. Firewall egzekwuje sieciową listę ACL i może działać jako funkcja routera, więc ACL na routerze między VLAN zatrzyma gości. Zmiana maski nie blokuje routingu, MAC filtering nie dotyczy ruchu między segmentami, a SPAN tylko kopiuje ruch do monitoringu.",
+      "tags": [
+        "VLAN",
+        "ACL",
+        "inter-VLAN routing"
+      ]
+    },
+    {
+      "id": "p05-005",
+      "module": "m05",
+      "lesson": "5.1",
+      "domain": 3,
+      "objective": "3.2",
+      "difficulty": 2,
+      "question": "Firma uruchamia sklep internetowy dostępny dla klientów z internetu i dzieli sieć na strefy według zasady kompartmentalizacji. Gdzie NAJLEPIEJ umieścić serwery tego sklepu?",
+      "options": [
+        "W strefie publicznych serwerów aplikacji",
+        "W strefie urządzeń klienckich",
+        "W strefie serwerów baz danych i plików",
+        "W strefie serwerów infrastruktury sieci"
+      ],
+      "correct": 0,
+      "justification": "Wśród stref bezpieczeństwa jest osobna strefa dla serwerów aplikacji dostępnych publicznie, a strefy publiczne odróżnia się od prywatnych. Urządzenia klienckie, serwery baz danych i plików oraz serwery infrastruktury sieci to strefy prywatne, do których ruch z internetu nie powinien trafiać wprost.",
+      "tags": [
+        "screened subnet",
+        "DMZ",
+        "security zones"
+      ]
+    },
+    {
+      "id": "p05-006",
+      "module": "m05",
+      "lesson": "5.1",
+      "domain": 3,
+      "objective": "3.2",
+      "difficulty": 1,
+      "question": "Zespół projektuje strefy bezpieczeństwa w sieci firmy. Jakie kryterium decyduje o tym, że hosty trafiają do tej samej strefy?",
+      "options": [
+        "To samo piętro lub ten sam budynek",
+        "Te same wymagania kontroli dostępu",
+        "Ten sam producent i model urządzenia",
+        "Ten sam przełącznik dostępowy w szafie"
+      ],
+      "correct": 1,
+      "justification": "Strefa bezpieczeństwa to segment hostów o takich samych wymaganiach kontroli dostępu i bezpieczeństwa, a ruch między strefami podlega kontroli. Lokalizacja fizyczna, producent sprzętu i wspólny przełącznik dostępowy nie mówią nic o tym, jakiej ochrony wymagają hosty.",
+      "tags": [
+        "security zones",
+        "segmentation"
+      ]
+    },
+    {
+      "id": "p05-007",
+      "module": "m05",
+      "lesson": "5.1",
+      "domain": 3,
+      "objective": "3.2",
+      "difficulty": 2,
+      "question": "Podczas testu fizycznego audytor wpina własny laptop do aktywnego gniazdka sieciowego w poczekalni i dostaje adres IP. Której warstwy powierzchni ataku dotyczy ta słabość?",
+      "options": [
+        "Layer 3 (adresacja i routing)",
+        "Layer 1/2 (port i dostęp fizyczny)",
+        "Layer 4/7 (usługi i aplikacje)",
+        "Warstwy zarządzania zmianą"
+      ],
+      "correct": 1,
+      "justification": "Powierzchnię ataku dzieli się na warstwy 1/2, 3 oraz 4/7. Gniazdko w ścianie i port przełącznika to warstwa 1/2, czyli dostęp fizyczny i łącza danych. Warstwa 3 dotyczy adresacji, 4/7 usług i aplikacji, a zarządzanie zmianą to słabość procesu, nie warstwa sieci.",
+      "tags": [
+        "attack surface",
+        "physical port"
+      ]
+    },
+    {
+      "id": "p05-008",
+      "module": "m05",
+      "lesson": "5.1",
+      "domain": 3,
+      "objective": "3.2",
+      "difficulty": 1,
+      "question": "Cała firma traci łączność, gdy awarii ulega jedyny router brzegowy. Jak nazywa się ta słabość projektu sieci?",
+      "options": [
+        "Complex dependencies",
+        "Overdependence on perimeter",
+        "Lack of change control",
+        "Single point of failure"
+      ],
+      "correct": 3,
+      "justification": "Single point of failure to element, którego awaria zatrzymuje cały system, tak jak jedyny router brzegowy. Complex dependencies oznaczają splątane zależności między systemami. Overdependence on perimeter to zaufanie wyłącznie zaporze brzegowej, a brak change control dotyczy niekontrolowanych zmian konfiguracji.",
+      "tags": [
+        "single point of failure",
+        "network design"
+      ]
+    },
+    {
+      "id": "p05-009",
+      "module": "m05",
+      "lesson": "5.1",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 2,
+      "question": "W sali konferencyjnej jest dziesięć gniazdek sieciowych, z których na co dzień nikt nie korzysta. Które działanie NAJLEPIEJ zmniejszy ryzyko podłączenia obcego urządzenia?",
+      "options": [
+        "Administracyjne wyłączenie tych portów",
+        "Przeniesienie tych portów do VLAN serwerów",
+        "Włączenie portu SPAN na tych portach",
+        "Zmiana numeru portu TCP usługi www"
+      ],
+      "correct": 0,
+      "justification": "W port security podstawową kontrolą fizycznego dostępu do sieci jest administracyjne wyłączanie nieużywanych portów. Przeniesienie do VLAN serwerów pogorszyłoby sytuację, bo dałoby dostęp do bardziej zaufanej strefy. SPAN tylko kopiuje ruch, a port TCP usługi nie ma związku z fizycznym portem przełącznika.",
+      "tags": [
+        "port security",
+        "disabled ports"
+      ]
+    },
+    {
+      "id": "p05-010",
+      "module": "m05",
+      "lesson": "5.1",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 3,
+      "question": "Przełączniki dopuszczają tylko znane adresy MAC. Napastnik odczytał MAC drukarki sieciowej, ustawił go w swoim laptopie i uzyskał dostęp. Które rozwiązanie NAJLEPIEJ zapobiegnie temu w przyszłości?",
+      "options": [
+        "Zmniejszenie limitu MAC na porcie",
+        "Dłuższa lista dozwolonych adresów MAC",
+        "Uwierzytelnianie 802.1X z RADIUS",
+        "Przeniesienie drukarek do osobnej VLAN"
+      ],
+      "correct": 2,
+      "justification": "MAC filtering i limiting nie chronią przed podszyciem się pod adres MAC, bo adres łatwo zmienić. 802.1X wymaga uwierzytelnienia urządzenia lub użytkownika na serwerze RADIUS, zanim port przepuści ruch. Limit i lista MAC wciąż opierają się na podrabialnym adresie, a osobna VLAN nie zablokuje laptopa, który podaje się za drukarkę.",
+      "tags": [
+        "802.1X",
+        "MAC filtering",
+        "MAC spoofing"
+      ]
+    },
+    {
+      "id": "p05-011",
+      "module": "m05",
+      "lesson": "5.1",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 3,
+      "question": "Dlaczego w architekturze 802.1X przełącznik nie powinien sam przechowywać kont użytkowników i podejmować decyzji o uwierzytelnieniu?",
+      "options": [
+        "Przełącznik nie obsługuje ramek EAPoL bez serwera",
+        "Duplikowanie bazy kont osłabia bezpieczeństwo",
+        "RADIUS szyfruje cały ruch użytkownika na porcie",
+        "Konta lokalne wymagają osobnej VLAN zarządzania"
+      ],
+      "correct": 1,
+      "justification": "Duplikowanie bazy kont na urządzeniach dostępowych osłabia bezpieczeństwo, dlatego decyzję podejmuje centralny serwer RADIUS, który korzysta z katalogu. Przełącznik obsługuje EAPoL jako authenticator, więc to nie jest powód. RADIUS chroni wymianę między przełącznikiem a serwerem, a nie cały ruch użytkownika, a VLAN zarządzania nie ma tu związku.",
+      "tags": [
+        "802.1X",
+        "RADIUS",
+        "AAA"
+      ]
+    },
+    {
+      "id": "p05-012",
+      "module": "m05",
+      "lesson": "5.1",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 2,
+      "question": "Firma włącza 802.1X na portach przełączników w biurze. Co dzieje się z ruchem laptopa podłączonego do gniazdka, zanim użytkownik przejdzie uwierzytelnienie?",
+      "options": [
+        "Port przepuszcza ruch i tylko go loguje",
+        "Port kopiuje ruch na port SPAN",
+        "Port kieruje ruch do strefy DMZ",
+        "Port przepuszcza tylko uwierzytelnianie"
+      ],
+      "correct": 3,
+      "justification": "Przy 802.1X port pozostaje w stanie nieautoryzowanym i przepuszcza wyłącznie ruch uwierzytelniania, dopóki serwer nie potwierdzi tożsamości urządzenia lub użytkownika. Samo logowanie ruchu bez blokady nie dawałoby żadnej kontroli dostępu. SPAN kopiuje ruch do monitorowania, a DMZ to strefa dla usług publicznych, nie poczekalnia dla nieuwierzytelnionych klientów.",
+      "tags": [
+        "802.1X",
+        "port security"
+      ]
+    },
+    {
+      "id": "p05-013",
+      "module": "m05",
+      "lesson": "5.1",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 1,
+      "question": "Który standard tworzy wspólne ramy dla różnych metod uwierzytelnienia i pozwala chronić poświadczenia certyfikatem cyfrowym?",
+      "options": [
+        "Extensible Authentication Protocol",
+        "Remote Authentication Dial-in User Service",
+        "IEEE 802.1Q VLAN tagging",
+        "Online Certificate Status Protocol"
+      ],
+      "correct": 0,
+      "justification": "Extensible Authentication Protocol (EAP) to standard, w który pakuje się różne typy poświadczeń, a potem chroni je szyfrowaniem opartym na certyfikatach. RADIUS ustanawia zaufanie i wymianę danych między przełącznikiem a serwerem uwierzytelniania. 802.1Q służy do tagowania VLAN, a OCSP sprawdza status odwołania certyfikatu.",
+      "tags": [
+        "EAP",
+        "802.1X"
+      ]
+    },
+    {
+      "id": "p05-014",
+      "module": "m05",
+      "lesson": "5.1",
+      "domain": 3,
+      "objective": "3.1",
+      "difficulty": 2,
+      "question": "Stacja inżynierska w sieci air-gapped została zainfekowana malware, choć nie ma żadnego połączenia z inną siecią. Który wektor ataku jest NAJBARDZIEJ prawdopodobny?",
+      "options": [
+        "Ruch przez trunk 802.1Q",
+        "Przejęta sesja split tunnel VPN",
+        "Zainfekowany nośnik wymienny USB",
+        "Atak na tablicę stanów firewalla"
+      ],
+      "correct": 2,
+      "justification": "Host air-gapped nie ma połączenia z żadną inną siecią, więc aktualizacje i dane trafiają na niego przez nośniki wymienne. Właśnie dlatego zainfekowany nośnik jest najbardziej prawdopodobnym wektorem. Trunk 802.1Q, tunel VPN i firewall wymagają połączenia sieciowego, którego taki host z definicji nie ma.",
+      "tags": [
+        "air gap",
+        "removable media"
+      ]
+    },
+    {
+      "id": "p05-015",
+      "module": "m05",
+      "lesson": "5.1",
+      "domain": 1,
+      "objective": "1.1",
+      "difficulty": 1,
+      "question": "Który mechanizm Zero Trust polega na monitorowaniu poziomu zaufania w czasie rzeczywistym i dynamicznym dostosowywaniu uprawnień w trakcie sesji?",
+      "options": [
+        "Asset identification",
+        "Continuous authorization",
+        "Session persistence",
+        "Implicit trust zone"
+      ],
+      "correct": 1,
+      "justification": "Continuous authorization to stałe monitorowanie zaufania i dynamiczna zmiana uprawnień, zgodnie z zasadą „Never Trust. Always Verify”. Asset identification to inwentaryzacja urządzeń na etapie wdrożenia. Session persistence to funkcja load balancera, a strefa domyślnego zaufania jest dokładnie tym, co Zero Trust odrzuca.",
+      "tags": [
+        "Zero Trust",
+        "continuous authorization"
+      ]
+    },
+    {
+      "id": "p05-016",
+      "module": "m05",
+      "lesson": "5.1",
+      "domain": 3,
+      "objective": "3.2",
+      "difficulty": 3,
+      "question": "Organizacja zaczyna wdrażać Zero Trust. Nie wie, ile laptopów i serwerów ma dziś w sieci. Co powinna zrobić NAJPIERW?",
+      "options": [
+        "Wymusić MFA dla wszystkich aplikacji",
+        "Włączyć analitykę behawioralną w SOC",
+        "Kupić platformę ZTNA jednego dostawcy",
+        "Zinwentaryzować wszystkie urządzenia"
+      ],
+      "correct": 3,
+      "justification": "Wdrożenie Zero Trust zaczyna się od identyfikacji zasobów, bo nie da się ocenić ani chronić urządzenia, o którym się nie wie. EDR i NAC pomagają tę inwentaryzację przeprowadzić. MFA i analityka behawioralna to późniejsze elementy, a Zero Trust to zmiana sposobu myślenia, nie produkt do kupienia.",
+      "tags": [
+        "Zero Trust",
+        "asset identification",
+        "NAC"
+      ]
+    },
+    {
+      "id": "p05-017",
+      "module": "m05",
+      "lesson": "5.1",
+      "domain": 3,
+      "objective": "3.2",
+      "difficulty": 2,
+      "question": "Przed przyznaniem dostępu do aplikacji system sprawdza, czy laptop ma aktualny system, włączone szyfrowanie dysku i działający agent EDR. Jaki element wdrożenia Zero Trust to opisuje?",
+      "options": [
+        "Asset attestation",
+        "Data sovereignty",
+        "Asset identification",
+        "Source IP affinity"
+      ],
+      "correct": 0,
+      "justification": "Asset attestation to sprawdzenie stanu urządzenia (health check) przed przyznaniem dostępu. Asset identification to wcześniejszy etap inwentaryzacji, który nie ocenia kondycji urządzenia. Data sovereignty dotyczy prawa właściwego dla miejsca przechowywania danych, a source IP affinity to funkcja load balancera.",
+      "tags": [
+        "Zero Trust",
+        "asset attestation",
+        "device health"
+      ]
+    },
+    {
+      "id": "p05-018",
+      "module": "m05",
+      "lesson": "5.1",
+      "domain": 3,
+      "objective": "3.1",
+      "difficulty": 2,
+      "question": "Firma z Polski planuje przechowywać dane osobowe klientów w regionie chmury poza Unią Europejską. Który czynnik architektury NAJBARDZIEJ wymaga tu analizy?",
+      "options": [
+        "Scalability",
+        "Compute and responsiveness",
+        "Data sovereignty",
+        "Ease of recovery"
+      ],
+      "correct": 2,
+      "justification": "Data sovereignty oznacza, że dane podlegają prawu kraju, w którym są przechowywane, więc dane obywateli UE poza Unią rodzą problem prawny. Scalability to zdolność wzrostu bez przebudowy, compute and responsiveness dotyczy wydajności, a ease of recovery szybkości powrotu po awarii.",
+      "tags": [
+        "data sovereignty",
+        "architecture considerations"
+      ]
+    },
+    {
+      "id": "p05-019",
+      "module": "m05",
+      "lesson": "5.1",
+      "domain": 3,
+      "objective": "3.2",
+      "difficulty": 2,
+      "question": "Zespół stawia dwa firewalle w szeregu, celowo od dwóch różnych producentów. Jaką zasadę architektury stosuje?",
+      "options": [
+        "Scalability",
+        "Diversity",
+        "Ownership",
+        "Usability"
+      ],
+      "correct": 1,
+      "justification": "Diversity to używanie różnych dostawców i technologii, żeby jedna podatność nie otwierała obu warstw ochrony. Scalability dotyczy wzrostu systemu, ownership odpowiedzialności za system i jego koszty, a usability wygody korzystania.",
+      "tags": [
+        "diversity",
+        "defense in depth"
+      ]
+    },
+    {
+      "id": "p05-020",
+      "module": "m05",
+      "lesson": "5.1",
+      "domain": 3,
+      "objective": "3.2",
+      "difficulty": 1,
+      "question": "Architekt wdraża Zero Trust Network Access (ZTNA) dla pracowników zdalnych. Które DWIE technologie są typowymi elementami architektury Zero Trust? (Wybierz DWIE.)",
+      "options": [
+        "Multi-factor authentication",
+        "MAC address filtering",
+        "Device posture checks",
+        "Round robin load balancing"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "justification": "Architektura Zero Trust korzysta z MFA, analityki behawioralnej, device posture checks i uwierzytelniania opartego na ryzyku. MAC filtering to słaba kontrola portu łatwa do obejścia podmianą adresu, a round robin to metoda rozkładania ruchu w load balancerze.",
+      "tags": [
+        "Zero Trust",
+        "MFA",
+        "device posture"
+      ]
+    },
+    {
+      "id": "p05-021",
+      "module": "m05",
+      "lesson": "5.2",
+      "domain": 3,
+      "objective": "3.2",
+      "difficulty": 2,
+      "question": "Architekt planuje rozmieszczenie kontroli w modelu defense in depth. W którym miejscu kontrole NAJCZĘŚCIEJ łączą funkcję prewencyjną, detekcyjną i korygującą jednocześnie?",
+      "options": [
+        "Na routerze brzegowym",
+        "Na porcie SPAN przełącznika",
+        "W łączu między strefami",
+        "Na urządzeniach końcowych"
+      ],
+      "correct": 3,
+      "justification": "Kontrole na endpoincie bywają jednocześnie prewencyjne, detekcyjne i korygujące, dlatego EDR jest tak ważny. Router brzegowy to typowo kontrola prewencyjna, sensor na porcie SPAN jest detekcyjny, a w łączu między strefami stoją zwykle kontrole prewencyjne lub korygujące.",
+      "tags": [
+        "defense in depth",
+        "endpoint",
+        "control types"
+      ]
+    },
+    {
+      "id": "p05-022",
+      "module": "m05",
+      "lesson": "5.2",
+      "domain": 3,
+      "objective": "3.2",
+      "difficulty": 2,
+      "question": "SOC chce, aby IDS widział cały ruch z internetu, zanim ten zostanie przefiltrowany przez firewall. Gdzie NAJLEPIEJ umieścić sensor?",
+      "options": [
+        "Między routerem brzegowym a firewallem",
+        "Na przełączniku dostępowym użytkowników",
+        "W VLAN serwerów za firewallem",
+        "Na jump serverze w strefie zarządzania"
+      ],
+      "correct": 0,
+      "justification": "Sensor IDS między routerem brzegowym a firewallem widzi ruch przed filtrowaniem. Przełącznik dostępowy, VLAN serwerów i jump server leżą za firewallem, więc widzą tylko ruch, który już przeszedł przez reguły.",
+      "tags": [
+        "IDS",
+        "device placement"
+      ]
+    },
+    {
+      "id": "p05-023",
+      "module": "m05",
+      "lesson": "5.2",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 1,
+      "question": "Firma wybiera rozwiązanie DLP, które ma chronić dane także na laptopach pracujących poza siecią firmy. Wymaga ono instalacji oprogramowania na każdej stacji. Jak nazywa się taki model wdrożenia?",
+      "options": [
+        "Agentless",
+        "Centralized proxy",
+        "Agent-based",
+        "Port mirroring"
+      ],
+      "correct": 2,
+      "justification": "Rozwiązanie agent-based wymaga zainstalowania oprogramowania (agenta) na każdym hoście i dzięki temu działa także poza siecią firmy. Agentless nie instaluje niczego na stacjach i zbiera dane zdalnie. Centralized proxy filtruje tylko ruch, który przez nie przechodzi, a port mirroring kopiuje ruch z przełącznika do sensora.",
+      "tags": [
+        "agent-based",
+        "agentless",
+        "DLP"
+      ]
+    },
+    {
+      "id": "p05-024",
+      "module": "m05",
+      "lesson": "5.2",
+      "domain": 4,
+      "objective": "4.4",
+      "difficulty": 2,
+      "question": "Administrator ustawia na przełączniku port, na który kopiowany jest ruch z innych portów, żeby sensor IDS mógł go analizować bez wpinania się w kabel. Jak nazywa się ta funkcja?",
+      "options": [
+        "Test access point (TAP)",
+        "Switched port analyzer (SPAN)",
+        "Inline bump-in-the-wire",
+        "Port security z MAC limiting"
+      ],
+      "correct": 1,
+      "justification": "SPAN, czyli mirror port, to funkcja przełącznika, która kopiuje ruch na wskazany port dla sensora. TAP to osobne urządzenie wpięte w łącze. Umieszczenie inline oznacza, że urządzenie leży w ścieżce kabla, a MAC limiting ogranicza liczbę adresów na porcie i niczego nie kopiuje.",
+      "tags": [
+        "SPAN",
+        "TAP",
+        "IDS"
+      ]
+    },
+    {
+      "id": "p05-025",
+      "module": "m05",
+      "lesson": "5.2",
+      "domain": 3,
+      "objective": "3.2",
+      "difficulty": 2,
+      "question": "Zespół rozważa umieszczenie nowego urządzenia inspekcji jako bump-in-the-wire. Jakie ryzyko NAJBARDZIEJ wiąże się z takim umieszczeniem?",
+      "options": [
+        "Urządzenie widzi tylko kopię ruchu",
+        "Urządzenie nie może blokować ataków",
+        "Host musi mieć zainstalowanego agenta",
+        "Awaria urządzenia może przerwać ruch"
+      ],
+      "correct": 3,
+      "justification": "Urządzenie inline leży w ścieżce kabla, więc jest potencjalnym pojedynczym punktem awarii. Widzenie tylko kopii ruchu i brak możliwości blokowania to cechy sensora na SPAN lub TAP, a nie inline. Agent na hoście to cecha kontroli aktywnej, niezwiązana z umieszczeniem w łączu.",
+      "tags": [
+        "inline",
+        "single point of failure"
+      ]
+    },
+    {
+      "id": "p05-026",
+      "module": "m05",
+      "lesson": "5.2",
+      "domain": 3,
+      "objective": "3.2",
+      "difficulty": 2,
+      "question": "Urządzenie inspekcji stoi inline przed systemem obsługi izby przyjęć szpitala. Dyrekcja wymaga, by awaria urządzenia nigdy nie odcięła personelu od systemu. Który tryb awarii wybrać?",
+      "options": [
+        "Fail-open",
+        "Fail-closed",
+        "Implicit deny",
+        "Passive logging"
+      ],
+      "correct": 0,
+      "justification": "Fail-open utrzymuje dostęp mimo awarii, czyli stawia dostępność na pierwszym miejscu, a tego wymaga system ratujący życie. Fail-closed przy awarii blokuje ruch i chroni poufność oraz integralność kosztem dostępności. Implicit deny to domyślna reguła listy ACL, a passive logging to cecha IDS, nie tryb awarii.",
+      "tags": [
+        "fail-open",
+        "availability"
+      ]
+    },
+    {
+      "id": "p05-027",
+      "module": "m05",
+      "lesson": "5.2",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 1,
+      "question": "Firewall filtruje dziś tylko ruch przychodzący z internetu. Firma chce kontrolować także połączenia, które stacje wewnętrzne otwierają do internetu. Co powinien skonfigurować administrator?",
+      "options": [
+        "Akcję reject zamiast drop",
+        "Reguły ACL dla ruchu outbound",
+        "Umieszczenie w trybie bridged",
+        "Filtrowanie po identyfikatorze protokołu"
+      ],
+      "correct": 1,
+      "justification": "Reguły firewalla mogą dotyczyć ruchu przychodzącego, wychodzącego lub obu kierunków, więc do kontroli połączeń stacji trzeba dodać reguły outbound. Wybór akcji reject lub drop zmienia tylko to, co dzieje się z pakietem pasującym do reguły. Tryb bridged to sposób umieszczenia urządzenia, a filtrowanie po protokole nie rozwiązuje braku reguł dla tego kierunku.",
+      "tags": [
+        "firewall",
+        "ACL",
+        "outbound traffic"
+      ]
+    },
+    {
+      "id": "p05-028",
+      "module": "m05",
+      "lesson": "5.2",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 2,
+      "question": "Zespół chce, żeby kontrola zainstalowana jako oprogramowanie na samym serwerze www analizowała kod w żądaniach HTTP i porównywała go z bazą podatności. Które rozwiązanie NAJLEPIEJ to opisuje?",
+      "options": [
+        "Sensor IDS na porcie SPAN",
+        "Web application firewall",
+        "Stateful firewall warstwy 4",
+        "Load balancer warstwy 4"
+      ],
+      "correct": 1,
+      "justification": "Web application firewall (WAF) potrafi sprawdzać kod w pakietach HTTP, dopasowuje podejrzany kod do bazy podatności i może działać jako oprogramowanie na hoście albo jako appliance. Sensor IDS na kopii ruchu tylko alarmuje i nie jest instalowany na serwerze www. Stateful firewall i load balancer warstwy 4 nie analizują kodu aplikacji w żądaniach HTTP.",
+      "tags": [
+        "WAF",
+        "host-based"
+      ]
+    },
+    {
+      "id": "p05-029",
+      "module": "m05",
+      "lesson": "5.2",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 2,
+      "question": "Sensor wykrył exploit w sesji przechodzącej przez sieć. Które działanie jest przykładem aktywnej odpowiedzi charakterystycznej dla IPS, a nie dla IDS?",
+      "options": [
+        "Zapisanie zdarzenia w logu sensora",
+        "Wysłanie alertu do konsoli SOC",
+        "Przekierowanie połączenia atakującego",
+        "Analiza wskaźników w czasie rzeczywistym"
+      ],
+      "correct": 2,
+      "justification": "IPS odpowiada aktywnie: blokuje, resetuje albo przekierowuje ruch. Logowanie i alertowanie to pasywna odpowiedź IDS, a analiza wskaźników w czasie rzeczywistym to praca silnika detekcji, którą wykonują oba systemy.",
+      "tags": [
+        "IPS",
+        "active response"
+      ]
+    },
+    {
+      "id": "p05-030",
+      "module": "m05",
+      "lesson": "5.2",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 2,
+      "question": "Atakujący ukrył exploit w treści żądania wysłanego na dozwolony port TCP 443. Którego elementu pakietu NIE analizuje klasyczny packet filtering firewall?",
+      "options": [
+        "Treści ładunku aplikacji",
+        "Adresu IP źródłowego",
+        "Identyfikatora protokołu",
+        "Numeru portu docelowego"
+      ],
+      "correct": 0,
+      "justification": "Packet filtering sprawdza tylko nagłówki: adresy IP, identyfikator protokołu (TCP, UDP, ICMP) i porty. Treści ładunku nie analizuje, więc exploit wysłany na dozwolony port przejdzie. Adres źródłowy, protokół i port docelowy to właśnie pola, po których taki firewall filtruje.",
+      "tags": [
+        "packet filtering",
+        "firewall"
+      ]
+    },
+    {
+      "id": "p05-031",
+      "module": "m05",
+      "lesson": "5.2",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 3,
+      "question": "Firma chce, żeby zapora sprawdzała, czy ruch na porcie usługi www jest naprawdę poprawnym HTTP, i dopasowywała go do sygnatur zagrożeń. Który typ zapory NAJLEPIEJ to spełni?",
+      "options": [
+        "Stateless packet filter",
+        "Layer 4 stateful firewall",
+        "Layer 7 application firewall",
+        "Layer 4 load balancer"
+      ],
+      "correct": 2,
+      "justification": "Zapora warstwy 7, nazywana też application layer gateway lub deep packet inspection, waliduje protokół aplikacji i dopasowuje sygnatury zagrożeń. Packet filter patrzy tylko na nagłówki, a zapora stanowa warstwy 4 śledzi stan połączeń TCP, ale nie rozumie protokołu aplikacji. Load balancer warstwy 4 rozkłada ruch, a nie go waliduje.",
+      "tags": [
+        "layer 7 firewall",
+        "deep packet inspection"
+      ]
+    },
+    {
+      "id": "p05-032",
+      "module": "m05",
+      "lesson": "5.2",
+      "domain": 3,
+      "objective": "3.2",
+      "difficulty": 2,
+      "question": "Firma chce, żeby żądania HTTP z internetu do jej serwerów www trafiały do pośrednika, który filtruje ten ruch przychodzący. Które rozwiązanie NAJLEPIEJ to zapewnia?",
+      "options": [
+        "Forward proxy server",
+        "Reverse proxy server",
+        "Transparent forward proxy",
+        "Layer 2 access switch"
+      ],
+      "correct": 1,
+      "justification": "Reverse proxy obsługuje ruch przychodzący do serwerów dla określonego protokołu, więc pośredniczy w żądaniach z internetu do serwerów www. Forward proxy, także przezroczyste, obsługuje ruch wychodzący użytkowników. Przełącznik warstwy 2 nie pośredniczy w sesjach aplikacyjnych.",
+      "tags": [
+        "reverse proxy",
+        "TLS termination"
+      ]
+    },
+    {
+      "id": "p05-033",
+      "module": "m05",
+      "lesson": "5.2",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 3,
+      "question": "Firma chce kierować ruch www pracowników przez forward proxy, ale nie może zmieniać ustawień przeglądarek na stacjach. Jaki typ proxy NAJLEPIEJ pasuje do tego wymagania?",
+      "options": [
+        "Non-transparent forward proxy",
+        "Reverse proxy przed serwerami",
+        "Proxy z logowaniem przez SSO",
+        "Transparent forward proxy"
+      ],
+      "correct": 3,
+      "justification": "Proxy dzielą się na przezroczyste i nieprzezroczyste. Transparent proxy przechwytuje ruch bez konfiguracji klienta, a non-transparent wymaga wskazania proxy w przeglądarce. Reverse proxy obsługuje ruch przychodzący do serwerów, a logowanie przez SSO nie zwalnia z konfiguracji klienta.",
+      "tags": [
+        "transparent proxy",
+        "forward proxy"
+      ]
+    },
+    {
+      "id": "p05-034",
+      "module": "m05",
+      "lesson": "5.2",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 3,
+      "question": "Sensor IDS słucha na porcie SPAN, więc sam nie może zatrzymać ruchu. SOC chce, by wykrycie ataku automatycznie blokowało adres atakującego. Co NAJLEPIEJ to umożliwi?",
+      "options": [
+        "Integracja IDS z firewallem blokującym adres",
+        "Ustawienie sensora w trybie fail-open",
+        "Dodanie drugiego portu SPAN na przełączniku",
+        "Zamiana portu SPAN na pasywny TAP w łączu"
+      ],
+      "correct": 0,
+      "justification": "Odpowiedź IDS może być inline albo polegać na integracji z innymi narzędziami bezpieczeństwa. Sensor na kopii ruchu może więc przekazać decyzję firewallowi, który zablokuje adres. Fail-open opisuje zachowanie przy awarii, a drugi port SPAN i TAP nadal dają tylko kopię ruchu.",
+      "tags": [
+        "IDS",
+        "IPS",
+        "integration"
+      ]
+    },
+    {
+      "id": "p05-035",
+      "module": "m05",
+      "lesson": "5.2",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 2,
+      "question": "Firma chce pisać reguły zapory w rodzaju „dział marketingu może używać Teams, ale nie prywatnych komunikatorów”, niezależnie od portu. Które rozwiązanie NAJLEPIEJ to umożliwia?",
+      "options": [
+        "Stateless packet filter",
+        "Layer 4 load balancer",
+        "Next-generation firewall",
+        "Forward proxy z buforowaniem treści"
+      ],
+      "correct": 2,
+      "justification": "Next-generation firewall (NGFW) filtruje w warstwie 7 według aplikacji, a nie tylko portu, i integruje się z katalogiem użytkowników, więc pozwala pisać reguły dla grup i aplikacji. Packet filter widzi tylko adresy i porty. Load balancer L4 rozkłada ruch na serwery, a forward proxy z cache przyspiesza ruch, ale nie rozpoznaje aplikacji takich jak Teams.",
+      "tags": [
+        "NGFW",
+        "application-aware filtering"
+      ]
+    },
+    {
+      "id": "p05-036",
+      "module": "m05",
+      "lesson": "5.2",
+      "domain": 3,
+      "objective": "3.4",
+      "difficulty": 3,
+      "question": "Serwery w farmie obsługują sesje o bardzo różnym czasie trwania. Przy obecnym przydziale po kolei część węzłów jest przeciążona, a inne stoją puste. Którą metodę schedulingu NAJLEPIEJ wybrać?",
+      "options": [
+        "Round robin scheduling",
+        "Fewest existing connections",
+        "Source IP affinity",
+        "Session persistence (sticky)"
+      ],
+      "correct": 1,
+      "justification": "Metoda fewest existing connections kieruje nowe żądanie do węzła z najmniejszą liczbą otwartych połączeń, więc wyrównuje obciążenie przy sesjach o różnej długości. Round robin przydziela po kolei i właśnie powoduje ten problem. Source IP affinity i session persistence przypinają klienta do jednego serwera, a nie równoważą obciążenia.",
+      "tags": [
+        "load balancer",
+        "scheduling"
+      ]
+    },
+    {
+      "id": "p05-037",
+      "module": "m05",
+      "lesson": "5.2",
+      "domain": 3,
+      "objective": "3.4",
+      "difficulty": 2,
+      "question": "Żądania do /api mają trafiać do jednej puli serwerów, a do /video do innej. Które urządzenie NAJLEPIEJ to realizuje?",
+      "options": [
+        "Layer 4 load balancer",
+        "Stateless packet filter",
+        "Network TAP",
+        "Layer 7 load balancer"
+      ],
+      "correct": 3,
+      "justification": "Load balancer warstwy 7 (content switch) decyduje na podstawie treści żądania, na przykład ścieżki URL. Load balancer L4 widzi tylko adresy IP i porty, więc nie rozróżni /api od /video. Packet filter nie rozkłada ruchu, a TAP tylko kopiuje go do monitoringu.",
+      "tags": [
+        "load balancer",
+        "layer 7",
+        "content switch"
+      ]
+    },
+    {
+      "id": "p05-038",
+      "module": "m05",
+      "lesson": "5.2",
+      "domain": 3,
+      "objective": "3.4",
+      "difficulty": 2,
+      "question": "Jeden serwer w farmie przestał odpowiadać, a load balancer nadal kieruje do niego część użytkowników, którzy widzą błędy. Którą funkcję NAJLEPIEJ skonfigurować?",
+      "options": [
+        "Heartbeat i health checks",
+        "Source IP affinity",
+        "Session persistence",
+        "Round robin scheduling"
+      ],
+      "correct": 0,
+      "justification": "Heartbeat i health checks sprawdzają dostępność węzłów i usuwają z puli serwer, który nie odpowiada. Source IP affinity i session persistence przypinają klienta do jednego serwera, co przy awarii węzła tylko pogłębia problem. Round robin rozdziela ruch po kolei, nie sprawdzając, czy serwer żyje.",
+      "tags": [
+        "load balancer",
+        "health checks"
+      ]
+    },
+    {
+      "id": "p05-039",
+      "module": "m05",
+      "lesson": "5.2",
+      "domain": 3,
+      "objective": "3.4",
+      "difficulty": 2,
+      "question": "W puli load balancera są dwa nowe, mocne serwery i dwa starsze, słabsze. Firma chce, by mocniejsze dostawały więcej żądań. Którą funkcję NAJLEPIEJ skonfigurować?",
+      "options": [
+        "Session persistence",
+        "Source IP affinity",
+        "Weighting",
+        "Heartbeat"
+      ],
+      "correct": 2,
+      "justification": "Weighting przypisuje węzłom wagi, więc mocniejsze serwery dostają proporcjonalnie więcej żądań. Session persistence i source IP affinity trzymają klienta przy jednym serwerze, a heartbeat sprawdza, czy węzeł działa, i nie zmienia proporcji ruchu.",
+      "tags": [
+        "load balancer",
+        "weighting"
+      ]
+    },
+    {
+      "id": "p05-040",
+      "module": "m05",
+      "lesson": "5.3",
+      "domain": 3,
+      "objective": "3.2",
+      "difficulty": 1,
+      "question": "Nowy oddział firmy ma być połączony z centralą tak, by ruch między lokalizacjami był szyfrowany, a użytkownicy nie musieli niczego konfigurować. Jaką topologię VPN wybrać?",
+      "options": [
+        "Remote access VPN",
+        "Site-to-site VPN",
+        "Clientless HTML5 VPN",
+        "Per-application VPN"
+      ],
+      "correct": 1,
+      "justification": "Site-to-site VPN łączy całe lokalizacje: tunel zestawiają bramy, czyli routery lub firewalle, więc użytkownicy nic nie konfigurują. Tryb tunnel w IPsec i IKEv1 wiążą się właśnie z topologią site-to-site. Remote access VPN łączy pojedynczego klienta z siecią firmy, a clientless HTML5 VPN i per-application VPN obsługują pojedynczych użytkowników lub aplikacje.",
+      "tags": [
+        "site-to-site VPN",
+        "VPN topology"
+      ]
+    },
+    {
+      "id": "p05-041",
+      "module": "m05",
+      "lesson": "5.3",
+      "domain": 3,
+      "objective": "3.2",
+      "difficulty": 2,
+      "question": "Pracownicy zdalni używają split-tunnel VPN. Które ryzyko bezpieczeństwa NAJBARDZIEJ wiąże się z tą konfiguracją?",
+      "options": [
+        "Cały ruch obciąża łącze internetowe centrali",
+        "Aplikacje firmowe nie są dostępne przez tunel",
+        "Brama VPN nie może sprawdzić certyfikatu klienta",
+        "Ruch do internetu omija firmowe zabezpieczenia"
+      ],
+      "correct": 3,
+      "justification": "W split tunnel przez VPN idzie tylko ruch do sieci firmowej, a ruch do internetu wychodzi bezpośrednio i omija firmową inspekcję. Obciążenie łącza centrali to wada full tunnel. Aplikacje firmowe są dostępne przez tunel, a uwierzytelnianie certyfikatem nie zależy od trybu tunelowania.",
+      "tags": [
+        "split tunnel",
+        "VPN"
+      ]
+    },
+    {
+      "id": "p05-042",
+      "module": "m05",
+      "lesson": "5.3",
+      "domain": 3,
+      "objective": "3.2",
+      "difficulty": 3,
+      "question": "Firma chce, by partner zewnętrzny miał dostęp tylko do jednej aplikacji, bez widoczności reszty sieci wewnętrznej, a dostęp był oceniany przy każdej sesji. Które rozwiązanie NAJLEPIEJ to spełnia?",
+      "options": [
+        "Zero Trust Network Access",
+        "Full-tunnel remote access VPN",
+        "Site-to-site IPsec VPN z IKEv2",
+        "Split-tunnel TLS VPN"
+      ],
+      "correct": 0,
+      "justification": "Zero Trust Network Access (ZTNA) zastępuje klasyczny VPN dostępem do konkretnej aplikacji zamiast do całej sieci. Full tunnel, site-to-site i split tunnel dają dostęp na poziomie sieci, więc partner widziałby więcej niż jedną aplikację. Site-to-site dodatkowo łączy całe lokalizacje, a nie pojedynczego użytkownika.",
+      "tags": [
+        "ZTNA",
+        "remote access"
+      ]
+    },
+    {
+      "id": "p05-043",
+      "module": "m05",
+      "lesson": "5.3",
+      "domain": 4,
+      "objective": "4.5",
+      "difficulty": 2,
+      "question": "Brama TLS VPN uwierzytelnia maszyny certyfikatami PKI. Firma chce, by użytkownicy logowali się dodatkowo kontami z firmowego katalogu. Co NAJLEPIEJ do tego wykorzystać?",
+      "options": [
+        "Pre-shared key na bramie",
+        "Certificate revocation list",
+        "Online Certificate Status Protocol",
+        "Uwierzytelnianie przez LDAP"
+      ],
+      "correct": 3,
+      "justification": "Brama VPN może sprawdzać konta użytkowników w firmowym katalogu przez LDAP, więc do certyfikatu maszyny dochodzi logowanie kontem z katalogu. Pre-shared key to wspólny sekret, a nie konto użytkownika. CRL i OCSP służą do sprawdzania odwołania certyfikatów, a nie do logowania użytkowników.",
+      "tags": [
+        "TLS VPN",
+        "LDAP"
+      ]
+    },
+    {
+      "id": "p05-044",
+      "module": "m05",
+      "lesson": "5.3",
+      "domain": 3,
+      "objective": "3.2",
+      "difficulty": 2,
+      "question": "Brama VPN ma wpuszczać tylko firmowe laptopy, dlatego oprócz swojego certyfikatu sprawdza także certyfikat maszyny klienta. Jak nazywa się ten mechanizm?",
+      "options": [
+        "Pre-shared key",
+        "Mutual authentication",
+        "Context-based re-authentication",
+        "Source IP affinity"
+      ],
+      "correct": 1,
+      "justification": "Mutual authentication pozwala bramie VPN uwierzytelnić certyfikat klienta, a klientowi certyfikat bramy. Pre-shared key to wspólny sekret, a nie certyfikat maszyny. Context-based re-authentication to mechanizm Zero Trust reagujący na zmianę kontekstu, a source IP affinity to funkcja load balancera.",
+      "tags": [
+        "TLS VPN",
+        "mutual authentication",
+        "PKI"
+      ]
+    },
+    {
+      "id": "p05-045",
+      "module": "m05",
+      "lesson": "5.3",
+      "domain": 1,
+      "objective": "1.3",
+      "difficulty": 3,
+      "question": "Pracownikowi skradziono laptop z zainstalowanym certyfikatem klienta VPN. Co NAJLEPIEJ uniemożliwi złodziejowi zestawienie tunelu?",
+      "options": [
+        "Zmiana hasła konta pracownika w katalogu",
+        "Przełączenie VPN z full tunnel na split tunnel",
+        "Włączenie per-application VPN na laptopie",
+        "Odwołanie certyfikatu klienta VPN w CA"
+      ],
+      "correct": 3,
+      "justification": "Certyfikaty klientów VPN wymagają zarządzania cyklem życia: odwołany certyfikat trafia na CRL albo ma w OCSP status odwołanego, wtedy brama go odrzuci. Sama zmiana hasła nie unieważnia certyfikatu maszyny. Tryb full lub split tunnel i per-application VPN zmieniają tylko to, jaki ruch idzie tunelem.",
+      "tags": [
+        "certificate revocation",
+        "CRL",
+        "OCSP"
+      ]
+    },
+    {
+      "id": "p05-046",
+      "module": "m05",
+      "lesson": "5.3",
+      "domain": 3,
+      "objective": "3.2",
+      "difficulty": 2,
+      "question": "Firma wymienia pliki z kontrahentem przez FTP. Audyt wykazał, że loginy i hasła przechodzą przez sieć jawnym tekstem. Które rozwiązanie NAJLEPIEJ zastąpi FTP?",
+      "options": [
+        "Kopiowanie plików przez scp (SSH)",
+        "Przesyłanie plików przez TFTP",
+        "Sesja Telnet z kopiowaniem plików",
+        "FTP przeniesione na port TCP 443"
+      ],
+      "correct": 0,
+      "justification": "scp (Secure Copy) kopiuje pliki przez SSH, więc poświadczenia i dane są szyfrowane. TFTP nie ma żadnego uwierzytelniania ani szyfrowania. Telnet przesyła wszystko jawnym tekstem, tak samo jak FTP, a sama zmiana portu na 443 nie szyfruje ruchu.",
+      "tags": [
+        "file transfer",
+        "scp",
+        "SSH"
+      ]
+    },
+    {
+      "id": "p05-047",
+      "module": "m05",
+      "lesson": "5.3",
+      "domain": 3,
+      "objective": "3.2",
+      "difficulty": 1,
+      "question": "Który protokół IPsec podpisuje pakiet i zapewnia uwierzytelnienie oraz integralność, ale NIE szyfruje ładunku?",
+      "options": [
+        "Encapsulating Security Payload",
+        "Internet Key Exchange v2",
+        "Authentication Header",
+        "Transport Layer Security"
+      ],
+      "correct": 2,
+      "justification": "Authentication Header (AH) podpisuje pakiet i daje tylko uwierzytelnienie oraz integralność, bez poufności. ESP zapewnia poufność oraz opcjonalnie integralność. IKE zestawia asocjacje bezpieczeństwa i wymienia klucze, a TLS to osobny protokół używany w innym typie VPN.",
+      "tags": [
+        "IPsec",
+        "AH"
+      ]
+    },
+    {
+      "id": "p05-048",
+      "module": "m05",
+      "lesson": "5.3",
+      "domain": 3,
+      "objective": "3.2",
+      "difficulty": 2,
+      "question": "Dwa peery IPsec zaczynają negocjację przez Internet Key Exchange (IKE). Co IKE ustanawia między nimi jako wynik tej negocjacji?",
+      "options": [
+        "Wpis w tablicy stanów firewalla",
+        "Security Association między peerami",
+        "Listę odwołanych certyfikatów",
+        "Sesję sticky na load balancerze"
+      ],
+      "correct": 1,
+      "justification": "IKE ustanawia między peerami Security Association, czyli uzgodnione parametry bezpieczeństwa: w fazie I strony się uwierzytelniają, w fazie II ustalają szyfry, długość kluczy i użycie AH lub ESP. Tablica stanów należy do firewalla stanowego, lista odwołanych certyfikatów do PKI, a sesja sticky do load balancera.",
+      "tags": [
+        "IKE",
+        "Security Association"
+      ]
+    },
+    {
+      "id": "p05-049",
+      "module": "m05",
+      "lesson": "5.3",
+      "domain": 3,
+      "objective": "3.2",
+      "difficulty": 2,
+      "question": "Dwa serwery w tej samej prywatnej sieci firmowej mają chronić komunikację między sobą przez IPsec, bez udziału bram. Który tryb IPsec jest do tego przeznaczony?",
+      "options": [
+        "Tunnel mode",
+        "Split-tunnel mode",
+        "Full-tunnel mode",
+        "Transport mode"
+      ],
+      "correct": 3,
+      "justification": "Transport mode stosuje się w topologii host-to-host w sieci prywatnej i chroni ładunek pakietu. Tunnel mode opakowuje cały pakiet i służy połączeniom między bramami oraz remote access. Split tunnel i full tunnel to konfiguracje routingu ruchu klienta VPN, a nie tryby IPsec.",
+      "tags": [
+        "IPsec",
+        "transport mode"
+      ]
+    },
+    {
+      "id": "p05-050",
+      "module": "m05",
+      "lesson": "5.3",
+      "domain": 3,
+      "objective": "3.2",
+      "difficulty": 3,
+      "question": "Dwa biura łączą się tunelem IPsec przez internet. Audyt wymaga, aby przesyłane dane były nieczytelne dla podsłuchującego. Który protokół IPsec NAJLEPIEJ spełni to wymaganie?",
+      "options": [
+        "Encapsulating Security Payload",
+        "Authentication Header",
+        "Internet Key Exchange",
+        "Remote Desktop Protocol"
+      ],
+      "correct": 0,
+      "justification": "ESP szyfruje ładunek pakietu, więc zapewnia poufność, a opcjonalnie także integralność i uwierzytelnienie. AH tylko podpisuje pakiet i nie szyfruje danych. IKE zestawia asocjację bezpieczeństwa i uzgadnia klucze, ale sam ruchu nie szyfruje, a RDP to protokół zdalnego pulpitu, nie część IPsec.",
+      "tags": [
+        "IPsec",
+        "ESP",
+        "confidentiality"
+      ]
+    },
+    {
+      "id": "p05-051",
+      "module": "m05",
+      "lesson": "5.3",
+      "domain": 3,
+      "objective": "3.2",
+      "difficulty": 2,
+      "question": "Które DWIE metody uwierzytelnienia peerów są używane w fazie I Internet Key Exchange (IKE)? (Wybierz DWIE.)",
+      "options": [
+        "Adres MAC peera",
+        "Certyfikaty PKI",
+        "Sticky session cookie",
+        "Pre-shared key"
+      ],
+      "correct": [
+        1,
+        3
+      ],
+      "justification": "W fazie I IKE strony uwierzytelniają się certyfikatem PKI albo kluczem współdzielonym (PSK) i tworzą bezpieczny kanał. Adres MAC jest łatwy do podrobienia i nie jest metodą uwierzytelnienia IKE, a sticky session cookie to mechanizm load balancera.",
+      "tags": [
+        "IKE",
+        "pre-shared key",
+        "PKI"
+      ]
+    },
+    {
+      "id": "p05-052",
+      "module": "m05",
+      "lesson": "5.3",
+      "domain": 3,
+      "objective": "3.2",
+      "difficulty": 2,
+      "question": "Skan zewnętrzny wykazał serwer z RDP wystawionym wprost do internetu. Które rozwiązanie NAJLEPIEJ zachowa zdalny dostęp do pulpitów i zmniejszy ryzyko?",
+      "options": [
+        "Zmiana portu RDP na 443",
+        "Reverse proxy z cache treści",
+        "RDP gateway przed pulpitami",
+        "Load balancer warstwy 4"
+      ],
+      "correct": 2,
+      "justification": "Dostęp do pulpitów i aplikacji z internetu odbywa się przez bramę do sieci wewnętrznej, czyli RDP gateway albo klienta HTML5. Dzięki temu serwery nie są wystawione wprost. Zmiana portu tylko ukrywa usługę, a reverse proxy z cache i load balancer L4 nie są bramą do sesji pulpitu zdalnego.",
+      "tags": [
+        "RDP",
+        "RDP gateway",
+        "remote desktop"
+      ]
+    },
+    {
+      "id": "p05-053",
+      "module": "m05",
+      "lesson": "5.3",
+      "domain": 3,
+      "objective": "3.2",
+      "difficulty": 2,
+      "question": "Przy pierwszym połączeniu SSH klient pokazuje odcisk host key i pyta, czy mu zaufać. Co potwierdza ten klucz?",
+      "options": [
+        "Tożsamość serwera, z którym łączy się klient",
+        "Tożsamość użytkownika logującego się kluczem",
+        "Ważność biletu Kerberos użytkownika",
+        "Integralność plików kopiowanych przez scp"
+      ],
+      "correct": 0,
+      "justification": "Host key identyfikuje serwer SSH. Tożsamość użytkownika potwierdza osobno hasło, klucz publiczny klienta albo Kerberos. Bilet Kerberos to jedna z metod uwierzytelnienia klienta, a scp tylko kopiuje pliki przez SSH.",
+      "tags": [
+        "SSH",
+        "host key"
+      ]
+    },
+    {
+      "id": "p05-054",
+      "module": "m05",
+      "lesson": "5.3",
+      "domain": 3,
+      "objective": "3.2",
+      "difficulty": 2,
+      "question": "Ransomware sparaliżował sieć produkcyjną, ale administratorzy nadal muszą rekonfigurować przełączniki rdzenia. Co NAJLEPIEJ im to umożliwi?",
+      "options": [
+        "Jump server w sieci produkcyjnej",
+        "Split-tunnel VPN do sieci produkcyjnej",
+        "RDP gateway do stacji użytkowników",
+        "Out-of-band management przez konsolę"
+      ],
+      "correct": 3,
+      "justification": "Zarządzanie out-of-band korzysta z osobnej ścieżki, takiej jak port szeregowy, konsola, modem albo osobna VLAN, więc działa nawet wtedy, gdy sieć produkcyjna leży lub jest przejęta. Jump server, VPN do sieci produkcyjnej i RDP gateway wymagają działania tej właśnie sieci.",
+      "tags": [
+        "out-of-band management",
+        "OOB"
+      ]
+    },
+    {
+      "id": "p05-055",
+      "module": "m05",
+      "lesson": "5.1",
+      "domain": 3,
+      "objective": "3.1",
+      "difficulty": 2,
+      "question": "Napastnik podłączony do VLAN gości przeprowadza ARP spoofing, aby przechwycić ruch. Serwery firmy są w osobnej VLAN, a ruch między VLAN przechodzi przez router. Dlaczego ten atak NIE dosięgnie serwerów?",
+      "options": [
+        "Trunk 802.1Q szyfruje ramki między VLAN",
+        "Przełącznik odrzuca ramki od nieznanych MAC",
+        "Router kończy domenę rozgłoszeniową gości",
+        "ARP działa tylko w warstwie transportowej"
+      ],
+      "correct": 2,
+      "justification": "Domena rozgłoszeniowa kończy się na urządzeniu warstwy 3, a ataki warstwy 2, takie jak ARP spoofing, nie przechodzą przez router. Trunk 802.1Q taguje ramki wielu VLAN, ale ich nie szyfruje. Przełącznik bez dodatkowych zabezpieczeń nie odrzuca nieznanych MAC, a ARP tłumaczy adres IP na MAC na styku warstw 2 i 3, nie w warstwie transportowej.",
+      "tags": [
+        "broadcast domain",
+        "ARP spoofing",
+        "VLAN"
+      ]
+    },
+    {
+      "id": "p05-056",
+      "module": "m05",
+      "lesson": "5.1",
+      "domain": 1,
+      "objective": "1.2",
+      "difficulty": 2,
+      "question": "Po odejściu jedynego administratora sieci nikt nie wie, po co istnieją dziesiątki reguł na routerach. Zmiany wprowadzano bez zgłoszeń i akceptacji, a ostatnia z nich odcięła oddział od sieci na dwa dni. Którą słabość projektu sieci opisuje ta sytuacja?",
+      "options": [
+        "Brak dokumentacji i kontroli zmian",
+        "Nadmierne poleganie na perymetrze",
+        "Przedkładanie dostępności nad poufność",
+        "Pojedynczy punkt awarii w rdzeniu"
+      ],
+      "correct": 0,
+      "justification": "Nikt nie zna przeznaczenia reguł, a zmiany idą bez zgłoszeń i akceptacji, co jest typowym objawem braku dokumentacji i kontroli zmian (lack of documentation and change control). Nadmierne poleganie na perymetrze to wiara, że firewall brzegowy wszystko załatwi. Przedkładanie dostępności nad poufność to inna słabość, a pojedynczy punkt awarii oznacza jeden element, którego awaria zatrzymuje całość, o czym scenariusz nie mówi.",
+      "tags": [
+        "change control",
+        "documentation",
+        "network design"
+      ]
+    },
+    {
+      "id": "p05-057",
+      "module": "m05",
+      "lesson": "5.1",
+      "domain": 3,
+      "objective": "3.1",
+      "difficulty": 1,
+      "question": "Zarząd pyta, jak szybko system sprzedaży wróci do pracy po awarii centrum danych. Którego kryterium architektury dotyczy to pytanie?",
+      "options": [
+        "Scalability",
+        "Resilience",
+        "Patch availability",
+        "Ease of recovery"
+      ],
+      "correct": 3,
+      "justification": "Ease of recovery opisuje szybkość powrotu systemu do działania po awarii. Resilience to zdolność do dalszego działania mimo awarii, a nie czas powrotu. Scalability to zdolność do wzrostu bez przebudowy, a patch availability mówi, czy producent nadal wydaje poprawki.",
+      "tags": [
+        "ease of recovery",
+        "architecture considerations"
+      ]
+    },
+    {
+      "id": "p05-058",
+      "module": "m05",
+      "lesson": "5.2",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 2,
+      "question": "Na liście reguł firewalla pierwsza reguła zezwala na dowolny ruch z sieci gości, a trzecia blokuje ruch gości do serwerów. Goście nadal łączą się z serwerami. Co jest NAJBARDZIEJ prawdopodobną przyczyną?",
+      "options": [
+        "Implicit deny na końcu listy nadpisuje blokadę",
+        "Reguły czyta się od góry i wygrywa pierwsza pasująca",
+        "Akcja reject przepuszcza pakiet po wysłaniu odpowiedzi",
+        "Tablica stanów pomija reguły dla nowych połączeń"
+      ],
+      "correct": 1,
+      "justification": "Firewall przetwarza reguły od góry i stosuje pierwszą pasującą, więc ogólne zezwolenie powyżej szczegółowej blokady ją wyłącza. Implicit deny działa tylko dla ruchu, którego nie dopasowała żadna reguła, i niczego nie przepuszcza. Reject odrzuca pakiet i odsyła informację o odmowie, a tablica stanów przepuszcza bez reguły tylko ruch powrotny istniejących sesji, nie nowe połączenia.",
+      "tags": [
+        "firewall",
+        "rule order",
+        "implicit deny"
+      ]
+    },
+    {
+      "id": "p05-059",
+      "module": "m05",
+      "lesson": "5.2",
+      "domain": 3,
+      "objective": "3.2",
+      "difficulty": 3,
+      "question": "Sensor IDS słucha na porcie SPAN przełącznika rdzenia. W godzinach szczytu analitycy zauważają, że w przechwyconym ruchu brakuje części pakietów. Awaria sensora nie może przy tym przerwać ruchu produkcyjnego. Co NAJLEPIEJ rozwiąże problem?",
+      "options": [
+        "Przeniesienie sensora inline jako IPS",
+        "Przełączenie sensora w tryb fail-closed",
+        "Pasywny TAP wpięty w monitorowane łącze",
+        "Druga reguła ACL na porcie przełącznika"
+      ],
+      "correct": 2,
+      "justification": "Port SPAN może gubić pakiety przy przeciążeniu przełącznika, a TAP to fizyczny rozgałęźnik, który daje pełną kopię ruchu i pozostaje pasywny. Sensor inline staje się pojedynczym punktem awarii, a fail-closed przy awarii blokuje ruch, czego firma nie akceptuje. Dodatkowa reguła ACL nie zmienia tego, jak port SPAN kopiuje pakiety.",
+      "tags": [
+        "TAP",
+        "SPAN",
+        "IDS"
+      ]
+    },
+    {
+      "id": "p05-060",
+      "module": "m05",
+      "lesson": "5.2",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 3,
+      "question": "Firma włączyła na forward proxy inspekcję ruchu HTTPS. Od tej chwili przeglądarki pracowników przy każdej stronie ostrzegają, że certyfikat jest niezaufany. Co NAJLEPIEJ usunie ten problem bez wyłączania inspekcji?",
+      "options": [
+        "Przełączenie proxy w tryb przezroczysty",
+        "Przeniesienie proxy przed serwery www firmy",
+        "Wymuszenie logowania do proxy przez SSO",
+        "Zaufany certyfikat CA proxy na stacjach"
+      ],
+      "correct": 3,
+      "justification": "Inspekcja HTTPS w proxy wymaga, by na klientach był zainstalowany zaufany certyfikat CA firmy, którym proxy podpisuje generowane certyfikaty. Tryb przezroczysty zmienia tylko to, czy klienta trzeba konfigurować, a nie zaufanie do certyfikatu. Proxy przed serwerami www to reverse proxy dla ruchu przychodzącego, a logowanie przez SSO uwierzytelnia użytkownika, ale nie usuwa ostrzeżeń.",
+      "tags": [
+        "forward proxy",
+        "TLS inspection",
+        "certificate"
+      ]
+    },
+    {
+      "id": "p05-061",
+      "module": "m05",
+      "lesson": "5.3",
+      "domain": 3,
+      "objective": "3.2",
+      "difficulty": 3,
+      "question": "Handlowcy pracują z hoteli, w których sieć gościnna przepuszcza tylko ruch na port TCP 443. Firma potrzebuje dla nich zdalnego dostępu do sieci wewnętrznej. Które rozwiązanie NAJLEPIEJ zadziała w takich sieciach?",
+      "options": [
+        "IPsec VPN w trybie transport",
+        "Site-to-site IPsec VPN",
+        "TLS VPN na porcie TCP 443",
+        "Out-of-band przez port konsoli"
+      ],
+      "correct": 2,
+      "justification": "TLS VPN tuneluje ruch w sesji TLS i zwykle działa na porcie 443, którego hotele i lotniska prawie nie blokują. IPsec używa własnych protokołów i portów, które taka sieć zatrzyma, a tryb transport służy połączeniom host-to-host w sieci prywatnej. Site-to-site łączy bramy całych lokalizacji, a port konsoli służy do zarządzania urządzeniami out-of-band, nie do pracy handlowców.",
+      "tags": [
+        "TLS VPN",
+        "remote access"
+      ]
+    },
+    {
+      "id": "p05-062",
+      "module": "m05",
+      "lesson": "5.3",
+      "domain": 3,
+      "objective": "3.2",
+      "difficulty": 1,
+      "question": "Audyt serwerów Linux wykazał w plikach authorized_keys klucze publiczne pracowników, którzy odeszli z firmy rok temu. Który obszar bezpieczeństwa SSH zaniedbano?",
+      "options": [
+        "Weryfikację host key serwera",
+        "Zarządzanie kluczami klientów",
+        "Szyfrowanie kopii przez scp",
+        "Uwierzytelnianie przez Kerberos"
+      ],
+      "correct": 1,
+      "justification": "Kluczami publicznymi użytkowników w authorized_keys trzeba zarządzać przez cały cykl życia, a klucz osoby, która odeszła, powinien zostać usunięty. Host key identyfikuje serwer, a nie użytkowników. Scp tylko kopiuje pliki przez SSH, a Kerberos to inna metoda logowania, która nie tłumaczy pozostawionych kluczy.",
+      "tags": [
+        "SSH",
+        "key management"
+      ]
+    },
+    {
+      "id": "p05-063",
+      "module": "m05",
+      "lesson": "5.3",
+      "domain": 3,
+      "objective": "3.2",
+      "difficulty": 1,
+      "question": "Konsultant zewnętrzny ma korzystać z wewnętrznej aplikacji i pulpitu wyłącznie przez zwykłą przeglądarkę, bez instalowania żadnego klienta VPN. Które rozwiązanie to umożliwia?",
+      "options": [
+        "Clientless HTML5 VPN",
+        "Site-to-site IPsec VPN",
+        "IKEv2 remote access VPN",
+        "Per-application VPN"
+      ],
+      "correct": 0,
+      "justification": "Clientless VPN w HTML5 daje dostęp do pulpitów i aplikacji przez bramę z poziomu przeglądarki, dzięki elementowi canvas i WebSockets, bez instalacji klienta. Site-to-site łączy bramy całych sieci, a nie pojedynczego konsultanta. IKEv2 remote access i per-application VPN wymagają klienta VPN na urządzeniu.",
+      "tags": [
+        "clientless VPN",
+        "HTML5",
+        "remote desktop"
+      ]
+    }
+  ]
+}

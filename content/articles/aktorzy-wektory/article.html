@@ -1,0 +1,633 @@
+<p class="lead">Kto właściwie atakuje firmy i dlaczego? Nastolatek z gotowym narzędziem, grupa przestępcza, służby obcego państwa, a może własny pracownik? Egzamin Security+ zaczyna się od tych pytań, a odpowiedź zwykle kryje się w jednym słowie opisu: „zysk”, „ideologia”, „długotrwały”, „ma dostęp”. Ten tekst porządkuje <strong>aktorów zagrożeń</strong>, ich cechy i motywacje, potem drogi, którymi przychodzą (<strong>wektory ataku</strong>), a na końcu <strong>socjotechnikę</strong>, czyli atak na człowieka, z całą rodziną phishingu. Przykładem jest fikcyjna <strong>Firma SA</strong>. To materiał do modułu 2. Nie trzeba niczego umieć wcześniej.</p>
+
+<div class="tldr">
+<p><strong>W skrócie, zanim zaczniesz</strong></p>
+<ul>
+<li><em>Podatność</em> to słabość, <em>zagrożenie</em> to ktoś lub coś, co może ją wykorzystać, a <em>ryzyko</em> to szansa, że do tego dojdzie, razy skutek.</li>
+<li>Aktorów opisują trzy cechy: wewnętrzny czy zewnętrzny, poziom umiejętności oraz zasoby i finansowanie. Do tego dochodzi motywacja: pieniądze, polityka i ideologia, chaos, sprawy osobiste.</li>
+<li>Państwo to <em>APT</em>: dużo pieniędzy, cierpliwość, szpiegostwo, wypieranie się. Przestępczość zorganizowana chce zysku. Haktywista chce rozgłosu dla sprawy. <em>Insider</em> już ma dostęp.</li>
+<li><em>Powierzchnia ataku</em> to wszystkie miejsca, w które da się uderzyć. <em>Wektor</em> to konkretna droga ataku: e-mail, podatna aplikacja, pendrive, dostawca.</li>
+<li>Socjotechnika gra na autorytecie, pośpiechu, strachu i sympatii. <em>Pretexting</em> to wymyślona, wiarygodna historia.</li>
+<li>Phishing ma odmiany po kanale (vishing głosem, smishing SMS-em, quishing kodem QR) i po celu (spear phishing, whaling). <em>BEC</em> to podszycie się pod szefa lub dostawcę, żeby wyłudzić przelew.</li>
+</ul>
+</div>
+
+<h2>1. Podatność, zagrożenie i ryzyko</h2>
+
+<p>Trzy słowa, które w rozmowie znaczą prawie to samo, w bezpieczeństwie znaczą coś zupełnie innego. Weźmy dom z otwartym oknem na parterze. Otwarte okno to <strong>podatność (vulnerability)</strong>, czyli słabość. Złodziej, który chodzi po osiedlu, to <strong>zagrożenie (threat)</strong>, a dokładniej <strong>aktor zagrożenia (threat actor)</strong>, czyli ktoś, kto może tę słabość wykorzystać. <strong>Ryzyko (risk)</strong> to odpowiedź na pytanie, jak bardzo mamy się martwić: jak prawdopodobne jest, że złodziej znajdzie okno, i ile stracimy, jeśli wejdzie.</p>
+
+<figure>
+<svg viewBox="0 0 900 290" role="img" aria-labelledby="k1t" xmlns="http://www.w3.org/2000/svg">
+<title id="k1t">Podatność, zagrożenie i ryzyko na przykładzie domu z otwartym oknem i serwera Firmy SA bez poprawek</title>
+<rect x="20" y="20" width="260" height="170" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="40" y="50" font-size="15" font-weight="800" fill="#78350f">Podatność</text>
+<text x="40" y="70" font-size="12" fill="#78350f">vulnerability: słabość</text>
+<text x="40" y="104" font-size="12.5" fill="#1e293b">dom: otwarte okno</text>
+<text x="40" y="128" font-size="12.5" fill="#1e293b">Firma SA: serwer VPN</text>
+<text x="40" y="146" font-size="12.5" fill="#1e293b">bez łatki od pół roku</text>
+<rect x="320" y="20" width="260" height="170" rx="14" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+<text x="340" y="50" font-size="15" font-weight="800" fill="#7f1d1d">Zagrożenie</text>
+<text x="340" y="70" font-size="12" fill="#7f1d1d">threat, threat actor: kto lub co</text>
+<text x="340" y="104" font-size="12.5" fill="#1e293b">dom: złodziej na osiedlu</text>
+<text x="340" y="128" font-size="12.5" fill="#1e293b">Firma SA: grupa ransomware</text>
+<text x="340" y="146" font-size="12.5" fill="#1e293b">skanująca internet</text>
+<text x="300" y="110" font-size="30" font-weight="800" text-anchor="middle" fill="#475569">+</text>
+<rect x="620" y="20" width="260" height="170" rx="14" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+<text x="640" y="50" font-size="15" font-weight="800" fill="#1e3a8a">Ryzyko</text>
+<text x="640" y="70" font-size="12" fill="#1e3a8a">risk: jak bardzo się martwić</text>
+<text x="640" y="104" font-size="12.5" fill="#1e293b">prawdopodobieństwo</text>
+<text x="640" y="122" font-size="12.5" fill="#1e293b">że zagrożenie użyje słabości</text>
+<text x="640" y="146" font-size="12.5" fill="#1e293b">razy skutek, czyli strata</text>
+<text x="600" y="110" font-size="30" font-weight="800" text-anchor="middle" fill="#475569">=</text>
+<rect x="20" y="210" width="860" height="62" rx="12" fill="#f0fdf4" stroke="#16a34a"/>
+<text x="38" y="236" font-size="12.5" font-weight="700" fill="#14532d">Co robi obrona?</text>
+<text x="38" y="256" font-size="12.5" fill="#14532d">Na zagrożenie zwykle nie ma wpływu. Może zmniejszyć podatność (zamknąć okno, wgrać łatkę) albo skutek (kopie zapasowe).</text>
+</svg>
+<figcaption>Rys. 1. Ryzyko powstaje dopiero wtedy, gdy słabość spotyka kogoś, kto chce i potrafi ją wykorzystać. Otwarte okno na bezludnej wyspie to małe ryzyko.</figcaption>
+</figure>
+
+<p>Na egzaminie te pojęcia często są mieszane w odpowiedziach. Brak aktualizacji to podatność, a nie zagrożenie. Grupa przestępcza to zagrożenie, a nie ryzyko. Ryzykiem szczegółowo zajmuje się moduł 15.</p>
+
+<h2>2. Cechy aktorów: kto, z jakimi umiejętnościami i za ile</h2>
+
+<p>Materiały kursu opisują każdego aktora trzema <strong>atrybutami</strong>:</p>
+<ul>
+<li><strong>Wewnętrzny czy zewnętrzny (internal / external).</strong> Aktor wewnętrzny ma już autoryzowany dostęp: pracownik, wykonawca, partner. Ważna pułapka: to cecha aktora, a nie miejsca ataku. Były pracownik, który loguje się z domu starym hasłem, to nadal zagrożenie wewnętrzne, bo jego dostęp pochodzi z wnętrza firmy.</li>
+<li><strong>Poziom zaawansowania i możliwości (sophistication, capability).</strong> Aktor o niskich możliwościach używa gotowych narzędzi z internetu. Aktor o wysokich możliwościach sam tworzy nowe ataki, na przykład exploity na nieznane podatności (zero-day), a najsilniejsi mają za sobą zasoby wojskowe i wywiadowcze.</li>
+<li><strong>Zasoby i finansowanie (resources, funding).</strong> Pieniądze kupują ludzi, czas, infrastrukturę i exploity. Państwo albo duża grupa przestępcza może prowadzić atak miesiącami.</li>
+</ul>
+
+<figure>
+<svg viewBox="0 0 900 380" role="img" aria-labelledby="k2t" xmlns="http://www.w3.org/2000/svg">
+<title id="k2t">Mapa aktorów zagrożeń według możliwości i zasobów: od niewykwalifikowanego atakującego do aktora państwowego</title>
+<defs><marker id="k2a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+<line x1="90" y1="330" x2="870" y2="330" stroke="#475569" stroke-width="2" marker-end="url(#k2a)"/>
+<line x1="90" y1="330" x2="90" y2="30" stroke="#475569" stroke-width="2" marker-end="url(#k2a)"/>
+<text x="860" y="356" font-size="12.5" text-anchor="end" fill="#334155">zasoby i finansowanie</text>
+<text x="40" y="190" font-size="12.5" text-anchor="middle" fill="#334155" transform="rotate(-90 40 190)">możliwości techniczne</text>
+<g font-size="12.5">
+<rect x="110" y="262" width="200" height="52" rx="10" fill="#f1f5f9" stroke="#64748b"/>
+<text x="124" y="284" font-weight="800" fill="#334155">Niewykwalifikowany</text>
+<text x="124" y="302" font-size="11.5" fill="#475569">gotowe narzędzia, ciekawość</text>
+<rect x="340" y="172" width="200" height="52" rx="10" fill="#fef3c7" stroke="#d97706"/>
+<text x="354" y="194" font-weight="800" fill="#78350f">Haktywista</text>
+<text x="354" y="212" font-size="11.5" fill="#78350f">sprawa, rozgłos, DDoS, wycieki</text>
+<rect x="110" y="200" width="210" height="52" rx="10" fill="#ede9fe" stroke="#7c3aed"/>
+<text x="124" y="222" font-weight="800" fill="#5b21b6">Insider</text>
+<text x="124" y="240" font-size="11.5" fill="#5b21b6">mało umiejętności, ale dostęp</text>
+<rect x="610" y="118" width="220" height="52" rx="10" fill="#fee2e2" stroke="#dc2626"/>
+<text x="624" y="140" font-weight="800" fill="#7f1d1d">Przestępczość zorganizowana</text>
+<text x="624" y="158" font-size="11.5" fill="#7f1d1d">zysk, ransomware, oszustwa</text>
+<rect x="560" y="184" width="200" height="52" rx="10" fill="#ffedd5" stroke="#ea580c"/>
+<text x="574" y="206" font-weight="800" fill="#9a3412">Konkurent</text>
+<text x="574" y="224" font-size="11.5" fill="#9a3412">szpiegostwo, często z insiderem</text>
+<rect x="650" y="40" width="220" height="62" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+<text x="664" y="64" font-weight="800" fill="#1e3a8a">Państwo (APT)</text>
+<text x="664" y="82" font-size="11.5" fill="#1e3a8a">wojsko i wywiad, zero-day,</text>
+<text x="664" y="96" font-size="11.5" fill="#1e3a8a">miesiące cierpliwości</text>
+<rect x="400" y="60" width="200" height="52" rx="10" fill="#fce7f3" stroke="#db2777"/>
+<text x="414" y="82" font-weight="800" fill="#9d174d">Terrorysta</text>
+<text x="414" y="100" font-size="11.5" fill="#9d174d">strach, infrastruktura krytyczna</text>
+</g>
+</svg>
+<figcaption>Rys. 2. Przybliżona mapa aktorów. Położenie to tendencja, nie reguła: zdarzają się bardzo zdolni haktywiści i słabo przygotowane grupy przestępcze. Insider ma niewiele umiejętności, ale nie musi się włamywać.</figcaption>
+</figure>
+
+<h2>3. Motywacje: po co ktoś atakuje</h2>
+
+<p>Najpierw <strong>zamiar (intent)</strong>. Atak może być <strong>ukierunkowany (targeted)</strong>, gdy ktoś chce wejść właśnie do Firmy SA, albo <strong>oportunistyczny (opportunistic)</strong>, gdy skaner szuka w internecie dowolnego serwera z daną luką i Firma SA po prostu się trafiła. Bywa też szkoda <strong>przypadkowa, niezamierzona</strong>: pracownik wysyła plik z danymi klientów pod zły adres.</p>
+
+<p>Potem <strong>motywacja</strong>. Materiały kursu dzielą ją na cztery grupy:</p>
+
+<figure>
+<svg viewBox="0 0 900 300" role="img" aria-labelledby="k3t" xmlns="http://www.w3.org/2000/svg">
+<title id="k3t">Cztery grupy motywacji: finansowe, polityczne i ideologiczne, chaotyczne oraz osobiste i etyczne, z przykładami działań i typowymi aktorami</title>
+<g font-size="12.5">
+<rect x="20" y="20" width="205" height="260" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="36" y="50" font-size="15" font-weight="800" fill="#14532d">Finansowe</text>
+<text x="36" y="80" fill="#1e293b">• szantaż, wymuszenie</text>
+<text x="36" y="102" fill="#1e293b">• oszustwa, przelewy</text>
+<text x="36" y="124" fill="#1e293b">• kradzież danych</text>
+<text x="46" y="142" fill="#1e293b">i własności</text>
+<text x="46" y="160" fill="#1e293b">intelektualnej</text>
+<rect x="32" y="200" width="181" height="66" rx="9" fill="#ffffff" stroke="#86efac"/>
+<text x="44" y="222" font-size="11.5" font-weight="700" fill="#14532d">kto zwykle:</text>
+<text x="44" y="240" font-size="11.5" fill="#14532d">przestępczość</text>
+<text x="44" y="256" font-size="11.5" fill="#14532d">zorganizowana, insider</text>
+<rect x="245" y="20" width="205" height="260" rx="14" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+<text x="261" y="50" font-size="15" font-weight="800" fill="#1e3a8a">Polityczne</text>
+<text x="261" y="68" font-size="12" fill="#1e3a8a">i ideologiczne</text>
+<text x="261" y="96" fill="#1e293b">• szpiegostwo</text>
+<text x="261" y="118" fill="#1e293b">• wpływ na wybory</text>
+<text x="271" y="136" fill="#1e293b">i opinię publiczną</text>
+<text x="261" y="158" fill="#1e293b">• dezinformacja</text>
+<rect x="257" y="200" width="181" height="66" rx="9" fill="#ffffff" stroke="#93c5fd"/>
+<text x="269" y="222" font-size="11.5" font-weight="700" fill="#1e3a8a">kto zwykle:</text>
+<text x="269" y="240" font-size="11.5" fill="#1e3a8a">państwo, haktywista,</text>
+<text x="269" y="256" font-size="11.5" fill="#1e3a8a">terrorysta</text>
+<rect x="470" y="20" width="205" height="260" rx="14" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+<text x="486" y="50" font-size="15" font-weight="800" fill="#7f1d1d">Chaotyczne</text>
+<text x="486" y="80" fill="#1e293b">• strach i chaos</text>
+<text x="486" y="102" fill="#1e293b">• zakłócenie usług</text>
+<text x="486" y="124" fill="#1e293b">• zemsta</text>
+<rect x="482" y="200" width="181" height="66" rx="9" fill="#ffffff" stroke="#fca5a5"/>
+<text x="494" y="222" font-size="11.5" font-weight="700" fill="#7f1d1d">kto zwykle:</text>
+<text x="494" y="240" font-size="11.5" fill="#7f1d1d">terrorysta, zwolniony</text>
+<text x="494" y="256" font-size="11.5" fill="#7f1d1d">pracownik</text>
+<rect x="695" y="20" width="185" height="260" rx="14" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="711" y="50" font-size="15" font-weight="800" fill="#334155">Osobiste</text>
+<text x="711" y="68" font-size="12" fill="#334155">i etyczne</text>
+<text x="711" y="96" fill="#1e293b">• rozgłos, sława</text>
+<text x="711" y="118" fill="#1e293b">• ciekawość</text>
+<text x="711" y="140" fill="#1e293b">• autoryzowane</text>
+<text x="721" y="158" fill="#1e293b">testy (pentest)</text>
+<rect x="707" y="200" width="161" height="66" rx="9" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="719" y="222" font-size="11.5" font-weight="700" fill="#334155">kto zwykle:</text>
+<text x="719" y="240" font-size="11.5" fill="#334155">niewykwalifikowany,</text>
+<text x="719" y="256" font-size="11.5" fill="#334155">etyczny haker</text>
+</g>
+</svg>
+<figcaption>Rys. 3. Cztery grupy motywacji. W pytaniu egzaminacyjnym motywację zdradza zwykle jedno słowo: „okup” to pieniądze, „sprawa” albo „protest” to ideologia, „zemsta” to motyw chaotyczny lub osobisty.</figcaption>
+</figure>
+
+<h2>4. Aktorzy po kolei</h2>
+
+<figure>
+<svg viewBox="0 0 900 420" role="img" aria-labelledby="k4t" xmlns="http://www.w3.org/2000/svg">
+<title id="k4t">Osiem kart aktorów zagrożeń: niewykwalifikowany atakujący, haktywista, terrorysta, państwo APT, przestępczość zorganizowana, konkurent, złośliwy insider i niezamierzony insider</title>
+<g font-size="12">
+<rect x="20" y="20" width="205" height="180" rx="12" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="34" y="44" font-size="13.5" font-weight="800" fill="#334155">Niewykwalifikowany</text>
+<text x="34" y="62" font-size="11" fill="#475569">unskilled attacker</text>
+<text x="34" y="90" fill="#1e293b">gotowe narzędzia</text>
+<text x="34" y="108" fill="#1e293b">i skrypty z internetu,</text>
+<text x="34" y="126" fill="#1e293b">nie rozumie ich działania</text>
+<text x="34" y="156" font-weight="700" fill="#334155">motyw: ciekawość,</text>
+<text x="34" y="174" font-weight="700" fill="#334155">rozgłos</text>
+<rect x="245" y="20" width="205" height="180" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+<text x="259" y="44" font-size="13.5" font-weight="800" fill="#78350f">Haktywista</text>
+<text x="259" y="62" font-size="11" fill="#78350f">hacktivist</text>
+<text x="259" y="90" fill="#1e293b">grupa walcząca o sprawę:</text>
+<text x="259" y="108" fill="#1e293b">DDoS, podmiana stron,</text>
+<text x="259" y="126" fill="#1e293b">wyciek dokumentów</text>
+<text x="259" y="156" font-weight="700" fill="#78350f">motyw: ideologia,</text>
+<text x="259" y="174" font-weight="700" fill="#78350f">rozgłos dla sprawy</text>
+<rect x="470" y="20" width="205" height="180" rx="12" fill="#fce7f3" stroke="#db2777" stroke-width="1.5"/>
+<text x="484" y="44" font-size="13.5" font-weight="800" fill="#9d174d">Terrorysta</text>
+<text x="484" y="62" font-size="11" fill="#9d174d">terrorist</text>
+<text x="484" y="90" fill="#1e293b">atakuje infrastrukturę</text>
+<text x="484" y="108" fill="#1e293b">krytyczną: prąd, woda,</text>
+<text x="484" y="126" fill="#1e293b">transport</text>
+<text x="484" y="156" font-weight="700" fill="#9d174d">motyw: strach,</text>
+<text x="484" y="174" font-weight="700" fill="#9d174d">zakłócenie</text>
+<rect x="695" y="20" width="185" height="180" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="709" y="44" font-size="13.5" font-weight="800" fill="#1e3a8a">Państwo, APT</text>
+<text x="709" y="62" font-size="11" fill="#1e3a8a">nation-state actor</text>
+<text x="709" y="90" fill="#1e293b">wojsko lub wywiad,</text>
+<text x="709" y="108" fill="#1e293b">długo i po cichu,</text>
+<text x="709" y="126" fill="#1e293b">fałszywa flaga</text>
+<text x="709" y="156" font-weight="700" fill="#1e3a8a">motyw: szpiegostwo,</text>
+<text x="709" y="174" font-weight="700" fill="#1e3a8a">przewaga strategiczna</text>
+<rect x="20" y="220" width="205" height="180" rx="12" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+<text x="34" y="244" font-size="13.5" font-weight="800" fill="#7f1d1d">Przestępczość</text>
+<text x="34" y="262" font-size="11" fill="#7f1d1d">organized crime</text>
+<text x="34" y="290" fill="#1e293b">działa jak firma, ponad</text>
+<text x="34" y="308" fill="#1e293b">granicami, ransomware,</text>
+<text x="34" y="326" fill="#1e293b">oszustwa, kradzież kart</text>
+<text x="34" y="356" font-weight="700" fill="#7f1d1d">motyw: zysk</text>
+<rect x="245" y="220" width="205" height="180" rx="12" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
+<text x="259" y="244" font-size="13.5" font-weight="800" fill="#9a3412">Konkurent</text>
+<text x="259" y="262" font-size="11" fill="#9a3412">competitor</text>
+<text x="259" y="290" fill="#1e293b">szpiegostwo gospodarcze,</text>
+<text x="259" y="308" fill="#1e293b">dezinformacja, często</text>
+<text x="259" y="326" fill="#1e293b">z pomocą insidera</text>
+<text x="259" y="356" font-weight="700" fill="#9a3412">motyw: przewaga</text>
+<text x="259" y="374" font-weight="700" fill="#9a3412">biznesowa</text>
+<rect x="470" y="220" width="205" height="180" rx="12" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="484" y="244" font-size="13.5" font-weight="800" fill="#5b21b6">Złośliwy insider</text>
+<text x="484" y="262" font-size="11" fill="#5b21b6">malicious insider</text>
+<text x="484" y="290" fill="#1e293b">pracownik, wykonawca,</text>
+<text x="484" y="308" fill="#1e293b">partner, ma lub miał</text>
+<text x="484" y="326" fill="#1e293b">dostęp</text>
+<text x="484" y="356" font-weight="700" fill="#5b21b6">motyw: zemsta, pieniądze,</text>
+<text x="484" y="374" font-weight="700" fill="#5b21b6">sabotaż</text>
+<rect x="695" y="220" width="185" height="180" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+<text x="709" y="244" font-size="13.5" font-weight="800" fill="#14532d">Insider niechcący</text>
+<text x="709" y="262" font-size="11" fill="#14532d">unintentional insider</text>
+<text x="709" y="290" fill="#1e293b">brak szkoleń, łamanie</text>
+<text x="709" y="308" fill="#1e293b">procedur, shadow IT</text>
+<text x="709" y="326" fill="#1e293b">(własne narzędzia)</text>
+<text x="709" y="356" font-weight="700" fill="#14532d">motyw: brak,</text>
+<text x="709" y="374" font-weight="700" fill="#14532d">to błąd, nie zamiar</text>
+</g>
+</svg>
+<figcaption>Rys. 4. Osiem typów aktorów. W pytaniach najczęściej trzeba odróżnić państwo od przestępczości zorganizowanej (szpiegostwo czy pieniądze) oraz haktywistę od terrorysty (rozgłos dla sprawy czy strach i zniszczenie).</figcaption>
+</figure>
+
+<h3>Haker, haktywista, niewykwalifikowany atakujący</h3>
+
+<p>Słowo <strong>haker</strong> samo w sobie nie mówi, czy ktoś działa legalnie. Materiały kursu rozróżniają hakera <strong>autoryzowanego</strong>, który ma zgodę właściciela systemu i testuje go na zlecenie (pentester), oraz <strong>nieautoryzowanego</strong>, który tej zgody nie ma. Między nimi bywa haker „półautoryzowany”, który szuka luk bez zgody, ale bez złych zamiarów, i zgłasza je właścicielowi. To wciąż działanie bez zgody i może być przestępstwem.</p>
+
+<p><strong>Niewykwalifikowany atakujący (unskilled attacker)</strong>, dawniej „script kiddie”, uruchamia cudze narzędzia. Jest groźny, bo takich osób jest wielu, a gotowe narzędzia potrafią dużo. <strong>Haktywista (hacktivist)</strong> działa dla sprawy politycznej albo społecznej: blokuje strony atakiem DDoS, podmienia ich treść albo publikuje wykradzione dokumenty, żeby skompromitować przeciwnika. <strong>Terrorysta</strong> chce wywołać strach i zniszczenie, dlatego celuje w infrastrukturę krytyczną.</p>
+
+<h3>Państwo i APT</h3>
+
+<p><strong>Aktorzy państwowi (nation-state actors)</strong> są powiązani z wojskiem albo służbami specjalnymi. Mają najwyższe możliwości i finansowanie. Często opisuje się ich jako <strong>APT (Advanced Persistent Threat)</strong>: zaawansowane, bo używają własnych narzędzi i exploitów, trwałe, bo po wejściu zostają w sieci miesiącami i po cichu zbierają dane. Ich celem jest szpiegostwo i przewaga strategiczna, a nie szybki zysk. Państwo chce mieć możliwość <strong>wyparcia się (deniability)</strong>, dlatego bywa, że działa przez pośredników albo przeprowadza operację pod <strong>fałszywą flagą (false flag)</strong>, zostawiając ślady wskazujące na kogoś innego. Grupy APT opisuje publiczna baza MITRE ATT&amp;CK.</p>
+
+<h3>Przestępczość zorganizowana i konkurenci</h3>
+
+<p><strong>Przestępczość zorganizowana (organized crime)</strong> działa jak firma: ma podział ról, „dział obsługi klienta” dla ofiar ransomware i działa ponad granicami państw, co utrudnia ściganie. Motyw jest jeden: zysk. <strong>Konkurent (competitor)</strong> szuka przewagi biznesowej: kradnie plany, oferty, listy klientów albo szerzy dezinformację o rywalu. Często współpracuje z kimś z wewnątrz.</p>
+
+<h3>Insider</h3>
+
+<p><strong>Zagrożenie wewnętrzne (insider threat)</strong> jest szczególnie trudne, bo nie musi się włamywać. <strong>Złośliwy insider</strong> ma albo miał autoryzowany dostęp i używa go dla zemsty, pieniędzy albo na zlecenie konkurencji. <strong>Niezamierzony insider</strong> nie chce szkodzić, ale szkodzi: nie przeszedł szkolenia, obchodzi procedury, klika w phishing albo korzysta z <strong>shadow IT</strong>, czyli własnych, niezatwierdzonych narzędzi, na przykład prywatnego dysku w chmurze do firmowych plików.</p>
+
+<div class="tldr">
+<p><strong>W skrócie:</strong> szpiegostwo i cierpliwość to państwo (APT), okup i oszustwa to przestępczość zorganizowana, sprawa i rozgłos to haktywista, strach i infrastruktura krytyczna to terrorysta, gotowe narzędzia to niewykwalifikowany atakujący, dostęp od środka to insider.</p>
+</div>
+
+<h2>5. Powierzchnia ataku i wektory</h2>
+
+<p>Wróćmy do domu. <strong>Powierzchnia ataku (attack surface)</strong> to wszystkie drzwi, okna, piwnica, garaż, a nawet domownicy, których można oszukać przez telefon. Im więcej wejść, tym większa powierzchnia. <strong>Wektor zagrożenia (threat vector)</strong> to jedna konkretna droga: wejście przez uchylone okno w łazience. Powierzchnię można mierzyć dla całej firmy albo dla jednej aplikacji. Aktorzy o wysokich możliwościach potrafią ją poszerzać, tworząc nowe wektory, na przykład exploit na lukę, o której nikt nie wiedział.</p>
+
+<figure>
+<svg viewBox="0 0 900 360" role="img" aria-labelledby="k5t" xmlns="http://www.w3.org/2000/svg">
+<title id="k5t">Powierzchnia ataku Firmy SA w czterech warstwach: fizycznej, sieciowej, aplikacyjnej i ludzkiej, z przykładowymi wektorami w każdej</title>
+<rect x="310" y="130" width="280" height="100" rx="16" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5"/>
+<text x="450" y="170" font-size="17" font-weight="800" text-anchor="middle" fill="#1e3a8a">Firma SA</text>
+<text x="450" y="194" font-size="12.5" text-anchor="middle" fill="#1e3a8a">dane klientów, pieniądze,</text>
+<text x="450" y="212" font-size="12.5" text-anchor="middle" fill="#1e3a8a">ciągłość działania</text>
+<g font-size="12.5">
+<rect x="20" y="20" width="270" height="140" rx="12" fill="#f1f5f9" stroke="#64748b"/>
+<text x="36" y="46" font-size="14" font-weight="800" fill="#334155">Fizyczna</text>
+<text x="36" y="72" fill="#1e293b">• wejście za kimś przez bramkę</text>
+<text x="36" y="94" fill="#1e293b">• skradziona lub sklonowana karta</text>
+<text x="36" y="116" fill="#1e293b">• kamera IoT, drukarka</text>
+<text x="36" y="138" fill="#1e293b">• porzucony pendrive</text>
+<rect x="610" y="20" width="270" height="140" rx="12" fill="#f0fdf4" stroke="#16a34a"/>
+<text x="626" y="46" font-size="14" font-weight="800" fill="#14532d">Sieciowa</text>
+<text x="626" y="72" fill="#1e293b">• otwarte porty usług</text>
+<text x="626" y="94" fill="#1e293b">• VPN, RDP, VNC z internetu</text>
+<text x="626" y="116" fill="#1e293b">• Wi-Fi, Bluetooth, NFC</text>
+<text x="626" y="138" fill="#1e293b">• domyślne hasła urządzeń</text>
+<rect x="20" y="200" width="270" height="140" rx="12" fill="#fef3c7" stroke="#d97706"/>
+<text x="36" y="226" font-size="14" font-weight="800" fill="#78350f">Aplikacyjna</text>
+<text x="36" y="252" fill="#1e293b">• system bez łatek</text>
+<text x="36" y="274" fill="#1e293b">• niewspierany, przestarzały</text>
+<text x="36" y="296" fill="#1e293b">• rozszerzenia przeglądarki</text>
+<text x="36" y="318" fill="#1e293b">• sklep z luką XSS</text>
+<rect x="610" y="200" width="270" height="140" rx="12" fill="#fee2e2" stroke="#dc2626"/>
+<text x="626" y="226" font-size="14" font-weight="800" fill="#7f1d1d">Ludzka</text>
+<text x="626" y="252" fill="#1e293b">• e-mail, SMS, komunikator</text>
+<text x="626" y="274" fill="#1e293b">• telefon do helpdesku</text>
+<text x="626" y="296" fill="#1e293b">• goście i wykonawcy</text>
+<text x="626" y="318" fill="#1e293b">• dostawcy i partnerzy</text>
+</g>
+<g stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 4">
+<line x1="290" y1="110" x2="330" y2="132"/><line x1="610" y1="110" x2="570" y2="132"/>
+<line x1="290" y1="250" x2="330" y2="228"/><line x1="610" y1="250" x2="570" y2="228"/>
+</g>
+</svg>
+<figcaption>Rys. 5. Powierzchnia ataku Firmy SA w czterech warstwach z materiałów kursu: fizycznej, sieciowej, aplikacyjnej i ludzkiej. Każda pozycja na liście to osobny wektor.</figcaption>
+</figure>
+
+<h2>6. Wektory po kolei</h2>
+
+<h3>Oprogramowanie i przeglądarka</h3>
+
+<p>Najczęstszy wektor programowy to <strong>podatne oprogramowanie (vulnerable software)</strong>: błąd w kodzie albo w projekcie. Materiały kursu wymieniają kilka jego odmian. System <strong>bez poprawek (unpatched)</strong> ma łatkę, której nikt nie wgrał. System <strong>niewspierany (unsupported)</strong> nie dostaje już łatek od producenta, bo skończył się okres wsparcia. System <strong>niezarządzany</strong> działa poza wiedzą działu IT. System <strong>przestarzały (legacy)</strong> jest stary, ale firma nie może go wyłączyć. Exploit może być <strong>zdalny (remote)</strong>, gdy działa przez sieć, albo <strong>lokalny (local)</strong>, gdy atakujący musi już mieć dostęp do maszyny. Wektory oparte na przeglądarce to złośliwe rozszerzenia, skrypty JavaScript, kradzież ciasteczek i tokenów sesji, XSS, fałszywe strony oraz <strong>drive-by download</strong>, czyli pobranie złośliwego kodu samym wejściem na zainfekowaną stronę.</p>
+
+<h3>Sieć i sygnał radiowy</h3>
+
+<p>Wektory sieciowe to niezabezpieczone sieci, otwarte porty usług TCP i UDP, <strong>domyślne dane logowania</strong> urządzeń, zdalny dostęp wystawiony do internetu (pulpit zdalny RDP, VNC, bramy VPN), a także sieci bezprzewodowe, Bluetooth, łączność radiowa (RF) i <strong>NFC</strong>. Do tej grupy należy też bezpośredni dostęp przez fizyczny port sieciowy w sali konferencyjnej.</p>
+
+<h3>Przynęty, obrazy, załączniki i wiadomości</h3>
+
+<figure>
+<svg viewBox="0 0 900 330" role="img" aria-labelledby="k6t" xmlns="http://www.w3.org/2000/svg">
+<title id="k6t">Wektory oparte na przynęcie, obrazach i załącznikach oraz na wiadomościach, z przykładami</title>
+<g font-size="12.5">
+<rect x="20" y="20" width="270" height="290" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="38" y="48" font-size="14" font-weight="800" fill="#78350f">Przynęta (lure)</text>
+<text x="38" y="68" font-size="11.5" fill="#78350f">coś, co kusi, żeby to otworzyć</text>
+<text x="38" y="102" fill="#1e293b">• pendrive na parkingu</text>
+<text x="38" y="120" fill="#1e293b">  (drop attack)</text>
+<text x="38" y="146" fill="#1e293b">• „darmowy” program,</text>
+<text x="38" y="164" fill="#1e293b">  który jest trojanem</text>
+<text x="38" y="190" fill="#1e293b">• dokument z makrem</text>
+<text x="38" y="216" fill="#1e293b">• obrazek z exploitem</text>
+<text x="38" y="234" fill="#1e293b">  na przeglądarkę zdjęć</text>
+<rect x="315" y="20" width="270" height="290" rx="14" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+<text x="333" y="48" font-size="14" font-weight="800" fill="#5b21b6">Obrazy i załączniki</text>
+<text x="333" y="68" font-size="11.5" fill="#5b21b6">ukryte w zwykle wyglądających plikach</text>
+<text x="333" y="102" fill="#1e293b">• kod QR do fałszywej strony</text>
+<text x="333" y="128" fill="#1e293b">• steganografia: dane</text>
+<text x="333" y="146" fill="#1e293b">  schowane w obrazku</text>
+<text x="333" y="172" fill="#1e293b">• fałszywa CAPTCHA</text>
+<text x="333" y="198" fill="#1e293b">• PDF ze skryptem</text>
+<text x="333" y="224" fill="#1e293b">• RTF uruchamiający kod</text>
+<text x="333" y="250" fill="#1e293b">• makra w Word i Excel</text>
+<rect x="610" y="20" width="270" height="290" rx="14" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+<text x="628" y="48" font-size="14" font-weight="800" fill="#7f1d1d">Wiadomości</text>
+<text x="628" y="68" font-size="11.5" fill="#7f1d1d">kanały, którymi przychodzi przynęta</text>
+<text x="628" y="102" fill="#1e293b">• e-mail</text>
+<text x="628" y="128" fill="#1e293b">• SMS i RCS</text>
+<text x="628" y="154" fill="#1e293b">• komunikatory (IM)</text>
+<text x="628" y="180" fill="#1e293b">• strony WWW i media</text>
+<text x="628" y="198" fill="#1e293b">  społecznościowe</text>
+<text x="628" y="224" fill="#1e293b">• połączenia głosowe</text>
+<text x="628" y="250" fill="#1e293b">• Teams, Zoom i inne</text>
+<text x="628" y="268" fill="#1e293b">  narzędzia do współpracy</text>
+</g>
+</svg>
+<figcaption>Rys. 6. Przynęta, opakowanie i kanał. Typowy atak łączy po jednym z każdej kolumny: SMS (kanał) z kodem QR (opakowanie) prowadzącym do „darmowego” programu (przynęta).</figcaption>
+</figure>
+
+<h3>Człowiek, budynek, IoT i OT</h3>
+
+<p>Wektory oparte na człowieku to podszywanie się, wykonawcy i goście z dostępem do budynku, oszukanie czytnika biometrycznego (<strong>biometric spoofing</strong>) oraz <strong>watering hole</strong>, opisany niżej. Wektory fizyczne to zamki, przejście za kimś przez bramkę (<strong>tailgating</strong>) i zgubione, skradzione albo sklonowane karty dostępu. Osobno wymienia się <strong>IoT</strong> (kamery, czujniki, drukarki z firmware bez łatek, słabym uwierzytelnianiem i nieszyfrowaną łącznością) oraz <strong>OT</strong>, czyli sterowniki maszyn w fabryce. Atak na OT może zatrzymać produkcję albo zagrozić ludziom. Dlatego firma powinna dopuszczać tylko <strong>zaufane urządzenia</strong>, czyli takie, które sama zatwierdziła i monitoruje.</p>
+
+<h2>7. Łańcuch dostaw: atak przez kogoś, komu ufasz</h2>
+
+<p>Firma SA nie robi wszystkiego sama. Ma dostawcę oprogramowania księgowego, zewnętrzną firmę IT (<strong>MSP, Managed Service Provider</strong>), która zdalnie administruje serwerami, firmę sprzątającą z kartami do budynku i kilkanaście usług SaaS. Każdy z nich jest częścią <strong>łańcucha dostaw (supply chain)</strong> i każdy powiększa powierzchnię ataku. Atakujący, który przejmie MSP, dostaje dostęp do wszystkich jego klientów naraz.</p>
+
+<figure>
+<svg viewBox="0 0 900 310" role="img" aria-labelledby="k7t" xmlns="http://www.w3.org/2000/svg">
+<title id="k7t">Atak na łańcuch dostaw: atakujący przejmuje dostawcę MSP i jego narzędzie zdalnego zarządzania, a przez nie trafia do Firmy SA i innych klientów</title>
+<defs><marker id="k7r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker></defs>
+<rect x="20" y="110" width="170" height="80" rx="12" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+<text x="105" y="144" font-size="14" font-weight="800" text-anchor="middle" fill="#7f1d1d">Atakujący</text>
+<text x="105" y="164" font-size="11.5" text-anchor="middle" fill="#7f1d1d">phishing do MSP</text>
+<line x1="192" y1="150" x2="276" y2="150" stroke="#dc2626" stroke-width="2.5" marker-end="url(#k7r)"/>
+<rect x="280" y="90" width="230" height="120" rx="14" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+<text x="395" y="122" font-size="14" font-weight="800" text-anchor="middle" fill="#9a3412">Dostawca MSP</text>
+<text x="395" y="144" font-size="12" text-anchor="middle" fill="#9a3412">narzędzie zdalnego</text>
+<text x="395" y="162" font-size="12" text-anchor="middle" fill="#9a3412">zarządzania z dostępem</text>
+<text x="395" y="180" font-size="12" text-anchor="middle" fill="#9a3412">do serwerów klientów</text>
+<g stroke="#dc2626" stroke-width="2.2">
+<line x1="512" y1="120" x2="626" y2="62" marker-end="url(#k7r)"/>
+<line x1="512" y1="150" x2="626" y2="150" marker-end="url(#k7r)"/>
+<line x1="512" y1="180" x2="626" y2="238" marker-end="url(#k7r)"/>
+</g>
+<rect x="630" y="30" width="250" height="60" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+<text x="648" y="56" font-size="13.5" font-weight="800" fill="#1e3a8a">Firma SA</text>
+<text x="648" y="76" font-size="11.5" fill="#1e3a8a">ufa narzędziu, więc go nie blokuje</text>
+<rect x="630" y="120" width="250" height="60" rx="12" fill="#f1f5f9" stroke="#64748b"/>
+<text x="648" y="146" font-size="13.5" font-weight="800" fill="#334155">Klient 2</text>
+<text x="648" y="166" font-size="11.5" fill="#334155">ten sam dostęp, ta sama droga</text>
+<rect x="630" y="210" width="250" height="60" rx="12" fill="#f1f5f9" stroke="#64748b"/>
+<text x="648" y="236" font-size="13.5" font-weight="800" fill="#334155">Klient 3 ... klient 200</text>
+<text x="648" y="256" font-size="11.5" fill="#334155">jeden atak, wiele ofiar</text>
+<text x="20" y="250" font-size="12.5" font-weight="700" fill="#14532d">Obrona:</text>
+<text x="20" y="270" font-size="12" fill="#14532d">ocena dostawców przed umową,</text>
+<text x="20" y="288" font-size="12" fill="#14532d">najmniejsze uprawnienia, MFA, logi</text>
+</svg>
+<figcaption>Rys. 7. Atak na łańcuch dostaw. Firma SA nie została zaatakowana wprost. Ktoś przejął jej zaufanego dostawcę, a zaufany kanał ominął zabezpieczenia.</figcaption>
+</figure>
+
+<p>Do łańcucha dostaw należą też dostawcy sprzętu i oprogramowania (zainfekowana aktualizacja trafia do tysięcy firm naraz), firmy logistyczne i usługi SaaS. Obrona to staranny wybór dostawców, zapisy w umowach, ograniczenie ich uprawnień do niezbędnego minimum i pilnowanie, co robią w sieci. Materiały kursu ujmują to krótko: odebrać atakującym okazję, czas i zasoby.</p>
+
+<h2>8. Socjotechnika: hakowanie człowieka</h2>
+
+<p><strong>Socjotechnika (social engineering)</strong> to atak na człowieka, a nie na komputer. Jej cele z materiałów kursu to rekonesans i wyłudzenie informacji oraz włamanie, czyli uzyskanie dostępu. Scenariusze są różne: nakłonić kogoś do uruchomienia pliku, wyciągnąć hasło od helpdesku, wejść do biura i podłączyć urządzenie podsłuchowe.</p>
+
+<p>Podstawą jest <strong>podszywanie się (impersonation)</strong>, czyli udawanie kogoś innego: szefa, informatyka, kuriera, dostawcy. Materiały kursu opisują dwa podejścia. Pierwsze to <strong>perswazja</strong>: konsensus („wszyscy już to zrobili”) i sympatia (miły, pomocny rozmówca). Drugie to <strong>przymus</strong>: groźba, autorytet („dzwonię z zarządu”) i presja czasu („do 15:00, bo przepadnie”). <strong>Pretexting</strong> to wymyślony scenariusz, który uwiarygadnia podszycie: dużo szczegółów, prawdziwe nazwiska, sytuacja, w której trudno sprawdzić tożsamość.</p>
+
+<figure>
+<svg viewBox="0 0 900 350" role="img" aria-labelledby="k8t" xmlns="http://www.w3.org/2000/svg">
+<title id="k8t">Rozmowa pretextingowa z helpdeskiem Firmy SA: kolejne zdania oszusta i zasady socjotechniki, na które grają</title>
+<rect x="20" y="20" width="560" height="310" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="38" y="46" font-size="13" font-weight="700" fill="#0f172a">Telefon do helpdesku, piątek 16:40</text>
+<g font-size="12.5">
+<rect x="38" y="60" width="500" height="44" rx="10" fill="#fee2e2" stroke="#fca5a5"/>
+<text x="52" y="80" fill="#7f1d1d">„Dzień dobry, tu Marek Nowak z zarządu, jestem na lotnisku</text>
+<text x="52" y="96" fill="#7f1d1d">we Frankfurcie, samolot za 20 minut.”</text>
+<rect x="38" y="114" width="500" height="44" rx="10" fill="#fee2e2" stroke="#fca5a5"/>
+<text x="52" y="134" fill="#7f1d1d">„Telefon mi padł, a muszę zatwierdzić umowę dla prezesa.</text>
+<text x="52" y="150" fill="#7f1d1d">Pani Kasia z księgowości mówiła, że pan na pewno pomoże.”</text>
+<rect x="38" y="168" width="500" height="44" rx="10" fill="#fee2e2" stroke="#fca5a5"/>
+<text x="52" y="188" fill="#7f1d1d">„Proszę tylko wyłączyć MFA na moim koncie na godzinę</text>
+<text x="52" y="204" fill="#7f1d1d">i podać mi nowe hasło. Wszyscy w zarządzie tak robią.”</text>
+<rect x="38" y="222" width="500" height="44" rx="10" fill="#fee2e2" stroke="#fca5a5"/>
+<text x="52" y="242" fill="#7f1d1d">„Jeśli umowa przepadnie, prezes będzie pytał,</text>
+<text x="52" y="258" fill="#7f1d1d">kto odmówił. Jak pan się nazywa?”</text>
+<text x="38" y="300" font-size="12" fill="#334155">Prawdziwe nazwiska i szczegóły zebrał wcześniej z LinkedIn i strony firmy.</text>
+<text x="38" y="318" font-size="12" fill="#334155">To pretext: historia, której helpdesk nie sprawdzi w 20 minut.</text>
+</g>
+<g font-size="12.5" font-weight="700">
+<rect x="600" y="60" width="280" height="44" rx="10" fill="#dbeafe" stroke="#1d4ed8"/><text x="614" y="88" fill="#1e3a8a">autorytet i presja czasu</text>
+<rect x="600" y="114" width="280" height="44" rx="10" fill="#fef3c7" stroke="#d97706"/><text x="614" y="142" fill="#78350f">znajomość, sympatia</text>
+<rect x="600" y="168" width="280" height="44" rx="10" fill="#ede9fe" stroke="#7c3aed"/><text x="614" y="196" fill="#5b21b6">konsensus: „wszyscy tak robią”</text>
+<rect x="600" y="222" width="280" height="44" rx="10" fill="#fee2e2" stroke="#dc2626"/><text x="614" y="250" fill="#7f1d1d">zastraszenie</text>
+<rect x="600" y="282" width="280" height="48" rx="10" fill="#dcfce7" stroke="#16a34a"/>
+<text x="614" y="302" fill="#14532d">Obrona: procedura weryfikacji</text>
+<text x="614" y="320" font-weight="400" font-size="12" fill="#14532d">oddzwonić na numer z książki firmy</text>
+</g>
+</svg>
+<figcaption>Rys. 8. Pretexting w praktyce. Każde zdanie gra na innej słabości. Przed takim atakiem chroni procedura, której nie wolno pominąć nawet dla prezesa, i zgoda zarządu, że nikt nie będzie karany za jej przestrzeganie.</figcaption>
+</figure>
+
+<h2>9. Rodzina phishingu</h2>
+
+<p><strong>Phishing</strong> to nakłonienie ofiary, żeby użyła złośliwego zasobu: kliknęła link, otworzyła załącznik, wpisała hasło na fałszywej stronie. Wiadomość podszywa się pod prawdziwą komunikację: bank, kuriera, dział IT. Odmiany różnią się kanałem i celem.</p>
+
+<figure>
+<svg viewBox="0 0 900 380" role="img" aria-labelledby="k9t" xmlns="http://www.w3.org/2000/svg">
+<title id="k9t">Anatomia e-maila phishingowego do Firmy SA: podobna domena nadawcy, presja czasu, link do fałszywej strony i załącznik, z opisem każdego sygnału</title>
+<rect x="20" y="20" width="520" height="340" rx="14" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+<rect x="20" y="20" width="520" height="86" rx="14" fill="#f1f5f9"/>
+<g font-size="12.5" fill="#1e293b">
+<text x="38" y="46"><tspan font-weight="700">Od:</tspan> Dział IT Firmy SA &lt;it@firma-sa.example.net&gt;</text>
+<text x="38" y="68"><tspan font-weight="700">Do:</tspan> anna.kowalska@firmasa.example</text>
+<text x="38" y="90" font-weight="700">Temat:</text><text x="90" y="90">PILNE: hasło wygasa dziś o 15:00</text>
+</g>
+<g font-size="12.5" fill="#1e293b">
+<text x="38" y="136">Dzień dobry,</text>
+<text x="38" y="160">Państwa hasło wygasa dziś o 15:00. Po tym czasie konto</text>
+<text x="38" y="180">zostanie zablokowane, a dane mogą zostać utracone.</text>
+<text x="38" y="208">Aby zachować dostęp, prosimy zalogować się tutaj:</text>
+<text x="38" y="230" fill="#1d4ed8" text-decoration="underline">Przedłuż ważność hasła</text>
+<text x="38" y="258">W załączniku instrukcja dla pracowników.</text>
+<text x="38" y="290">Pozdrawiamy, Dział IT</text>
+</g>
+<rect x="38" y="306" width="220" height="38" rx="8" fill="#fef3c7" stroke="#d97706"/>
+<text x="52" y="330" font-size="12.5" fill="#78350f">Instrukcja_hasla.docm</text>
+<g stroke="#dc2626" stroke-width="2" fill="none">
+<rect x="159" y="32" width="179" height="20" rx="4"/>
+<rect x="85" y="76" width="216" height="20" rx="4"/>
+<rect x="36" y="216" width="158" height="20" rx="4"/>
+</g>
+<g font-size="12">
+<line x1="338" y1="42" x2="560" y2="42" stroke="#dc2626" stroke-width="1.5"/>
+<rect x="560" y="22" width="320" height="58" rx="10" fill="#fee2e2" stroke="#dc2626"/>
+<text x="574" y="44" font-weight="700" fill="#7f1d1d">Domena prawie taka sama</text>
+<text x="574" y="64" fill="#334155">firma-sa.example.net zamiast firmasa.example</text>
+<line x1="301" y1="86" x2="560" y2="118" stroke="#dc2626" stroke-width="1.5"/>
+<rect x="560" y="96" width="320" height="58" rx="10" fill="#fee2e2" stroke="#dc2626"/>
+<text x="574" y="118" font-weight="700" fill="#7f1d1d">Pilność i strach</text>
+<text x="574" y="138" fill="#334155">„dziś”, „zablokowane”, „utracone”</text>
+<line x1="196" y1="226" x2="560" y2="196" stroke="#dc2626" stroke-width="1.5"/>
+<rect x="560" y="170" width="320" height="58" rx="10" fill="#fee2e2" stroke="#dc2626"/>
+<text x="574" y="192" font-weight="700" fill="#7f1d1d">Link do fałszywej strony logowania</text>
+<text x="574" y="212" fill="#334155">tekst linku nie mówi, dokąd naprawdę prowadzi</text>
+<line x1="260" y1="325" x2="560" y2="270" stroke="#d97706" stroke-width="1.5"/>
+<rect x="560" y="244" width="320" height="58" rx="10" fill="#fef3c7" stroke="#d97706"/>
+<text x="574" y="266" font-weight="700" fill="#78350f">Dokument z makrem (.docm)</text>
+<text x="574" y="286" fill="#334155">„włącz zawartość” uruchamia złośliwy kod</text>
+<text x="560" y="330" font-size="12" fill="#334155">Ogólne powitanie zamiast imienia to kolejny sygnał.</text>
+</g>
+</svg>
+<figcaption>Rys. 9. Phishing do pracowników Firmy SA. Domena nadawcy podobna do firmowej to typosquatting. Pilność i groźba blokady mają wyłączyć myślenie, a link i załącznik to dwa wektory w jednej wiadomości.</figcaption>
+</figure>
+
+<figure>
+<svg viewBox="0 0 900 380" role="img" aria-labelledby="k10t" xmlns="http://www.w3.org/2000/svg">
+<title id="k10t">Odmiany phishingu według kanału i według celu oraz ataki pokrewne: BEC, pharming, typosquatting, watering hole</title>
+<text x="20" y="30" font-size="13.5" font-weight="800" fill="#0f172a">Według kanału</text>
+<g font-size="12.5">
+<rect x="20" y="42" width="205" height="70" rx="10" fill="#dbeafe" stroke="#1d4ed8"/><text x="34" y="66" font-weight="800" fill="#1e3a8a">phishing</text><text x="34" y="86" fill="#1e293b">e-mail, fałszywa</text><text x="34" y="102" fill="#1e293b">strona</text>
+<rect x="245" y="42" width="205" height="70" rx="10" fill="#dbeafe" stroke="#1d4ed8"/><text x="259" y="66" font-weight="800" fill="#1e3a8a">vishing</text><text x="259" y="86" fill="#1e293b">głos: telefon</text><text x="259" y="102" fill="#1e293b">„z banku”, deepfake</text>
+<rect x="470" y="42" width="205" height="70" rx="10" fill="#dbeafe" stroke="#1d4ed8"/><text x="484" y="66" font-weight="800" fill="#1e3a8a">smishing</text><text x="484" y="86" fill="#1e293b">SMS: „dopłata</text><text x="484" y="102" fill="#1e293b">do przesyłki”</text>
+<rect x="695" y="42" width="185" height="70" rx="10" fill="#dbeafe" stroke="#1d4ed8"/><text x="709" y="66" font-weight="800" fill="#1e3a8a">quishing</text><text x="709" y="86" fill="#1e293b">kod QR na ulotce,</text><text x="709" y="102" fill="#1e293b">parkometrze, mailu</text>
+</g>
+<text x="20" y="146" font-size="13.5" font-weight="800" fill="#0f172a">Według celu</text>
+<g font-size="12.5">
+<rect x="20" y="158" width="205" height="70" rx="10" fill="#fef3c7" stroke="#d97706"/><text x="34" y="182" font-weight="800" fill="#78350f">spear phishing</text><text x="34" y="202" fill="#1e293b">konkretna osoba,</text><text x="34" y="218" fill="#1e293b">wiadomość pod nią</text>
+<rect x="245" y="158" width="205" height="70" rx="10" fill="#fef3c7" stroke="#d97706"/><text x="259" y="182" font-weight="800" fill="#78350f">whaling</text><text x="259" y="202" fill="#1e293b">„grube ryby”:</text><text x="259" y="218" fill="#1e293b">prezes, zarząd</text>
+<rect x="470" y="158" width="205" height="70" rx="10" fill="#fef3c7" stroke="#d97706"/><text x="484" y="182" font-weight="800" fill="#78350f">BEC, CEO fraud</text><text x="484" y="202" fill="#1e293b">„szef” albo „dostawca”</text><text x="484" y="218" fill="#1e293b">prosi o przelew</text>
+<rect x="695" y="158" width="185" height="70" rx="10" fill="#fef3c7" stroke="#d97706"/><text x="709" y="182" font-weight="800" fill="#78350f">angler phishing</text><text x="709" y="202" fill="#1e293b">fałszywa „obsługa</text><text x="709" y="218" fill="#1e293b">klienta” w social media</text>
+</g>
+<text x="20" y="262" font-size="13.5" font-weight="800" fill="#0f172a">Ataki pokrewne</text>
+<g font-size="12.5">
+<rect x="20" y="274" width="205" height="86" rx="10" fill="#fee2e2" stroke="#dc2626"/><text x="34" y="298" font-weight="800" fill="#7f1d1d">pharming</text><text x="34" y="318" fill="#1e293b">przekierowanie przez</text><text x="34" y="334" fill="#1e293b">DNS: dobry adres,</text><text x="34" y="350" fill="#1e293b">zła strona</text>
+<rect x="245" y="274" width="205" height="86" rx="10" fill="#fee2e2" stroke="#dc2626"/><text x="259" y="298" font-weight="800" fill="#7f1d1d">typosquatting</text><text x="259" y="318" fill="#1e293b">domena z literówką:</text><text x="259" y="334" fill="#1e293b">bankk, firma-sa,</text><text x="259" y="350" fill="#1e293b">rn zamiast m</text>
+<rect x="470" y="274" width="205" height="86" rx="10" fill="#fee2e2" stroke="#dc2626"/><text x="484" y="298" font-weight="800" fill="#7f1d1d">watering hole</text><text x="484" y="318" fill="#1e293b">zainfekowana strona,</text><text x="484" y="334" fill="#1e293b">którą odwiedzają</text><text x="484" y="350" fill="#1e293b">pracownicy celu</text>
+<rect x="695" y="274" width="185" height="86" rx="10" fill="#fee2e2" stroke="#dc2626"/><text x="709" y="298" font-weight="800" fill="#7f1d1d">dezinformacja</text><text x="709" y="318" fill="#1e293b">fałsz celowo,</text><text x="709" y="334" fill="#1e293b">misinformation:</text><text x="709" y="350" fill="#1e293b">fałsz przez pomyłkę</text>
+</g>
+</svg>
+<figcaption>Rys. 10. Rodzina phishingu. Nazwa odmiany mówi albo o kanale (v jak voice, s jak SMS, q jak QR), albo o celu (spear to włócznia w jedną osobę, whale to wieloryb, czyli szef). Pharming nie potrzebuje kliknięcia w link: wystarczy wpisać poprawny adres.</figcaption>
+</figure>
+
+<ul>
+<li><strong>Spear phishing</strong> celuje w konkretną osobę i wykorzystuje wiedzę o niej. <strong>Whaling</strong> to spear phishing wymierzony w najwyższe kierownictwo.</li>
+<li><strong>BEC (Business Email Compromise)</strong> to wiadomość od „szefa”, „partnera” albo „dostawcy”, często z prawdziwej, przejętej skrzynki. Klasyczny przykład to <strong>CEO fraud</strong>: „pilny, poufny przelew, nie dzwoń, jestem na spotkaniu”. Albo „dostawca zmienił numer konta”.</li>
+<li><strong>Pharming</strong> przekierowuje ofiarę na fałszywą stronę przez zatruty DNS albo plik HOSTS. Użytkownik wpisuje poprawny adres i nic nie budzi podejrzeń.</li>
+<li><strong>Typosquatting</strong> to rejestracja domeny bardzo podobnej do prawdziwej. Uwiarygadnia phishing. Pokrewna sztuczka to przejęcie porzuconej subdomeny u dostawcy chmury i mylące pole „Od” w e-mailu.</li>
+<li><strong>Watering hole</strong>, czyli „wodopój”: atakujący nie pisze do ofiar, tylko infekuje stronę, którą odwiedzają, na przykład portal branżowy albo forum lokalnej izby gospodarczej. Lew czeka przy wodopoju, aż zwierzęta same przyjdą.</li>
+<li><strong>Podszywanie się pod markę (brand impersonation)</strong> i <strong>dezinformacja</strong>. Dezinformacja to fałsz rozpowszechniany celowo, <strong>misinformation</strong> to fałsz powtarzany w dobrej wierze. Coraz częściej używa się <strong>deepfake</strong>, czyli podrobionego głosu albo obrazu, na przykład głosu prezesa w telefonie do księgowej.</li>
+</ul>
+
+<h2>10. Jak przebiega atak i jak się bronić</h2>
+
+<p>Materiały kursu opisują ogólną strategię ataku jako ciąg kroków. Obrona nie musi zatrzymać wszystkich, wystarczy przerwać łańcuch w jednym miejscu, ale lepiej mieć przeszkody na każdym etapie.</p>
+
+<figure>
+<svg viewBox="0 0 900 320" role="img" aria-labelledby="k11t" xmlns="http://www.w3.org/2000/svg">
+<title id="k11t">Ogólna strategia ataku w sześciu krokach, od rekonesansu do wykorzystania dostępu, i metodyki obrony, które przerywają łańcuch</title>
+<defs><marker id="k11a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7f1d1d"/></marker></defs>
+<g font-size="12">
+<rect x="20" y="30" width="130" height="96" rx="12" fill="#fee2e2" stroke="#dc2626"/><text x="32" y="54" font-weight="800" fill="#7f1d1d">1. Rekonesans</text><text x="32" y="76" fill="#1e293b">LinkedIn, strona,</text><text x="32" y="94" fill="#1e293b">skan portów,</text><text x="32" y="112" fill="#1e293b">ping sweep</text>
+<rect x="168" y="30" width="130" height="96" rx="12" fill="#fee2e2" stroke="#dc2626"/><text x="180" y="54" font-weight="800" fill="#7f1d1d">2. Wejście</text><text x="180" y="76" fill="#1e293b">socjotechnika</text><text x="180" y="94" fill="#1e293b">albo exploit</text><text x="180" y="112" fill="#1e293b">na podatność</text>
+<rect x="316" y="30" width="130" height="96" rx="12" fill="#fee2e2" stroke="#dc2626"/><text x="328" y="54" font-weight="800" fill="#7f1d1d">3. Eskalacja</text><text x="328" y="76" fill="#1e293b">z konta</text><text x="328" y="94" fill="#1e293b">użytkownika</text><text x="328" y="112" fill="#1e293b">do admina</text>
+<rect x="464" y="30" width="130" height="96" rx="12" fill="#fee2e2" stroke="#dc2626"/><text x="476" y="54" font-weight="800" fill="#7f1d1d">4. Backdoor</text><text x="476" y="76" fill="#1e293b">trwały dostęp,</text><text x="476" y="94" fill="#1e293b">nowe konto,</text><text x="476" y="112" fill="#1e293b">ukryta usługa</text>
+<rect x="612" y="30" width="130" height="96" rx="12" fill="#fee2e2" stroke="#dc2626"/><text x="624" y="54" font-weight="800" fill="#7f1d1d">5. Staging</text><text x="624" y="76" fill="#1e293b">przejęte maszyny</text><text x="624" y="94" fill="#1e293b">jako baza do</text><text x="624" y="112" fill="#1e293b">dalszych kroków</text>
+<rect x="760" y="30" width="120" height="96" rx="12" fill="#fecaca" stroke="#b91c1c" stroke-width="2"/><text x="772" y="54" font-weight="800" fill="#7f1d1d">6. Cel</text><text x="772" y="76" fill="#1e293b">kradzież,</text><text x="772" y="94" fill="#1e293b">szyfrowanie,</text><text x="772" y="112" fill="#1e293b">sabotaż</text>
+</g>
+<g stroke="#7f1d1d" stroke-width="1.6">
+<line x1="151" y1="78" x2="166" y2="78" marker-end="url(#k11a)"/><line x1="299" y1="78" x2="314" y2="78" marker-end="url(#k11a)"/><line x1="447" y1="78" x2="462" y2="78" marker-end="url(#k11a)"/><line x1="595" y1="78" x2="610" y2="78" marker-end="url(#k11a)"/><line x1="743" y1="78" x2="758" y2="78" marker-end="url(#k11a)"/>
+</g>
+<text x="20" y="166" font-size="13.5" font-weight="800" fill="#14532d">Metodyki obrony z materiałów kursu</text>
+<g font-size="12">
+<rect x="20" y="178" width="164" height="120" rx="12" fill="#dcfce7" stroke="#16a34a"/><text x="32" y="202" font-weight="800" fill="#14532d">Obrona w głąb</text><text x="32" y="224" fill="#1e293b">wiele warstw,</text><text x="32" y="242" fill="#1e293b">każda łapie to,</text><text x="32" y="260" fill="#1e293b">co minęło</text><text x="32" y="278" fill="#1e293b">poprzednią</text>
+<rect x="194" y="178" width="164" height="120" rx="12" fill="#dcfce7" stroke="#16a34a"/><text x="206" y="202" font-weight="800" fill="#14532d">Najmniejsze</text><text x="206" y="220" font-weight="800" fill="#14532d">uprawnienia</text><text x="206" y="242" fill="#1e293b">przejęte konto</text><text x="206" y="260" fill="#1e293b">daje niewiele</text>
+<rect x="368" y="178" width="164" height="120" rx="12" fill="#dcfce7" stroke="#16a34a"/><text x="380" y="202" font-weight="800" fill="#14532d">Różnorodność</text><text x="380" y="224" fill="#1e293b">różni dostawcy</text><text x="380" y="242" fill="#1e293b">i technologie,</text><text x="380" y="260" fill="#1e293b">jedna luka nie</text><text x="380" y="278" fill="#1e293b">otwiera wszystkiego</text>
+<rect x="542" y="178" width="164" height="120" rx="12" fill="#dcfce7" stroke="#16a34a"/><text x="554" y="202" font-weight="800" fill="#14532d">Losowość</text><text x="554" y="224" fill="#1e293b">nieprzewidywalne</text><text x="554" y="242" fill="#1e293b">hasła i zachowania</text><text x="554" y="260" fill="#1e293b">utrudniają</text><text x="554" y="278" fill="#1e293b">rekonesans</text>
+<rect x="716" y="178" width="164" height="120" rx="12" fill="#dcfce7" stroke="#16a34a"/><text x="728" y="202" font-weight="800" fill="#14532d">Prostota</text><text x="728" y="224" fill="#1e293b">mniej elementów,</text><text x="728" y="242" fill="#1e293b">mniej błędów</text><text x="728" y="260" fill="#1e293b">konfiguracji,</text><text x="728" y="278" fill="#1e293b">mniejsza powierzchnia</text>
+</g>
+</svg>
+<figcaption>Rys. 11. Ogólna strategia ataku i pięć metodyk obrony. Szkolenie z phishingu przerywa krok 2, najmniejsze uprawnienia utrudniają krok 3, a monitorowanie łapie kroki 4 i 5.</figcaption>
+</figure>
+
+<p>Przeciw socjotechnice najlepiej działają: regularne szkolenia i ćwiczenia z phishingu, jasne procedury weryfikacji (oddzwonienie na znany numer, druga osoba przy przelewach, zmiana numeru konta dostawcy tylko po potwierdzeniu innym kanałem), MFA odporne na phishing, filtrowanie poczty z oznaczaniem wiadomości z zewnątrz, kontrola dostępu do budynku i kultura, w której zgłoszenie podejrzanej wiadomości jest pochwałą, a nie wstydem.</p>
+
+<h2>11. Aktorzy i wektory w Security+: scenariusze i pułapki</h2>
+
+<table>
+<thead><tr><th>Co widzisz w pytaniu</th><th>Odpowiedź</th></tr></thead>
+<tbody>
+<tr><td>długotrwała, cicha obecność w sieci, szpiegostwo, duże zasoby</td><td>aktor państwowy, APT</td></tr>
+<tr><td>ransomware z żądaniem okupu, motyw zysku, działanie ponad granicami</td><td>przestępczość zorganizowana</td></tr>
+<tr><td>atak DDoS i wyciek dokumentów „w imię sprawy”</td><td>haktywista</td></tr>
+<tr><td>atak na wodociągi, żeby wywołać strach</td><td>terrorysta</td></tr>
+<tr><td>gotowe narzędzie z internetu, mało umiejętności</td><td>niewykwalifikowany atakujący</td></tr>
+<tr><td>zwolniony pracownik kasuje dane starym kontem</td><td>złośliwy insider, motyw zemsty</td></tr>
+<tr><td>pracownik trzyma firmowe pliki na prywatnym dysku w chmurze</td><td>shadow IT, niezamierzony insider</td></tr>
+<tr><td>rywal płaci pracownikowi za listę klientów</td><td>konkurent (z insiderem)</td></tr>
+<tr><td>ślady wskazują na inny kraj niż prawdziwy sprawca</td><td>false flag</td></tr>
+<tr><td>skaner szuka dowolnych serwerów z daną luką</td><td>atak oportunistyczny</td></tr>
+<tr><td>system nie dostaje już łatek od producenta</td><td>niewspierany system (unsupported)</td></tr>
+<tr><td>pendrive z logo firmy znaleziony na parkingu</td><td>przynęta, drop attack</td></tr>
+<tr><td>przejęty dostawca IT z dostępem do wielu klientów</td><td>atak na łańcuch dostaw (MSP)</td></tr>
+<tr><td>telefon „z banku” z prośbą o kod</td><td>vishing</td></tr>
+<tr><td>SMS o dopłacie do paczki z linkiem</td><td>smishing</td></tr>
+<tr><td>kod QR naklejony na parkometr</td><td>quishing</td></tr>
+<tr><td>spersonalizowany e-mail do prezesa</td><td>whaling</td></tr>
+<tr><td>„szef” prosi o pilny przelew, „dostawca” zmienia konto</td><td>BEC, CEO fraud</td></tr>
+<tr><td>poprawnie wpisany adres prowadzi na fałszywą stronę</td><td>pharming</td></tr>
+<tr><td>domena z literówką podobna do prawdziwej</td><td>typosquatting</td></tr>
+<tr><td>zainfekowana strona, którą odwiedzają pracownicy celu</td><td>watering hole</td></tr>
+<tr><td>dzwoniący ma wiarygodną historię i prawdziwe nazwiska</td><td>pretexting</td></tr>
+<tr><td>wejście do biura tuż za pracownikiem</td><td>tailgating</td></tr>
+</tbody>
+</table>
+
+<p>Typowe pułapki:</p>
+<ul>
+<li><strong>Insider to cecha dostępu, nie miejsca.</strong> Były pracownik logujący się z domu nadal jest zagrożeniem wewnętrznym.</li>
+<li><strong>Państwo a przestępczość zorganizowana.</strong> Obie grupy są zaawansowane. Rozstrzyga motyw: szpiegostwo i przewaga strategiczna to państwo, pieniądze to przestępczość.</li>
+<li><strong>Haktywista a terrorysta.</strong> Haktywista chce rozgłosu dla sprawy, terrorysta chce strachu i zniszczenia.</li>
+<li><strong>Podatność, zagrożenie, ryzyko.</strong> Brak łatki to podatność, grupa przestępcza to zagrożenie, a ryzyko to prawdopodobieństwo razy skutek.</li>
+<li><strong>Phishing a pharming.</strong> Phishing wymaga, żeby ofiara kliknęła albo odpowiedziała. Pharming przekierowuje nawet wtedy, gdy adres wpisano poprawnie.</li>
+<li><strong>Spear phishing a whaling.</strong> Oba są celowane. Whaling dotyczy kadry kierowniczej.</li>
+<li><strong>Dezinformacja a misinformation.</strong> Rozstrzyga zamiar: celowy fałsz czy pomyłka.</li>
+<li><strong>Watering hole</strong> nie wysyła nic do ofiar. Czeka na nie na stronie, którą i tak odwiedzają.</li>
+<li><strong>Shadow IT</strong> to zagrożenie niezamierzone. Pracownik chce dobrze, ale omija kontrolę działu IT.</li>
+</ul>
+
+<h2>12. Słowniczek PL / EN</h2>
+
+<table>
+<thead><tr><th>Polski</th><th>English</th><th>W jednym zdaniu</th></tr></thead>
+<tbody>
+<tr><td>podatność / zagrożenie / ryzyko</td><td>vulnerability / threat / risk</td><td>słabość / kto lub co może jej użyć / prawdopodobieństwo razy skutek</td></tr>
+<tr><td>aktor zagrożenia</td><td>threat actor</td><td>osoba lub grupa, która może zaatakować</td></tr>
+<tr><td>wewnętrzny / zewnętrzny</td><td>internal / external</td><td>ma autoryzowany dostęp / nie ma go</td></tr>
+<tr><td>poziom zaawansowania</td><td>sophistication, capability</td><td>od gotowych narzędzi do własnych exploitów</td></tr>
+<tr><td>zasoby i finansowanie</td><td>resources, funding</td><td>ludzie, czas i pieniądze atakującego</td></tr>
+<tr><td>ukierunkowany / oportunistyczny</td><td>targeted / opportunistic</td><td>wybrany cel / pierwszy podatny z brzegu</td></tr>
+<tr><td>niewykwalifikowany atakujący</td><td>unskilled attacker, script kiddie</td><td>używa cudzych narzędzi</td></tr>
+<tr><td>haktywista</td><td>hacktivist</td><td>atakuje dla sprawy politycznej lub społecznej</td></tr>
+<tr><td>aktor państwowy</td><td>nation-state actor, APT</td><td>wojsko lub wywiad, długotrwałe szpiegostwo</td></tr>
+<tr><td>wyparcie się / fałszywa flaga</td><td>deniability / false flag</td><td>ukrycie sprawcy / ślady wskazujące na kogoś innego</td></tr>
+<tr><td>przestępczość zorganizowana</td><td>organized crime</td><td>grupa nastawiona na zysk</td></tr>
+<tr><td>zagrożenie wewnętrzne</td><td>insider threat</td><td>ktoś z autoryzowanym dostępem, złośliwy lub nieostrożny</td></tr>
+<tr><td>informatyka w cieniu</td><td>shadow IT</td><td>narzędzia używane bez zgody działu IT</td></tr>
+<tr><td>powierzchnia ataku</td><td>attack surface</td><td>wszystkie miejsca, w które da się uderzyć</td></tr>
+<tr><td>wektor zagrożenia</td><td>threat vector</td><td>konkretna droga ataku</td></tr>
+<tr><td>system niewspierany / bez łatek</td><td>unsupported / unpatched</td><td>bez nowych łatek / łatka jest, ale niewgrana</td></tr>
+<tr><td>pobranie przy odwiedzinach</td><td>drive-by download</td><td>infekcja samym wejściem na stronę</td></tr>
+<tr><td>podrzucony nośnik</td><td>lure, drop attack</td><td>przynęta, np. pendrive na parkingu</td></tr>
+<tr><td>steganografia</td><td>steganography</td><td>dane ukryte w obrazku lub innym pliku</td></tr>
+<tr><td>łańcuch dostaw</td><td>supply chain, MSP</td><td>dostawcy i partnerzy, przez których można wejść</td></tr>
+<tr><td>socjotechnika</td><td>social engineering</td><td>atak na człowieka zamiast na komputer</td></tr>
+<tr><td>podszywanie się / pretekst</td><td>impersonation / pretexting</td><td>udawanie kogoś / wiarygodna wymyślona historia</td></tr>
+<tr><td>phishing głosowy / SMS / QR</td><td>vishing / smishing / quishing</td><td>phishing innym kanałem</td></tr>
+<tr><td>phishing celowany / na szefów</td><td>spear phishing / whaling</td><td>w jedną osobę / w kierownictwo</td></tr>
+<tr><td>przejęcie firmowej poczty</td><td>Business Email Compromise (BEC)</td><td>„szef” lub „dostawca” wyłudza przelew</td></tr>
+<tr><td>pharming</td><td>pharming</td><td>przekierowanie przez DNS na fałszywą stronę</td></tr>
+<tr><td>literówkowa domena</td><td>typosquatting</td><td>domena podobna do prawdziwej</td></tr>
+<tr><td>wodopój</td><td>watering hole</td><td>zainfekowana strona odwiedzana przez cel</td></tr>
+<tr><td>dezinformacja / błędna informacja</td><td>disinformation / misinformation</td><td>fałsz celowy / fałsz w dobrej wierze</td></tr>
+<tr><td>wejście „na doczepkę”</td><td>tailgating</td><td>przejście za kimś przez bramkę</td></tr>
+</tbody>
+</table>

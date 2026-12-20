@@ -1,0 +1,687 @@
+{
+ "module": "m16",
+ "questions": [
+  {
+   "id": "p16-001",
+   "question": "The finance department shares a finished quarterly report with an audit partner. The file goes only to authorized people over an encrypted channel. Which of the following data life cycle stages does this describe?",
+   "options": [
+    "Data distribution",
+    "Data management",
+    "Data retention",
+    "Data creation"
+   ],
+   "justification": "Data distribution means sharing data with authorized users and systems and protecting it while it is transferred. Data management covers storage, access control, and backups. Data retention concerns how long data is kept, and data creation concerns collecting and labeling data."
+  },
+  {
+   "id": "p16-002",
+   "question": "A research project ended three years ago. Neither regulations nor business needs require the organization to keep its data any longer. Which of the following data life cycle stages should happen NEXT?",
+   "options": [
+    "Data retention",
+    "Data management",
+    "Data disposal",
+    "Data distribution"
+   ],
+   "justification": "When data is no longer needed, the life cycle ends with data disposal, which is the secure deletion or destruction of the data. Data retention is keeping data as required, and those requirements have expired here. Data management and data distribution apply to data that is still in use."
+  },
+  {
+   "id": "p16-003",
+   "question": "Tax regulations require invoices to be kept for five years. After the fiscal year closes, the company moves its invoices to a read-only archive and sets a deletion date. Which of the following data life cycle stages is the company carrying out?",
+   "options": [
+    "Data disposal",
+    "Data retention",
+    "Data distribution",
+    "Data creation"
+   ],
+   "justification": "Data retention means keeping data for as long as regulations and business needs require. Data disposal happens only after the retention period ends. Data distribution is sharing data, and data creation is collecting and classifying new data."
+  },
+  {
+   "id": "p16-004",
+   "question": "A beverage manufacturer keeps confidential the exact recipe that gives it an edge over competitors. Which of the following data types BEST describes this recipe?",
+   "options": [
+    "Regulated data",
+    "Legal and financial data",
+    "Child and minor data",
+    "Trade secrets"
+   ],
+   "justification": "Trade secrets are information that gives a company a competitive advantage precisely because it stays secret. Regulated data is data covered by law, such as personal or medical data. Legal and financial data includes contracts and financial records, and child and minor data is data about children."
+  },
+  {
+   "id": "p16-005",
+   "question": "A government agency is labeling reports whose disclosure could threaten national security. Which of the following classification levels should these reports receive?",
+   "options": [
+    "Secret",
+    "Confidential",
+    "Restricted",
+    "Top Secret"
+   ],
+   "justification": "Top Secret is the level for information related to national security. Secret limits access on a need-to-know basis, and confidential limits access to people within the organization. Restricted describes an asset type with tightly controlled access, not a classification level."
+  },
+  {
+   "id": "p16-006",
+   "question": "A software vendor wants to label the source code and designs of its product as the company's intellectual property. Which of the following information asset types should the vendor choose?",
+   "options": [
+    "Sensitive personal data",
+    "Proprietary data",
+    "Personal data (PII)",
+    "Public data"
+   ],
+   "justification": "Proprietary data is the intellectual property of a company, such as its source code. Personal data (PII) and sensitive personal data relate to individuals, not company assets. Public data has no access restrictions."
+  },
+  {
+   "id": "p16-007",
+   "question": "A company introduced eleven data classification levels. Employees label similar documents inconsistently, and an audit finds many errors. Which of the following would BEST improve the situation?",
+   "options": [
+    "Reducing the number of classification categories",
+    "Adding more levels to increase precision",
+    "Allowing each department to create its own scheme",
+    "Replacing labels by encrypting all data"
+   ],
+   "justification": "Applying classification consistently is difficult, so it is better to avoid creating too many categories. More levels would deepen the confusion, and separate department schemes would destroy consistency. Encryption cannot replace labels, which tell people how to handle data throughout its life cycle."
+  },
+  {
+   "id": "p16-008",
+   "question": "Before a product launch, the documentation for the new product can be viewed only by people who truly need it for their work. Other employees in the company have no access to it. Which of the following classification levels does this describe?",
+   "options": [
+    "Confidential",
+    "Public",
+    "Secret",
+    "Top Secret"
+   ],
+   "justification": "Secret means access only on a need-to-know basis. Confidential limits access to employees of the organization, which is broader. Public has no restrictions, and Top Secret is a classification related to national security."
+  },
+  {
+   "id": "p16-009",
+   "question": "An online store cannot operate even for a few hours without its order database. Which of the following information asset types BEST describes this data?",
+   "options": [
+    "Restricted",
+    "Proprietary",
+    "Critical",
+    "Sensitive personal data"
+   ],
+   "justification": "Critical data is information that is essential to running the business. Restricted means tightly controlled access, not importance to business continuity. Proprietary data is company intellectual property, and sensitive personal data is a special category of personal data."
+  },
+  {
+   "id": "p16-010",
+   "question": "A company wants users to be able to log in to its HR system only from within the country. The system must check the user's location at login. Which of the following concepts BEST matches this requirement?",
+   "options": [
+    "Geofencing",
+    "Data sovereignty",
+    "Data loss prevention (DLP)",
+    "Right to be forgotten"
+   ],
+   "justification": "Geofencing is an access control that checks the user's geographic location and allows access only from a defined area. Data sovereignty concerns the jurisdiction where data is stored and processed, not where a user logs in from. Data loss prevention detects and blocks data leaks, and the right to be forgotten is the right to have personal data erased."
+  },
+  {
+   "id": "p16-011",
+   "question": "A SaaS provider assures its customers in Germany that their data and backups will remain only in cloud regions subject to EU law. Which of the following legal requirements does the provider meet?",
+   "options": [
+    "Data inventory",
+    "Right to be forgotten",
+    "Data masking",
+    "Data sovereignty"
+   ],
+   "justification": "Data sovereignty means a legal jurisdiction can prohibit data from being stored and processed on systems outside its territory. A data inventory is a record of personal data. The right to be forgotten concerns erasing data on request, and data masking hides values from view."
+  },
+  {
+   "id": "p16-012",
+   "question": "Which of the following is an example of privacy data rather than confidential business data?",
+   "options": [
+    "Plans to acquire another company",
+    "Customer addresses and national ID numbers",
+    "Wholesale margins and price lists",
+    "The source code of a company product"
+   ],
+   "justification": "Privacy data can identify a person and is protected by the right to privacy, so customer addresses and national ID numbers fit. Acquisition plans, margins, and source code are confidential data, which is sensitive business information that does not identify individuals."
+  },
+  {
+   "id": "p16-013",
+   "question": "A sales director decides who may use customer data, how it must be protected, and which classification it receives. Which of the following roles does the director hold?",
+   "options": [
+    "Data custodian",
+    "Data owner",
+    "Data steward",
+    "Data operator"
+   ],
+   "justification": "The data owner determines how data is used and protected. A data custodian stores and technically secures data, a data steward ensures data quality, and a data operator simply works with the data day to day."
+  },
+  {
+   "id": "p16-014",
+   "question": "An IT team maintains the database servers, implements encryption, and manages backups, but it has no say in what the data is used for. Which of the following roles does this team perform?",
+   "options": [
+    "Data owner",
+    "Data controller",
+    "Data steward",
+    "Data custodian"
+   ],
+   "justification": "A data custodian stores and secures data according to rules set by others. The data owner and the data controller decide on use and the purposes of processing. A data steward is responsible for data quality, not technical protection."
+  },
+  {
+   "id": "p16-015",
+   "question": "An online store determines why it collects customer addresses. A courier company receives these addresses and processes them only on behalf of the store to deliver packages. Which of the following roles does the courier company hold?",
+   "options": [
+    "Data controller",
+    "Data owner",
+    "Data subprocessor",
+    "Data steward"
+   ],
+   "justification": "A data subprocessor processes data on behalf of another entity. The data controller, here the store, determines the purposes of processing. A data owner decides on the use and protection of data within an organization, and a data steward ensures data quality."
+  },
+  {
+   "id": "p16-016",
+   "question": "A hospital decides on its own which patient data it collects and for what purposes it processes that data. Which of the following roles does the hospital hold for this data?",
+   "options": [
+    "Data controller",
+    "Data subprocessor",
+    "Data custodian",
+    "Data operator"
+   ],
+   "justification": "The data controller determines the purposes of data processing. A data subprocessor processes data on behalf of another entity. A data custodian stores and secures data, and a data operator works with it day to day, but none of them sets the purposes."
+  },
+  {
+   "id": "p16-017",
+   "question": "A former customer submits a request to have all of her personal data erased from the company's systems. Which of the following rights is she exercising?",
+   "options": [
+    "Right to be forgotten",
+    "Data sovereignty",
+    "Data retention",
+    "Data classification"
+   ],
+   "justification": "The right to be forgotten allows a person to request the erasure of their personal data. Data sovereignty concerns jurisdiction, data retention concerns the storage period, and data classification concerns sensitivity labels. None of these is a right of the data subject."
+  },
+  {
+   "id": "p16-018",
+   "question": "A company receives a growing number of data erasure requests, but no one knows which systems hold a given person's data. Which of the following would BEST solve this problem?",
+   "options": [
+    "Implementing a clean desk policy",
+    "Encrypting all data at rest",
+    "Maintaining a personal data inventory",
+    "Running a simulated phishing campaign"
+   ],
+   "justification": "A data inventory tracks where personal data is located and which processing activities involve it, so the company can quickly find and erase a person's data. A clean desk policy limits leaks from desks. Encryption protects data but does not show where it is, and phishing simulations address a different area entirely."
+  },
+  {
+   "id": "p16-019",
+   "question": "An attacker changed prices in an online store's product database but did not read or copy any personal data. Which of the following BEST describes this event?",
+   "options": [
+    "It is a privacy breach but not a data breach",
+    "It is a data breach but not a privacy breach",
+    "It is not a breach because nothing leaked",
+    "It is both a data breach and a privacy breach"
+   ],
+   "justification": "A data breach includes unauthorized reading, modification, or deletion, so changing prices qualifies. A privacy breach involves the loss of personal data, and no personal data was affected here. The absence of a leak does not rule out a breach, because modification is also a breach."
+  },
+  {
+   "id": "p16-020",
+   "question": "A company discovers that its customer database was reachable from the internet without a password for a week. The logs show no downloads. Which of the following should the team do FIRST after closing the access?",
+   "options": [
+    "Close the case as an event without a breach",
+    "Announce the incident in the media at once",
+    "Wait until customers report any misuse",
+    "Escalate and assess notification requirements"
+   ],
+   "justification": "Possible unauthorized access alone can be a breach. A personal data breach must be escalated and assessed for its legal consequences and notification requirements. Closing the case ignores that duty, announcing before analysis skips determining the scope, and waiting for complaints violates notification deadlines."
+  },
+  {
+   "id": "p16-021",
+   "question": "A company is preparing a public notification about a breach of customer data. Which of the following should the notification include?",
+   "options": [
+    "A list of vulnerabilities that remain unpatched",
+    "The names of employees blamed for the incident",
+    "A sample of stolen records as proof",
+    "A description of the impact and remediation steps"
+   ],
+   "justification": "In a public breach disclosure, the organization informs regulators and affected individuals, describes the impact and mitigation actions, and meets deadlines. A list of open vulnerabilities would help attackers, employee names add nothing, and publishing a data sample enlarges the breach."
+  },
+  {
+   "id": "p16-022",
+   "question": "An audit found 300 installations of an office suite but only 200 purchased licenses. Which of the following compliance issues is this?",
+   "options": [
+    "Data sovereignty",
+    "Software licensing",
+    "Contract termination",
+    "Privacy breach"
+   ],
+   "justification": "Having more installations than the license allows is a software licensing compliance issue. Data sovereignty concerns the jurisdiction of data, contract termination is a possible consequence of a contract violation, and a privacy breach is the loss of personal data."
+  },
+  {
+   "id": "p16-023",
+   "question": "An IT service provider fails to meet the security requirements in its contract with a customer. Which of the following are typical consequences of this contractual noncompliance? Select TWO.",
+   "options": [
+    "Contractual penalties imposed on the provider",
+    "Invalidation of the provider's patents",
+    "Termination of the contract by the customer",
+    "A change in the customer's data classification"
+   ],
+   "justification": "Consequences of a contract violation include penalties, indemnification and liability, contract termination, and loss of business. Invalidation of patents and a change in data classification do not result from failing to meet contract terms."
+  },
+  {
+   "id": "p16-024",
+   "question": "A regulator found that an energy operator had ignored mandatory security requirements for years and revoked its permit to operate. Which of the following consequences of non-compliance occurred?",
+   "options": [
+    "Loss of license",
+    "Reputational damage",
+    "Contract termination",
+    "Legal hold"
+   ],
+   "justification": "A regulator revoking a permit is a loss of license, a consequence of legal and regulatory non-compliance. Reputational damage is a loss of trust among customers and the market, not a decision by an authority. Contract termination results from breaching a contract with a business partner, and a legal hold is an obligation to preserve data for proceedings, not a penalty."
+  },
+  {
+   "id": "p16-025",
+   "question": "The CISO prepares a report for IT teams with a detailed list of unpatched systems, their owners, and remediation deadlines. It is meant to support operational decisions. Which of the following types of reporting is this?",
+   "options": [
+    "External compliance reporting",
+    "Public breach notification",
+    "Internal compliance reporting",
+    "Regulatory disclosure"
+   ],
+   "justification": "Internal compliance reporting contains operational details and supports decisions within the organization. External compliance reporting goes to regulators and takes the form of high-level summaries. Public breach notification and regulatory disclosure concern reporting breaches to outside parties."
+  },
+  {
+   "id": "p16-026",
+   "question": "An auditor asks for proof that all employees have read the new security policy. Which of the following would BEST demonstrate this?",
+   "options": [
+    "Results of the latest vulnerability scan",
+    "A current diagram of the company network",
+    "Signed acknowledgments from employees",
+    "Logs of transfers blocked by DLP"
+   ],
+   "justification": "Compliance monitoring relies on signed agreements, policy acknowledgments, and training records, among other evidence. A vulnerability scan, a network diagram, and DLP logs show the technical state, not whether people have acknowledged the policy."
+  },
+  {
+   "id": "p16-027",
+   "question": "A salesperson left a powered-off laptop with an encrypted drive on a train. Which of the following data states does the encryption protect in this case?",
+   "options": [
+    "Data at rest",
+    "Data in transit",
+    "Data in use",
+    "Data in motion"
+   ],
+   "justification": "Data stored on a powered-off drive is data at rest, and full-disk encryption protects it from being read after theft. Data in transit, also called data in motion, is data sent over a network, and data in use is data being processed in memory."
+  },
+  {
+   "id": "p16-028",
+   "question": "A company wants DLP to block copying files that contain card data to USB flash drives. This must also work on laptops used outside the company network. Which of the following DLP components will provide this?",
+   "options": [
+    "Network agent",
+    "Policy server",
+    "Data inventory",
+    "Endpoint agent"
+   ],
+   "justification": "An endpoint agent runs on the device itself, so it enforces rules such as USB blocking even outside the company network. A network agent sees only traffic on the company network, a policy server stores rules and collects incidents, and a data inventory is a record of personal data."
+  },
+  {
+   "id": "p16-029",
+   "question": "A company is deploying DLP. It wants to control data on laptops used outside the office and all outbound traffic from the corporate network through a single control point. Which of the following should the company deploy? Select TWO.",
+   "options": [
+    "Honeyfiles on network shares",
+    "Agent-based DLP on workstations",
+    "Tokenization of data in the customer database",
+    "A centralized proxy at the network egress"
+   ],
+   "justification": "A DLP agent on a workstation enforces policy even outside the corporate network, and a centralized proxy controls outbound traffic from all devices in one place. A honeyfile is a deception technique that detects unauthorized access but does not block a leak. Tokenization protects data in a database but does not control how it flows."
+  },
+  {
+   "id": "p16-030",
+   "question": "A company is piloting DLP and wants to see policy violations for one month without interrupting users' work. Which of the following responses should the company configure?",
+   "options": [
+    "Block",
+    "Alert only",
+    "Quarantine",
+    "Tombstone"
+   ],
+   "justification": "Alert only records the violation and sends a notification but does not stop the user's action, which suits a pilot phase. Block stops the transfer, quarantine moves the file to an inaccessible location, and tombstone also leaves a note in place of the file, so all three interrupt work."
+  },
+  {
+   "id": "p16-031",
+   "question": "A team is designing protection for customer data. It encrypts server drives, enforces TLS for APIs, and restricts access to records during processing. Which of the following BEST explains why the team uses separate controls?",
+   "options": [
+    "DLP cannot protect data stored on drives",
+    "Each data state requires different protection",
+    "The data sovereignty principle requires it",
+    "Encryption replaces the need for access control"
+   ],
+   "justification": "Data at rest, in transit, and in use require different protection methods, so drive encryption, TLS, and access control complement each other. DLP has endpoint agents that run on devices, data sovereignty concerns the jurisdiction where data is stored, and encryption does not replace restricting access."
+  },
+  {
+   "id": "p16-032",
+   "question": "A company does not know which network shares contain files with national ID numbers. Which of the following solutions would BEST automatically discover these files, classify them, and enforce rules?",
+   "options": [
+    "Security Information and Event Management",
+    "Web Application Firewall",
+    "Network Access Control",
+    "Data Loss Prevention"
+   ],
+   "justification": "DLP automatically discovers and classifies data types and enforces rules. SIEM correlates event logs, a WAF protects web applications from attacks, and NAC decides which devices can connect to the network."
+  },
+  {
+   "id": "p16-033",
+   "question": "Which of the following documents defines what employees may use company equipment, email, and internet access for?",
+   "options": [
+    "Privacy Policy",
+    "Clean Desk Policy",
+    "Acceptable Use Policy",
+    "Data retention policy"
+   ],
+   "justification": "An Acceptable Use Policy defines permitted and prohibited ways of using company resources. A Privacy Policy describes the protection of personal data, a Clean Desk Policy covers keeping the workspace clear, and a data retention policy defines how long data is kept."
+  },
+  {
+   "id": "p16-034",
+   "question": "A company wants to regulate what employees may post about projects and the office on their personal LinkedIn and Instagram accounts. Which of the following policies would BEST cover this?",
+   "options": [
+    "Social Media Use Policy",
+    "Data Privacy Policy",
+    "Clean Desk Policy",
+    "Employee Code of Conduct"
+   ],
+   "justification": "A Social Media Use Policy directly regulates what employees post on social media. A Code of Conduct describes general ethical rules, a Data Privacy Policy covers the protection of personal data, and a Clean Desk Policy covers a clear desk, so none of them fits as well."
+  },
+  {
+   "id": "p16-035",
+   "question": "An online store publishes a document that tells customers which data it collects, for what purpose, and how it protects that data. Which of the following is this document?",
+   "options": [
+    "Privacy Policy",
+    "Acceptable Use Policy",
+    "Code of Conduct",
+    "Clean Desk Policy"
+   ],
+   "justification": "A Privacy Policy describes which personal data an organization collects and how it protects that data. An Acceptable Use Policy covers the use of company resources, a Code of Conduct covers employee behavior, and a Clean Desk Policy covers keeping the workspace clear."
+  },
+  {
+   "id": "p16-036",
+   "question": "Employees want to read work email on their personal smartphones. Which of the following documents should define the conditions under which this is allowed?",
+   "options": [
+    "Clean desk and workspace policy",
+    "Code of ethical conduct for staff",
+    "Personally owned device policy",
+    "Data retention and disposal policy"
+   ],
+   "justification": "A policy on the use of personally owned devices (BYOD) defines how personal devices may connect to company resources. A clean desk policy covers documents on desks, a code of conduct covers ethical behavior, and a retention policy covers how long data is kept."
+  },
+  {
+   "id": "p16-037",
+   "question": "A company runs one general security training session for everyone, from reception staff to developers to senior management. Which of the following would BEST improve its effectiveness?",
+   "options": [
+    "Making the single shared course longer",
+    "Tailoring the content to audiences and roles",
+    "Training only the IT team",
+    "Exempting senior management from training"
+   ],
+   "justification": "Training content should be tailored to the audience and their role, while still covering all levels, including technical staff and management. A longer shared course still does not address individual roles, and leaving out users or management leaves the most exposed groups untrained."
+  },
+  {
+   "id": "p16-038",
+   "question": "During week one, a new employee learns the company's mission, values, policies, tools, and personal responsibilities. Which of the following types of training is this?",
+   "options": [
+    "Corrective training",
+    "Targeted training",
+    "Offboarding training",
+    "Onboarding training"
+   ],
+   "justification": "Initial and onboarding training introduces a new employee to the mission, values, policies, culture, and tools. Corrective training responds to shortcomings, targeted training fills specific gaps, and offboarding training concerns leaving the company."
+  },
+  {
+   "id": "p16-039",
+   "question": "All employees refresh their security knowledge every year and receive short modules about new tools and processes throughout the year. Which of the following types of training is this?",
+   "options": [
+    "Onboarding training",
+    "Corrective training",
+    "Offboarding training",
+    "Ongoing training"
+   ],
+   "justification": "Ongoing training is continuous learning that maintains skills and helps people adapt to new technologies and processes. Onboarding concerns new employees, corrective training responds to shortcomings, and offboarding concerns leaving the company."
+  },
+  {
+   "id": "p16-040",
+   "question": "A skills assessment showed that SOC analysts struggle with malware analysis. The company sends only them to a specialized course. None of the analysts violated any rules. Which of the following types of training is this?",
+   "options": [
+    "Corrective training",
+    "Targeted training",
+    "Ongoing training",
+    "Onboarding training"
+   ],
+   "justification": "Targeted training is specialized training for a specific role that fills particular gaps in knowledge and skills. Corrective training addresses shortcomings in job performance or compliance. Ongoing training is continuous learning for everyone, and onboarding introduces new people."
+  },
+  {
+   "id": "p16-041",
+   "question": "In which of the following situations should a company use corrective training? Select TWO.",
+   "options": [
+    "An employee entered a password in a phishing simulation",
+    "A new employee is starting the first week of work",
+    "The whole team takes its annual knowledge refresher",
+    "An employee sent customer data through personal email"
+   ],
+   "justification": "Corrective training addresses specific performance or compliance gaps, such as entering a password in a phishing simulation or sending data against policy. The first week of work is onboarding training, and the whole team's annual refresher is ongoing training."
+  },
+  {
+   "id": "p16-042",
+   "question": "An employee is about to send an encrypted email for the first time and wants to quickly find short instructions at the exact moment they are needed. Which of the following delivery methods BEST enables this?",
+   "options": [
+    "Self-service portal",
+    "One-to-many training",
+    "One-to-one training",
+    "Annual classroom training"
+   ],
+   "justification": "A self-service portal provides just-in-time learning, exactly when it is needed. One-to-many is efficient group training, one-to-one is an individual session, and annual classroom training will not help at that moment."
+  },
+  {
+   "id": "p16-043",
+   "question": "The CFO has unusual responsibilities and little time, and the company wants to discuss the threats specific to that position with the CFO. Which of the following training delivery methods BEST fits this situation?",
+   "options": [
+    "One-to-many training",
+    "Self-service portal",
+    "One-to-one training",
+    "Learning management system"
+   ],
+   "justification": "One-to-one training is individual training tailored to a specific person and role. One-to-many is used to train groups efficiently, a self-service portal supports just-in-time learning, and an LMS delivers uniform courses and tracks progress."
+  },
+  {
+   "id": "p16-044",
+   "question": "A post-training survey shows that employees were unable to understand the material because it was full of acronyms and technical jargon. Which of the following principles of good training was violated?",
+   "options": [
+    "Teach about new and emerging threats",
+    "Use a variety of training techniques",
+    "Use language the audience understands",
+    "Track progress in an LMS"
+   ],
+   "justification": "Security awareness training should use language that users understand and focus on their responsibilities. The other principles, covering new threats, varied techniques, and progress tracking, are important but do not explain the jargon problem."
+  },
+  {
+   "id": "p16-045",
+   "question": "An accountant receives an email, supposedly from the CEO who is traveling, asking for an urgent wire transfer to a supplier's new account. Which of the following training topics MOST directly prepares employees for this attack?",
+   "options": [
+    "Business email compromise",
+    "Insider threat",
+    "Removable media and cables",
+    "Hybrid/remote telework"
+   ],
+   "justification": "Business email compromise is impersonating managers or business partners by email, usually to fraudulently obtain a wire transfer. Insider threat concerns threats from employees, removable media covers storage devices and cables, and telework covers remote work."
+  },
+  {
+   "id": "p16-046",
+   "question": "A manager notices that an employee who is about to leave the company stays after hours, asks for access to other people's projects, and copies large numbers of files. Which of the following training topics teaches employees to recognize these signs?",
+   "options": [
+    "Business email compromise",
+    "Removable media",
+    "Password management",
+    "Insider threat"
+   ],
+   "justification": "Insider threat training teaches employees to recognize suspicious behavior, such as collecting data outside the scope of one's duties before leaving. BEC is email impersonation, removable media concerns storage devices, and password management concerns handling passwords."
+  },
+  {
+   "id": "p16-047",
+   "question": "An employee found a USB flash drive labeled \"Bonuses 2027\" in the company parking lot and wants to check its contents on a work computer. Which of the following training topics addresses this risk?",
+   "options": [
+    "Business email compromise",
+    "Removable media and cables",
+    "Money laundering and bribery",
+    "Hybrid/remote telework"
+   ],
+   "justification": "Removable media and cables training teaches that found drives and cables can contain malware and must not be connected. BEC concerns fraudulent emails, money laundering and bribery concerns financial crimes, and telework concerns remote work."
+  },
+  {
+   "id": "p16-048",
+   "question": "An employee sees an unknown person without a badge follow someone through the office entry gate and immediately reports it to security. Which of the following training topics produced this result?",
+   "options": [
+    "Operational security",
+    "Situational awareness",
+    "Emerging security topics",
+    "Policy and handbooks"
+   ],
+   "justification": "Situational awareness is the ability to recognize and report threats in one's surroundings. Operational security concerns everyday practices for protecting information, emerging security topics cover new threats, and policy and handbooks cover knowledge of policies and procedures."
+  },
+  {
+   "id": "p16-049",
+   "question": "More and more employees work from cafes and from home, use public Wi-Fi networks, and hold business calls in public places. Which of the following training topics BEST addresses this risk?",
+   "options": [
+    "Insider threat",
+    "Business email compromise",
+    "Money laundering and bribery",
+    "Hybrid/remote telework"
+   ],
+   "justification": "The hybrid/remote telework environments topic teaches secure work outside the office, including on public networks and in public places. Insider threat concerns threats from employees, BEC is email impersonation, and money laundering and bribery concerns financial crimes."
+  },
+  {
+   "id": "p16-050",
+   "question": "An employee posts a photo from the office on a personal profile. The photo shows the employee's badge and a whiteboard with server and project names. Which of the following training topics MOST directly addresses this risk?",
+   "options": [
+    "Situational awareness",
+    "Business email compromise",
+    "Operational security",
+    "Removable media and cables"
+   ],
+   "justification": "Operational security teaches day-to-day practices that protect information from disclosure, including through photos taken at work. Situational awareness is about recognizing and reporting threats in the surroundings, BEC is impersonation by email, and removable media and cables covers storage media and cables from unknown sources."
+  },
+  {
+   "id": "p16-051",
+   "question": "An employee used the same password for a work account and for a personal online shop. After the shop's database leaked, someone logged in to the employee's work account. Which of the following training topics would MOST likely have prevented this?",
+   "options": [
+    "Password and credential management",
+    "Remote work/teleworking/hybrid",
+    "Emerging security topics",
+    "Removable media and cables"
+   ],
+   "justification": "Password and credential management teaches, among other things, that a password must not be reused across services, because a leak from one exposes the others. Remote work/teleworking/hybrid covers working securely outside the office, emerging security topics covers new threats and practices, and removable media and cables covers storage media and cables from unknown sources."
+  },
+  {
+   "id": "p16-052",
+   "question": "A company runs quarterly phishing simulations. Which of the following metrics would BEST show that the program also strengthens incident response?",
+   "options": [
+    "Percentage of users reporting the email to the SOC",
+    "Percentage of users who opened the email",
+    "Number of test emails sent in the campaign",
+    "Percentage of LMS courses completed"
+   ],
+   "justification": "Phishing simulations should strengthen incident response, and a rising number of reports of suspicious messages (incident reporting) shows this. Message opens measure susceptibility, the number of messages sent shows only the scale of the campaign, and course completion is the training completion rate."
+  },
+  {
+   "id": "p16-053",
+   "question": "No one has updated the training materials in four years, and they fail to cover new threats such as deepfakes in video calls. Which of the following elements of the training program life cycle was neglected?",
+   "options": [
+    "Measuring the training completion rate",
+    "Running phishing simulations for employees",
+    "Regular review and updating of content",
+    "Behavior risk assessment of all personnel"
+   ],
+   "justification": "The training life cycle requires regular reviews and updates of materials so they stay current. Completion rates, phishing simulations, and behavior risk assessment are reporting and monitoring elements that cannot fix outdated content."
+  },
+  {
+   "id": "p16-054",
+   "question": "A company wants to direct additional training to people who often click on test phishing emails and violate policies. Which of the following monitoring elements would BEST identify these people?",
+   "options": [
+    "Training completion rates",
+    "Personnel behavior risk scoring",
+    "Personal data inventory",
+    "Signed policy acknowledgments"
+   ],
+   "justification": "Personnel behavior risk scoring assesses the risk associated with the behavior of individual employees, so the company knows whom to target with training. Training completion rates show only course completion, a personal data inventory is a record of personal data, and signed policy acknowledgments confirm that employees have read a policy."
+  },
+  {
+   "id": "p16-055",
+   "question": "The account of an accountant who usually works from 8 a.m. to 4 p.m. logs in at 3 a.m. and downloads HR data. Which of the following BEST describes this activity?",
+   "options": [
+    "Unintentional behavior",
+    "Situational awareness",
+    "Corrective training",
+    "Anomalous behavior"
+   ],
+   "justification": "Anomalous behavior is a deviation from expected behavior, detected by comparison with a baseline. Unintentional behavior is a human mistake, situational awareness is the ability to notice threats, and corrective training is a response to shortcomings."
+  },
+  {
+   "id": "p16-056",
+   "question": "An application writes its logs to JSON files. Each entry has named fields and tags, but the entries do not follow a fixed schema like a table in a SQL database. Which of the following BEST classifies this data?",
+   "options": [
+    "Semi-structured data",
+    "Structured data",
+    "Unstructured data",
+    "Non-human-readable data"
+   ],
+   "justification": "Semi-structured data has tags and fields that organize it but no rigid table schema, which is how typical JSON or XML files look. Structured data follows a fixed schema, like SQL tables, and unstructured data, such as free text or video, has no internal organization. JSON can be read as text, so it is not non-human-readable data."
+  },
+  {
+   "id": "p16-057",
+   "question": "Only three administrators can access the master keys in an HSM, and every use requires separate approval and is logged. Which of the following classifications BEST describes this data?",
+   "options": [
+    "Confidential",
+    "Restricted",
+    "Sensitive personal data",
+    "Proprietary"
+   ],
+   "justification": "Restricted describes data with highly controlled access, where each use is separately approved and logged, as with keys in an HSM. Confidential means limited access within the organization, which is a much looser control. Proprietary refers to intellectual property and sensitive personal data to special data about individuals, and cryptographic keys are neither."
+  },
+  {
+   "id": "p16-058",
+   "question": "Customer service employees enter and update orders in the CRM every day. The quality of the whole data set, the servers, and decisions about processing purposes are handled by other people. Which of the following roles do these employees hold for this data?",
+   "options": [
+    "Data steward",
+    "Data custodian",
+    "Data operator",
+    "Data owner"
+   ],
+   "justification": "A data operator is someone who works with data day to day, entering and updating it. A data steward maintains the quality of the whole data set, a data custodian stores and secures the data in systems, and a data owner decides how the data is used and protected."
+  },
+  {
+   "id": "p16-059",
+   "question": "An employee tries to email a spreadsheet containing payment card numbers to an external recipient. The company wants DLP to stop the message immediately without moving or replacing the file. Which of the following remediation mechanisms should the company configure?",
+   "options": [
+    "Alert only",
+    "Quarantine",
+    "Tombstone",
+    "Block"
+   ],
+   "justification": "Block stops the action that violates the policy, so the message with card numbers is never sent. Alert only just reports the violation and lets the message go out. Quarantine moves the file to a secure location, and tombstone also leaves a notice file in the original location, but the company wants neither moving nor replacing."
+  },
+  {
+   "id": "p16-060",
+   "question": "A company wants to document the rules of ethical behavior for its employees, including respect toward coworkers and customers. Which of the following documents covers this?",
+   "options": [
+    "Code of Conduct",
+    "Acceptable Use Policy",
+    "Clean Desk Policy",
+    "Privacy Policy"
+   ],
+   "justification": "A Code of Conduct sets out the rules of employee behavior and ethics, including respect for others. An Acceptable Use Policy covers the use of company equipment and networks, a Clean Desk Policy covers keeping workspaces clear, and a Privacy Policy explains how the company processes personal data."
+  },
+  {
+   "id": "p16-061",
+   "question": "A company wants to train forty new sales representatives in one afternoon, live in a conference room, with a single instructor for the whole group. Which of the following delivery methods does this describe?",
+   "options": [
+    "One-to-one training",
+    "One-to-many training",
+    "Self-service portal",
+    "Learning management system"
+   ],
+   "justification": "One-to-many training is one instructor teaching a whole group at once, which is efficient for many participants. One-to-one training is personalized instruction for a single person. A self-service portal offers self-paced just-in-time learning, and an LMS standardizes online courses and tracks progress, while this scenario is a live session in a room."
+  },
+  {
+   "id": "p16-062",
+   "question": "An auditor asks what percentage of employees completed the mandatory data protection training this year. Which of the following elements of training program monitoring will provide this information?",
+   "options": [
+    "Phishing simulations",
+    "Personnel behavior risk scoring",
+    "Training completion rates",
+    "Incident reporting"
+   ],
+   "justification": "Training completion rates show what share of employees finished the required training, which is exactly what the auditor asks for. Phishing simulations measure whether people recognize suspicious messages, and personnel behavior risk scoring identifies people with risky behavior. Incident reporting concerns reporting incidents, not participation in training."
+  }
+ ]
+}

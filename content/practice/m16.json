@@ -1,0 +1,1312 @@
+{
+  "module": "m16",
+  "title": "Moduł 16: Ochrona danych i zgodność",
+  "questions": [
+    {
+      "id": "p16-001",
+      "module": "m16",
+      "lesson": "16.1",
+      "domain": 3,
+      "objective": "3.3",
+      "difficulty": 1,
+      "question": "Dział finansowy udostępnia gotowy raport kwartalny partnerowi audytorskiemu. Plik trafia tylko do upoważnionych osób, przez szyfrowany kanał. Który etap cyklu życia danych to opisuje?",
+      "options": [
+        "Data distribution",
+        "Data management",
+        "Data retention",
+        "Data creation"
+      ],
+      "correct": 0,
+      "justification": "Data distribution to udostępnianie danych upoważnionym użytkownikom i systemom oraz ich ochrona podczas przesyłania. Data management obejmuje przechowywanie, kontrolę dostępu i kopie zapasowe. Data retention dotyczy okresu przechowywania, a data creation zbierania i etykietowania danych.",
+      "tags": [
+        "data lifecycle",
+        "data distribution"
+      ]
+    },
+    {
+      "id": "p16-002",
+      "module": "m16",
+      "lesson": "16.1",
+      "domain": 3,
+      "objective": "3.3",
+      "difficulty": 1,
+      "question": "Projekt badawczy zakończył się trzy lata temu. Ani przepisy, ani potrzeby biznesowe nie wymagają już przechowywania jego danych. Który etap cyklu życia danych powinien teraz nastąpić?",
+      "options": [
+        "Data retention",
+        "Data management",
+        "Data disposal",
+        "Data distribution"
+      ],
+      "correct": 2,
+      "justification": "Gdy dane nie są już potrzebne, cykl życia kończy data disposal, czyli bezpieczne usunięcie lub zniszczenie danych. Data retention to przechowywanie zgodnie z wymaganiami, które tu już wygasły. Data management i data distribution dotyczą danych wciąż używanych.",
+      "tags": [
+        "data lifecycle",
+        "data disposal"
+      ]
+    },
+    {
+      "id": "p16-003",
+      "module": "m16",
+      "lesson": "16.1",
+      "domain": 3,
+      "objective": "3.3",
+      "difficulty": 2,
+      "question": "Przepisy podatkowe każą przechowywać faktury przez pięć lat. Firma po zamknięciu roku przenosi faktury do archiwum tylko do odczytu i ustawia datę usunięcia. Który etap cyklu życia danych realizuje?",
+      "options": [
+        "Data disposal",
+        "Data retention",
+        "Data distribution",
+        "Data creation"
+      ],
+      "correct": 1,
+      "justification": "Data retention to przechowywanie danych tak długo, jak wymagają tego przepisy i potrzeby biznesowe. Data disposal nastąpi dopiero po upływie okresu przechowywania. Data distribution to udostępnianie, a data creation zbieranie i klasyfikacja nowych danych.",
+      "tags": [
+        "data lifecycle",
+        "data retention"
+      ]
+    },
+    {
+      "id": "p16-004",
+      "module": "m16",
+      "lesson": "16.1",
+      "domain": 3,
+      "objective": "3.3",
+      "difficulty": 1,
+      "question": "Producent napojów trzyma w tajemnicy dokładną recepturę, która daje mu przewagę nad konkurencją. Do jakiego typu danych NAJLEPIEJ ją zaliczyć?",
+      "options": [
+        "Regulated data",
+        "Legal and financial data",
+        "Child and minor data",
+        "Trade secrets"
+      ],
+      "correct": 3,
+      "justification": "Trade secrets to informacje, które dają firmie przewagę konkurencyjną właśnie dlatego, że pozostają tajne. Regulated data to dane objęte przepisami, na przykład dane osobowe lub medyczne. Legal and financial data to umowy i dokumenty finansowe, a child and minor data to dane dzieci.",
+      "tags": [
+        "data types",
+        "trade secrets"
+      ]
+    },
+    {
+      "id": "p16-005",
+      "module": "m16",
+      "lesson": "16.1",
+      "domain": 3,
+      "objective": "3.3",
+      "difficulty": 2,
+      "question": "Agencja rządowa oznacza raporty, których ujawnienie mogłoby zagrozić bezpieczeństwu narodowemu. Który poziom poufności powinny otrzymać?",
+      "options": [
+        "Secret",
+        "Confidential",
+        "Restricted",
+        "Top Secret"
+      ],
+      "correct": 3,
+      "justification": "Top Secret to poziom dla informacji związanych z bezpieczeństwem narodowym. Secret ogranicza wgląd do zasady need-to-know, a confidential do dostępu w organizacji. Restricted opisuje typ zasobu o ściśle kontrolowanym dostępie, a nie stopień poufności.",
+      "tags": [
+        "data classification",
+        "top secret"
+      ]
+    },
+    {
+      "id": "p16-006",
+      "module": "m16",
+      "lesson": "16.1",
+      "domain": 3,
+      "objective": "3.3",
+      "difficulty": 1,
+      "question": "Producent oprogramowania chce oznaczyć kod źródłowy i projekty swojego produktu jako własność intelektualną firmy. Który typ zasobu informacyjnego wybierze?",
+      "options": [
+        "Sensitive personal data",
+        "Proprietary data",
+        "Personal data (PII)",
+        "Public data"
+      ],
+      "correct": 1,
+      "justification": "Proprietary oznacza własność intelektualną firmy, na przykład kod źródłowy. Personal data (PII) i sensitive personal data dotyczą osób, a nie zasobów firmy. Public data to dane bez ograniczeń w dostępie.",
+      "tags": [
+        "proprietary",
+        "data classification"
+      ]
+    },
+    {
+      "id": "p16-007",
+      "module": "m16",
+      "lesson": "16.1",
+      "domain": 3,
+      "objective": "3.3",
+      "difficulty": 2,
+      "question": "Firma wprowadziła jedenaście poziomów klasyfikacji danych. Pracownicy etykietują podobne dokumenty niespójnie, a audyt pokazuje wiele błędów. Co NAJLEPIEJ poprawi sytuację?",
+      "options": [
+        "Ograniczyć liczbę kategorii klasyfikacji",
+        "Dodać kolejne poziomy dla precyzji",
+        "Pozwolić działom tworzyć własne schematy",
+        "Zastąpić etykiety szyfrowaniem wszystkiego"
+      ],
+      "correct": 0,
+      "justification": "Spójne stosowanie klasyfikacji jest trudne, dlatego lepiej nie tworzyć zbyt wielu kategorii. Kolejne poziomy pogłębią chaos, a osobne schematy działów zniszczą spójność. Szyfrowanie nie zastąpi etykiet, które mówią, jak obchodzić się z danymi w całym cyklu życia.",
+      "tags": [
+        "data classification"
+      ]
+    },
+    {
+      "id": "p16-008",
+      "module": "m16",
+      "lesson": "16.1",
+      "domain": 3,
+      "objective": "3.3",
+      "difficulty": 2,
+      "question": "Dokumentację nowego produktu przed premierą mogą oglądać tylko osoby, które naprawdę jej potrzebują do pracy. Pozostali pracownicy firmy nie mają do niej dostępu. Który poziom poufności to opisuje?",
+      "options": [
+        "Confidential",
+        "Public",
+        "Secret",
+        "Top Secret"
+      ],
+      "correct": 2,
+      "justification": "Secret oznacza dostęp tylko na zasadzie need-to-know. Confidential ogranicza dostęp do pracowników organizacji, czyli szerzej. Public nie ma ograniczeń, a Top Secret to klasyfikacja związana z bezpieczeństwem narodowym.",
+      "tags": [
+        "data classification",
+        "need-to-know"
+      ]
+    },
+    {
+      "id": "p16-009",
+      "module": "m16",
+      "lesson": "16.1",
+      "domain": 3,
+      "objective": "3.3",
+      "difficulty": 2,
+      "question": "Bez bazy zamówień sklep internetowy nie może działać nawet przez kilka godzin. Który typ zasobu informacyjnego NAJLEPIEJ opisuje te dane?",
+      "options": [
+        "Restricted",
+        "Proprietary",
+        "Critical",
+        "Sensitive personal data"
+      ],
+      "correct": 2,
+      "justification": "Critical to informacje niezbędne do prowadzenia działalności. Restricted oznacza ściśle kontrolowany dostęp, a nie znaczenie dla ciągłości biznesu. Proprietary to własność intelektualna firmy, a sensitive personal data to szczególne kategorie danych osobowych.",
+      "tags": [
+        "data classification",
+        "critical"
+      ]
+    },
+    {
+      "id": "p16-010",
+      "module": "m16",
+      "lesson": "16.1",
+      "domain": 3,
+      "objective": "3.3",
+      "difficulty": 3,
+      "question": "Firma chce, aby do systemu kadrowego można było się zalogować tylko z terytorium kraju. System ma sprawdzać lokalizację użytkownika przy logowaniu. Której koncepcji NAJLEPIEJ odpowiada to wymaganie?",
+      "options": [
+        "Geofencing",
+        "Data sovereignty",
+        "Data loss prevention (DLP)",
+        "Right to be forgotten"
+      ],
+      "correct": 0,
+      "justification": "Geofencing to kontrola dostępu, która sprawdza lokalizację geograficzną użytkownika i dopuszcza go tylko z określonego obszaru. Data sovereignty dotyczy jurysdykcji, w której dane są przechowywane i przetwarzane, a nie skąd loguje się użytkownik. Data loss prevention wykrywa i blokuje wycieki danych, a right to be forgotten to prawo do usunięcia danych osobowych.",
+      "tags": [
+        "geofencing",
+        "geographical considerations"
+      ]
+    },
+    {
+      "id": "p16-011",
+      "module": "m16",
+      "lesson": "16.1",
+      "domain": 3,
+      "objective": "3.3",
+      "difficulty": 2,
+      "question": "Dostawca SaaS zapewnia klientów z Niemiec, że ich dane i kopie zapasowe zostaną wyłącznie w regionach chmury podlegających prawu UE. Jakie wymaganie prawne w ten sposób spełnia?",
+      "options": [
+        "Data inventory",
+        "Right to be forgotten",
+        "Data masking",
+        "Data sovereignty"
+      ],
+      "correct": 3,
+      "justification": "Data sovereignty oznacza, że jurysdykcja prawna może zabronić przechowywania i przetwarzania danych na systemach poza swoim obszarem. Data inventory to spis danych osobowych. Right to be forgotten dotyczy usuwania danych na żądanie, a data masking ukrywa wartości przed wglądem.",
+      "tags": [
+        "data sovereignty",
+        "GDPR"
+      ]
+    },
+    {
+      "id": "p16-012",
+      "module": "m16",
+      "lesson": "16.1",
+      "domain": 5,
+      "objective": "5.4",
+      "difficulty": 1,
+      "question": "Który zbiór to przykład danych prywatnych (privacy data), a nie poufnych danych biznesowych?",
+      "options": [
+        "Plany przejęcia innej spółki",
+        "Adresy i numery PESEL klientów",
+        "Hurtowe marże i cenniki",
+        "Kod źródłowy produktu firmy"
+      ],
+      "correct": 1,
+      "justification": "Privacy data pozwala zidentyfikować osobę i chroni ją prawo do prywatności, więc adresy i PESEL klientów pasują. Plany przejęcia, marże i kod źródłowy to confidential data, czyli wrażliwe informacje biznesowe, które nie identyfikują osób.",
+      "tags": [
+        "privacy data",
+        "PII"
+      ]
+    },
+    {
+      "id": "p16-013",
+      "module": "m16",
+      "lesson": "16.1",
+      "domain": 3,
+      "objective": "3.3",
+      "difficulty": 2,
+      "question": "Dyrektor sprzedaży decyduje, kto może korzystać z danych klientów, jak mają być chronione i jaką klasyfikację otrzymują. Jaką rolę pełni?",
+      "options": [
+        "Data custodian",
+        "Data owner",
+        "Data steward",
+        "Data operator"
+      ],
+      "correct": 1,
+      "justification": "Data owner określa sposób użycia i ochrony danych. Data custodian przechowuje i zabezpiecza dane technicznie, data steward dba o ich jakość, a data operator po prostu pracuje z danymi na co dzień.",
+      "tags": [
+        "data owner",
+        "data governance"
+      ]
+    },
+    {
+      "id": "p16-014",
+      "module": "m16",
+      "lesson": "16.1",
+      "domain": 3,
+      "objective": "3.3",
+      "difficulty": 2,
+      "question": "Zespół IT utrzymuje serwery bazy danych, wdraża szyfrowanie i pilnuje kopii zapasowych, ale nie decyduje, do czego dane służą. Jaką rolę pełni ten zespół?",
+      "options": [
+        "Data owner",
+        "Data controller",
+        "Data steward",
+        "Data custodian"
+      ],
+      "correct": 3,
+      "justification": "Data custodian przechowuje i zabezpiecza dane zgodnie z zasadami ustalonymi przez innych. Data owner i data controller decydują o użyciu oraz celach przetwarzania. Data steward odpowiada za jakość danych, a nie za ich techniczne zabezpieczenie.",
+      "tags": [
+        "data custodian",
+        "data governance"
+      ]
+    },
+    {
+      "id": "p16-015",
+      "module": "m16",
+      "lesson": "16.1",
+      "domain": 5,
+      "objective": "5.4",
+      "difficulty": 3,
+      "question": "Sklep internetowy ustala, po co zbiera adresy klientów. Firma kurierska dostaje te adresy i przetwarza je wyłącznie na zlecenie sklepu, aby dostarczyć paczki. Jaką rolę pełni firma kurierska?",
+      "options": [
+        "Data controller",
+        "Data owner",
+        "Data subprocessor",
+        "Data steward"
+      ],
+      "correct": 2,
+      "justification": "Data subprocessor przetwarza dane w imieniu innego podmiotu. Data controller, tutaj sklep, określa cele przetwarzania. Data owner decyduje o użyciu i ochronie danych w organizacji, a data steward dba o ich jakość.",
+      "tags": [
+        "data subprocessor",
+        "data controller"
+      ]
+    },
+    {
+      "id": "p16-016",
+      "module": "m16",
+      "lesson": "16.1",
+      "domain": 5,
+      "objective": "5.4",
+      "difficulty": 2,
+      "question": "Szpital sam decyduje, jakie dane pacjentów zbiera i w jakich celach je przetwarza. Jaką rolę pełni szpital wobec tych danych?",
+      "options": [
+        "Data controller",
+        "Data subprocessor",
+        "Data custodian",
+        "Data operator"
+      ],
+      "correct": 0,
+      "justification": "Data controller określa cele przetwarzania danych. Data subprocessor przetwarza je na zlecenie innego podmiotu. Data custodian przechowuje i zabezpiecza dane, a data operator pracuje z nimi na co dzień, ale żaden z nich nie ustala celów.",
+      "tags": [
+        "data controller",
+        "privacy"
+      ]
+    },
+    {
+      "id": "p16-017",
+      "module": "m16",
+      "lesson": "16.1",
+      "domain": 5,
+      "objective": "5.4",
+      "difficulty": 1,
+      "question": "Była klientka składa wniosek o usunięcie wszystkich jej danych osobowych z systemów firmy. Na które prawo się powołuje?",
+      "options": [
+        "Right to be forgotten",
+        "Data sovereignty",
+        "Data retention",
+        "Data classification"
+      ],
+      "correct": 0,
+      "justification": "Right to be forgotten pozwala osobie żądać usunięcia jej danych osobowych. Data sovereignty dotyczy jurysdykcji, data retention okresu przechowywania, a data classification etykiet wrażliwości. Żadne z nich nie jest prawem osoby, której dane dotyczą.",
+      "tags": [
+        "right to be forgotten",
+        "privacy"
+      ]
+    },
+    {
+      "id": "p16-018",
+      "module": "m16",
+      "lesson": "16.1",
+      "domain": 5,
+      "objective": "5.4",
+      "difficulty": 2,
+      "question": "Firma dostaje coraz więcej wniosków o usunięcie danych, ale nikt nie wie, w których systemach są dane konkretnej osoby. Co NAJLEPIEJ rozwiąże ten problem?",
+      "options": [
+        "Wdrożenie polityki czystego biurka",
+        "Szyfrowanie wszystkich danych w spoczynku",
+        "Prowadzenie inwentarza danych osobowych",
+        "Kampania symulowanego phishingu"
+      ],
+      "correct": 2,
+      "justification": "Data inventory śledzi, gdzie są dane osobowe i jakie czynności przetwarzania ich dotyczą, więc pozwala szybko znaleźć i usunąć dane osoby. Clean desk ogranicza wycieki z biurek. Szyfrowanie chroni dane, ale nie mówi, gdzie są, a symulacje phishingu to zupełnie inny obszar.",
+      "tags": [
+        "data inventory",
+        "privacy management"
+      ]
+    },
+    {
+      "id": "p16-019",
+      "module": "m16",
+      "lesson": "16.1",
+      "domain": 4,
+      "objective": "4.7",
+      "difficulty": 3,
+      "question": "Atakujący zmienił ceny w bazie produktów sklepu, ale nie odczytał ani nie skopiował danych osobowych. Jak NAJLEPIEJ ocenić to zdarzenie?",
+      "options": [
+        "To privacy breach, ale nie data breach",
+        "To data breach, ale nie privacy breach",
+        "To nie jest breach, bo nic nie wyciekło",
+        "To zarazem data i privacy breach"
+      ],
+      "correct": 1,
+      "justification": "Data breach obejmuje nieautoryzowany odczyt, modyfikację lub usunięcie, więc zmiana cen się kwalifikuje. Privacy breach dotyczy utraty danych osobowych, a tych tu nie naruszono. Brak wycieku nie wyklucza naruszenia, bo modyfikacja też jest breach.",
+      "tags": [
+        "data breach",
+        "privacy breach"
+      ]
+    },
+    {
+      "id": "p16-020",
+      "module": "m16",
+      "lesson": "16.1",
+      "domain": 4,
+      "objective": "4.7",
+      "difficulty": 3,
+      "question": "Okazuje się, że baza klientów przez tydzień była dostępna w internecie bez hasła. Logi nie pokazują pobrań. Co zespół powinien zrobić NAJPIERW po zamknięciu dostępu?",
+      "options": [
+        "Zamknąć sprawę jako zdarzenie bez naruszenia",
+        "Od razu ogłosić incydent w mediach",
+        "Czekać, aż klienci zgłoszą nadużycia",
+        "Eskalować sprawę i ocenić obowiązek zgłoszenia"
+      ],
+      "correct": 3,
+      "justification": "Już sam możliwy nieautoryzowany dostęp może być naruszeniem. Naruszenie danych osobowych trzeba eskalować i ocenić jego skutki prawne oraz obowiązek zgłoszenia. Zamknięcie sprawy pomija ten obowiązek, ogłoszenie przed analizą pomija ustalenie zakresu, a czekanie na skargi łamie terminy zgłoszeń.",
+      "tags": [
+        "breach notification",
+        "escalation"
+      ]
+    },
+    {
+      "id": "p16-021",
+      "module": "m16",
+      "lesson": "16.1",
+      "domain": 4,
+      "objective": "4.7",
+      "difficulty": 2,
+      "question": "Firma przygotowuje publiczne zawiadomienie o naruszeniu danych klientów. Co powinno się w nim znaleźć?",
+      "options": [
+        "Lista podatności, których nie załatano",
+        "Nazwiska pracowników winnych incydentu",
+        "Próbka wykradzionych rekordów jako dowód",
+        "Opis skutków i podjętych działań naprawczych"
+      ],
+      "correct": 3,
+      "justification": "Przy publicznym ujawnieniu naruszenia organizacja informuje regulatorów i poszkodowanych, opisuje skutki oraz działania łagodzące i dotrzymuje terminów. Lista otwartych podatności pomoże atakującym, nazwiska pracowników nic nie wnoszą, a publikacja próbki danych powiększa naruszenie.",
+      "tags": [
+        "public notification",
+        "disclosure"
+      ]
+    },
+    {
+      "id": "p16-022",
+      "module": "m16",
+      "lesson": "16.1",
+      "domain": 5,
+      "objective": "5.4",
+      "difficulty": 1,
+      "question": "Audyt wykazał 300 instalacji programu biurowego przy 200 zakupionych licencjach. Jaki to problem zgodności?",
+      "options": [
+        "Data sovereignty",
+        "Software licensing",
+        "Contract termination",
+        "Privacy breach"
+      ],
+      "correct": 1,
+      "justification": "Więcej instalacji, niż pozwala licencja, to problem zgodności z obszaru software licensing. Data sovereignty dotyczy jurysdykcji danych, contract termination to możliwy skutek naruszenia umowy, a privacy breach to utrata danych osobowych.",
+      "tags": [
+        "compliance",
+        "software licensing"
+      ]
+    },
+    {
+      "id": "p16-023",
+      "module": "m16",
+      "lesson": "16.1",
+      "domain": 5,
+      "objective": "5.4",
+      "difficulty": 2,
+      "question": "Dostawca usług IT nie spełnia wymagań bezpieczeństwa zapisanych w umowie z klientem. Jakie są typowe skutki takiego contractual noncompliance? (Wybierz DWIE.)",
+      "options": [
+        "Kary umowne nałożone na dostawcę",
+        "Unieważnienie patentów dostawcy",
+        "Rozwiązanie umowy przez klienta",
+        "Zmiana klasyfikacji danych klienta"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "justification": "Skutki naruszenia umowy to między innymi kary (penalties), odpowiedzialność i odszkodowania (indemnification and liability), rozwiązanie umowy oraz utrata biznesu. Unieważnienie patentów i zmiana klasyfikacji danych nie wynikają z niedotrzymania warunków umowy.",
+      "tags": [
+        "contractual noncompliance",
+        "penalties"
+      ]
+    },
+    {
+      "id": "p16-024",
+      "module": "m16",
+      "lesson": "16.1",
+      "domain": 5,
+      "objective": "5.4",
+      "difficulty": 2,
+      "question": "Regulator stwierdził, że operator energetyczny przez lata ignorował obowiązkowe wymagania bezpieczeństwa, i cofnął mu zezwolenie na prowadzenie działalności. Jaki skutek braku zgodności wystąpił?",
+      "options": [
+        "Loss of license",
+        "Reputational damage",
+        "Contract termination",
+        "Legal hold"
+      ],
+      "correct": 0,
+      "justification": "Cofnięcie zezwolenia przez regulatora to loss of license, skutek legal and regulatory noncompliance. Reputational damage to utrata zaufania klientów i rynku, a nie decyzja urzędu. Contract termination wynika z naruszenia umowy z kontrahentem, a legal hold to obowiązek zachowania danych na potrzeby postępowania, a nie kara.",
+      "tags": [
+        "loss of license",
+        "consequences of non-compliance"
+      ]
+    },
+    {
+      "id": "p16-025",
+      "module": "m16",
+      "lesson": "16.1",
+      "domain": 5,
+      "objective": "5.4",
+      "difficulty": 3,
+      "question": "CISO przygotowuje dla zespołów IT raport ze szczegółową listą niezałatanych systemów, ich właścicieli i terminów napraw. Ma on wspierać decyzje operacyjne. Jaki to rodzaj raportowania?",
+      "options": [
+        "External compliance reporting",
+        "Public breach notification",
+        "Internal compliance reporting",
+        "Regulatory disclosure"
+      ],
+      "correct": 2,
+      "justification": "Internal compliance reporting zawiera szczegóły operacyjne i wspiera decyzje wewnątrz organizacji. External compliance reporting trafia do regulatorów i ma postać ogólnych podsumowań. Public breach notification i regulatory disclosure dotyczą zgłaszania naruszeń na zewnątrz.",
+      "tags": [
+        "compliance reporting",
+        "internal"
+      ]
+    },
+    {
+      "id": "p16-026",
+      "module": "m16",
+      "lesson": "16.1",
+      "domain": 5,
+      "objective": "5.4",
+      "difficulty": 2,
+      "question": "Audytor prosi o dowód, że wszyscy pracownicy zapoznali się z nową polityką bezpieczeństwa. Co NAJLEPIEJ to wykaże?",
+      "options": [
+        "Wyniki ostatniego skanu podatności",
+        "Aktualny diagram sieci firmowej",
+        "Podpisane potwierdzenia od pracowników",
+        "Logi zablokowanych transferów z DLP"
+      ],
+      "correct": 2,
+      "justification": "Compliance monitoring opiera się między innymi na podpisanych umowach, potwierdzeniach zapoznania z polityką (policy acknowledgments) i rejestrach szkoleń. Skan podatności, diagram sieci i logi DLP mówią o stanie technicznym, a nie o tym, czy ludzie przyjęli politykę do wiadomości.",
+      "tags": [
+        "compliance monitoring",
+        "policy acknowledgment"
+      ]
+    },
+    {
+      "id": "p16-027",
+      "module": "m16",
+      "lesson": "16.1",
+      "domain": 3,
+      "objective": "3.3",
+      "difficulty": 1,
+      "question": "Handlowiec zgubił w pociągu wyłączony laptop z zaszyfrowanym dyskiem. Dane w jakim stanie chroni tu szyfrowanie?",
+      "options": [
+        "Data at rest",
+        "Data in transit",
+        "Data in use",
+        "Data in motion"
+      ],
+      "correct": 0,
+      "justification": "Dane zapisane na wyłączonym dysku to data at rest, a pełne szyfrowanie dysku chroni je przed odczytem po kradzieży. Data in transit, czyli data in motion, to dane przesyłane przez sieć, a data in use to dane przetwarzane w pamięci.",
+      "tags": [
+        "data states",
+        "data at rest"
+      ]
+    },
+    {
+      "id": "p16-028",
+      "module": "m16",
+      "lesson": "16.1",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 3,
+      "question": "Firma chce, aby DLP blokował kopiowanie plików z danymi kart na pendrive. Ma to działać także na laptopach pracujących poza siecią firmy. Który komponent DLP to zapewni?",
+      "options": [
+        "Network agent",
+        "Policy server",
+        "Data inventory",
+        "Endpoint agent"
+      ],
+      "correct": 3,
+      "justification": "Endpoint agent działa na samym urządzeniu, więc egzekwuje reguły, na przykład blokadę USB, także poza siecią firmy. Network agent widzi tylko ruch w sieci firmowej, policy server przechowuje reguły i zbiera incydenty, a data inventory to spis danych osobowych.",
+      "tags": [
+        "DLP",
+        "endpoint agent"
+      ]
+    },
+    {
+      "id": "p16-029",
+      "module": "m16",
+      "lesson": "16.1",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 3,
+      "question": "Firma wdraża DLP. Chce kontrolować dane na laptopach pracujących poza biurem oraz cały ruch wychodzący z sieci firmowej przez jeden punkt kontroli. Które DWA elementy powinna wdrożyć? (Wybierz DWIE.)",
+      "options": [
+        "Honeyfile na udziałach sieciowych",
+        "Agent-based DLP na stacjach roboczych",
+        "Tokenizacja danych w bazie klientów",
+        "Centralized proxy na wyjściu z sieci"
+      ],
+      "correct": [
+        1,
+        3
+      ],
+      "justification": "Agent DLP na stacji roboczej egzekwuje politykę także poza siecią firmową, a centralized proxy kontroluje w jednym miejscu ruch wychodzący ze wszystkich urządzeń. Honeyfile to technika deception, która wykrywa nieuprawniony dostęp, ale nie blokuje wycieku. Tokenizacja chroni dane w bazie, ale nie kontroluje ich przepływu.",
+      "tags": [
+        "DLP",
+        "agent-based",
+        "centralized proxy"
+      ]
+    },
+    {
+      "id": "p16-030",
+      "module": "m16",
+      "lesson": "16.1",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 2,
+      "question": "Firma pilotażowo wdraża DLP i chce przez miesiąc widzieć naruszenia polityki, nie przerywając pracy użytkowników. Który mechanizm reakcji powinna ustawić?",
+      "options": [
+        "Block",
+        "Alert only",
+        "Quarantine",
+        "Tombstone"
+      ],
+      "correct": 1,
+      "justification": "Alert only rejestruje naruszenie i powiadamia, ale nie zatrzymuje akcji użytkownika, co pasuje do fazy pilotażu. Block zatrzymuje transfer, quarantine przenosi plik w niedostępne miejsce, a tombstone dodatkowo zostawia notkę w miejscu pliku, więc wszystkie trzy przerywają pracę.",
+      "tags": [
+        "DLP",
+        "alert only"
+      ]
+    },
+    {
+      "id": "p16-031",
+      "module": "m16",
+      "lesson": "16.1",
+      "domain": 3,
+      "objective": "3.3",
+      "difficulty": 2,
+      "question": "Zespół projektuje ochronę danych klientów. Szyfruje dyski serwerów, wymusza TLS dla API i ogranicza dostęp do rekordów w trakcie przetwarzania. Dlaczego stosuje osobne zabezpieczenia?",
+      "options": [
+        "DLP nie chroni danych na dyskach",
+        "Każdy stan danych wymaga innej ochrony",
+        "Tego wymaga zasada data sovereignty",
+        "Szyfrowanie zastępuje kontrolę dostępu"
+      ],
+      "correct": 1,
+      "justification": "Dane at rest, in transit i in use wymagają różnych metod ochrony, dlatego szyfrowanie dysku, TLS i kontrola dostępu się uzupełniają. DLP ma endpoint agents, które działają na urządzeniach, data sovereignty dotyczy jurysdykcji przechowywania danych, a szyfrowanie nie zastępuje ograniczania dostępu.",
+      "tags": [
+        "data states",
+        "data protection"
+      ]
+    },
+    {
+      "id": "p16-032",
+      "module": "m16",
+      "lesson": "16.1",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 2,
+      "question": "Firma nie wie, na których udziałach sieciowych leżą pliki z numerami PESEL. Które rozwiązanie NAJLEPIEJ automatycznie je wykryje, sklasyfikuje i wymusi reguły?",
+      "options": [
+        "Security Information and Event Management",
+        "Web Application Firewall",
+        "Network Access Control",
+        "Data Loss Prevention"
+      ],
+      "correct": 3,
+      "justification": "DLP automatycznie wykrywa i klasyfikuje typy danych oraz egzekwuje reguły. SIEM koreluje logi zdarzeń, WAF chroni aplikacje webowe przed atakami, a NAC decyduje, które urządzenia mogą podłączyć się do sieci.",
+      "tags": [
+        "DLP",
+        "data discovery"
+      ]
+    },
+    {
+      "id": "p16-033",
+      "module": "m16",
+      "lesson": "16.2",
+      "domain": 5,
+      "objective": "5.1",
+      "difficulty": 1,
+      "question": "Który dokument określa, do czego pracownicy mogą używać firmowego sprzętu, poczty i dostępu do internetu?",
+      "options": [
+        "Privacy Policy",
+        "Clean Desk Policy",
+        "Acceptable Use Policy",
+        "Data retention policy"
+      ],
+      "correct": 2,
+      "justification": "Acceptable Use Policy określa dozwolone i zabronione sposoby korzystania z zasobów firmy. Privacy Policy opisuje ochronę danych osobowych, Clean Desk Policy porządek na stanowisku pracy, a polityka retencji czas przechowywania danych.",
+      "tags": [
+        "AUP",
+        "conduct policies"
+      ]
+    },
+    {
+      "id": "p16-034",
+      "module": "m16",
+      "lesson": "16.2",
+      "domain": 5,
+      "objective": "5.1",
+      "difficulty": 2,
+      "question": "Firma chce uregulować, co pracownicy mogą publikować o projektach i biurze na prywatnych kontach LinkedIn i Instagram. Która polityka NAJLEPIEJ to obejmie?",
+      "options": [
+        "Social Media Use Policy",
+        "Data Privacy Policy",
+        "Clean Desk Policy",
+        "Employee Code of Conduct"
+      ],
+      "correct": 0,
+      "justification": "Social Media Use Policy wprost reguluje to, co pracownicy publikują w mediach społecznościowych. Code of Conduct opisuje ogólne zasady etyczne, Data Privacy Policy ochronę danych osobowych, a Clean Desk Policy porządek na biurku, więc żadna nie pasuje tak dobrze.",
+      "tags": [
+        "social media policy",
+        "conduct policies"
+      ]
+    },
+    {
+      "id": "p16-035",
+      "module": "m16",
+      "lesson": "16.2",
+      "domain": 5,
+      "objective": "5.1",
+      "difficulty": 1,
+      "question": "Sklep internetowy publikuje dokument, który informuje klientów, jakie dane zbiera, w jakim celu i jak je chroni. Jak nazywa się taki dokument?",
+      "options": [
+        "Privacy Policy",
+        "Acceptable Use Policy",
+        "Code of Conduct",
+        "Clean Desk Policy"
+      ],
+      "correct": 0,
+      "justification": "Privacy Policy opisuje, jakie dane osobowe organizacja zbiera i jak je chroni. Acceptable Use Policy dotyczy korzystania z zasobów firmy, Code of Conduct zachowania pracowników, a Clean Desk Policy porządku na stanowisku pracy.",
+      "tags": [
+        "privacy policy"
+      ]
+    },
+    {
+      "id": "p16-036",
+      "module": "m16",
+      "lesson": "16.2",
+      "domain": 5,
+      "objective": "5.1",
+      "difficulty": 1,
+      "question": "Pracownicy chcą czytać pocztę służbową na prywatnych smartfonach. Jaki dokument powinien określić warunki, na jakich jest to dozwolone?",
+      "options": [
+        "Polityka czystego biurka",
+        "Kodeks postępowania etycznego",
+        "Polityka urządzeń prywatnych",
+        "Polityka retencji danych"
+      ],
+      "correct": 2,
+      "justification": "Polityka use of personally owned devices (BYOD) określa, jak prywatne urządzenia mogą łączyć się z zasobami firmy. Clean desk dotyczy dokumentów na biurku, kodeks postępowania zachowania etycznego, a retencja czasu przechowywania danych.",
+      "tags": [
+        "BYOD",
+        "conduct policies"
+      ]
+    },
+    {
+      "id": "p16-037",
+      "module": "m16",
+      "lesson": "16.2",
+      "domain": 5,
+      "objective": "5.6",
+      "difficulty": 2,
+      "question": "Firma prowadzi jedno ogólne szkolenie bezpieczeństwa dla wszystkich, od recepcji przez programistów po zarząd. Co NAJLEPIEJ zwiększy jego skuteczność?",
+      "options": [
+        "Wydłużenie jednego kursu dla wszystkich",
+        "Dopasowanie treści do odbiorców i ról",
+        "Szkolenie wyłącznie zespołu IT",
+        "Zwolnienie zarządu ze szkoleń"
+      ],
+      "correct": 1,
+      "justification": "Treść szkolenia dopasowuje się do odbiorcy i roli. Szkolenie obejmuje przy tym wszystkie szczeble, w tym kadrę techniczną i zarząd. Dłuższy wspólny kurs nadal nie trafia w role, a pominięcie użytkowników lub zarządu zostawia najbardziej podatne grupy bez szkolenia.",
+      "tags": [
+        "role-based training"
+      ]
+    },
+    {
+      "id": "p16-038",
+      "module": "m16",
+      "lesson": "16.2",
+      "domain": 5,
+      "objective": "5.6",
+      "difficulty": 1,
+      "question": "Nowy pracownik w pierwszym tygodniu poznaje misję firmy, jej wartości, polityki, narzędzia i swoje obowiązki. Jaki to typ szkolenia?",
+      "options": [
+        "Corrective training",
+        "Targeted training",
+        "Offboarding training",
+        "Onboarding training"
+      ],
+      "correct": 3,
+      "justification": "Initial and onboarding training wprowadza nowego pracownika w misję, wartości, polityki, kulturę i narzędzia. Corrective training reaguje na uchybienia, targeted training uzupełnia konkretne luki, a offboarding training dotyczy odejścia z firmy.",
+      "tags": [
+        "onboarding training",
+        "training types"
+      ]
+    },
+    {
+      "id": "p16-039",
+      "module": "m16",
+      "lesson": "16.2",
+      "domain": 5,
+      "objective": "5.6",
+      "difficulty": 2,
+      "question": "Wszyscy pracownicy co roku odświeżają wiedzę z bezpieczeństwa, a w ciągu roku dostają krótkie moduły o nowych narzędziach i procesach. Jaki to typ szkolenia?",
+      "options": [
+        "Onboarding training",
+        "Corrective training",
+        "Offboarding training",
+        "Ongoing training"
+      ],
+      "correct": 3,
+      "justification": "Ongoing training to ciągłe uczenie się, które utrzymuje umiejętności i pomaga dostosować się do nowych technologii i procesów. Onboarding dotyczy nowych pracowników, corrective reaguje na uchybienia, a offboarding dotyczy odejścia z firmy.",
+      "tags": [
+        "ongoing training",
+        "training types"
+      ]
+    },
+    {
+      "id": "p16-040",
+      "module": "m16",
+      "lesson": "16.2",
+      "domain": 5,
+      "objective": "5.6",
+      "difficulty": 3,
+      "question": "Ocena kompetencji wykazała, że analitycy SOC słabo radzą sobie z analizą malware. Firma wysyła tylko ich na specjalistyczny kurs. Żaden analityk nie złamał przy tym zasad. Jaki to typ szkolenia?",
+      "options": [
+        "Corrective training",
+        "Targeted training",
+        "Ongoing training",
+        "Onboarding training"
+      ],
+      "correct": 1,
+      "justification": "Targeted training to specjalistyczne szkolenie dla określonej roli, które uzupełnia konkretne luki w wiedzy i umiejętnościach. Corrective training dotyczy uchybień w wykonywaniu obowiązków lub zgodności. Ongoing training to ciągła nauka dla wszystkich, a onboarding to wdrożenie nowych osób.",
+      "tags": [
+        "targeted training",
+        "training types"
+      ]
+    },
+    {
+      "id": "p16-041",
+      "module": "m16",
+      "lesson": "16.2",
+      "domain": 5,
+      "objective": "5.6",
+      "difficulty": 2,
+      "question": "W których DWÓCH sytuacjach firma powinna zastosować corrective training? (Wybierz DWIE.)",
+      "options": [
+        "Pracownik w symulacji phishingu podał swoje hasło",
+        "Nowy pracownik zaczyna pierwszy tydzień pracy",
+        "Cały zespół przechodzi coroczne odświeżenie wiedzy",
+        "Pracownik wysłał dane klientów prywatną pocztą"
+      ],
+      "correct": [
+        0,
+        3
+      ],
+      "justification": "Corrective training odpowiada na konkretne braki w wynikach lub zgodności, takie jak podanie hasła w symulacji phishingu czy wysłanie danych wbrew polityce. Pierwszy tydzień pracy to onboarding training, a coroczne odświeżenie wiedzy całego zespołu to ongoing training.",
+      "tags": [
+        "corrective training",
+        "training types"
+      ]
+    },
+    {
+      "id": "p16-042",
+      "module": "m16",
+      "lesson": "16.2",
+      "domain": 5,
+      "objective": "5.6",
+      "difficulty": 2,
+      "question": "Pracownik ma za chwilę pierwszy raz wysłać zaszyfrowany e-mail i chce szybko znaleźć krótką instrukcję właśnie wtedy, gdy jej potrzebuje. Który sposób dostarczania wiedzy NAJLEPIEJ to umożliwia?",
+      "options": [
+        "Self-service portal",
+        "One-to-many training",
+        "One-to-one training",
+        "Coroczne szkolenie stacjonarne"
+      ],
+      "correct": 0,
+      "justification": "Self-service portal daje naukę just-in-time, dokładnie wtedy, gdy jest potrzebna. One-to-many to wydajne szkolenie grupowe, one-to-one to sesja indywidualna, a coroczne szkolenie stacjonarne nie pomoże w danej chwili.",
+      "tags": [
+        "self-service portal",
+        "delivery methods"
+      ]
+    },
+    {
+      "id": "p16-043",
+      "module": "m16",
+      "lesson": "16.2",
+      "domain": 5,
+      "objective": "5.6",
+      "difficulty": 2,
+      "question": "Dyrektor finansowy ma nietypowe obowiązki i niewiele czasu, a firma chce omówić z nim zagrożenia dla jego stanowiska. Który sposób dostarczania szkolenia NAJLEPIEJ tu pasuje?",
+      "options": [
+        "One-to-many training",
+        "Self-service portal",
+        "One-to-one training",
+        "Learning management system"
+      ],
+      "correct": 2,
+      "justification": "One-to-one to szkolenie indywidualne, dopasowane do konkretnej osoby i jej roli. One-to-many służy do efektywnego szkolenia grup, self-service portal do nauki just-in-time, a LMS do jednolitych kursów i śledzenia postępów.",
+      "tags": [
+        "one-to-one",
+        "delivery methods"
+      ]
+    },
+    {
+      "id": "p16-044",
+      "module": "m16",
+      "lesson": "16.2",
+      "domain": 5,
+      "objective": "5.6",
+      "difficulty": 2,
+      "question": "Ankieta po szkoleniu pokazuje, że pracownicy nie rozumieli materiału, bo był pełen akronimów i żargonu technicznego. Którą zasadę dobrego szkolenia naruszono?",
+      "options": [
+        "Ucz o nowych i pojawiających się zagrożeniach",
+        "Stosuj różnorodne techniki szkoleniowe",
+        "Używaj języka zrozumiałego dla odbiorców",
+        "Śledź postępy w systemie LMS"
+      ],
+      "correct": 2,
+      "justification": "Security awareness training ma używać języka, który użytkownicy rozumieją, i skupiać się na ich obowiązkach. Pozostałe zasady, czyli nowe zagrożenia, różnorodne techniki i śledzenie postępów, są ważne, ale nie wyjaśniają problemu z żargonem.",
+      "tags": [
+        "security awareness",
+        "training techniques"
+      ]
+    },
+    {
+      "id": "p16-045",
+      "module": "m16",
+      "lesson": "16.2",
+      "domain": 5,
+      "objective": "5.6",
+      "difficulty": 2,
+      "question": "Księgowa dostaje e-mail, rzekomo od prezesa w podróży, z prośbą o pilny przelew na nowe konto kontrahenta. Który temat szkolenia NAJBARDZIEJ bezpośrednio przygotowuje na taki atak?",
+      "options": [
+        "Business email compromise",
+        "Insider threat",
+        "Removable media and cables",
+        "Hybrid/remote telework"
+      ],
+      "correct": 0,
+      "justification": "Business email compromise to podszywanie się w poczcie pod przełożonych lub kontrahentów, zwykle po to, by wyłudzić przelew. Insider threat dotyczy zagrożeń od pracowników, removable media nośników i kabli, a telework pracy zdalnej.",
+      "tags": [
+        "BEC",
+        "impersonation"
+      ]
+    },
+    {
+      "id": "p16-046",
+      "module": "m16",
+      "lesson": "16.2",
+      "domain": 5,
+      "objective": "5.6",
+      "difficulty": 2,
+      "question": "Kierownik zauważa, że pracownik przed odejściem z firmy zostaje po godzinach, pyta o dostęp do cudzych projektów i kopiuje duże ilości plików. Który temat szkolenia uczy rozpoznawać takie sygnały?",
+      "options": [
+        "Business email compromise",
+        "Removable media",
+        "Password management",
+        "Insider threat"
+      ],
+      "correct": 3,
+      "justification": "Insider threat uczy rozpoznawać podejrzane zachowania pracowników, na przykład zbieranie danych spoza zakresu obowiązków przed odejściem. BEC to podszywanie się w poczcie, removable media dotyczy nośników, a password management zarządzania hasłami.",
+      "tags": [
+        "insider threat"
+      ]
+    },
+    {
+      "id": "p16-047",
+      "module": "m16",
+      "lesson": "16.2",
+      "domain": 5,
+      "objective": "5.6",
+      "difficulty": 1,
+      "question": "Pracownik znalazł na parkingu firmy pendrive opisany „Premie 2027” i chce sprawdzić jego zawartość na służbowym komputerze. Który temat szkolenia dotyczy tego ryzyka?",
+      "options": [
+        "Business email compromise",
+        "Removable media and cables",
+        "Money laundering and bribery",
+        "Hybrid/remote telework"
+      ],
+      "correct": 1,
+      "justification": "Removable media and cables uczy, że znalezione nośniki i kable mogą zawierać malware i nie wolno ich podłączać. BEC dotyczy fałszywych e-maili, money laundering and bribery przestępstw finansowych, a telework pracy zdalnej.",
+      "tags": [
+        "removable media"
+      ]
+    },
+    {
+      "id": "p16-048",
+      "module": "m16",
+      "lesson": "16.2",
+      "domain": 5,
+      "objective": "5.6",
+      "difficulty": 2,
+      "question": "Pracownik widzi, jak obca osoba bez identyfikatora wchodzi za kimś przez bramkę do biura, i od razu zgłasza to ochronie. Który temat szkolenia przyniósł tu efekt?",
+      "options": [
+        "Operational security",
+        "Situational awareness",
+        "Emerging security topics",
+        "Policy and handbooks"
+      ],
+      "correct": 1,
+      "justification": "Situational awareness to umiejętność rozpoznawania i zgłaszania zagrożeń w otoczeniu. Operational security dotyczy codziennych praktyk ochrony informacji, emerging security topics nowych zagrożeń, a policy and handbooks znajomości polityk i procedur.",
+      "tags": [
+        "situational awareness"
+      ]
+    },
+    {
+      "id": "p16-049",
+      "module": "m16",
+      "lesson": "16.2",
+      "domain": 5,
+      "objective": "5.6",
+      "difficulty": 2,
+      "question": "Coraz więcej pracowników pracuje z kawiarni i z domu, korzysta z publicznych sieci Wi-Fi i prowadzi rozmowy służbowe w miejscach publicznych. Który temat szkolenia NAJBARDZIEJ odpowiada na to ryzyko?",
+      "options": [
+        "Insider threat",
+        "Business email compromise",
+        "Money laundering and bribery",
+        "Hybrid/remote telework"
+      ],
+      "correct": 3,
+      "justification": "Temat hybrid/remote telework environments uczy bezpiecznej pracy poza biurem, między innymi w publicznych sieciach i miejscach. Insider threat dotyczy zagrożeń od pracowników, BEC podszywania się w poczcie, a money laundering and bribery przestępstw finansowych.",
+      "tags": [
+        "remote work",
+        "telework"
+      ]
+    },
+    {
+      "id": "p16-050",
+      "module": "m16",
+      "lesson": "16.2",
+      "domain": 5,
+      "objective": "5.6",
+      "difficulty": 2,
+      "question": "Pracownik publikuje na prywatnym profilu zdjęcie z biura, na którym widać jego identyfikator i tablicę z nazwami serwerów oraz projektów. Który temat szkolenia NAJBARDZIEJ dotyczy tego ryzyka?",
+      "options": [
+        "Situational awareness",
+        "Business email compromise",
+        "Operational security",
+        "Removable media and cables"
+      ],
+      "correct": 2,
+      "justification": "Operational security uczy codziennych praktyk, które chronią informacje przed ujawnieniem, także przez zdjęcia z miejsca pracy. Situational awareness dotyczy rozpoznawania i zgłaszania zagrożeń w otoczeniu, BEC to podszywanie się w poczcie, a removable media and cables dotyczy nośników i kabli z nieznanego źródła.",
+      "tags": [
+        "operational security",
+        "training topics"
+      ]
+    },
+    {
+      "id": "p16-051",
+      "module": "m16",
+      "lesson": "16.2",
+      "domain": 5,
+      "objective": "5.6",
+      "difficulty": 2,
+      "question": "Pracownik używał tego samego hasła do konta służbowego i do prywatnego sklepu internetowego. Po wycieku bazy sklepu ktoś zalogował się na jego konto w firmie. Który temat szkolenia NAJBARDZIEJ zapobiegłby tej sytuacji?",
+      "options": [
+        "Password and credential management",
+        "Remote work/teleworking/hybrid",
+        "Emerging security topics",
+        "Removable media and cables"
+      ],
+      "correct": 0,
+      "justification": "Password and credential management uczy między innymi, że hasła nie wolno używać ponownie w różnych serwisach, bo wyciek z jednego otwiera pozostałe. Remote work/teleworking/hybrid dotyczy bezpiecznej pracy poza biurem, emerging security topics nowych zagrożeń i praktyk, a removable media and cables nośników i kabli z nieznanego źródła.",
+      "tags": [
+        "password management",
+        "password reuse"
+      ]
+    },
+    {
+      "id": "p16-052",
+      "module": "m16",
+      "lesson": "16.2",
+      "domain": 5,
+      "objective": "5.6",
+      "difficulty": 3,
+      "question": "Firma prowadzi kwartalne symulacje phishingu. Który wskaźnik NAJLEPIEJ pokaże, że program wzmacnia także reagowanie na incydenty?",
+      "options": [
+        "Odsetek osób zgłaszających wiadomość do SOC",
+        "Odsetek osób, które otworzyły wiadomość",
+        "Liczba wysłanych wiadomości testowych",
+        "Odsetek ukończonych kursów w LMS"
+      ],
+      "correct": 0,
+      "justification": "Symulacje phishingu mają wzmacniać incident response, a świadczy o tym rosnąca liczba zgłoszeń podejrzanych wiadomości (incident reporting). Otwarcia wiadomości mierzą podatność, liczba wysłanych wiadomości mówi tylko o skali kampanii, a ukończenie kursów to training completion rate.",
+      "tags": [
+        "phishing simulation",
+        "incident reporting"
+      ]
+    },
+    {
+      "id": "p16-053",
+      "module": "m16",
+      "lesson": "16.2",
+      "domain": 5,
+      "objective": "5.6",
+      "difficulty": 2,
+      "question": "Materiałów szkoleniowych nikt nie zmieniał od czterech lat i nie omawiają nowych zagrożeń, na przykład deepfake w rozmowach wideo. Który element cyklu życia programu szkoleń zaniedbano?",
+      "options": [
+        "Pomiar odsetka ukończonych szkoleń",
+        "Symulacje phishingu dla pracowników",
+        "Regularny przegląd i aktualizację treści",
+        "Ocenę ryzyka zachowań całego personelu"
+      ],
+      "correct": 2,
+      "justification": "Cykl życia szkoleń zakłada regularne przeglądy i aktualizacje materiałów, żeby nie traciły aktualności. Odsetek ukończeń, symulacje phishingu i ocena ryzyka zachowań to elementy raportowania i monitorowania, które nie uzupełnią przestarzałej treści.",
+      "tags": [
+        "training lifecycle",
+        "training materials"
+      ]
+    },
+    {
+      "id": "p16-054",
+      "module": "m16",
+      "lesson": "16.2",
+      "domain": 5,
+      "objective": "5.6",
+      "difficulty": 2,
+      "question": "Firma chce kierować dodatkowe szkolenia do osób, które często klikają w testowy phishing i łamią polityki. Który element monitorowania NAJLEPIEJ wskaże te osoby?",
+      "options": [
+        "Training completion rates",
+        "Personnel behavior risk scoring",
+        "Personal data inventory",
+        "Signed policy acknowledgments"
+      ],
+      "correct": 1,
+      "justification": "Personnel behavior risk scoring ocenia ryzyko związane z zachowaniem poszczególnych pracowników, więc wiadomo, do kogo skierować szkolenia. Training completion rates pokazują tylko ukończenie kursów, personal data inventory to spis danych osobowych, a podpisane policy acknowledgments potwierdzają zapoznanie z polityką.",
+      "tags": [
+        "risk scoring",
+        "training metrics"
+      ]
+    },
+    {
+      "id": "p16-055",
+      "module": "m16",
+      "lesson": "16.2",
+      "domain": 5,
+      "objective": "5.6",
+      "difficulty": 3,
+      "question": "Konto księgowej, która zwykle pracuje od 8 do 16, loguje się o trzeciej w nocy i pobiera dane kadrowe. Jak NAJLEPIEJ opisać takie zjawisko?",
+      "options": [
+        "Unintentional behavior",
+        "Situational awareness",
+        "Corrective training",
+        "Anomalous behavior"
+      ],
+      "correct": 3,
+      "justification": "Anomalous behavior to odchylenie od oczekiwanego zachowania, wykrywane przez porównanie z linią bazową. Unintentional behavior to pomyłka człowieka, situational awareness to umiejętność dostrzegania zagrożeń, a corrective training to reakcja na uchybienia.",
+      "tags": [
+        "anomalous behavior",
+        "baseline"
+      ]
+    },
+    {
+      "id": "p16-056",
+      "module": "m16",
+      "lesson": "16.1",
+      "domain": 3,
+      "objective": "3.3",
+      "difficulty": 1,
+      "question": "Aplikacja zapisuje logi w plikach JSON. Każdy wpis ma nazwane pola i znaczniki, ale wpisy nie mają stałego schematu jak tabela w bazie SQL. Jak NAJLEPIEJ sklasyfikować te dane?",
+      "options": [
+        "Semi-structured data",
+        "Structured data",
+        "Unstructured data",
+        "Non-human-readable data"
+      ],
+      "correct": 0,
+      "justification": "Semi-structured data mają znaczniki i pola, które je porządkują, ale nie mają sztywnego schematu tabeli, i tak wyglądają typowe pliki JSON czy XML. Structured data mają stały schemat, jak tabele w bazie SQL, a unstructured data, na przykład swobodny tekst czy wideo, nie mają wewnętrznej organizacji. JSON da się czytać jako tekst, więc nie jest non-human-readable data.",
+      "tags": [
+        "data types",
+        "semi-structured data"
+      ]
+    },
+    {
+      "id": "p16-057",
+      "module": "m16",
+      "lesson": "16.1",
+      "domain": 3,
+      "objective": "3.3",
+      "difficulty": 3,
+      "question": "Do kluczy głównych w module HSM ma dostęp tylko trzech administratorów, a każde użycie wymaga osobnego zatwierdzenia i jest rejestrowane. Która klasyfikacja NAJLEPIEJ opisuje te dane?",
+      "options": [
+        "Confidential",
+        "Restricted",
+        "Sensitive personal data",
+        "Proprietary"
+      ],
+      "correct": 1,
+      "justification": "Restricted oznacza dane o bardzo ściśle kontrolowanym dostępie, z osobnym zatwierdzaniem i rejestrowaniem każdego użycia, jak w przypadku kluczy w HSM. Confidential to ograniczony dostęp w obrębie organizacji, czyli kontrola znacznie luźniejsza. Proprietary dotyczy własności intelektualnej, a sensitive personal data szczególnych danych o osobach, a klucze kryptograficzne nie są żadnym z nich.",
+      "tags": [
+        "data classification",
+        "restricted"
+      ]
+    },
+    {
+      "id": "p16-058",
+      "module": "m16",
+      "lesson": "16.1",
+      "domain": 3,
+      "objective": "3.3",
+      "difficulty": 3,
+      "question": "Pracownicy obsługi klienta codziennie wprowadzają i aktualizują zamówienia w CRM. Nie odpowiadają za jakość całego zbioru, za serwery ani za decyzje o celach przetwarzania. Jaką rolę pełnią wobec tych danych?",
+      "options": [
+        "Data steward",
+        "Data custodian",
+        "Data operator",
+        "Data owner"
+      ],
+      "correct": 2,
+      "justification": "Data operator to osoba, która na co dzień pracuje z danymi, wprowadza je i aktualizuje. Data steward dba o jakość danych w całym zbiorze, data custodian przechowuje i zabezpiecza dane w systemach, a data owner decyduje o ich wykorzystaniu i ochronie.",
+      "tags": [
+        "data governance",
+        "data operator"
+      ]
+    },
+    {
+      "id": "p16-059",
+      "module": "m16",
+      "lesson": "16.1",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 2,
+      "question": "Pracownik próbuje wysłać e-mailem na zewnątrz arkusz z numerami kart płatniczych. Firma chce, aby DLP natychmiast zatrzymał tę wysyłkę, bez przenoszenia ani podmieniania pliku. Który mechanizm reakcji powinna ustawić?",
+      "options": [
+        "Alert only",
+        "Quarantine",
+        "Tombstone",
+        "Block"
+      ],
+      "correct": 3,
+      "justification": "Block zatrzymuje działanie naruszające politykę, więc wiadomość z numerami kart nie wyjdzie. Alert only tylko powiadamia o naruszeniu i przepuszcza wysyłkę. Quarantine przenosi plik w bezpieczne miejsce, a tombstone dodatkowo zostawia w oryginalnej lokalizacji plik z informacją, a firma nie chce przenoszenia ani podmiany.",
+      "tags": [
+        "DLP",
+        "block"
+      ]
+    },
+    {
+      "id": "p16-060",
+      "module": "m16",
+      "lesson": "16.2",
+      "domain": 5,
+      "objective": "5.1",
+      "difficulty": 1,
+      "question": "Firma chce spisać zasady etycznego zachowania pracowników, w tym szacunku wobec współpracowników i klientów. Który dokument to obejmuje?",
+      "options": [
+        "Code of Conduct",
+        "Acceptable Use Policy",
+        "Clean Desk Policy",
+        "Privacy Policy"
+      ],
+      "correct": 0,
+      "justification": "Code of Conduct określa zasady zachowania i etyki pracowników, w tym szacunek wobec innych. Acceptable Use Policy dotyczy korzystania z firmowego sprzętu i sieci, Clean Desk Policy porządku na stanowisku pracy, a Privacy Policy informuje, jak firma przetwarza dane osobowe.",
+      "tags": [
+        "conduct policies",
+        "code of conduct"
+      ]
+    },
+    {
+      "id": "p16-061",
+      "module": "m16",
+      "lesson": "16.2",
+      "domain": 5,
+      "objective": "5.6",
+      "difficulty": 2,
+      "question": "Firma chce w ciągu jednego popołudnia przeszkolić czterdziestu nowych handlowców na żywo w sali konferencyjnej, z jednym prowadzącym dla całej grupy. Który sposób dostarczania szkolenia to opisuje?",
+      "options": [
+        "One-to-one training",
+        "One-to-many training",
+        "Self-service portal",
+        "Learning management system"
+      ],
+      "correct": 1,
+      "justification": "One-to-many to szkolenie jednego prowadzącego dla całej grupy naraz, wydajne przy wielu uczestnikach. One-to-one to indywidualna nauka dopasowana do jednej osoby. Self-service portal daje naukę just-in-time we własnym tempie, a LMS standaryzuje kursy online i śledzi postępy, a tu chodzi o sesję na żywo w sali.",
+      "tags": [
+        "delivery methods",
+        "one-to-many"
+      ]
+    },
+    {
+      "id": "p16-062",
+      "module": "m16",
+      "lesson": "16.2",
+      "domain": 5,
+      "objective": "5.6",
+      "difficulty": 2,
+      "question": "Audytor pyta, jaki odsetek pracowników ukończył w tym roku obowiązkowe szkolenie z ochrony danych. Który element monitorowania programu szkoleń dostarczy tę informację?",
+      "options": [
+        "Phishing simulations",
+        "Personnel behavior risk scoring",
+        "Training completion rates",
+        "Incident reporting"
+      ],
+      "correct": 2,
+      "justification": "Training completion rates pokazują, jaka część pracowników ukończyła wymagane szkolenia, i właśnie o to pyta audytor. Phishing simulations mierzą, czy ludzie rozpoznają podejrzane wiadomości, a personnel behavior risk scoring wskazuje osoby o ryzykownych zachowaniach. Incident reporting dotyczy zgłaszania incydentów, a nie udziału w szkoleniach.",
+      "tags": [
+        "training metrics",
+        "completion rates"
+      ]
+    }
+  ]
+}

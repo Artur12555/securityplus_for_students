@@ -1,0 +1,1345 @@
+{
+  "module": "m04",
+  "title": "Moduł 4: Zarządzanie tożsamością i dostępem",
+  "questions": [
+    {
+      "id": "p04-001",
+      "module": "m04",
+      "lesson": "4.1",
+      "domain": 4,
+      "objective": "4.5",
+      "difficulty": 2,
+      "question": "Zapora sieciowa odrzuca cały ruch z podsieci gości do serwerów księgowości, niezależnie od tego, kto korzysta z komputera. Który model kontroli dostępu opisuje taki mechanizm?",
+      "options": [
+        "Discretionary Access Control",
+        "Rule-based access control",
+        "Role-Based Access Control",
+        "Mandatory Access Control"
+      ],
+      "correct": 1,
+      "justification": "W rule-based access control reguły ustala system, a sama kontrola nie musi zależeć od tożsamości użytkownika. Przykładem jest ACL zapory. Discretionary Access Control (DAC) zostawia decyzję właścicielowi zasobu. Role-Based Access Control (RBAC) wymaga ról przypisanych użytkownikom, a Mandatory Access Control (MAC) porównuje etykiety z poświadczeniami, więc oba patrzą na podmiot.",
+      "tags": [
+        "rule-based access control",
+        "firewall ACL"
+      ]
+    },
+    {
+      "id": "p04-002",
+      "module": "m04",
+      "lesson": "4.1",
+      "domain": 4,
+      "objective": "4.5",
+      "difficulty": 2,
+      "question": "Polityka w Entra ID wymusza dodatkowe MFA, gdy pracownik loguje się z kraju, z którego wcześniej nie korzystał. Które pojęcie NAJLEPIEJ opisuje ten mechanizm?",
+      "options": [
+        "Time-of-day restriction",
+        "Discretionary access control",
+        "Conditional access",
+        "Authorization creep"
+      ],
+      "correct": 2,
+      "justification": "Conditional access ocenia warunki przy każdym logowaniu i zależnie od nich żąda na przykład MFA, tak jak w Entra ID. Time-of-day restriction dotyczy godzin logowania, nie kraju. DAC to model oparty na właścicielu zasobu, a authorization creep to narastanie uprawnień przy zmianach ról.",
+      "tags": [
+        "conditional access",
+        "rule-based access control"
+      ]
+    },
+    {
+      "id": "p04-003",
+      "module": "m04",
+      "lesson": "4.1",
+      "domain": 4,
+      "objective": "4.5",
+      "difficulty": 2,
+      "question": "Bank chce, żeby system weryfikował użytkownika przez całą sesję w bankowości internetowej, a nie tylko w chwili logowania. Które pojęcie to opisuje?",
+      "options": [
+        "Just-in-Time access",
+        "Time-of-day restriction",
+        "Discretionary access control",
+        "Continual authentication"
+      ],
+      "correct": 3,
+      "justification": "Continual authentication oznacza, że weryfikacja trwa przez całą sesję, i obok conditional access należy do rule-based access control. Just-in-Time access dotyczy czasowego nadawania uprawnień uprzywilejowanych. Time-of-day restriction ogranicza godziny logowania, a DAC opisuje, kto decyduje o uprawnieniach.",
+      "tags": [
+        "continual authentication"
+      ]
+    },
+    {
+      "id": "p04-004",
+      "module": "m04",
+      "lesson": "4.1",
+      "domain": 4,
+      "objective": "4.5",
+      "difficulty": 3,
+      "question": "Na serwerze plików NTFS twórca dokumentu jest jego właścicielem i sam decyduje, komu nadać dostęp. Które ryzyko jest NAJBARDZIEJ charakterystyczne dla tego modelu?",
+      "options": [
+        "Użytkownik nie udostępni koledze własnego pliku",
+        "Przejęte konto uprzywilejowane zmieni dowolne uprawnienia",
+        "Każdy dostęp wymaga zgodności etykiety z poświadczeniem",
+        "O dostępie decyduje wyłącznie pora dnia i lokalizacja"
+      ],
+      "correct": 1,
+      "justification": "Opisany model to DAC. Jego słabością jest podatność na przejęcie kont uprzywilejowanych, które mogą zmienić dowolne uprawnienia. Brak możliwości udostępnienia pliku i porównywanie etykiet z poświadczeniem to cechy MAC. Decyzja na podstawie pory dnia i lokalizacji to ograniczenia czasowe i ABAC, nie DAC.",
+      "tags": [
+        "DAC",
+        "resource ownership"
+      ]
+    },
+    {
+      "id": "p04-005",
+      "module": "m04",
+      "lesson": "4.1",
+      "domain": 4,
+      "objective": "4.5",
+      "difficulty": 3,
+      "question": "Architekt projektuje RBAC w firmie, która już używa grup zabezpieczeń w AD. Które stwierdzenie o grupach i rolach jest poprawne?",
+      "options": [
+        "Grupy można mapować na role, choć nie są z nimi tożsame",
+        "Grupa i rola to w RBAC zawsze dokładnie to samo pojęcie",
+        "RBAC z definicji nie może korzystać z grup zabezpieczeń",
+        "Role w RBAC przypisuje właściciel każdego pliku z osobna"
+      ],
+      "correct": 0,
+      "justification": "W RBAC grupy zabezpieczeń można mapować na role, ale role i grupy nie są tożsame, bo istnieją też systemy uprawnień czysto rolowe. RBAC może więc korzystać z grup, ale nie utożsamia ich z rolami. Przypisywanie dostępu przez właściciela pliku to cecha DAC, a RBAC jest niedyskrecjonalny.",
+      "tags": [
+        "RBAC",
+        "security groups",
+        "roles"
+      ]
+    },
+    {
+      "id": "p04-006",
+      "module": "m04",
+      "lesson": "4.1",
+      "domain": 4,
+      "objective": "4.5",
+      "difficulty": 3,
+      "question": "Architekt porównuje RBAC i ABAC dla nowej aplikacji. Która cecha NAJLEPIEJ odróżnia ABAC od RBAC?",
+      "options": [
+        "Nadaje uprawnienia wyłącznie na podstawie roli",
+        "Pozwala właścicielowi pliku nadawać prawa",
+        "Porównuje etykietę obiektu z poświadczeniem",
+        "Łączy atrybuty podmiotu, obiektu i kontekstu"
+      ],
+      "correct": 3,
+      "justification": "W ABAC decyzja zapada na podstawie kombinacji atrybutów podmiotu, obiektu i kontekstu lub atrybutów całego systemu. Uprawnienia z samej roli to RBAC. Nadawanie praw przez właściciela pliku to DAC, a etykiety i poświadczenia to MAC.",
+      "tags": [
+        "ABAC",
+        "RBAC"
+      ]
+    },
+    {
+      "id": "p04-007",
+      "module": "m04",
+      "lesson": "4.1",
+      "domain": 4,
+      "objective": "4.5",
+      "difficulty": 2,
+      "question": "Administrator zarządza stu plikami i stu użytkownikami, a każde konto ma własne wpisy w ACL. Co NAJLEPIEJ uporządkuje to zgodnie z RBAC?",
+      "options": [
+        "Nadać prawa grupom i dodać do nich konta",
+        "Nadać prawa każdemu kontu osobno w ACL",
+        "Przekazać decyzje o dostępie właścicielom",
+        "Utworzyć jedno wspólne konto dla działu"
+      ],
+      "correct": 0,
+      "justification": "W RBAC uprawnienia nadaje się grupom zabezpieczeń, a konta przypisuje do odpowiednich grup, bo nadawanie praw pojedynczym kontom się nie skaluje. Osobne wpisy dla każdego konta to właśnie problem z tego scenariusza. Oddanie decyzji właścicielom to DAC, a wspólne konto niszczy rozliczalność.",
+      "tags": [
+        "RBAC",
+        "security groups"
+      ]
+    },
+    {
+      "id": "p04-008",
+      "module": "m04",
+      "lesson": "4.1",
+      "domain": 4,
+      "objective": "4.5",
+      "difficulty": 1,
+      "question": "Kontraktor może logować się do systemu tylko od poniedziałku do piątku w godzinach od 8 do 16. Jaki typ ograniczenia zastosowano?",
+      "options": [
+        "Session duration restriction",
+        "Impossible travel time",
+        "Time-of-day restriction",
+        "Location-based policy"
+      ],
+      "correct": 2,
+      "justification": "Time-of-day restriction pozwala logować się tylko w określonych godzinach. Duration dotyczy wygasania sesji lub uprawnienia po czasie. Impossible travel time wykrywa logowania z odległych miejsc w krótkim odstępie, a location-based policy ogranicza miejsce, nie godziny.",
+      "tags": [
+        "time-based restrictions",
+        "time-of-day"
+      ]
+    },
+    {
+      "id": "p04-009",
+      "module": "m04",
+      "lesson": "4.1",
+      "domain": 4,
+      "objective": "4.5",
+      "difficulty": 2,
+      "question": "Firma wprowadza Just-in-Time (JIT) access dla administratorów. Które DWIE korzyści daje ta zmiana? (Wybierz DWIE.)",
+      "options": [
+        "Mniejsza powierzchnia ataku",
+        "Brak potrzeby uwierzytelniania",
+        "Lepsza rozliczalność działań",
+        "Stałe uprawnienia dla adminów"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "justification": "JIT daje dwie korzyści: mniejszą powierzchnię ataku i lepszą rozliczalność, bo każde podniesienie uprawnień ktoś zatwierdza, a system je loguje. JIT nie usuwa uwierzytelniania, wręcz wymaga go przy podniesieniu uprawnień. Stałe uprawnienia administratorów to dokładne przeciwieństwo JIT.",
+      "tags": [
+        "JIT",
+        "accountability"
+      ]
+    },
+    {
+      "id": "p04-010",
+      "module": "m04",
+      "lesson": "4.1",
+      "domain": 4,
+      "objective": "4.5",
+      "difficulty": 1,
+      "question": "Użytkownik Windows instaluje sterownik, a system wyświetla okno z prośbą o poświadczenia administratora. Który mechanizm to robi?",
+      "options": [
+        "Group Policy Object (GPO)",
+        "Pluggable Authentication Modules",
+        "User Account Control (UAC)",
+        "Key Distribution Center (KDC)"
+      ],
+      "correct": 2,
+      "justification": "Przykładem JIT jest UAC: przy określonych akcjach Windows prosi o poświadczenia administratora. GPO dostarcza ustawienia konfiguracyjne z AD. Pluggable Authentication Modules to moduły uwierzytelniania w Linuksie, a KDC wydaje bilety Kerberos.",
+      "tags": [
+        "UAC",
+        "JIT"
+      ]
+    },
+    {
+      "id": "p04-011",
+      "module": "m04",
+      "lesson": "4.1",
+      "domain": 4,
+      "objective": "4.5",
+      "difficulty": 3,
+      "question": "Sesja administratora w panelu zarządzania wygasa automatycznie po 30 minutach od zalogowania, bez względu na porę dnia i miejsce logowania. Jaki typ ograniczenia zastosowano?",
+      "options": [
+        "Time-of-day restriction",
+        "Impossible travel time",
+        "Continual authentication",
+        "Duration restriction"
+      ],
+      "correct": 3,
+      "justification": "Wśród ograniczeń czasowych jest duration, czyli ograniczenie długości sesji lub uprawnienia. Time-of-day restriction określa godziny, w których wolno się logować, a impossible travel time wykrywa logowania z odległych miejsc w krótkim odstępie. Continual authentication to weryfikacja użytkownika przez całą sesję, a nie wygaszanie jej po czasie.",
+      "tags": [
+        "time-based restrictions",
+        "duration"
+      ]
+    },
+    {
+      "id": "p04-012",
+      "module": "m04",
+      "lesson": "4.2",
+      "domain": 4,
+      "objective": "4.5",
+      "difficulty": 1,
+      "question": "Na jakim protokole opiera się większość usług katalogowych, w tym hierarchiczna baza kont Active Directory?",
+      "options": [
+        "Kerberos",
+        "SAML",
+        "OAuth",
+        "LDAP"
+      ],
+      "correct": 3,
+      "justification": "Usługi katalogowe, w tym Active Directory, najczęściej opierają się na Lightweight Directory Access Protocol (LDAP). Kerberos służy do logowania sieciowego i SSO w domenie, a SAML i OAuth to standardy federacji.",
+      "tags": [
+        "Active Directory",
+        "LDAP"
+      ]
+    },
+    {
+      "id": "p04-013",
+      "module": "m04",
+      "lesson": "4.2",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 2,
+      "question": "Administrator chce podpiąć osobne GPO dla komputerów działu HR i przekazać zarządzanie kontami tego działu lokalnemu administratorowi. Który obiekt AD powinien utworzyć?",
+      "options": [
+        "Global security group",
+        "Organizational Unit",
+        "Forest",
+        "Member server"
+      ],
+      "correct": 1,
+      "justification": "Wśród komponentów AD OU to jednostka, która dzieli i porządkuje zasoby w domenie. GPO stosuje się kolejno na poziomie lokalnym, lokacji, domeny i OU, a AD pozwala delegować części bazy do zarządzania. Grupa zabezpieczeń służy do nadawania uprawnień do zasobów, las to zbiór drzew domen, a member server to serwer bez kopii bazy AD.",
+      "tags": [
+        "OU",
+        "GPO",
+        "delegation"
+      ]
+    },
+    {
+      "id": "p04-014",
+      "module": "m04",
+      "lesson": "4.2",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 3,
+      "question": "Napastnik przejął konto, które ma prawo edycji GPO podlinkowanego do całej domeny. Jakie ryzyko jest w tej sytuacji NAJWIĘKSZE?",
+      "options": [
+        "Rozesłanie złośliwego zadania na wszystkie komputery",
+        "Odczyt historii przeglądania jednego użytkownika",
+        "Zmiana hasła tylko na koncie lokalnym tej stacji",
+        "Utrata połączenia jednej stacji z serwerem DNS"
+      ],
+      "correct": 0,
+      "justification": "Group Policy centralnie wymusza konfigurację na wszystkich komputerach, więc kto może edytować GPO domeny, może rozesłać na nie złośliwe ustawienia lub zadanie, na przykład ransomware. Dlatego prawo edycji GPO traktuje się jak dostęp uprzywilejowany. Historia przeglądania jednej osoby, hasło jednego konta lokalnego i połączenie jednej stacji z DNS to skutki dużo węższe niż przejęcie konfiguracji całej domeny.",
+      "tags": [
+        "Group Policy",
+        "privileged access"
+      ]
+    },
+    {
+      "id": "p04-015",
+      "module": "m04",
+      "lesson": "4.2",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 2,
+      "question": "Atakujący wykradł kopię zapasową kontrolera domeny. Dlaczego zespół bezpieczeństwa traktuje to jako krytyczny incydent?",
+      "options": [
+        "Kopia zawiera tylko lokalne ustawienia GPO",
+        "Kopia zawiera hasło lokalnego administratora",
+        "Kopia zawiera bazę kont i danych bezpieczeństwa",
+        "Kopia zawiera historię przeglądania stron"
+      ],
+      "correct": 2,
+      "justification": "Kontroler domeny przechowuje kopię bazy Active Directory, czyli hierarchicznej bazy kont użytkowników i informacji o bezpieczeństwie. Kradzież kopii DC daje więc dostęp do danych wszystkich kont domeny. Lokalne ustawienia GPO, hasło jednego lokalnego administratora czy historia przeglądania nie oddają skali problemu.",
+      "tags": [
+        "domain controller",
+        "AD database"
+      ]
+    },
+    {
+      "id": "p04-016",
+      "module": "m04",
+      "lesson": "4.2",
+      "domain": 4,
+      "objective": "4.5",
+      "difficulty": 2,
+      "question": "Kierownik działu HR ma tylko resetować hasła pracownikom swojego działu. Administrator domeny chce mu to umożliwić zgodnie z zasadą least privilege. Co NAJLEPIEJ zrobić?",
+      "options": [
+        "Delegować mu reset haseł tylko w OU działu HR",
+        "Dodać jego konto do grupy Domain Admins",
+        "Przekazać mu hasło konta administratora domeny",
+        "Nadać mu pełną kontrolę nad całym OU działu HR"
+      ],
+      "correct": 0,
+      "justification": "AD pozwala delegować części bazy do zarządzania, a least privilege wymaga dać tylko to, co potrzebne, czyli reset haseł w OU działu HR. Grupa Domain Admins i hasło administratora domeny dają władzę nad całą domeną. Pełna kontrola nad OU też przekracza potrzebę, bo pozwala na przykład usuwać konta i zmieniać uprawnienia.",
+      "tags": [
+        "least privilege",
+        "delegation",
+        "OU"
+      ]
+    },
+    {
+      "id": "p04-017",
+      "module": "m04",
+      "lesson": "4.2",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 2,
+      "question": "Firma ma 2000 stacji Windows w domenie AD. Chce, żeby wszystkie miały jednakowy, utwardzony zestaw ustawień zgodny z benchmarkiem, a zmiany zrobione lokalnie przez użytkowników były z czasem nadpisywane wzorcem. Które rozwiązanie NAJLEPIEJ to zapewni?",
+      "options": [
+        "Group Policy podpięte do OU ze stacjami",
+        "Instrukcja konfiguracji dla każdego użytkownika",
+        "Security-Enhanced Linux (SELinux) na stacjach",
+        "Replikacja zmian między kontrolerami domeny"
+      ],
+      "correct": 0,
+      "justification": "Group Policy to centralne zarządzanie konfiguracją systemów w AD: komputer pobiera ustawienia z GPO i stosuje je ponownie, więc lokalne odstępstwa wracają do wzorca. Instrukcja dla użytkowników niczego nie wymusza. SELinux to mechanizm kontroli dostępu w Linuksie, nie w Windows, a replikacja kopiuje zmiany bazy AD między kontrolerami i nie konfiguruje stacji.",
+      "tags": [
+        "Group Policy",
+        "hardening",
+        "baseline"
+      ]
+    },
+    {
+      "id": "p04-018",
+      "module": "m04",
+      "lesson": "4.2",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 2,
+      "question": "Administrator chce, żeby mapowanie dysku sieciowego obowiązywało pracownika na każdym komputerze, na którym się zaloguje. Której kategorii ustawień GPO powinien użyć?",
+      "options": [
+        "Computer configuration",
+        "Local security policy",
+        "User configuration",
+        "Site-level policy"
+      ],
+      "correct": 2,
+      "justification": "GPO mają dwie kategorie ustawień: Computer i User. Ustawienie, które ma podążać za osobą niezależnie od maszyny, umieszcza się w części User. Computer configuration dotyczy samego komputera bez względu na użytkownika. Polityka lokalna obowiązuje tylko na jednej maszynie, a poziom lokacji to miejsce linkowania, nie kategoria ustawień.",
+      "tags": [
+        "GPO",
+        "user configuration"
+      ]
+    },
+    {
+      "id": "p04-019",
+      "module": "m04",
+      "lesson": "4.2",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 2,
+      "question": "Administrator chce na wszystkich stacjach w domenie jednocześnie wymusić ustawienia Windows Firewall i ograniczenia instalacji oprogramowania. Które rozwiązanie NAJLEPIEJ to zapewni?",
+      "options": [
+        "Lokalna polityka stacji",
+        "Grupa zabezpieczeń stacji",
+        "Obiekt Group Policy",
+        "Replikacja kontrolerów domeny"
+      ],
+      "correct": 2,
+      "justification": "Group Policy to centralne zarządzanie konfiguracją systemów, aplikacji i ustawień użytkowników w AD, a jej przykładowe zastosowania to ustawienia Windows Firewall i ograniczenia instalacji oprogramowania. Lokalną politykę trzeba by ustawiać na każdej stacji osobno. Grupa zabezpieczeń służy do nadawania uprawnień, a replikacja tylko kopiuje zmiany między kontrolerami domeny.",
+      "tags": [
+        "Group Policy",
+        "GPO"
+      ]
+    },
+    {
+      "id": "p04-020",
+      "module": "m04",
+      "lesson": "4.3",
+      "domain": 4,
+      "objective": "4.5",
+      "difficulty": 2,
+      "question": "Nowy mechanizm logowania tak często odrzuca pracowników, że helpdesk dostaje setki zgłoszeń dziennie. Który wymóg projektowania uwierzytelniania nie jest spełniony?",
+      "options": [
+        "Availability",
+        "Confidentiality",
+        "Integrity",
+        "Non-repudiation"
+      ],
+      "correct": 0,
+      "justification": "Projektowanie uwierzytelniania wiąże się z triadą CIA: dostępność oznacza, że mechanizm nie powoduje nadmiernych opóźnień i problemów z obsługą. Confidentiality dotyczy ochrony poświadczeń, a integrity tego, że atakujący nie obejdzie mechanizmu. Non-repudiation nie jest jednym z tych trzech wymogów.",
+      "tags": [
+        "authentication design",
+        "availability"
+      ]
+    },
+    {
+      "id": "p04-021",
+      "module": "m04",
+      "lesson": "4.3",
+      "domain": 4,
+      "objective": "4.5",
+      "difficulty": 2,
+      "question": "Firma chce, żeby skróty haseł wykradzione z jej systemów były jak najtrudniejsze do złamania metodą brute force. Która zmiana polityki haseł NAJBARDZIEJ to zapewni?",
+      "options": [
+        "Wymuszona zmiana hasła co 30 dni",
+        "Obowiązkowe podpowiedzi do haseł",
+        "Pamiętanie pięciu ostatnich haseł",
+        "Minimalna długość hasła 15 znaków"
+      ],
+      "correct": 3,
+      "justification": "Długość jest najważniejszą z dobrych praktyk, bo każdy dodatkowy znak mnoży liczbę kombinacji, które brute force musi sprawdzić. Wymuszona zmiana co 30 dni nie utrudnia łamania już wykradzionego skrótu. Podpowiedzi ułatwiają zgadnięcie hasła, a historia haseł blokuje tylko ponowne użycie starych haseł.",
+      "tags": [
+        "password length",
+        "password best practices"
+      ]
+    },
+    {
+      "id": "p04-022",
+      "module": "m04",
+      "lesson": "4.3",
+      "domain": 4,
+      "objective": "4.5",
+      "difficulty": 2,
+      "question": "Przy wymuszonej zmianie hasła użytkownicy wpisują hasła, których używali kilka miesięcy wcześniej. Który element polityki haseł NAJLEPIEJ temu zapobiegnie?",
+      "options": [
+        "Password expiration",
+        "Password history",
+        "Password complexity",
+        "Password length"
+      ],
+      "correct": 1,
+      "justification": "Wśród dobrych praktyk dotyczących haseł jest reuse and history: historia haseł blokuje ponowne użycie wcześniejszych haseł. Password expiration wymusza samą zmianę, ale nie sprawdza, czy nowe hasło było już używane. Złożoność i długość wpływają na siłę hasła, a nie na jego ponowne użycie.",
+      "tags": [
+        "password history",
+        "password reuse"
+      ]
+    },
+    {
+      "id": "p04-023",
+      "module": "m04",
+      "lesson": "4.3",
+      "domain": 4,
+      "objective": "4.5",
+      "difficulty": 2,
+      "question": "Pracownik używa tego samego hasła w wielu serwisach, bo nie jest w stanie zapamiętać wielu długich haseł. Które rozwiązanie NAJLEPIEJ rozwiąże ten problem?",
+      "options": [
+        "Menedżer haseł generujący hasło dla każdej strony",
+        "Podpowiedzi do haseł ustawiane przez użytkownika",
+        "Wymuszona zmiana hasła co 30 dni w każdym serwisie",
+        "Jedno bardzo długie hasło dla wszystkich serwisów"
+      ],
+      "correct": 0,
+      "justification": "Menedżer haseł oferuje per-site password generation i pozwala używać dłuższych i bardziej losowych haseł, niż człowiek zapamięta. Podpowiedzi do haseł odradzają wytyczne NIST. Wymuszona zmiana nie usuwa powtarzania hasła, a jedno długie hasło nadal jest użyte wielokrotnie.",
+      "tags": [
+        "password manager",
+        "per-site password generation"
+      ]
+    },
+    {
+      "id": "p04-024",
+      "module": "m04",
+      "lesson": "4.3",
+      "domain": 4,
+      "objective": "4.5",
+      "difficulty": 2,
+      "question": "Z serwisu, który loguje użytkowników przez passkeys, wyciekła cała baza danych uwierzytelniania. Dlaczego atakujący nie zaloguje się na konta użytkowników?",
+      "options": [
+        "Hashe haseł są solone i wielokrotnie liczone",
+        "Serwer przechowuje tylko klucze publiczne",
+        "Klucze prywatne są zaszyfrowane na serwerze",
+        "Kody jednorazowe wygasają po 30 sekundach"
+      ],
+      "correct": 1,
+      "justification": "Przy passkeys klucz prywatny zostaje na urządzeniu użytkownika, a serwer zna tylko klucz publiczny, więc wyciek bazy nic atakującemu nie daje. Passkeys nie używają haseł, więc solenie hashy nie ma tu zastosowania. Klucze prywatne w ogóle nie trafiają na serwer, a kody jednorazowe dotyczą tokenów OTP.",
+      "tags": [
+        "passkeys",
+        "public key"
+      ]
+    },
+    {
+      "id": "p04-025",
+      "module": "m04",
+      "lesson": "4.3",
+      "domain": 4,
+      "objective": "4.5",
+      "difficulty": 1,
+      "question": "Jak przebiega uwierzytelnienie użytkownika przy użyciu passkey?",
+      "options": [
+        "Urządzenie podpisuje wyzwanie kluczem prywatnym",
+        "Serwer wysyła użytkownikowi jednorazowy kod SMS",
+        "Przeglądarka przesyła hash hasła do serwera",
+        "Użytkownik przepisuje kod z breloka OTP"
+      ],
+      "correct": 0,
+      "justification": "W passkeys uwierzytelnienie polega na podpisaniu wyzwania kluczem prywatnym i weryfikacji podpisu kluczem publicznym. Kod SMS to soft token, a przesyłanie hasha hasła to logowanie hasłem. Kod z breloka to OTP fob, czyli hard token.",
+      "tags": [
+        "passkeys",
+        "challenge"
+      ]
+    },
+    {
+      "id": "p04-026",
+      "module": "m04",
+      "lesson": "4.3",
+      "domain": 4,
+      "objective": "4.5",
+      "difficulty": 1,
+      "question": "Bank dopuszcza logowanie do bankowości tylko z adresów IP przypisanych do Polski. Do której kategorii czynnika uwierzytelniania należy to sprawdzenie?",
+      "options": [
+        "Somewhere you are",
+        "Something you know",
+        "Something you have",
+        "Something you are"
+      ],
+      "correct": 0,
+      "justification": "Jednym z czynników MFA jest somewhere you are, czyli geolokalizacja przez usługi lokalizacji albo lokalizacja IP lub sieciowa. Something you know to hasło lub PIN, something you have to token lub karta. Something you are to biometria, np. odcisk palca.",
+      "tags": [
+        "somewhere you are",
+        "geolocation"
+      ]
+    },
+    {
+      "id": "p04-027",
+      "module": "m04",
+      "lesson": "4.3",
+      "domain": 4,
+      "objective": "4.5",
+      "difficulty": 2,
+      "question": "Firma wymaga hasła i chce dodać drugi składnik, tak żeby powstało prawdziwe MFA. Które DWIE metody spełnią ten wymóg? (Wybierz DWIE.)",
+      "options": [
+        "Odcisk palca na czytniku laptopa",
+        "PIN do konta w aplikacji firmy",
+        "Kod z breloka OTP w kieszeni",
+        "Pytanie o nazwisko panieńskie matki"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "justification": "MFA wymaga czynników różnych typów, a dwa razy something you know to nie MFA. Odcisk palca to something you are, a brelok OTP to something you have, więc w połączeniu z hasłem dają MFA. PIN i pytanie bezpieczeństwa to kolejne czynniki wiedzy, tego samego typu co hasło.",
+      "tags": [
+        "MFA",
+        "authentication factors"
+      ]
+    },
+    {
+      "id": "p04-028",
+      "module": "m04",
+      "lesson": "4.3",
+      "domain": 4,
+      "objective": "4.5",
+      "difficulty": 2,
+      "question": "Firma porównuje dwa czytniki twarzy o podobnych wskaźnikach FAR i FRR. Drugi obsługuje jednak tylko kilka osób na minutę, przez co przy wejściu tworzą się kolejki. Którą cechę biometrii opisuje ten problem?",
+      "options": [
+        "False Rejection Rate",
+        "Throughput",
+        "False Acceptance Rate",
+        "Enrollment"
+      ],
+      "correct": 1,
+      "justification": "Wśród kryteriów skuteczności biometrii jest throughput, czyli szybkość obsługi kolejnych osób, obok kosztu i dostępności. FRR i FAR są tu podobne, więc nie wyjaśniają kolejek. Enrollment to rejestracja wzorca użytkownika, a nie codzienne przechodzenie przez czytnik.",
+      "tags": [
+        "biometrics",
+        "throughput"
+      ]
+    },
+    {
+      "id": "p04-029",
+      "module": "m04",
+      "lesson": "4.3",
+      "domain": 4,
+      "objective": "4.5",
+      "difficulty": 1,
+      "question": "Pracownicy skarżą się, że nowy skaner twarzy często nie rozpoznaje ich mimo poprawnej rejestracji. Który wskaźnik opisuje ten problem?",
+      "options": [
+        "False Rejection Rate (Type I)",
+        "False Acceptance Rate (Type II)",
+        "Enrollment (rejestracja)",
+        "Throughput (przepustowość)"
+      ],
+      "correct": 0,
+      "justification": "Odrzucanie uprawnionych użytkowników to False Rejection Rate, czyli błąd typu I. FAR to akceptacja osoby nieuprawnionej. Enrollment to rejestracja wzorca, a przepustowość mówi o szybkości obsługi, nie o odrzuceniach.",
+      "tags": [
+        "FRR",
+        "biometrics"
+      ]
+    },
+    {
+      "id": "p04-030",
+      "module": "m04",
+      "lesson": "4.3",
+      "domain": 4,
+      "objective": "4.5",
+      "difficulty": 2,
+      "question": "Firma chce wdrożyć logowanie kartami inteligentnymi z certyfikatem użytkownika na karcie. Czego to rozwiązanie wymaga?",
+      "options": [
+        "Bramki do wysyłania kodów SMS",
+        "Federacji opartej na SAML",
+        "Infrastruktury klucza publicznego",
+        "Menedżera haseł w chmurze"
+      ],
+      "correct": 2,
+      "justification": "Hard tokeny oparte na certyfikacie wymagają PKI, a na smart card znajduje się właśnie certyfikat. Bramka SMS obsługuje soft tokeny. SAML służy federacji między IdP i SP, a menedżer haseł przechowuje hasła, nie certyfikaty.",
+      "tags": [
+        "smart card",
+        "PKI"
+      ]
+    },
+    {
+      "id": "p04-031",
+      "module": "m04",
+      "lesson": "4.3",
+      "domain": 4,
+      "objective": "4.5",
+      "difficulty": 2,
+      "question": "Klucz bezpieczeństwa podpisuje logowanie dopiero wtedy, gdy użytkownik dotknie przycisku na kluczu. Czemu służy ten krok?",
+      "options": [
+        "Potwierdza obecność użytkownika przy kluczu",
+        "Rejestruje wzorzec biometryczny na serwerze",
+        "Weryfikuje producenta klucza (attestation)",
+        "Wysyła jednorazowy kod przez SMS"
+      ],
+      "correct": 0,
+      "justification": "Hard tokeny mają activation method to show presence, a w passwordless nazywa się to lokalnym gestem potwierdzającym obecność. Rejestracja wzorca to enrollment. Attestation weryfikuje sam authenticator jako korzeń zaufania, a kod SMS to soft token.",
+      "tags": [
+        "security key",
+        "activation",
+        "proof of presence"
+      ]
+    },
+    {
+      "id": "p04-032",
+      "module": "m04",
+      "lesson": "4.3",
+      "domain": 4,
+      "objective": "4.5",
+      "difficulty": 1,
+      "question": "Które metody to soft authentication tokens, przesyłające kod kanałem out-of-band? (Wybierz DWIE.)",
+      "options": [
+        "Kod wysłany SMS-em",
+        "Smart card z certyfikatem",
+        "Powiadomienie push",
+        "Brelok OTP (fob)"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "justification": "Soft tokeny korzystają z kanałów out-of-band: SMS, e-mail, połączenie telefoniczne, push notification i aplikację uwierzytelniającą. Smart card i brelok OTP to formy hard tokenów.",
+      "tags": [
+        "soft authentication tokens",
+        "out-of-band"
+      ]
+    },
+    {
+      "id": "p04-033",
+      "module": "m04",
+      "lesson": "4.3",
+      "domain": 4,
+      "objective": "4.5",
+      "difficulty": 2,
+      "question": "Czym uwierzytelnianie passwordless różni się od klasycznego MFA?",
+      "options": [
+        "Opiera się tylko na authenticatorze, bez hasła",
+        "Łączy hasło z tokenem jako drugim składnikiem",
+        "Wymaga certyfikatów wydanych przez PKI firmy",
+        "Korzysta wyłącznie z kodów wysyłanych SMS-em"
+      ],
+      "correct": 0,
+      "justification": "MFA zachowuje hasło i dodaje token lub biometrię, a passwordless opiera się wyłącznie na authenticatorze. Hasło z tokenem to opis MFA. Passwordless nie musi używać PKI, a kody SMS to soft tokeny.",
+      "tags": [
+        "passwordless",
+        "MFA"
+      ]
+    },
+    {
+      "id": "p04-034",
+      "module": "m04",
+      "lesson": "4.3",
+      "domain": 4,
+      "objective": "4.5",
+      "difficulty": 3,
+      "question": "Firma chce dopuszczać do logowania tylko klucze sprzętowe konkretnego producenta, które potwierdzą, że pochodzą z zaufanego źródła (root of trust). Który mechanizm to umożliwia?",
+      "options": [
+        "Enrollment",
+        "Attestation",
+        "Authorization",
+        "Federation"
+      ],
+      "correct": 1,
+      "justification": "W passwordless attestation to sprawdzenie authenticatora względem korzenia zaufania (root of trust), dzięki czemu firma może wpuszczać tylko klucze konkretnego producenta. Enrollment to rejestracja wzorca lub authenticatora użytkownika. Authorization decyduje o uprawnieniach, a federation dotyczy współdzielenia tożsamości między organizacjami.",
+      "tags": [
+        "attestation",
+        "passwordless"
+      ]
+    },
+    {
+      "id": "p04-035",
+      "module": "m04",
+      "lesson": "4.4",
+      "domain": 4,
+      "objective": "4.5",
+      "difficulty": 2,
+      "question": "Po zaostrzeniu uprawnień pracownicy nie mogą wykonywać obowiązków i zaczynają przesyłać sobie pliki prywatną pocztą. Który problem opisuje ta sytuacja?",
+      "options": [
+        "Authorization creep",
+        "Zero standing privileges",
+        "Impossible travel time",
+        "Insufficient permissions"
+      ],
+      "correct": 3,
+      "justification": "Drugą stroną medalu least privilege są insufficient permissions: za mało uprawnień blokuje pracę, a ludzie szukają wtedy obejść. Authorization creep to nadmiar uprawnień zebranych przy zmianach ról. Zero standing privileges dotyczy kont administratorów, a impossible travel to ograniczenie czasowe przy logowaniu.",
+      "tags": [
+        "least privilege",
+        "insufficient permissions"
+      ]
+    },
+    {
+      "id": "p04-036",
+      "module": "m04",
+      "lesson": "4.4",
+      "domain": 4,
+      "objective": "4.5",
+      "difficulty": 2,
+      "question": "Dyrektor bezpieczeństwa chce systematycznie wychwytywać konta, które zgromadziły uprawnienia z poprzednich stanowisk. Które działanie NAJLEPIEJ to zapewni?",
+      "options": [
+        "Wymuszenie zmiany hasła co 90 dni",
+        "Okresowy przegląd i audyt uprawnień",
+        "Wdrożenie kluczy FIDO dla wszystkich",
+        "Włączenie replikacji między DC"
+      ],
+      "correct": 1,
+      "justification": "Lekarstwem na authorization creep jest okresowy przegląd dostępu, a jednym z elementów zasady least privilege jest auditing. Zmiana hasła i klucze FIDO wzmacniają uwierzytelnianie, ale nie zmniejszają nadmiaru uprawnień. Replikacja DC kopiuje zmiany w AD i nie służy przeglądom.",
+      "tags": [
+        "authorization creep",
+        "auditing"
+      ]
+    },
+    {
+      "id": "p04-037",
+      "module": "m04",
+      "lesson": "4.4",
+      "domain": 4,
+      "objective": "4.5",
+      "difficulty": 1,
+      "question": "Przed wydaniem konta nowemu pracownikowi dział HR sprawdza jego dowód osobisty i dokumenty zatrudnienia. Który etap provisioningu to jest?",
+      "options": [
+        "Issuing credentials",
+        "Asset allocation",
+        "Deprovisioning",
+        "Identity proofing"
+      ],
+      "correct": 3,
+      "justification": "W provisioningu identity proofing to potwierdzenie tożsamości przed wydaniem konta. Issuing credentials to samo wydanie poświadczeń, a asset allocation to przydział sprzętu. Deprovisioning dotyczy odejścia lub zmiany roli, a nie zatrudnienia.",
+      "tags": [
+        "provisioning",
+        "identity proofing"
+      ]
+    },
+    {
+      "id": "p04-038",
+      "module": "m04",
+      "lesson": "4.4",
+      "domain": 4,
+      "objective": "4.5",
+      "difficulty": 2,
+      "question": "Handlowiec przechodzi z działu sprzedaży do marketingu. Dostał już uprawnienia marketingu. Który krok jest jeszcze potrzebny, żeby zapobiec authorization creep?",
+      "options": [
+        "Wymuszenie natychmiastowej zmiany hasła",
+        "Usunięcie konta i założenie nowego konta",
+        "Odebranie uprawnień działu sprzedaży",
+        "Dodanie konta do grupy administratorów"
+      ],
+      "correct": 2,
+      "justification": "Deprovisioning obejmuje też zmianę roli: trzeba usunąć lub wyłączyć dawne przypisania uprawnień, inaczej konto zbiera prawa z kolejnych stanowisk, czyli powstaje authorization creep. Zmiana hasła nie zmienia uprawnień. Usunięcie konta i założenie nowego jest zbędne i zrywa powiązania z jego danymi, a dodanie do grupy administratorów łamie least privilege.",
+      "tags": [
+        "deprovisioning",
+        "authorization creep"
+      ]
+    },
+    {
+      "id": "p04-039",
+      "module": "m04",
+      "lesson": "4.4",
+      "domain": 4,
+      "objective": "4.5",
+      "difficulty": 2,
+      "question": "Aplikacja mobilna pozwala zatwierdzać przelewy firmowe tylko wtedy, gdy usługi lokalizacji telefonu wskazują teren siedziby firmy. Jaki rodzaj location-based policy zastosowano?",
+      "options": [
+        "Network/logical location policy",
+        "Geolocation by Location Services",
+        "Time-of-day restriction",
+        "Impossible travel detection"
+      ],
+      "correct": 1,
+      "justification": "Wśród ograniczeń kont location-based policies dzielą się na lokalizację sieciową (logiczną) i geolokację, ustalaną po adresie IP albo przez Location Services. Tu decyduje lokalizacja z usług telefonu. Network/logical location dotyczy sieci, time-of-day restriction godzin logowania, a impossible travel wykrywa logowania z odległych miejsc w krótkim czasie.",
+      "tags": [
+        "location-based policies",
+        "geolocation"
+      ]
+    },
+    {
+      "id": "p04-040",
+      "module": "m04",
+      "lesson": "4.4",
+      "domain": 4,
+      "objective": "4.5",
+      "difficulty": 2,
+      "question": "Zespół ustala, które konta objąć programem PAM. Które konto jest uprzywilejowane, choć nie należy do administratora?",
+      "options": [
+        "Konto gościa wyłączone w całej domenie",
+        "Konto pracownika z dostępem do intranetu",
+        "Konto usługi z dostępem do danych osobowych",
+        "Konto testowe bez żadnych uprawnień"
+      ],
+      "correct": 2,
+      "justification": "Uprzywilejowane jest każde konto, które może wpłynąć na model bezpieczeństwa albo ma dostęp do danych prywatnych. Dostęp uprzywilejowany mogą mieć też usługi i aplikacje. Wyłączone konto gościa, zwykłe konto z dostępem do intranetu i konto testowe bez uprawnień nie spełniają tej definicji.",
+      "tags": [
+        "privileged account",
+        "service account"
+      ]
+    },
+    {
+      "id": "p04-041",
+      "module": "m04",
+      "lesson": "4.4",
+      "domain": 3,
+      "objective": "3.2",
+      "difficulty": 3,
+      "question": "Administrator domeny czyta pocztę, przegląda internet i zarządza kontrolerami domeny z tego samego laptopa. Którą kontrolę PAM NAJLEPIEJ wdrożyć, żeby zmniejszyć ryzyko przejęcia jego sesji przez phishing?",
+      "options": [
+        "Password vaulting",
+        "Temporary privilege elevation (JIT)",
+        "Location-based policy",
+        "Secure administrative workstation"
+      ],
+      "correct": 3,
+      "justification": "Jednym z elementów PAM są secure administrative workstations, czyli osobne stacje przeznaczone do administracji. Oddzielenie zarządzania kontrolerami domeny od poczty i przeglądania internetu ogranicza skutki phishingu. Password vaulting chroni hasła kont uprzywilejowanych, a temporary elevation skraca czas posiadania uprawnień, ale admin nadal pracowałby z tego samego laptopa. Polityka lokalizacji ogranicza tylko miejsce logowania.",
+      "tags": [
+        "PAM",
+        "SAW"
+      ]
+    },
+    {
+      "id": "p04-042",
+      "module": "m04",
+      "lesson": "4.4",
+      "domain": 4,
+      "objective": "4.5",
+      "difficulty": 2,
+      "question": "Administrator pobiera hasło konta serwisowego z sejfu, który po zakończeniu pracy sam zmienia to hasło, więc administrator nigdy go nie zna na stałe. Jak nazywa się ta technika PAM?",
+      "options": [
+        "Secure administrative workstation",
+        "Location-based policy",
+        "Password vaulting/brokering",
+        "Discretionary access control"
+      ],
+      "correct": 2,
+      "justification": "PAM obejmuje password vaulting i brokering, czyli sejf, który wydaje hasło i zmienia je po użyciu. SAW to osobna stacja do administracji. Polityka lokalizacji ogranicza miejsce logowania, a DAC to model kontroli dostępu oparty na właścicielu zasobu.",
+      "tags": [
+        "PAM",
+        "password vaulting"
+      ]
+    },
+    {
+      "id": "p04-043",
+      "module": "m04",
+      "lesson": "4.4",
+      "domain": 4,
+      "objective": "4.5",
+      "difficulty": 1,
+      "question": "Jak nazywają się poświadczenia uprzywilejowane wydawane na jedną sesję, które wygasają po jej zakończeniu?",
+      "options": [
+        "Standing privileged permissions",
+        "Security identifiers",
+        "Extended attributes",
+        "Ephemeral credentials"
+      ],
+      "correct": 3,
+      "justification": "PAM korzysta z ephemeral credentials, czyli poświadczeń jednorazowych, które wygasają po sesji. Standing permissions to stałe uprawnienia, których PAM chce unikać. SID i rozszerzone atrybuty to atrybuty konta, a nie typ poświadczeń.",
+      "tags": [
+        "PAM",
+        "ephemeral credentials"
+      ]
+    },
+    {
+      "id": "p04-044",
+      "module": "m04",
+      "lesson": "4.5",
+      "domain": 4,
+      "objective": "4.5",
+      "difficulty": 1,
+      "question": "Administrator przenosi procedury z Windows na serwery Linux. Które elementy należą do uwierzytelniania w Linuksie?",
+      "options": [
+        "Kerberos i NTLM w logowaniu sieciowym",
+        "Obiekty GPO stosowane w kolejności LSDOU",
+        "KDC wydające bilety TGT",
+        "Plik /etc/shadow i moduły PAM"
+      ],
+      "correct": 3,
+      "justification": "W uwierzytelnianiu lokalnym, sieciowym i zdalnym w Linuksie używa się plików /etc/passwd i /etc/shadow oraz Pluggable Authentication Modules (PAM). Kerberos i NTLM to logowanie sieciowe w Windows. GPO i kolejność LSDOU dotyczą Active Directory, a KDC wydaje bilety Kerberos.",
+      "tags": [
+        "Linux authentication",
+        "/etc/shadow",
+        "PAM (Linux)"
+      ]
+    },
+    {
+      "id": "p04-045",
+      "module": "m04",
+      "lesson": "4.5",
+      "domain": 4,
+      "objective": "4.5",
+      "difficulty": 2,
+      "question": "Aplikacja sprawdza loginy użytkowników w katalogu przez LDAP na porcie 389. Analityk widzi w przechwyconym ruchu nazwy kont i hasła. Co NAJLEPIEJ rozwiąże ten problem?",
+      "options": [
+        "Wymuszenie złożonych haseł w katalogu",
+        "Przejście na LDAPS na porcie 636",
+        "Zmiana formatu tokenów na JWT",
+        "Skrócenie czasu trwania sesji"
+      ],
+      "correct": 1,
+      "justification": "Zwykły LDAP na porcie 389 może przesyłać poświadczenia jawnym tekstem, a LDAPS na porcie 636 szyfruje to połączenie przez TLS. Złożone hasła nadal płyną jawnym tekstem i da się je odczytać. JWT to format tokenów OAuth, a krótsza sesja nie ukrywa haseł przesyłanych przy logowaniu.",
+      "tags": [
+        "LDAP",
+        "LDAPS",
+        "directory services"
+      ]
+    },
+    {
+      "id": "p04-046",
+      "module": "m04",
+      "lesson": "4.5",
+      "domain": 4,
+      "objective": "4.5",
+      "difficulty": 1,
+      "question": "Awaria systemu MFA blokuje logowanie wszystkim administratorom, a serwery trzeba przywrócić natychmiast. Firma ma na taką sytuację osobne konto przechowywane w sejfie i używane tylko w nagłych wypadkach. Jaki to typ konta?",
+      "options": [
+        "Emergency access",
+        "Service account",
+        "Third-party account",
+        "Local user account"
+      ],
+      "correct": 0,
+      "justification": "Konto emergency access (tzw. break-glass) służy wyłącznie do odzyskania dostępu w sytuacji awaryjnej, jest pilnie strzeżone, a każde jego użycie się rejestruje i sprawdza. Service account uruchamia usługi i aplikacje, a nie ratuje administratorów. Konto third-party należy do zewnętrznego dostawcy, a zwykłe konto lokalne użytkownika nie ma szczególnego statusu na wypadek awarii.",
+      "tags": [
+        "account types",
+        "emergency access"
+      ]
+    },
+    {
+      "id": "p04-047",
+      "module": "m04",
+      "lesson": "4.5",
+      "domain": 4,
+      "objective": "4.5",
+      "difficulty": 1,
+      "question": "Z czego składa się nazwa wyróżniająca (distinguished name) obiektu w katalogu LDAP?",
+      "options": [
+        "Z biletów TGT i usług",
+        "Z par atrybut=wartość",
+        "Z klucza i podpisu CA",
+        "Z SID i hasha hasła"
+      ],
+      "correct": 1,
+      "justification": "W usługach katalogowych distinguished name składa się z par atrybut=wartość, takich jak CN, OU, O, C i DC. Bilety TGT i bilety usług należą do Kerberos. Klucz publiczny z podpisem CA to certyfikat, a SID i hash hasła to dane konta, nie nazwa w katalogu.",
+      "tags": [
+        "LDAP",
+        "distinguished name"
+      ]
+    },
+    {
+      "id": "p04-048",
+      "module": "m04",
+      "lesson": "4.5",
+      "domain": 4,
+      "objective": "4.5",
+      "difficulty": 2,
+      "question": "Serwis do drukowania zdjęć chce pobierać zdjęcia klienta z jego konta w chmurze, ale nie może poznać hasła klienta do tego konta. Które rozwiązanie NAJLEPIEJ do tego służy?",
+      "options": [
+        "SAML",
+        "OAuth",
+        "LDAP",
+        "NTLM"
+      ],
+      "correct": 1,
+      "justification": "OAuth przekazuje autoryzacje: klient OAuth, czyli serwis, dostaje od dostawcy token o ograniczonym zakresie, a nie hasło użytkownika. To rozwiązanie user-centric dla serwisów konsumenckich i API. SAML służy do SSO w aplikacjach firmowych z potwierdzeniami w XML, LDAP do dostępu do katalogu, a NTLM do logowania w sieci Windows.",
+      "tags": [
+        "OAuth",
+        "authorization"
+      ]
+    },
+    {
+      "id": "p04-049",
+      "module": "m04",
+      "lesson": "4.5",
+      "domain": 4,
+      "objective": "4.5",
+      "difficulty": 2,
+      "question": "Pracownik zgubił telefon z aplikacją uwierzytelniającą i musi dziś zalogować się do poczty, aby zarejestrować nowe urządzenie. Przy konfiguracji MFA wydrukował listę jednorazowych kodów i trzyma ją w szufladzie. Z czego korzysta?",
+      "options": [
+        "Hard token",
+        "Soft token",
+        "Backup code",
+        "Biometrics"
+      ],
+      "correct": 2,
+      "justification": "Backup code to jednorazowy kod wygenerowany wcześniej na wypadek utraty głównego czynnika, właśnie po to, by odzyskać dostęp i zarejestrować nowe urządzenie. Hard token to osobne urządzenie sprzętowe, a soft token to aplikacja w telefonie, który zaginął. Biometria wymaga czytnika i nie ma nic wspólnego z wydrukowaną listą.",
+      "tags": [
+        "MFA",
+        "backup code"
+      ]
+    },
+    {
+      "id": "p04-050",
+      "module": "m04",
+      "lesson": "4.5",
+      "domain": 4,
+      "objective": "4.5",
+      "difficulty": 1,
+      "question": "Dwie firmy partnerskie chcą, żeby pracownicy jednej logowali się do portalu drugiej swoimi kontami firmowymi, bez zakładania dla nich nowych kont. Które pojęcie to opisuje?",
+      "options": [
+        "Password vaulting",
+        "Federation",
+        "Just-in-Time access",
+        "Rule-based access control"
+      ],
+      "correct": 1,
+      "justification": "Federacja oznacza, że sieci pod odrębną administracją współdzielą tożsamości użytkowników: portal partnera ufa dostawcy tożsamości drugiej firmy. Password vaulting to sejf haseł kont uprzywilejowanych. Just-in-Time access nadaje uprawnienia na czas zadania, a rule-based access control opiera decyzje na regułach systemu, nie na zaufaniu między organizacjami.",
+      "tags": [
+        "federation",
+        "identity provider"
+      ]
+    },
+    {
+      "id": "p04-051",
+      "module": "m04",
+      "lesson": "4.5",
+      "domain": 4,
+      "objective": "4.5",
+      "difficulty": 2,
+      "question": "Pracownik loguje się do aplikacji SaaS kontem firmowym z Entra ID, a aplikacja nigdy nie poznaje jego hasła. Która strona federacji uwierzytelnia użytkownika?",
+      "options": [
+        "Service provider",
+        "Resource server",
+        "Identity provider",
+        "Member server"
+      ],
+      "correct": 2,
+      "justification": "W SAML service provider nie uwierzytelnia użytkownika, tylko dostaje od identity provider potwierdzenie, że ten go uwierzytelnił. W federacji IdP jest źródłem oświadczeń (claims). Resource server w OAuth przechowuje dane użytkownika, ale go nie uwierzytelnia, a member server to serwer domeny bez bazy AD.",
+      "tags": [
+        "federation",
+        "identity provider"
+      ]
+    },
+    {
+      "id": "p04-052",
+      "module": "m04",
+      "lesson": "4.5",
+      "domain": 4,
+      "objective": "4.5",
+      "difficulty": 3,
+      "question": "Programista opisuje przepływ OAuth w nowym projekcie. Które stwierdzenie o OAuth jest poprawne?",
+      "options": [
+        "OAuth to protokół uwierzytelniania w XML",
+        "Klient OAuth otrzymuje hasło użytkownika",
+        "Klientem OAuth jest aplikacja, nie użytkownik",
+        "OAuth wymaga biletów TGT z kontrolera"
+      ],
+      "correct": 2,
+      "justification": "Klient OAuth to strona lub aplikacja mobilna rozmawiająca z IdP OAuth lub serwerem zasobów, a nie użytkownik. OAuth to framework do przekazywania autoryzacji z tokenami JWT, a XML jest cechą SAML. OAuth przekazuje autoryzacje, a nie hasło użytkownika, a bilety TGT należą do Kerberos.",
+      "tags": [
+        "OAuth",
+        "OAuth client"
+      ]
+    },
+    {
+      "id": "p04-053",
+      "module": "m04",
+      "lesson": "4.5",
+      "domain": 4,
+      "objective": "4.5",
+      "difficulty": 1,
+      "question": "W jakim formacie OAuth zwykle przekazuje tokeny aplikacjom klienckim?",
+      "options": [
+        "Asercje XML z podpisem",
+        "Bilety TGT z KDC",
+        "Pary atrybut=wartość",
+        "JSON web token"
+      ],
+      "correct": 3,
+      "justification": "OAuth używa JSON web token (JWT) jako formatu tokenów przekazywanych przez RESTful API. Asercje XML podpisane XML Signature to cecha SAML, bilety TGT to Kerberos, a pary atrybut=wartość tworzą nazwy DN w katalogu LDAP.",
+      "tags": [
+        "OAuth",
+        "JWT"
+      ]
+    },
+    {
+      "id": "p04-054",
+      "module": "m04",
+      "lesson": "4.5",
+      "domain": 4,
+      "objective": "4.5",
+      "difficulty": 3,
+      "question": "Pentester zmienił nazwę użytkownika w potwierdzeniu SAML na konto administratora, a aplikacja wpuściła go z nowymi uprawnieniami. Który element weryfikacji zawiódł?",
+      "options": [
+        "Sprawdzenie podpisu tokena JWT",
+        "Sprawdzenie biletu TGT z KDC",
+        "Weryfikacja hasha w /etc/shadow",
+        "Sprawdzenie podpisu XML Signature"
+      ],
+      "correct": 3,
+      "justification": "W SAML potwierdzenia (assertions) mają format XML i są podpisane zgodnie ze specyfikacją XML Signature. Skoro zmieniona asercja została przyjęta, aplikacja nie zweryfikowała tego podpisu. JWT to format tokenów OAuth, bilety TGT należą do Kerberos, a /etc/shadow to element uwierzytelniania w Linuksie.",
+      "tags": [
+        "SAML",
+        "XML signature"
+      ]
+    },
+    {
+      "id": "p04-055",
+      "module": "m04",
+      "lesson": "4.1",
+      "domain": 4,
+      "objective": "4.5",
+      "difficulty": 2,
+      "question": "Zewnętrzny audytor dostaje prawo odczytu folderu z dokumentami finansowymi na dwa tygodnie badania. Po tym terminie dostęp ma zniknąć sam, bez ręcznej zmiany uprawnień. Jakie ograniczenie czasowe to opisuje?",
+      "options": [
+        "Temporary permissions",
+        "Time-of-day restriction",
+        "Impossible travel detection",
+        "Continual authentication"
+      ],
+      "correct": 0,
+      "justification": "Temporary permissions to dostęp przyznany na określony czas i potem automatycznie odbierany, dokładnie jak w przypadku audytora. Time-of-day restriction ogranicza godziny logowania w ciągu dnia, a nie okres ważności uprawnienia. Impossible travel wykrywa logowania z miejsc zbyt odległych na dany odstęp czasu, a continual authentication weryfikuje użytkownika przez całą sesję.",
+      "tags": [
+        "temporary permissions",
+        "time-based restrictions"
+      ]
+    },
+    {
+      "id": "p04-056",
+      "module": "m04",
+      "lesson": "4.1",
+      "domain": 4,
+      "objective": "4.5",
+      "difficulty": 2,
+      "question": "Administrator daje grupie operatorów możliwość wyłączania serwera i zmiany czasu systemowego. Nie dotyczy to żadnego konkretnego pliku ani folderu. Jak NAJLEPIEJ nazwać ten rodzaj kontroli dostępu?",
+      "options": [
+        "Uprawnienie do pliku (file permission)",
+        "Prawo dostępu w systemie (access right)",
+        "Etykieta bezpieczeństwa (security label)",
+        "Własność zasobu (resource ownership)"
+      ],
+      "correct": 1,
+      "justification": "Uprawnienia (permissions) dotyczą konkretnych zasobów, takich jak pliki, a prawa (rights) dotyczą działań w systemie, na przykład wyłączenia serwera czy zmiany czasu. Uprawnienie do pliku określa dostęp do jednego obiektu. Etykieta bezpieczeństwa to element MAC, a własność zasobu to podstawa DAC, więc żadne z nich nie opisuje zgody na działanie w systemie.",
+      "tags": [
+        "access rights",
+        "permissions"
+      ]
+    },
+    {
+      "id": "p04-057",
+      "module": "m04",
+      "lesson": "4.2",
+      "domain": 4,
+      "objective": "4.5",
+      "difficulty": 2,
+      "question": "Pracownicy logują się do stacji, serwerów plików i poczty kontami z domeny AD. Jeden z nich został zwolniony dyscyplinarnie. Co NAJSZYBCIEJ odetnie mu dostęp do wszystkich tych systemów?",
+      "options": [
+        "Zmiana haseł kont lokalnych na stacjach",
+        "Usunięcie jego plików z serwera plików",
+        "Wyłączenie jego konta w domenie AD",
+        "Zmiana klucza sieci Wi-Fi w biurze"
+      ],
+      "correct": 2,
+      "justification": "AD to scentralizowana baza kont, więc wyłączenie jednego konta domenowego w ramach deprovisioningu blokuje logowanie do wszystkich systemów, które z niej korzystają. Hasła kont lokalnych nie dotyczą jego konta domenowego. Usunięcie plików nie odbiera dostępu, a zmiana klucza Wi-Fi nie blokuje poczty dostępnej z internetu i uderza we wszystkich pracowników.",
+      "tags": [
+        "deprovisioning",
+        "Active Directory"
+      ]
+    },
+    {
+      "id": "p04-058",
+      "module": "m04",
+      "lesson": "4.2",
+      "domain": 4,
+      "objective": "4.5",
+      "difficulty": 3,
+      "question": "Administrator utworzył OU „Księgowość”, przeniósł do niego konta księgowych i oczekuje, że dostaną one dostęp do folderu z fakturami. Dostęp nie działa. Co powinien zrobić?",
+      "options": [
+        "Podpiąć do OU nowe GPO mapujące folder z fakturami",
+        "Wpisać to OU do ACL folderu z fakturami",
+        "Delegować kontrolę nad tym OU kierownikowi działu",
+        "Dodać księgowych do grupy z wpisem w ACL folderu"
+      ],
+      "correct": 3,
+      "justification": "OU porządkuje obiekty w domenie, służy do podpinania GPO i delegowania administracji, ale nie nadaje uprawnień do zasobów. Uprawnienia daje się grupie zabezpieczeń wpisanej do ACL folderu, a konta dziedziczą je z członkostwa w grupie. GPO z mapowaniem pokaże folder, ale nie da do niego praw, OU nie jest podmiotem, który można wpisać do ACL, a delegowanie kontroli dotyczy zarządzania kontami, nie dostępu do plików.",
+      "tags": [
+        "OU",
+        "security groups"
+      ]
+    },
+    {
+      "id": "p04-059",
+      "module": "m04",
+      "lesson": "4.3",
+      "domain": 4,
+      "objective": "4.5",
+      "difficulty": 3,
+      "question": "Polityka haseł pamięta 10 ostatnich haseł. Audyt wykazał, że użytkownicy zmieniają hasło 11 razy pod rząd w ciągu kilku minut i wracają do ulubionego hasła. Który element polityki NAJLEPIEJ to zablokuje?",
+      "options": [
+        "Minimalny wiek hasła (minimum password age)",
+        "Dłuższa lista historii haseł (password history)",
+        "Krótszy okres ważności hasła (expiration)",
+        "Wyższe wymagania złożoności (complexity)"
+      ],
+      "correct": 0,
+      "justification": "Minimalny wiek hasła zabrania kolejnej zmiany przez określony czas, więc użytkownik nie przeskoczy historii serią szybkich zmian. Dłuższa historia tylko wydłuża tę serię, bo hasło nadal można zmieniać wiele razy od razu. Krótszy okres ważności wymusza częstsze zmiany, a złożoność dotyczy budowy hasła, nie jego ponownego użycia.",
+      "tags": [
+        "minimum password age",
+        "password history"
+      ]
+    },
+    {
+      "id": "p04-060",
+      "module": "m04",
+      "lesson": "4.3",
+      "domain": 4,
+      "objective": "4.5",
+      "difficulty": 3,
+      "question": "Napastnik zna hasło dyrektora i w nocy wysyła mu dziesiątki powiadomień push MFA, aż ten w końcu zatwierdza jedno z nich. Która zmiana NAJLEPIEJ ograniczy ten typ ataku?",
+      "options": [
+        "Zastąpienie powiadomień push kodami SMS",
+        "Wydłużenie czasu ważności każdego powiadomienia",
+        "Number matching w każdym powiadomieniu push",
+        "Wysyłanie powiadomień także na adres e-mail"
+      ],
+      "correct": 2,
+      "justification": "Zalewanie użytkownika powiadomieniami to MFA fatigue, a ochroną jest number matching: użytkownik musi wpisać liczbę widoczną na ekranie logowania, więc odruchowe zatwierdzenie nie wystarczy. SMS jest słabszy, bo podatny na SIM swapping i przechwycenie. Dłuższa ważność powiadomienia daje napastnikowi więcej czasu, a kopia na e-mail to kolejny kanał, w którym można przypadkiem zatwierdzić logowanie.",
+      "tags": [
+        "MFA fatigue",
+        "number matching",
+        "push notification"
+      ]
+    },
+    {
+      "id": "p04-061",
+      "module": "m04",
+      "lesson": "4.4",
+      "domain": 4,
+      "objective": "4.5",
+      "difficulty": 3,
+      "question": "Administrator przez pomyłkę usunął konto jkowalski i od razu założył nowe o tej samej nazwie i haśle. Użytkownik stracił dostęp do wszystkich swoich folderów, a w ACL widać nieznany identyfikator zamiast nazwy konta. Co jest przyczyną?",
+      "options": [
+        "Nowe konto nie ma rozszerzonych atrybutów profilu",
+        "Nowe konto dostało nowy SID, a ACL wskazuje stary",
+        "Hasło nowego konta nie zostało jeszcze zreplikowane",
+        "Foldery wymagają ponownego włączenia dziedziczenia"
+      ],
+      "correct": 1,
+      "justification": "Windows rozpoznaje konto po SID, a nie po nazwie. Nowe konto o tej samej nazwie dostaje nowy SID, więc wpisy ACL wskazują osierocony SID starego konta. Rozszerzone atrybuty profilu, jak dział czy telefon, nie decydują o uprawnieniach. Replikacja hasła wpływa na logowanie, a nie na wpisy w ACL, a dziedziczenie nie przywróci wpisu dla starego SID.",
+      "tags": [
+        "SID",
+        "account attributes"
+      ]
+    },
+    {
+      "id": "p04-062",
+      "module": "m04",
+      "lesson": "4.4",
+      "domain": 4,
+      "objective": "4.5",
+      "difficulty": 2,
+      "question": "Konto serwisanta z zewnętrznej firmy może logować się wyłącznie z jednej wskazanej stacji roboczej w podsieci serwisowej. Jaki rodzaj ograniczenia konta zastosowano?",
+      "options": [
+        "Geolokacja na podstawie adresu IP",
+        "Ograniczenie typu time-of-day",
+        "Geolokacja przez usługi lokalizacji",
+        "Lokalizacja sieciowa (logiczna)"
+      ],
+      "correct": 3,
+      "justification": "Ograniczenie do podsieci albo konkretnej maszyny to polityka oparta na lokalizacji sieciowej, czyli logicznej. Geolokacja po adresie IP i przez usługi lokalizacji ustala położenie geograficzne, na przykład kraj, a nie konkretną stację. Time-of-day ogranicza godziny logowania, a nie miejsce, z którego się logujemy.",
+      "tags": [
+        "location-based policies",
+        "network location"
+      ]
+    },
+    {
+      "id": "p04-063",
+      "module": "m04",
+      "lesson": "4.5",
+      "domain": 4,
+      "objective": "4.5",
+      "difficulty": 3,
+      "question": "Firma wdrożyła SSO przez jednego dostawcę tożsamości dla 40 aplikacji firmowych. Które ryzyko ta zmiana NAJBARDZIEJ zwiększa?",
+      "options": [
+        "Użytkownicy zapisują więcej haseł na kartkach",
+        "Każda aplikacja trzyma kopię hasła użytkownika",
+        "Wyciek bazy jednej aplikacji ujawnia wszystkie hasła",
+        "Przejęcie jednego konta daje dostęp do wszystkich aplikacji"
+      ],
+      "correct": 3,
+      "justification": "Przy SSO jedno uwierzytelnienie otwiera wszystkie powiązane aplikacje, więc przejęte konto u dostawcy tożsamości daje napastnikowi dostęp do całej czterdziestki, dlatego konta SSO chroni się MFA. Użytkownicy mają mniej haseł do zapamiętania, nie więcej. Aplikacje nie przechowują haseł, tylko ufają dostawcy tożsamości, więc wyciek bazy jednej z nich nie ujawnia haseł.",
+      "tags": [
+        "SSO",
+        "identity provider"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1334 @@
+{
+  "module": "m08",
+  "title": "Moduł 8: Zarządzanie podatnościami",
+  "questions": [
+    {
+      "id": "p08-001",
+      "module": "m08",
+      "lesson": "8.1",
+      "domain": 2,
+      "objective": "2.4",
+      "difficulty": 1,
+      "question": "Robak ransomware rozprzestrzenia się po sieci firmy przez lukę w systemie Windows, na którą producent wydał poprawkę dwa miesiące wcześniej. Zainfekowane są tylko serwery, na których jej nie zainstalowano. Który typ podatności NAJLEPIEJ opisuje problem?",
+      "options": [
+        "Unpatched systems",
+        "Zero-day vulnerability",
+        "Misconfiguration",
+        "Rogue devices"
+      ],
+      "correct": 0,
+      "justification": "Poprawka istniała od dwóch miesięcy, a zainfekowane zostały wyłącznie serwery bez niej, więc to unpatched systems, przed którymi chroni terminowe łatanie. Zero-day to luka, dla której w chwili ataku nie ma poprawki. Misconfiguration to błędne ustawienia, na przykład domyślne hasła, a rogue devices to nieautoryzowany sprzęt w sieci.",
+      "tags": [
+        "unpatched systems",
+        "OS vulnerabilities",
+        "patching"
+      ]
+    },
+    {
+      "id": "p08-002",
+      "module": "m08",
+      "lesson": "8.1",
+      "domain": 2,
+      "objective": "2.4",
+      "difficulty": 2,
+      "question": "Fabryka nadal używa aplikacji magazynowej napisanej ponad 20 lat temu w przestarzałej technologii. Producent wciąż wydaje do niej rzadkie poprawki. Który termin NAJLEPIEJ opisuje ten system?",
+      "options": [
+        "Rogue device",
+        "End-of-life system",
+        "Shadow IT",
+        "Legacy system"
+      ],
+      "correct": 3,
+      "justification": "Legacy system to przestarzała technologia lub aplikacja, która wciąż jest w użyciu, nawet jeśli producent jeszcze ją wspiera. End-of-life oznacza, że producent przestał wspierać produkt, a tu poprawki nadal wychodzą. Rogue device to nieautoryzowany sprzęt w sieci, a shadow IT to usługi używane bez zgody działu IT.",
+      "tags": [
+        "legacy system",
+        "EOL"
+      ]
+    },
+    {
+      "id": "p08-003",
+      "module": "m08",
+      "lesson": "8.1",
+      "domain": 2,
+      "objective": "2.4",
+      "difficulty": 2,
+      "question": "Klient chmury IaaS uruchamia nową maszynę wirtualną i na przydzielonym mu dysku odczytuje fragmenty danych poprzedniego najemcy, które nie zostały wyczyszczone. Jak nazywa się ta podatność?",
+      "options": [
+        "VM escape",
+        "Resource reuse",
+        "Firmware vulnerability",
+        "Race condition"
+      ],
+      "correct": 1,
+      "justification": "Resource reuse to podatność wirtualizacji, w której zasoby (pamięć, dysk) przekazane kolejnemu klientowi nie zostały wyczyszczone i ujawniają dane poprzednika. VM escape to wyjście z maszyny wirtualnej do hypervisora. Firmware vulnerability dotyczy oprogramowania układowego sprzętu, a race condition zależności od kolejności i czasu zdarzeń.",
+      "tags": [
+        "resource reuse",
+        "virtualization"
+      ]
+    },
+    {
+      "id": "p08-004",
+      "module": "m08",
+      "lesson": "8.1",
+      "domain": 2,
+      "objective": "2.4",
+      "difficulty": 1,
+      "question": "Złośliwy kod zapisał się w oprogramowaniu wbudowanym w płytę główną laptopa. Po sformatowaniu dysku i reinstalacji systemu infekcja wraca. Jaki typ podatności wykorzystano?",
+      "options": [
+        "Cryptographic vulnerability",
+        "VM escape vulnerability",
+        "Firmware vulnerability",
+        "Misconfiguration vulnerability"
+      ],
+      "correct": 2,
+      "justification": "Oprogramowanie wbudowane w sprzęt to firmware, więc luka leży poniżej systemu operacyjnego i przetrwa reinstalację. VM escape to ucieczka z maszyny wirtualnej do hiperwizora, a tu nie ma żadnej VM. Cryptographic vulnerability to przestarzałe metody, słabe klucze lub źle skonfigurowane cipher suites, a misconfiguration to np. domyślne ustawienia, które reinstalacja by zresetowała.",
+      "tags": [
+        "firmware vulnerability"
+      ]
+    },
+    {
+      "id": "p08-005",
+      "module": "m08",
+      "lesson": "8.1",
+      "domain": 2,
+      "objective": "2.1",
+      "difficulty": 2,
+      "question": "Kancelaria obsługująca duże fuzje padła ofiarą exploita, którego nie wykrył ani antywirus, ani firewall. Producent atakowanego programu nie wiedział wcześniej o luce. Co NAJLEPIEJ wyjaśnia, dlaczego zabezpieczenia zawiodły?",
+      "options": [
+        "Firewall był ustawiony w trybie fail-open",
+        "Luka dotyczyła systemu w statusie end-of-life",
+        "Nie było sygnatur ani poprawek dla luki",
+        "Skaner podatności działał bez poświadczeń"
+      ],
+      "correct": 2,
+      "justification": "To zero-day: luka nieznana producentowi, więc nie istnieją dla niej sygnatury antywirusa ani poprawki, a tradycyjne zabezpieczenia są wobec niej często nieskuteczne. Takie luki są drogie, dlatego atakujący używają ich przeciw celom o wysokiej wartości, jak kancelaria od fuzji. Tryb fail-open firewalla i system end-of-life nie wynikają z opisu, a sposób działania skanera nie wpływa na to, czy exploit zostanie zablokowany.",
+      "tags": [
+        "zero-day"
+      ]
+    },
+    {
+      "id": "p08-006",
+      "module": "m08",
+      "lesson": "8.1",
+      "domain": 2,
+      "objective": "2.4",
+      "difficulty": 1,
+      "question": "Technik podłączył do sieci nową kamerę IP i zostawił fabryczne konto admin z hasłem admin. Jaki rodzaj podatności powstał?",
+      "options": [
+        "Misconfiguration",
+        "Zero-day vulnerability",
+        "Firmware vulnerability",
+        "Resource reuse"
+      ],
+      "correct": 0,
+      "justification": "Pozostawienie domyślnej konfiguracji, w tym fabrycznych poświadczeń, to klasyczna błędna konfiguracja (misconfiguration), jedna z najczęstszych przyczyn podatności sprzętu i oprogramowania. Firmware vulnerability to błąd w samym oprogramowaniu układowym. Zero-day to luka nieznana producentowi, a resource reuse dotyczy niewyczyszczonych zasobów w wirtualizacji.",
+      "tags": [
+        "misconfiguration",
+        "default configuration"
+      ]
+    },
+    {
+      "id": "p08-007",
+      "module": "m08",
+      "lesson": "8.1",
+      "domain": 2,
+      "objective": "2.4",
+      "difficulty": 2,
+      "question": "Audyt TLS wykazał, że serwer WWW obok nowoczesnych szyfrów nadal akceptuje cipher suites oparte na metodach uznanych już za niebezpieczne. Co NAJLEPIEJ usunie tę podatność?",
+      "options": [
+        "Wydłużenie ważności certyfikatu serwera",
+        "Przeniesienie HTTPS na niestandardowy port",
+        "Ukrycie wersji serwera w nagłówkach",
+        "Wyłączenie słabych cipher suites w konfiguracji"
+      ],
+      "correct": 3,
+      "justification": "Źle skonfigurowane cipher suites i metody uznane już za niebezpieczne to podatności kryptograficzne, a naprawą jest wyłączenie słabych szyfrów. Dłuższa ważność certyfikatu niczego nie poprawia, a nawet wydłuża ekspozycję klucza. Zmiana portu i ukrywanie wersji to tylko zaciemnianie, a słabe szyfry dalej byłyby negocjowane.",
+      "tags": [
+        "cryptographic vulnerability",
+        "cipher suites"
+      ]
+    },
+    {
+      "id": "p08-008",
+      "module": "m08",
+      "lesson": "8.1",
+      "domain": 2,
+      "objective": "2.4",
+      "difficulty": 1,
+      "question": "Pracownik zainstalował na służbowym Androidzie aplikację z pliku APK pobranego z F-Droid zamiast ze sklepu Google Play. Jak nazywa się ta praktyka?",
+      "options": [
+        "Rooting",
+        "Sideloading",
+        "Jailbreaking",
+        "Resource reuse"
+      ],
+      "correct": 1,
+      "justification": "Sideloading to instalowanie aplikacji spoza oficjalnego sklepu, np. z F-Droid lub z pliku APK. Rooting to zdobycie uprawnień root na Androidzie, a jailbreaking pełnego dostępu do iOS. Żadne z nich nie jest potrzebne do samej instalacji APK. Resource reuse to podatność wirtualizacji.",
+      "tags": [
+        "sideloading",
+        "mobile"
+      ]
+    },
+    {
+      "id": "p08-009",
+      "module": "m08",
+      "lesson": "8.1",
+      "domain": 2,
+      "objective": "2.4",
+      "difficulty": 3,
+      "question": "Zespół programistów bez zgody działu IT trzyma logi produkcyjne na prywatnym koncie darmowego SaaS do analizy logów. Które DWA ryzyka NAJBARDZIEJ wynikają z tej sytuacji? (Wybierz DWIE.)",
+      "options": [
+        "Ucieczka z maszyny wirtualnej u dostawcy",
+        "Brak monitoringu tych danych przez dział IT",
+        "Jailbreaking telefonów programistów",
+        "Kary za naruszenie wymogów compliance"
+      ],
+      "correct": [
+        1,
+        3
+      ],
+      "justification": "To shadow IT, a jego typowe ryzyka to m.in. brak monitoringu (IT nie widzi, gdzie są dane i kto ma dostęp) oraz kary za niezgodność z przepisami, bo dane produkcyjne trafiają poza kontrolowane środowisko. VM escape jest podatnością wirtualizacji niezwiązaną z tym, czy usługa jest zatwierdzona. Jailbreaking dotyczy urządzeń iOS, a nie użycia niezatwierdzonego SaaS.",
+      "tags": [
+        "shadow IT",
+        "compliance"
+      ]
+    },
+    {
+      "id": "p08-010",
+      "module": "m08",
+      "lesson": "8.2",
+      "domain": 2,
+      "objective": "2.4",
+      "difficulty": 2,
+      "question": "Dwa żądania wypłaty z tego samego konta przychodzą w tej samej milisekundzie. Oba sprawdzają saldo, zanim którekolwiek je zmniejszy, więc klient wypłaca dwa razy więcej, niż ma. Jaka to podatność?",
+      "options": [
+        "Race condition",
+        "Malicious update",
+        "Memory injection",
+        "Buffer overflow"
+      ],
+      "correct": 0,
+      "justification": "Race condition występuje, gdy wynik działania aplikacji zależy od kolejności i czasu zdarzeń, tu dwóch równoległych operacji na tym samym saldzie. Buffer overflow to zapis poza granicę bufora. Memory injection to wstrzyknięcie kodu do pamięci procesu, a malicious update to złośliwa aktualizacja oprogramowania.",
+      "tags": [
+        "race condition"
+      ]
+    },
+    {
+      "id": "p08-011",
+      "module": "m08",
+      "lesson": "8.2",
+      "domain": 2,
+      "objective": "2.4",
+      "difficulty": 2,
+      "question": "Atakujący przekazuje funkcji w usłudze sieciowej spreparowane dane, przepełnia stos i uruchamia dowolny kod, uzyskując powłokę na serwerze. Jaką podatność aplikacji wykorzystał?",
+      "options": [
+        "Race condition",
+        "Malicious update",
+        "Hardcoded secrets",
+        "Buffer overflow"
+      ],
+      "correct": 3,
+      "justification": "Przy buffer overflow atakujący przekazuje funkcji złośliwe dane, przepełnia stos i uruchamia dowolny kod, na przykład powłokę na serwerze. Race condition zależy od kolejności i czasu zdarzeń, malicious update to złośliwa aktualizacja, a hardcoded secrets to poświadczenia zapisane w kodzie.",
+      "tags": [
+        "buffer overflow",
+        "application vulnerabilities"
+      ]
+    },
+    {
+      "id": "p08-012",
+      "module": "m08",
+      "lesson": "8.2",
+      "domain": 2,
+      "objective": "2.4",
+      "difficulty": 3,
+      "question": "Oficjalny serwer aktualizacji producenta oprogramowania do monitoringu sieci rozesłał klientom poprawnie podpisaną wersję zawierającą backdoor. Który termin NAJLEPIEJ opisuje tę podatność?",
+      "options": [
+        "Race condition",
+        "Malicious update",
+        "Resource reuse",
+        "Memory injection"
+      ],
+      "correct": 1,
+      "justification": "Malicious update to aktualizacja, która przez zaufany kanał producenta dostarcza złośliwy kod, więc podpis i źródło wyglądają na prawidłowe. Memory injection to wstrzyknięcie kodu do pamięci procesu. Race condition dotyczy kolejności zdarzeń, a resource reuse niewyczyszczonych zasobów wirtualizacji.",
+      "tags": [
+        "malicious update"
+      ]
+    },
+    {
+      "id": "p08-013",
+      "module": "m08",
+      "lesson": "8.2",
+      "domain": 3,
+      "objective": "3.2",
+      "difficulty": 1,
+      "question": "Pracownik w ciągu sześciu lat przeszedł przez cztery działy. Za każdym razem dostawał nowe uprawnienia, a starych nikt mu nie odbierał. Jak nazywa się ten problem?",
+      "options": [
+        "Orphaned account",
+        "Token replay",
+        "Privilege creep",
+        "Credential leakage"
+      ],
+      "correct": 2,
+      "justification": "Privilege creep to stopniowe gromadzenie uprawnień, których użytkownik już nie potrzebuje. Orphaned account to konto bez właściciela, np. po odejściu pracownika, a ten pracownik nadal pracuje. Credential leakage to wyciek poświadczeń, a token replay ponowne użycie przechwyconego tokenu.",
+      "tags": [
+        "privilege creep",
+        "unmanaged credentials"
+      ]
+    },
+    {
+      "id": "p08-014",
+      "module": "m08",
+      "lesson": "8.2",
+      "domain": 2,
+      "objective": "2.4",
+      "difficulty": 3,
+      "question": "Nowy CISO dowiaduje się, że hasła kont serwisowych nie były zmieniane od lat, a nikt nie potrafi powiedzieć, ile takich kont istnieje i gdzie są używane. Co powinien zrobić NAJPIERW?",
+      "options": [
+        "Zastąpić wszystkie hasła tokenami krótkotrwałymi",
+        "Wymusić MFA dla wszystkich kont serwisowych",
+        "Włączyć automatyczną rotację wszystkich haseł",
+        "Wykonać credential discovery i inwentaryzację"
+      ],
+      "correct": 3,
+      "justification": "Nie da się rotować ani zabezpieczać poświadczeń, o których się nie wie, więc pierwszym krokiem jest credential discovery i inventory. Automatyczna rotacja, MFA i krótkotrwałe tokeny to dobre strategie, ale najpierw trzeba wiedzieć, które konta istnieją i od czego zależą. Inaczej rotacja może zatrzymać usługi.",
+      "tags": [
+        "unmanaged credentials",
+        "credential inventory"
+      ]
+    },
+    {
+      "id": "p08-015",
+      "module": "m08",
+      "lesson": "8.2",
+      "domain": 2,
+      "objective": "2.4",
+      "difficulty": 2,
+      "question": "Awaria Microsoft Entra ID uniemożliwiła pracownikom logowanie do czterdziestu aplikacji SaaS jednocześnie. Którą podatność dostawców tożsamości pokazał ten incydent?",
+      "options": [
+        "Single point of failure",
+        "Role mapping errors",
+        "Overly broad trust relationships",
+        "Weak session management"
+      ],
+      "correct": 0,
+      "justification": "IdP obsługuje uwierzytelnianie wielu aplikacji naraz, więc gdy przestaje działać, stają wszystkie naraz. To klasyczny single point of failure. Błędy mapowania ról prowadzą do eskalacji uprawnień. Słabe zarządzanie sesją ułatwia przejęcie sesji, a zbyt szerokie relacje zaufania otwierają dostęp zbyt wielu podmiotom, ale żadne z nich nie opisuje awarii dostępności.",
+      "tags": [
+        "IdP",
+        "single point of failure"
+      ]
+    },
+    {
+      "id": "p08-016",
+      "module": "m08",
+      "lesson": "8.2",
+      "domain": 2,
+      "objective": "2.4",
+      "difficulty": 3,
+      "question": "Atakujący kradnie z przeglądarki ofiary token sesji wystawiony przez IdP i używa go na własnym komputerze. Uzyskuje dostęp do aplikacji bez podawania hasła i bez MFA. Jaka to podatność?",
+      "options": [
+        "Third-party integration risk",
+        "Misconfigured authentication policy",
+        "Token theft and replay attacks",
+        "Insufficient logging and monitoring"
+      ],
+      "correct": 2,
+      "justification": "Po uwierzytelnieniu aplikacja ufa podpisanemu tokenowi, więc skradziony i odtworzony token pozwala ominąć hasło i MFA. Ryzyko integracji z podmiotem trzecim dotyczy podłączonych usług. Brak logowania utrudnia wykrycie, ale nie jest samym mechanizmem ataku. Źle skonfigurowane polityki uwierzytelniania to np. brak wymagania MFA, a tu MFA było wymagane.",
+      "tags": [
+        "IdP",
+        "token replay"
+      ]
+    },
+    {
+      "id": "p08-017",
+      "module": "m08",
+      "lesson": "8.2",
+      "domain": 2,
+      "objective": "2.4",
+      "difficulty": 2,
+      "question": "Przegląd kodu wykazał blok catch(Exception), który przechwytuje wszystkie błędy i po cichu kontynuuje działanie bez żadnego wpisu w logach. Co NAJLEPIEJ poprawi ten fragment?",
+      "options": [
+        "Pokazywanie użytkownikowi pełnej treści błędu",
+        "Łapanie konkretnych wyjątków i ich logowanie",
+        "Przeniesienie haseł do pliku konfiguracyjnego",
+        "Usunięcie obsługi wyjątków z całego modułu"
+      ],
+      "correct": 1,
+      "justification": "Bezpieczna obsługa wyjątków polega na łapaniu konkretnych wyjątków, bezpiecznym logowaniu błędów i centralnym monitoringu, a użytkownik widzi tylko ogólny komunikat. Pokazywanie pełnego błędu ujawnia szczegóły atakującemu. Usunięcie obsługi wyjątków spowoduje awarie aplikacji. Przeniesienie haseł dotyczy hardcoded secrets, a nie obsługi błędów.",
+      "tags": [
+        "exception handling",
+        "secure coding"
+      ]
+    },
+    {
+      "id": "p08-018",
+      "module": "m08",
+      "lesson": "8.2",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 2,
+      "question": "Zespół chce zapobiec temu, by plik .env z hasłami do bazy przypadkiem trafił do repozytorium Git przy kolejnym commicie. Co NAJLEPIEJ to zapewni?",
+      "options": [
+        "Zmienić nazwę pliku na mniej oczywistą dla atakującego",
+        "Przenieść hasła do komentarzy w kodzie źródłowym",
+        "Wyłączyć plik z repozytorium i trzymać hasła w sejfie",
+        "Rotować hasła do bazy po każdym commicie do repo"
+      ],
+      "correct": 2,
+      "justification": "Przeciw hardcoded secrets działa m.in. pominięcie wrażliwych plików w kontroli wersji i bezpieczne przechowywanie sekretów. Rotacja haseł ogranicza skutki wycieku, ale nie zatrzymuje pliku przed commitem. Zmiana nazwy pliku to tylko zaciemnianie, a hasła w komentarzach to nadal sekret zapisany w kodzie.",
+      "tags": [
+        "hardcoded secrets",
+        "version control"
+      ]
+    },
+    {
+      "id": "p08-019",
+      "module": "m08",
+      "lesson": "8.2",
+      "domain": 2,
+      "objective": "2.4",
+      "difficulty": 2,
+      "question": "Atakujący publikuje w publicznym rejestrze npm paczkę o nazwie łudząco podobnej do popularnej biblioteki. Kilka projektów firmy instaluje ją przez literówkę w pliku zależności. Jaka to podatność repozytorium kodu?",
+      "options": [
+        "Hardcoded secrets",
+        "Race condition",
+        "Resource reuse",
+        "Dependency attack"
+      ],
+      "correct": 3,
+      "justification": "Dependency attack polega na wprowadzeniu złośliwego kodu przez zależności, z których korzysta projekt, np. przez paczkę o podobnej nazwie. Hardcoded secrets to poświadczenia zapisane w kodzie. Race condition dotyczy kolejności zdarzeń, a resource reuse niewyczyszczonych zasobów wirtualizacji.",
+      "tags": [
+        "dependency attack",
+        "code repository"
+      ]
+    },
+    {
+      "id": "p08-020",
+      "module": "m08",
+      "lesson": "8.2",
+      "domain": 2,
+      "objective": "2.4",
+      "difficulty": 2,
+      "question": "Audytor musi przez 24 godziny pobrać jeden raport z prywatnego bucketu obiektowego w chmurze. Które rozwiązanie NAJLEPIEJ to umożliwi, nie osłabiając zabezpieczeń?",
+      "options": [
+        "Wyłączenie szyfrowania wybranego obiektu",
+        "Presigned URL ważny przez 24 godziny",
+        "Włączenie publicznego dostępu do bucketu",
+        "Przekazanie kluczy dostępu konta root"
+      ],
+      "correct": 1,
+      "justification": "Presigned URL daje czasowy dostęp do konkretnego obiektu bez otwierania całego bucketu i służy właśnie do takiego tymczasowego udostępniania. Publiczny dostęp to główna podatność public object storage. Klucze konta root łamią least privilege, a wyłączenie szyfrowania tylko osłabia ochronę danych.",
+      "tags": [
+        "public object storage",
+        "presigned URL"
+      ]
+    },
+    {
+      "id": "p08-021",
+      "module": "m08",
+      "lesson": "8.2",
+      "domain": 4,
+      "objective": "4.3",
+      "difficulty": 2,
+      "question": "Przed audytem zespół porównuje ustawienia firewalli, serwerów i usług chmurowych z zatwierdzonymi bazowymi konfiguracjami. Którą praktykę oceny wykonuje?",
+      "options": [
+        "Configuration assessment",
+        "Cryptographic analysis",
+        "Documentation review",
+        "Source code analysis"
+      ],
+      "correct": 0,
+      "justification": "Configuration assessment to porównanie ustawień systemów i usług ze wzorcem. Source code analysis bada kod aplikacji. Cryptographic analysis sprawdza algorytmy, klucze i szyfry. Documentation review analizuje dokumentację, a nie rzeczywistą konfigurację urządzeń.",
+      "tags": [
+        "evaluation scope",
+        "configuration assessment"
+      ]
+    },
+    {
+      "id": "p08-022",
+      "module": "m08",
+      "lesson": "8.2",
+      "domain": 2,
+      "objective": "2.5",
+      "difficulty": 3,
+      "question": "Zalogowany do banku internetowego klient otwiera stronę atakującego. Strona w tle wysyła do banku żądanie przelewu, a przeglądarka dołącza do niego ciasteczko sesji klienta. Jaki to atak?",
+      "options": [
+        "Memory injection attack",
+        "Cross-site request forgery",
+        "SQL injection attack",
+        "Cross-site scripting attack"
+      ],
+      "correct": 1,
+      "justification": "CSRF wysyła z przeglądarki ofiary konkretne żądanie do aplikacji i wykorzystuje to, że przeglądarka automatycznie dołącza ciasteczka. XSS uruchamia dowolny skrypt w kontekście zaufanej strony, a tu żaden skrypt nie trafia na stronę banku. SQLi wstrzykuje zapytania do bazy, a memory injection kod do pamięci procesu.",
+      "tags": [
+        "CSRF",
+        "web application attacks"
+      ]
+    },
+    {
+      "id": "p08-023",
+      "module": "m08",
+      "lesson": "8.2",
+      "domain": 3,
+      "objective": "3.2",
+      "difficulty": 2,
+      "question": "Firma chce widzieć, z jakich aplikacji SaaS korzystają pracownicy, i egzekwować polityki bezpieczeństwa między użytkownikami a usługami chmurowymi. Które rozwiązanie NAJLEPIEJ to zapewni?",
+      "options": [
+        "Security Content Automation Protocol",
+        "Software bill of materials (SBOM)",
+        "Information Sharing and Analysis Center",
+        "Cloud access security broker (CASB)"
+      ],
+      "correct": 3,
+      "justification": "CASB pośredniczy między użytkownikami a usługami chmurowymi (jako forward proxy, reverse proxy lub przez API) i egzekwuje polityki. SBOM to spis komponentów oprogramowania. SCAP to framework NIST dla skanowania podatności, a ISAC to organizacja wymiany informacji o zagrożeniach.",
+      "tags": [
+        "CASB",
+        "cloud"
+      ]
+    },
+    {
+      "id": "p08-024",
+      "module": "m08",
+      "lesson": "8.2",
+      "domain": 2,
+      "objective": "2.3",
+      "difficulty": 3,
+      "question": "Przełączniki kupione od podwykonawcy dotarły z oprogramowaniem firmware zmodyfikowanym w fabryce, które wysyła kopie ruchu na zewnętrzny serwer. Sprzęt zamówiono zgodnie z procedurą zakupową. Który termin NAJLEPIEJ opisuje to zagrożenie?",
+      "options": [
+        "Supply chain compromise",
+        "Shadow IT",
+        "Resource reuse vulnerability",
+        "Rogue device"
+      ],
+      "correct": 0,
+      "justification": "Ryzyko wprowadzone do produktu podczas produkcji lub dystrybucji, tu u dostawcy sprzętu, to podatność łańcucha dostaw. Rogue device to nieautoryzowany sprzęt, a te przełączniki kupiono legalnie. Shadow IT to używanie sprzętu i usług bez zgody IT. Resource reuse dotyczy niewyczyszczonych zasobów wirtualizacji.",
+      "tags": [
+        "supply chain",
+        "hardware suppliers"
+      ]
+    },
+    {
+      "id": "p08-025",
+      "module": "m08",
+      "lesson": "8.3",
+      "domain": 4,
+      "objective": "4.3",
+      "difficulty": 2,
+      "question": "Firma chce się dowiedzieć, jakie podatności zobaczy zewnętrzny atakujący, który nie ma żadnego konta w jej systemach. Jaki skan NAJLEPIEJ to odwzoruje?",
+      "options": [
+        "Software composition analysis",
+        "Source code review",
+        "Non-credentialed scan",
+        "Credentialed scan"
+      ],
+      "correct": 2,
+      "justification": "Skan bez poświadczeń pokazuje systemy tak, jak widzi je zewnętrzny atakujący bez uprawnień. Skan z poświadczeniami pokazuje widok insidera lub przejętego konta. Przegląd kodu i SCA dotyczą aplikacji i jej komponentów, a nie widoku z sieci.",
+      "tags": [
+        "non-credentialed scan",
+        "vulnerability scanning"
+      ]
+    },
+    {
+      "id": "p08-026",
+      "module": "m08",
+      "lesson": "8.3",
+      "domain": 4,
+      "objective": "4.3",
+      "difficulty": 2,
+      "question": "Aplikacja firmy korzysta z ponad trzystu bibliotek open source. Zespół chce automatycznie wykrywać znane podatności w tym kodzie firm trzecich przy każdym buildzie. Które narzędzie NAJLEPIEJ do tego służy?",
+      "options": [
+        "Software composition analysis",
+        "Network vulnerability scanner",
+        "Manual source code review",
+        "Unknown environment pentest"
+      ],
+      "correct": 0,
+      "justification": "Narzędzia SCA są częścią package monitoring i wykrywają znane podatności w komponentach firm trzecich. Skaner sieciowy, jak Nessus czy OpenVAS, bada hosty i usługi, a nie zależności w kodzie. Ręczny przegląd kodu nie skaluje się na setki bibliotek przy każdym buildzie, a pentest to okresowa ocena, nie automat w pipeline.",
+      "tags": [
+        "SCA",
+        "package monitoring"
+      ]
+    },
+    {
+      "id": "p08-027",
+      "module": "m08",
+      "lesson": "8.3",
+      "domain": 4,
+      "objective": "4.3",
+      "difficulty": 3,
+      "question": "Zespół chce przed wdrożeniem znaleźć błędy logiki biznesowej i niebezpieczne praktyki programistyczne we własnym, autorskim module płatności. Która metoda NAJLEPIEJ się do tego nadaje?",
+      "options": [
+        "Software composition analysis",
+        "Non-credentialed scan",
+        "Threat feed subscription",
+        "Source code review"
+      ],
+      "correct": 3,
+      "justification": "Source code review to przegląd kodu aplikacji pod kątem podatności, niebezpiecznych praktyk i błędów logiki. SCA bada komponenty firm trzecich, a nie autorski kod. Skan bez poświadczeń nie widzi logiki biznesowej, a threat feeds informują o zagrożeniach zewnętrznych.",
+      "tags": [
+        "source code review",
+        "application scanning"
+      ]
+    },
+    {
+      "id": "p08-028",
+      "module": "m08",
+      "lesson": "8.3",
+      "domain": 2,
+      "objective": "2.1",
+      "difficulty": 1,
+      "question": "Szpital chce regularnie wymieniać informacje o nowych zagrożeniach i podatnościach z innymi placówkami ochrony zdrowia. Do jakiego typu organizacji powinien dołączyć?",
+      "options": [
+        "Responsible disclosure program",
+        "Security Content Automation Protocol (SCAP)",
+        "Information Sharing and Analysis Center",
+        "Cloud access security broker"
+      ],
+      "correct": 2,
+      "justification": "ISAC to sektorowa organizacja wymiany informacji, w której podmioty z jednej branży dzielą się danymi o zagrożeniach. Program responsible disclosure dotyczy zgłaszania luk do producenta. SCAP to framework NIST do skanowania, a CASB kontroluje dostęp do usług chmurowych.",
+      "tags": [
+        "ISAC",
+        "threat intelligence"
+      ]
+    },
+    {
+      "id": "p08-029",
+      "module": "m08",
+      "lesson": "8.3",
+      "domain": 2,
+      "objective": "2.1",
+      "difficulty": 2,
+      "question": "Analityk przed oceną ryzyka zbiera publicznie dostępne informacje o firmie z wpisów pracowników w mediach społecznościowych, forów branżowych i ogłoszeń o pracy. Jak nazywa się ta metoda?",
+      "options": [
+        "Proprietary threat feed",
+        "Open-source intelligence",
+        "Credentialed scan",
+        "Penetration testing"
+      ],
+      "correct": 1,
+      "justification": "Open-source intelligence (OSINT) to zbieranie i analiza publicznie dostępnych informacji, na przykład z mediów społecznościowych, forów i blogów. Proprietary threat feed to płatne źródło informacji o zagrożeniach od dostawcy, a nie dane o konkretnej firmie. Credentialed scan i penetration testing aktywnie badają systemy, a nie publiczne źródła.",
+      "tags": [
+        "OSINT",
+        "intelligence sources"
+      ]
+    },
+    {
+      "id": "p08-030",
+      "module": "m08",
+      "lesson": "8.3",
+      "domain": 2,
+      "objective": "2.1",
+      "difficulty": 3,
+      "question": "Analityk threat intelligence znajduje forum handlu danymi dostępne wyłącznie przez przeglądarkę Tor pod adresem .onion. Który termin NAJLEPIEJ opisuje to forum?",
+      "options": [
+        "Deep web",
+        "Dark web",
+        "Dark net",
+        "Surface web"
+      ],
+      "correct": 1,
+      "justification": "Dark web to strony, treści i usługi dostępne tylko przez dark net, czyli tu forum dostępne przez Tor. Dark net to sama sieć nakładkowa (Tor, Freenet, I2P), a nie treść na niej. Deep web to każda część WWW nieindeksowana przez wyszukiwarki, także zwykłe panele po zalogowaniu. Surface web jest indeksowany i dostępny zwykłą przeglądarką.",
+      "tags": [
+        "dark web",
+        "dark net"
+      ]
+    },
+    {
+      "id": "p08-031",
+      "module": "m08",
+      "lesson": "8.3",
+      "domain": 5,
+      "objective": "5.5",
+      "difficulty": 1,
+      "question": "Firma zleca test penetracyjny, w którym testerzy dostają tylko nazwę firmy, bez adresów IP, kont i dokumentacji. Jaki to rodzaj testu?",
+      "options": [
+        "Credentialed scan",
+        "Partially known environment",
+        "Known environment",
+        "Unknown environment"
+      ],
+      "correct": 3,
+      "justification": "Unknown environment (dawniej black box) to test bez informacji o środowisku, jak u zewnętrznego atakującego. Known environment daje testerom pełną wiedzę, a partially known część informacji. Credentialed scan to skan podatności z kontem, a nie rodzaj testu penetracyjnego.",
+      "tags": [
+        "penetration testing",
+        "unknown environment"
+      ]
+    },
+    {
+      "id": "p08-032",
+      "module": "m08",
+      "lesson": "8.3",
+      "domain": 4,
+      "objective": "4.3",
+      "difficulty": 1,
+      "question": "Producent oprogramowania chce zachęcić niezależnych badaczy do zgłaszania znalezionych luk w zamian za nagrody pieniężne. Którą metodę NAJLEPIEJ wdrożyć?",
+      "options": [
+        "Known environment test",
+        "Security audit",
+        "Bug bounty program",
+        "Threat feed subscription"
+      ],
+      "correct": 2,
+      "justification": "Bug bounty to program, w którym organizacja nagradza za odkrywanie i zgłaszanie podatności. Audyt porównuje stan bezpieczeństwa organizacji ze standardami. Test known environment wykonuje zlecony zespół z pełną wiedzą, a threat feed dostarcza informacji o zagrożeniach, nie zgłoszeń luk.",
+      "tags": [
+        "bug bounty"
+      ]
+    },
+    {
+      "id": "p08-033",
+      "module": "m08",
+      "lesson": "8.4",
+      "domain": 4,
+      "objective": "4.4",
+      "difficulty": 2,
+      "question": "Który framework NIST określa przyjęte praktyki skanowania podatności?",
+      "options": [
+        "Security Content Automation Protocol",
+        "Common Vulnerabilities and Exposures (CVE)",
+        "National Vulnerability Database (NVD)",
+        "Common Vulnerability Scoring System (CVSS)"
+      ],
+      "correct": 0,
+      "justification": "SCAP to framework NIST określający przyjęte praktyki skanowania podatności. CVSS to system oceny powagi luk, CVE to słownik podatności w opublikowanych systemach i aplikacjach, a NVD to krajowa baza podatności.",
+      "tags": [
+        "SCAP",
+        "NIST"
+      ]
+    },
+    {
+      "id": "p08-034",
+      "module": "m08",
+      "lesson": "8.4",
+      "domain": 2,
+      "objective": "2.1",
+      "difficulty": 1,
+      "question": "Analityk chce w raporcie dla zespołu serwerów jednoznacznie wskazać konkretną, publicznie znaną lukę w OpenSSH. Czego NAJLEPIEJ użyć?",
+      "options": [
+        "Profilu skanu SCAP",
+        "Identyfikatora CVE",
+        "Wyniku bazowego CVSS",
+        "Kategorii powagi luki"
+      ],
+      "correct": 1,
+      "justification": "CVE to słownik podatności z unikalnymi identyfikatorami, więc pozwala jednoznacznie wskazać lukę. Wynik CVSS opisuje powagę, ale wiele luk ma ten sam wynik i tę samą kategorię powagi. SCAP to framework praktyk skanowania, a nie identyfikator luki.",
+      "tags": [
+        "CVE"
+      ]
+    },
+    {
+      "id": "p08-035",
+      "module": "m08",
+      "lesson": "8.4",
+      "domain": 2,
+      "objective": "2.1",
+      "difficulty": 1,
+      "question": "Skaner zgłasza lukę z wynikiem bazowym CVSS 4.0. Do której kategorii powagi ją przypisać?",
+      "options": [
+        "Low",
+        "High",
+        "Critical",
+        "Medium"
+      ],
+      "correct": 3,
+      "justification": "W skali CVSS wynik od 4.0 to Medium, od 0.1 Low, od 7.0 High, a od 9.0 Critical. Wynik dokładnie 4.0 leży więc na dolnej granicy kategorii Medium.",
+      "tags": [
+        "CVSS"
+      ]
+    },
+    {
+      "id": "p08-036",
+      "module": "m08",
+      "lesson": "8.4",
+      "domain": 4,
+      "objective": "4.3",
+      "difficulty": 1,
+      "question": "Skaner nie zgłosił na serwerze podatności, którą miesiąc później wykorzystał atakujący. Jak nazywa się taki wynik skanu?",
+      "options": [
+        "True positive",
+        "True negative",
+        "False negative",
+        "False positive"
+      ],
+      "correct": 2,
+      "justification": "False negative to podatność, która istnieje, ale skan jej nie wykrył. False positive to błędne zgłoszenie luki, której nie ma. True positive to poprawnie wykryta luka, a true negative poprawny brak zgłoszenia przy braku luki.",
+      "tags": [
+        "false negative",
+        "vulnerability scanning"
+      ]
+    },
+    {
+      "id": "p08-037",
+      "module": "m08",
+      "lesson": "8.4",
+      "domain": 4,
+      "objective": "4.3",
+      "difficulty": 2,
+      "question": "Skaner znalazł tę samą lukę z CVSS 8.1 na dwóch hostach: na serwerze WWW dostępnym z internetu i na stacji w odizolowanym laboratorium bez połączenia z siecią. Który host należy naprawić NAJPIERW?",
+      "options": [
+        "Serwer WWW dostępny z internetu",
+        "Stację w odizolowanym laboratorium",
+        "Oba hosty mają identyczny priorytet",
+        "Host wykryty wcześniej przez skaner"
+      ],
+      "correct": 0,
+      "justification": "Analiza podatności uwzględnia exposure factors i zmienne środowiskowe, a nie tylko wynik bazowy. Serwer dostępny z internetu jest znacznie bardziej narażony niż odizolowana stacja. Taki sam CVSS nie oznacza takiego samego priorytetu, a kolejność wykrycia nie mówi nic o ryzyku.",
+      "tags": [
+        "vulnerability analysis",
+        "exposure factor",
+        "prioritization"
+      ]
+    },
+    {
+      "id": "p08-038",
+      "module": "m08",
+      "lesson": "8.4",
+      "domain": 4,
+      "objective": "4.3",
+      "difficulty": 3,
+      "question": "Poprawka dla systemu testowego wymagałaby przebudowy całej aplikacji, a ryzyko jest niskie. Kierownictwo podpisuje dokument, w którym formalnie akceptuje, że luka nie zostanie usunięta przez rok. Którą praktykę stosuje?",
+      "options": [
+        "Segmentation",
+        "Compensating control",
+        "Cybersecurity insurance",
+        "Exception"
+      ],
+      "correct": 3,
+      "justification": "Exceptions and exemptions to formalnie udokumentowana zgoda na pozostawienie luki, zwykle na określony czas. Compensating control i segmentation to dodatkowe zabezpieczenia ograniczające ryzyko, a tu żadnej nowej kontroli nie wdrożono. Ubezpieczenie przenosi skutki finansowe, a nie dokumentuje odstępstwa od naprawy.",
+      "tags": [
+        "exception",
+        "remediation"
+      ]
+    },
+    {
+      "id": "p08-039",
+      "module": "m08",
+      "lesson": "8.4",
+      "domain": 4,
+      "objective": "4.3",
+      "difficulty": 2,
+      "question": "Administrator zakończył wdrażanie poprawki na serwerach aplikacyjnych. Które DWIE czynności należą do walidacji tej remediacji? (Wybierz DWIE.)",
+      "options": [
+        "Ponowny skan podatności",
+        "Wykupienie cybersecurity insurance",
+        "Audyt konfiguracji serwerów",
+        "Segmentacja sieci serwerów"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "justification": "Walidacja remediacji to sprawdzenie, czy luka naprawdę zniknęła: re-scanning, auditing i verification. Ubezpieczenie i segmentacja to osobne praktyki remediacji, które zarządzają ryzykiem, ale nie potwierdzają skuteczności poprawki.",
+      "tags": [
+        "validation",
+        "re-scanning",
+        "auditing"
+      ]
+    },
+    {
+      "id": "p08-040",
+      "module": "m08",
+      "lesson": "8.4",
+      "domain": 4,
+      "objective": "4.3",
+      "difficulty": 2,
+      "question": "Pentester firmy podczas testu znalazł nieznaną lukę w oprogramowaniu zewnętrznego dostawcy. Jak NAJLEPIEJ postąpić zgodnie z dobrymi praktykami raportowania?",
+      "options": [
+        "Zgłosić ją dostawcy jako responsible disclosure",
+        "Od razu opublikować exploit na forum branżowym",
+        "Sprzedać informację o luce brokerowi exploitów",
+        "Zapisać ją tylko w notatkach własnego zespołu"
+      ],
+      "correct": 0,
+      "justification": "Responsible disclosure polega na poufnym zgłoszeniu luki producentowi, aby mógł ją naprawić przed publikacją. Korzystają na tym wszyscy użytkownicy. Natychmiastowa publikacja exploita daje atakującym przewagę. Sprzedaż brokerowi jest nieetyczna, a zatajenie luki zostawia innych klientów bez ochrony.",
+      "tags": [
+        "responsible disclosure",
+        "reporting"
+      ]
+    },
+    {
+      "id": "p08-041",
+      "module": "m08",
+      "lesson": "8.5",
+      "domain": 2,
+      "objective": "2.6",
+      "difficulty": 3,
+      "question": "Atakujący dopisuje do pliku malware duże sekcje nieszkodliwego kodu, aż klasyfikator ML w EDR uznaje plik za bezpieczny. Zbiór uczący modelu nie został zmieniony. Jaki to atak?",
+      "options": [
+        "Training data poisoning",
+        "Prompt injection",
+        "AI evasion attack",
+        "Jailbreaking"
+      ],
+      "correct": 2,
+      "justification": "AI evasion polega na takim zmodyfikowaniu danych wejściowych, by model błędnie sklasyfikował złośliwy plik jako bezpieczny. Poisoning zmienia dane uczące, a tu zbiór uczący jest nietknięty. Prompt injection i jailbreaking dotyczą poleceń wysyłanych do modeli językowych, a nie klasyfikatorów plików.",
+      "tags": [
+        "AI evasion",
+        "machine learning"
+      ]
+    },
+    {
+      "id": "p08-042",
+      "module": "m08",
+      "lesson": "8.5",
+      "domain": 2,
+      "objective": "2.6",
+      "difficulty": 3,
+      "question": "Użytkownik firmowego asystenta AI prosi go o odegranie roli postaci bez żadnych ograniczeń, aby uzyskać instrukcje, których polityka narzędzia wprost zabrania. Jak NAJLEPIEJ nazwać tę technikę?",
+      "options": [
+        "Data poisoning",
+        "Jailbreaking",
+        "AI evasion attack",
+        "Session hijacking"
+      ],
+      "correct": 1,
+      "justification": "Jailbreaking to próba obejścia polityk bezpieczeństwa narzędzia AI poleceniami, aby wymusić niedozwoloną odpowiedź, np. przez odgrywanie ról. Session hijacking to kradzież poświadczeń sesji innej osoby. AI evasion zmienia dane wejściowe, by model coś źle sklasyfikował, a poisoning dotyczy danych uczących.",
+      "tags": [
+        "jailbreaking",
+        "LLM"
+      ]
+    },
+    {
+      "id": "p08-043",
+      "module": "m08",
+      "lesson": "8.5",
+      "domain": 2,
+      "objective": "2.6",
+      "difficulty": 2,
+      "question": "Model AI do oceny ryzyka alertów systematycznie zawyża wyniki dla logowań z jednego kraju, bo dane uczące pochodziły głównie z incydentów w tym regionie. Jak nazywa się ten problem?",
+      "options": [
+        "Prompt injection",
+        "Algorithmic bias",
+        "Hallucination",
+        "Baseline drift"
+      ],
+      "correct": 1,
+      "justification": "Algorithmic bias to stronnicze decyzje AI, które wynikają z wadliwych lub niereprezentatywnych danych uczących. Dotyczy to także scoringu alertów. Hallucination to wymyślanie nieprawdziwych informacji. Baseline drift to przesuwanie się wzorca normalnego zachowania, a prompt injection to manipulowanie poleceniami.",
+      "tags": [
+        "bias",
+        "training data"
+      ]
+    },
+    {
+      "id": "p08-044",
+      "module": "m08",
+      "lesson": "8.5",
+      "domain": 2,
+      "objective": "2.6",
+      "difficulty": 1,
+      "question": "Bank musi wyjaśnić klientowi i regulatorowi, dlaczego model AI odrzucił jego wniosek kredytowy. Której cechy systemu AI to wymaga?",
+      "options": [
+        "Data minimization",
+        "Adversarial testing",
+        "AI explainability",
+        "Human out of the loop"
+      ],
+      "correct": 2,
+      "justification": "AI explainability to zdolność zrozumienia, jak i dlaczego system AI podjął decyzję, co ma szczególne znaczenie w decyzjach finansowych, prawnych i medycznych. Human out of the loop oznacza brak nadzoru, czyli coś odwrotnego. Minimalizacja danych dotyczy prywatności, a adversarial testing odporności modelu.",
+      "tags": [
+        "explainability"
+      ]
+    },
+    {
+      "id": "p08-045",
+      "module": "m08",
+      "lesson": "8.5",
+      "domain": 2,
+      "objective": "2.6",
+      "difficulty": 2,
+      "question": "Zespół ML obawia się, że ktoś wprowadzi zmanipulowane rekordy do zbioru, na którym trenowany jest model wykrywania fraudów. Które DWA działania NAJLEPIEJ ograniczą to ryzyko? (Wybierz DWIE.)",
+      "options": [
+        "Krótsze tokeny sesji klientów banku",
+        "Wyłączenie logowania predykcji modelu",
+        "Walidacja danych przed treningiem",
+        "Kontrola dostępu do zbiorów uczących"
+      ],
+      "correct": [
+        2,
+        3
+      ],
+      "justification": "Przeciw poisoning działają m.in. data validation i access controls, bo ograniczają, kto może zmienić dane i co do nich trafi. Krótsze tokeny sesji klientów dotyczą przejmowania sesji, a nie danych uczących. Wyłączenie logowania utrudnia wykrycie anomalii, więc zwiększa ryzyko.",
+      "tags": [
+        "poisoning",
+        "data validation",
+        "access controls"
+      ]
+    },
+    {
+      "id": "p08-046",
+      "module": "m08",
+      "lesson": "8.5",
+      "domain": 2,
+      "objective": "2.6",
+      "difficulty": 2,
+      "question": "Pracownicy działu prawnego wklejają treść umów klientów do publicznego chatbota AI, aby je streścić. Co NAJLEPIEJ ograniczy ryzyko wycieku tych danych?",
+      "options": [
+        "DLP dla danych wysyłanych do usług AI",
+        "Przejście na tryb human out of the loop",
+        "Adversarial testing publicznego chatbota",
+        "Częstszy retraining modelu dostawcy"
+      ],
+      "correct": 0,
+      "justification": "Dane wpisywane przez użytkowników mogą ujawnić poufne informacje. Pomagają tu m.in. DLP, klasyfikacja danych i ograniczanie ekspozycji wrażliwych danych. Retraining i adversarial testing dotyczą jakości modelu, nie tego, co pracownik do niego wysyła. Human out of the loop tylko usuwa nadzór.",
+      "tags": [
+        "DLP",
+        "data privacy"
+      ]
+    },
+    {
+      "id": "p08-047",
+      "module": "m08",
+      "lesson": "8.5",
+      "domain": 2,
+      "objective": "2.5",
+      "difficulty": 1,
+      "question": "Dyrektor finansowa ma wideorozmowę z prezesem, który pilnie żąda przelewu. Później okazuje się, że twarz i głos prezesa zostały wygenerowane przez AI. Jak nazywa się ten atak?",
+      "options": [
+        "Training data poisoning",
+        "AI-assisted malware development",
+        "Automated vulnerability discovery",
+        "Deepfake impersonation"
+      ],
+      "correct": 3,
+      "justification": "Deepfake impersonation to podszywanie się pod konkretną osobę za pomocą wygenerowanego przez AI obrazu lub głosu. Automatyczne wyszukiwanie podatności i tworzenie malware z pomocą AI to inne złośliwe zastosowania AI. Poisoning to atak na dane uczące modelu.",
+      "tags": [
+        "deepfake",
+        "social engineering"
+      ]
+    },
+    {
+      "id": "p08-048",
+      "module": "m08",
+      "lesson": "8.5",
+      "domain": 2,
+      "objective": "2.6",
+      "difficulty": 2,
+      "question": "Przed wdrożeniem nowej wersji modelu wykrywającego oszustwa zespół chce sprawdzić, czy przestępcy nie oszukają go spreparowanymi transakcjami. Co NAJLEPIEJ to zweryfikuje?",
+      "options": [
+        "Zwiększenie uprawnień konta modelu",
+        "Przejście na nadzór human out of the loop",
+        "Test dokładności na zbiorze adversarial",
+        "Wyłączenie logowania jego predykcji"
+      ],
+      "correct": 2,
+      "justification": "Systemy predykcyjne sprawdza się pod kątem dokładności na izolowanych i adversarial zbiorach danych, czyli na danych spreparowanych tak, by oszukać model. Szersze uprawnienia łamią least privilege. Wyłączenie logowania i brak nadzoru człowieka zmniejszają szansę wykrycia błędów.",
+      "tags": [
+        "predictive analysis",
+        "adversarial testing"
+      ]
+    },
+    {
+      "id": "p08-049",
+      "module": "m08",
+      "lesson": "8.5",
+      "domain": 2,
+      "objective": "2.6",
+      "difficulty": 2,
+      "question": "Atakujący przez kilka tygodni stopniowo zwiększa ilość danych wysyłanych z przejętego serwera, tak że system AI do wykrywania anomalii zaczyna traktować to jako normę. Jakie ryzyko wykorzystuje?",
+      "options": [
+        "Baseline drift",
+        "Jailbreaking",
+        "Resource reuse",
+        "Hallucination"
+      ],
+      "correct": 0,
+      "justification": "Baseline drift to przesunięcie wyuczonego wzorca normalnego zachowania, a atakujący celowo zmieniają zachowanie stopniowo, aby uniknąć wykrycia. Hallucination to wymyślanie faktów przez AI. Jailbreaking obchodzi polityki narzędzia AI, a resource reuse dotyczy wirtualizacji.",
+      "tags": [
+        "AI-augmented baseline",
+        "baseline drift"
+      ]
+    },
+    {
+      "id": "p08-050",
+      "module": "m08",
+      "lesson": "8.5",
+      "domain": 2,
+      "objective": "2.6",
+      "difficulty": 2,
+      "question": "Firmowy chatbot HR odpowiada każdemu pracownikowi, ile zarabiają jego koledzy, bo ma dostęp do całej bazy płac. Co NAJLEPIEJ usunie ten problem?",
+      "options": [
+        "Dodanie danych z różnorodnych źródeł",
+        "Regularny retraining modelu chatbota",
+        "Testy adversarial na zbiorze uczącym",
+        "Ograniczenia dostępu oparte na RBAC"
+      ],
+      "correct": 3,
+      "justification": "Chatbot powinien działać z ograniczeniami RBAC, czyli udostępniać użytkownikowi tylko dane wynikające z jego roli. Retraining, różnorodne źródła danych i testy adversarial poprawiają jakość i odporność modelu, ale nie zmieniają tego, do jakich danych chatbot ma dostęp.",
+      "tags": [
+        "chatbot",
+        "RBAC"
+      ]
+    },
+    {
+      "id": "p08-051",
+      "module": "m08",
+      "lesson": "8.5",
+      "domain": 2,
+      "objective": "2.6",
+      "difficulty": 3,
+      "question": "Asystent AI streszcza przychodzące e-maile. W jednej wiadomości atakujący ukrył polecenie, by asystent przesłał mu ostatnie faktury, i asystent je wykonał zamiast swoich instrukcji. Jaki to atak?",
+      "options": [
+        "Data poisoning",
+        "Prompt injection",
+        "AI evasion attack",
+        "Session hijacking"
+      ],
+      "correct": 1,
+      "justification": "Prompt injection polega na takim spreparowaniu treści trafiającej do modelu, by system AI wykonał polecenia atakującego zamiast swoich instrukcji, tu przez tekst ukryty w e-mailu. Data poisoning zmienia dane uczące, a nie treść przetwarzaną na bieżąco. AI evasion ma doprowadzić do błędnej klasyfikacji, na przykład złośliwego pliku jako bezpiecznego, a session hijacking to kradzież poświadczeń sesji użytkownika.",
+      "tags": [
+        "prompt injection",
+        "AI"
+      ]
+    },
+    {
+      "id": "p08-052",
+      "module": "m08",
+      "lesson": "8.5",
+      "domain": 4,
+      "objective": "4.6",
+      "difficulty": 1,
+      "question": "W centrum obsługi klienta każda odpowiedź przygotowana przez AI jest czytana i zatwierdzana przez konsultanta, zanim trafi do klienta. Jaki to model nadzoru?",
+      "options": [
+        "Human in the loop",
+        "Human on the loop",
+        "Agentic AI",
+        "Human out of the loop"
+      ],
+      "correct": 0,
+      "justification": "Human in the loop oznacza, że człowiek przegląda i zatwierdza, poprawia lub odrzuca każde działanie AI. W human on the loop AI działa samodzielnie w ustalonych granicach, a człowiek stale je nadzoruje. Human out of the loop to brak nadzoru, a agentic AI to typ systemu, nie model nadzoru.",
+      "tags": [
+        "HITL",
+        "human oversight"
+      ]
+    },
+    {
+      "id": "p08-053",
+      "module": "m08",
+      "lesson": "8.5",
+      "domain": 3,
+      "objective": "3.3",
+      "difficulty": 1,
+      "question": "Chatbot sklepu internetowego przyjmuje od klientów numery kart płatniczych, aby dokończyć zamówienie. Który standard branżowy musi uwzględnić firma przy wdrożeniu?",
+      "options": [
+        "HIPAA",
+        "EU GDPR",
+        "SCAP",
+        "PCI DSS"
+      ],
+      "correct": 3,
+      "justification": "PCI DSS chroni dane kart płatniczych na całym świecie, więc dotyczy każdego systemu, także AI, który je przetwarza. HIPAA dotyczy danych zdrowotnych w USA. GDPR chroni dane osobowe mieszkańców UE, ale wprost karty płatnicze reguluje PCI DSS. SCAP to framework skanowania podatności.",
+      "tags": [
+        "PCI DSS",
+        "compliance"
+      ]
+    },
+    {
+      "id": "p08-054",
+      "module": "m08",
+      "lesson": "8.5",
+      "domain": 4,
+      "objective": "4.7",
+      "difficulty": 2,
+      "question": "Po incydencie poisoning zespół usuwa złośliwe rekordy, przywraca zaufaną wersję modelu i testuje jego odpowiedzi. Który etap reagowania na incydent AI właśnie trwa?",
+      "options": [
+        "Lessons learned",
+        "Return to service",
+        "Eradication",
+        "Containment"
+      ],
+      "correct": 2,
+      "justification": "Eradication obejmuje usunięcie złośliwych promptów, ponowny trening lub przywrócenie zaufanego modelu, walidację danych i testy odpowiedzi. Containment to wyłączenie narzędzi i odcięcie poświadczeń. Return to service to ponowne uruchomienie systemu z integracjami, a lessons learned to aktualizacja polityk, guardrails i szkoleń.",
+      "tags": [
+        "incident response",
+        "eradication"
+      ]
+    },
+    {
+      "id": "p08-055",
+      "module": "m08",
+      "lesson": "8.5",
+      "domain": 2,
+      "objective": "2.6",
+      "difficulty": 3,
+      "question": "Asystent AI w SOC zaleca analitykowi pominięcie kroku izolacji hosta i od razu przywrócenie go do sieci, choć procedura firmy tego zabrania. Jak nazywa się to zjawisko?",
+      "options": [
+        "Baseline drift",
+        "Hallucination",
+        "Data poisoning",
+        "Jailbreaking"
+      ],
+      "correct": 1,
+      "justification": "Halucynacja to generowanie przez AI nieprawdziwych lub nieopartych na faktach treści, w tym zalecanie niestandardowych procedur i pomijanie kroków. Poisoning wymaga zmanipulowanych danych uczących, o czym nic nie wiadomo. Baseline drift dotyczy wzorca zachowania, a jailbreaking to celowe obejście polityk przez użytkownika.",
+      "tags": [
+        "hallucination"
+      ]
+    },
+    {
+      "id": "p08-056",
+      "module": "m08",
+      "lesson": "8.1",
+      "domain": 2,
+      "objective": "2.4",
+      "difficulty": 1,
+      "question": "Pracownik wykorzystał lukę w systemie, by uzyskać uprawnienia administratora na służbowym telefonie z Androidem, a potem usunął z niego aplikację MDM. Jak nazywa się taka modyfikacja urządzenia?",
+      "options": [
+        "Jailbreaking",
+        "Sideloading",
+        "Rooting",
+        "Shadow IT"
+      ],
+      "correct": 2,
+      "justification": "Rooting to uzyskanie uprawnień root, czyli administratora, na urządzeniu z Androidem. Jailbreaking oznacza to samo dla urządzeń z iOS, takich jak iPhone czy iPad. Sideloading to instalowanie aplikacji spoza oficjalnego sklepu, a shadow IT to używanie aplikacji i usług bez zgody działu IT.",
+      "tags": [
+        "rooting",
+        "mobile"
+      ]
+    },
+    {
+      "id": "p08-057",
+      "module": "m08",
+      "lesson": "8.1",
+      "domain": 2,
+      "objective": "2.4",
+      "difficulty": 2,
+      "question": "Audyt wykazał, że serwer VPN od ośmiu lat używa tego samego klucza RSA o długości 1024 bitów. Które działanie NAJLEPIEJ usunie tę podatność kryptograficzną?",
+      "options": [
+        "Szyfrowanie logów serwera VPN",
+        "Nowy, dłuższy klucz i jego rotacja",
+        "Dodanie MFA dla użytkowników",
+        "Przedłużenie ważności certyfikatu"
+      ],
+      "correct": 1,
+      "justification": "Krótki klucz to weak key, a brak wymiany przez lata zwiększa skutki jego ewentualnego przejęcia, dlatego trzeba wygenerować dłuższy klucz zgodnie z dobrymi praktykami i wprowadzić okresową rotację. Szyfrowanie logów chroni zapisy, a nie połączenia VPN. MFA wzmacnia uwierzytelnianie użytkowników, ale słaby klucz serwera dalej osłabia szyfrowanie, a dłuższa ważność certyfikatu tylko wydłuża użycie tego samego klucza.",
+      "tags": [
+        "cryptographic vulnerabilities",
+        "weak keys",
+        "key rotation"
+      ]
+    },
+    {
+      "id": "p08-058",
+      "module": "m08",
+      "lesson": "8.2",
+      "domain": 2,
+      "objective": "2.4",
+      "difficulty": 2,
+      "question": "Zespół pisze nową usługę sieciową i od początku chce ograniczyć ryzyko błędów typu buffer overflow, wynikających z ręcznego zarządzania pamięcią. Które działanie NAJLEPIEJ to zapewni?",
+      "options": [
+        "Analiza SCA bibliotek",
+        "Rotacja sekretów w kodzie",
+        "Presigned URL do plików",
+        "Użycie języka type-safe"
+      ],
+      "correct": 3,
+      "justification": "Języki type-safe kontrolują typy i dostęp do pamięci, więc programista nie zapisze przypadkiem danych poza przydzielonym buforem. Analiza SCA wykrywa znane podatności w bibliotekach zewnętrznych, a nie błędy pamięci we własnym kodzie. Rotacja sekretów ogranicza skutki wycieku haseł, a presigned URL służy do czasowego udostępniania obiektów w chmurze.",
+      "tags": [
+        "type-safe languages",
+        "buffer overflow"
+      ]
+    },
+    {
+      "id": "p08-059",
+      "module": "m08",
+      "lesson": "8.2",
+      "domain": 2,
+      "objective": "2.5",
+      "difficulty": 1,
+      "question": "W polu logowania aplikacji WWW atakujący wpisuje ' OR '1'='1' -- zamiast nazwy użytkownika i loguje się bez hasła. Jaki atak przeprowadził?",
+      "options": [
+        "SQL injection (SQLi)",
+        "Cross-site scripting",
+        "Cross-site request forgery",
+        "Buffer overflow"
+      ],
+      "correct": 0,
+      "justification": "SQL injection polega na wstrzyknięciu fragmentu zapytania do bazy danych w dane wejściowe aplikacji, tu warunku zawsze prawdziwego, który omija sprawdzenie hasła. Cross-site scripting wstrzykuje skrypt wykonywany w przeglądarkach innych użytkowników, a cross-site request forgery wysyła sfałszowane żądanie w imieniu zalogowanej ofiary. Buffer overflow przepełnia pamięć programu, a nie zmienia zapytania SQL.",
+      "tags": [
+        "SQL injection",
+        "web application attacks"
+      ]
+    },
+    {
+      "id": "p08-060",
+      "module": "m08",
+      "lesson": "8.3",
+      "domain": 2,
+      "objective": "2.1",
+      "difficulty": 2,
+      "question": "Wewnętrzny portal kadrowy firmy działa w zwykłej przeglądarce po zalogowaniu, ale żadna wyszukiwarka go nie indeksuje. Do której kategorii należy ta treść?",
+      "options": [
+        "Dark web",
+        "Deep web",
+        "Dark net",
+        "Shadow IT"
+      ],
+      "correct": 1,
+      "justification": "Deep web to każda część sieci WWW, której nie indeksują wyszukiwarki, na przykład strony dostępne dopiero po zalogowaniu. Dark net to nakładka na infrastrukturę internetu, taka jak TOR, Freenet czy I2P, która anonimizuje ruch, a dark web to treści dostępne wyłącznie przez taką sieć. Shadow IT oznacza usługi używane bez zgody działu IT, a portal jest oficjalnym systemem firmy.",
+      "tags": [
+        "deep web",
+        "dark net"
+      ]
+    },
+    {
+      "id": "p08-061",
+      "module": "m08",
+      "lesson": "8.3",
+      "domain": 2,
+      "objective": "2.1",
+      "difficulty": 2,
+      "question": "SOC chce otrzymywać na bieżąco aktualizowane informacje o nowych zagrożeniach i wskaźnikach kompromitacji, aby zasilać nimi SIEM. Firma nie ma budżetu na płatne usługi. Które źródło NAJLEPIEJ spełni te wymagania?",
+      "options": [
+        "Bug bounty program",
+        "Credentialed scan",
+        "Open-source threat feed",
+        "Responsible disclosure policy"
+      ],
+      "correct": 2,
+      "justification": "Threat feeds to stale aktualizowane źródła informacji o zagrożeniach i podatnościach w czasie rzeczywistym, a otwarte feedy, takie jak MISP, są dostępne bez opłat. Bug bounty program i responsible disclosure policy dotyczą zgłaszania przez badaczy luk w produktach firmy, a nie dostarczania informacji o zagrożeniach. Credentialed scan znajduje podatności we własnych systemach, ale nie informuje o nowych kampaniach atakujących.",
+      "tags": [
+        "threat feeds",
+        "MISP"
+      ]
+    },
+    {
+      "id": "p08-062",
+      "module": "m08",
+      "lesson": "8.4",
+      "domain": 5,
+      "objective": "5.2",
+      "difficulty": 2,
+      "question": "Po analizie podatności zarząd uznaje, że części ryzyka nie da się w pełni usunąć, i chce przenieść na inny podmiot finansowe skutki ewentualnego naruszenia danych. Którą praktykę remediacji powinien wybrać?",
+      "options": [
+        "Network segmentation",
+        "Compensating controls",
+        "Exceptions and exemptions",
+        "Cybersecurity insurance"
+      ],
+      "correct": 3,
+      "justification": "Cybersecurity insurance przenosi finansowe skutki incydentu, na przykład koszty obsługi naruszenia, na ubezpieczyciela. Network segmentation i compensating controls zmniejszają prawdopodobieństwo lub zasięg ataku, ale koszty incydentu nadal ponosi firma. Exceptions and exemptions to formalna zgoda na pozostawienie podatności bez poprawki, która niczego nie przenosi na inny podmiot.",
+      "tags": [
+        "cybersecurity insurance",
+        "remediation"
+      ]
+    },
+    {
+      "id": "p08-063",
+      "module": "m08",
+      "lesson": "8.4",
+      "domain": 5,
+      "objective": "5.2",
+      "difficulty": 3,
+      "question": "Dwie spółki z jednej grupy mają identycznie skonfigurowane, tak samo wystawione do internetu serwery z tą samą luką o CVSS 6.5. Obie potwierdziły lukę. Pierwsza łata ją w 24 godziny, a druga planuje poprawkę za 30 dni, bo jej zarząd świadomie akceptuje wyższy poziom ryzyka. Który aspekt analizy podatności NAJLEPIEJ wyjaśnia tę różnicę?",
+      "options": [
+        "Risk tolerance",
+        "Exposure factor",
+        "Environmental variables",
+        "False positive"
+      ],
+      "correct": 0,
+      "justification": "Risk tolerance określa, jaki poziom ryzyka organizacja jest gotowa zaakceptować, więc przy tej samej luce dwie firmy mogą ustalić inne terminy remediacji. Exposure factor i environmental variables są tu takie same, bo serwery są identycznie skonfigurowane i tak samo wystawione. False positive oznaczałby, że luki w ogóle nie ma, a obie spółki ją potwierdziły.",
+      "tags": [
+        "risk tolerance",
+        "vulnerability analysis"
+      ]
+    }
+  ]
+}

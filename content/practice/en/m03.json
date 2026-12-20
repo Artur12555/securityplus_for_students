@@ -1,0 +1,698 @@
+{
+ "module": "m03",
+ "questions": [
+  {
+   "id": "p03-001",
+   "question": "Which of the following terms refers to the algorithm itself, the method used to transform plaintext, rather than the secret value that the algorithm uses?",
+   "options": [
+    "Cipher",
+    "Key",
+    "Ciphertext",
+    "Keyspace"
+   ],
+   "justification": "A cipher is the method of changing the data, that is, the algorithm, while the key is the secret the algorithm works with. Key is exactly that secret value. Ciphertext is the encoded message, and keyspace is the range of possible key values."
+  },
+  {
+   "id": "p03-002",
+   "question": "Two companies exchange files encrypted with a shared AES key. In a dispute, one of them claims that the other party created a forged file. Why can symmetric encryption alone NOT determine who the author is?",
+   "options": [
+    "AES does not provide confidentiality for files sent over a network",
+    "AES ciphertext can be reversed without knowing the key",
+    "Both parties know the key, so either one could have created the file",
+    "The AES key is too short for files of this size"
+   ],
+   "justification": "Symmetric encryption provides only confidentiality. The sender and the recipient know the same key, so it is impossible to prove who created the file, which means there is no non-repudiation. AES does provide confidentiality, and the ciphertext cannot be read without the key. Key length does not depend on file size and has nothing to do with identifying the author."
+  },
+  {
+   "id": "p03-003",
+   "question": "An audit found that an application generates AES-256 keys using a weak random number generator. Which of the following is the MOST likely result?",
+   "options": [
+    "AES-256 loses its status as a symmetric cipher",
+    "The keys are predictable and easier to crack",
+    "The ciphertext gets a variable length for each block",
+    "The algorithm starts to accept only weak keys"
+   ],
+   "justification": "AES has no weak keys, but with a weak random number generator the keys become much easier to break through cryptanalysis. The cipher does not stop being symmetric and the structure of the ciphertext does not change. The problem is not an algorithm that accepts weak keys but a predictable source of randomness."
+  },
+  {
+   "id": "p03-004",
+   "question": "Which of the following BEST describes the term keyspace in cryptography?",
+   "options": [
+    "The location where keys are stored in an HSM",
+    "The number of rounds performed by the cipher",
+    "The length of the ciphertext expressed in bytes",
+    "The range of possible values for the key"
+   ],
+   "justification": "Keyspace is the range of values that a key can take. A longer key gives a larger keyspace and better protection against brute force. An HSM is a device for storing keys, rounds relate to key stretching, and ciphertext length is not a key space."
+  },
+  {
+   "id": "p03-005",
+   "question": "An IoT engineer claims that ECC with a 256-bit key is weaker than RSA with a 2048-bit key because the key is shorter. Which of the following statements BEST corrects this mistake?",
+   "options": [
+    "A shorter key always means weaker protection of data",
+    "An ECC key should be at least 2048 bits long",
+    "Different ciphers have different recommended key lengths",
+    "RSA and ECC are symmetric ciphers of different lengths"
+   ],
+   "justification": "Different asymmetric ciphers have different recommended key lengths: RSA at 2048 bits or more and ECC at 256 bits or more. A shorter key for a different algorithm therefore does not have to mean weaker protection. The minimum for ECC is 256 bits, not 2048, and RSA and ECC are asymmetric ciphers, not symmetric ones."
+  },
+  {
+   "id": "p03-006",
+   "question": "A company wants to securely authenticate its partners and exchange keys with them, although it has never shared any common secret with them before. Which of the following algorithm families is the BEST fit?",
+   "options": [
+    "Asymmetric encryption",
+    "Symmetric encryption",
+    "Hashing algorithms",
+    "Steganography techniques"
+   ],
+   "justification": "Asymmetric ciphers use a key pair, and the public key can be distributed freely, so they are used mainly for authentication, non-repudiation, and key exchange. A symmetric cipher requires a shared key that was exchanged in advance. Hashing provides integrity, and steganography hides messages."
+  },
+  {
+   "id": "p03-007",
+   "question": "Alice wants to digitally sign a message to Bob so that he can verify it really came from her. Which of the following will Alice use to encrypt the message hash?",
+   "options": [
+    "Bob's public key",
+    "Her own public key",
+    "Bob's private key",
+    "Her own private key"
+   ],
+   "justification": "A digital signature combines public key cryptography with hashing and provides authentication and non-repudiation. Only a key that Alice alone knows can provide such proof, which is her private key, and Bob verifies the signature with her public key. Bob's public key is used to encrypt messages for Bob, anyone can have Alice's public key, and Alice does not know Bob's private key."
+  },
+  {
+   "id": "p03-008",
+   "question": "Bob's drive failed, and his private key had no backup. Which of the following is the direct result of this loss?",
+   "options": [
+    "Bob's past signatures can no longer be verified",
+    "Data encrypted for Bob can no longer be accessed",
+    "The key must be derived from the public key",
+    "Senders must replace their own private keys"
+   ],
+   "justification": "Bob loses access to data encrypted for him because only that key can decrypt it. His past signatures can still be verified with his public key. A private key cannot be derived from the public key, and the senders' private keys are not relevant here."
+  },
+  {
+   "id": "p03-009",
+   "question": "An administrator computes a SHA-256 hash for a 2 KB text file and for a 40 GB disk image. Which of the following is true about the length of the two hashes?",
+   "options": [
+    "The image hash is longer than the file hash",
+    "Both hashes have exactly the same length",
+    "Hash length depends on the key that is used",
+    "The hash of the file is about 2 KB in size"
+   ],
+   "justification": "A hash function produces a fixed-length digest regardless of the size of the input. For SHA-256 it is always 256 bits. The image hash is therefore not longer, and the file hash is not the size of the file. A hash function does not use a key, so the hash length cannot depend on one."
+  },
+  {
+   "id": "p03-010",
+   "question": "An auditor rejects MD5 as an integrity protection mechanism for a new system. Which of the following justifications is the MOST accurate?",
+   "options": [
+    "It is a symmetric cipher rather than a hash function",
+    "It allows plaintext to be easily recovered from the hash",
+    "It produces hashes whose length depends on the input",
+    "It produces only a 128-bit hash, less than SHA-256"
+   ],
+   "justification": "The current minimum is SHA-256 or a longer SHA-2 variant, while MD5 produces only a 128-bit hash, so it does not meet today's minimum. MD5 is a hash function, not a cipher. A hash is one-way, so plaintext cannot be recovered from it, and the digest length is fixed."
+  },
+  {
+   "id": "p03-011",
+   "question": "An attacker compromised a vendor's server and replaced both the installer and the SHA-256 hash published next to it. Which of the following controls would BEST allow customers to detect the substitution?",
+   "options": [
+    "A digital signature on the installer using the vendor's key",
+    "Comparing the file with the SHA-256 hash from the website",
+    "Downloading the installer only over a TLS connection",
+    "An MD5 hash published next to the SHA-256 hash value"
+   ],
+   "justification": "When an attacker replaces both the file and the hash, the hash alone is useless. A digital signature is needed because the attacker does not have the vendor's private key. Comparing the file with the hash from the website detects nothing because the hash was replaced too. TLS protects only the transfer from the compromised server, and the attacker would replace an extra MD5 hash as well."
+  },
+  {
+   "id": "p03-012",
+   "question": "An administrator downloaded a firmware update and computed its hash. The result differs from the reference value from a trusted source. Which of the following should the administrator do?",
+   "options": [
+    "Install the file because this is most likely a collision",
+    "Recompute the hash with the MD5 algorithm and compare",
+    "Reject the file and do not install the update",
+    "Encrypt the file with AES before installing it"
+   ],
+   "justification": "When the hash does not match the reference value, the file must be rejected because its integrity is compromised. The difference is explained by a change to the file, not by a collision. Recomputing with the weaker MD5 fixes nothing, and encryption does not restore the integrity of a modified file."
+  },
+  {
+   "id": "p03-013",
+   "question": "Which of the following security goals does a digital signature on a document provide? Select TWO.",
+   "options": [
+    "Confidentiality",
+    "Non-repudiation",
+    "Availability",
+    "Integrity"
+   ],
+   "justification": "A digital signature provides integrity, authentication, and non-repudiation. It does not provide confidentiality because it does not hide the content of the document. Availability is unrelated to signatures."
+  },
+  {
+   "id": "p03-014",
+   "question": "Bob decrypts the hash from a signature with Alice's public key and compares it with the hash he computed from the received message. The values are different. Which of the following does this indicate?",
+   "options": [
+    "The message was correctly encrypted for Bob",
+    "Bob's private key urgently needs to be renewed",
+    "The content stayed confidential and nobody read it",
+    "The message was altered or Alice did not sign it"
+   ],
+   "justification": "Signature verification compares the hash from the signature with the hash computed from the message. A mismatch means that the message was altered or that the signature was not created with Alice's private key. A signature is not about encryption for Bob or about confidentiality, and Bob's private key plays no part in this verification."
+  },
+  {
+   "id": "p03-015",
+   "question": "A vendor advertises an encryption device that uses \"its own secret algorithm that nobody knows.\" Which of the following BEST evaluates this approach?",
+   "options": [
+    "A strong control because the algorithm is unknown",
+    "A weak control that relies on obscurity",
+    "An equivalent of AES-256 when using a long key",
+    "Sufficient protection even without a key"
+   ],
+   "justification": "The key should protect the ciphertext even when the workings of the algorithm are known, because it is easier to protect key distribution than an algorithm design. A secret algorithm is security through obscurity, so it is not a strong control. There is no basis for treating it as equivalent to tested AES, and encryption without a key protects nothing."
+  },
+  {
+   "id": "p03-016",
+   "question": "A backup system must quickly encrypt about 20 TB of data every night. Which of the following algorithm families is BEST suited for this task?",
+   "options": [
+    "Asymmetric encryption",
+    "Hashing algorithms",
+    "Symmetric encryption",
+    "Digital signatures"
+   ],
+   "justification": "Symmetric ciphers are fast and suitable for bulk encryption of large amounts of data. Asymmetric ciphers are slow and are used for small amounts of data. Hashing and signatures do not provide confidentiality for the backups, so they do not solve this task."
+  },
+  {
+   "id": "p03-017",
+   "question": "A company encrypts its server drives and all traffic with TLS. However, an attacker captured a memory dump of a running process and read customer records. Which of the following data states was attacked?",
+   "options": [
+    "Data in use",
+    "Data at rest",
+    "Data in transit",
+    "Data in motion"
+   ],
+   "justification": "Data being processed in RAM and in the CPU is data in use. It is the hardest case because the data is in cleartext in memory. Disk encryption protects data at rest, and TLS protects data in transit, also called data in motion. A memory dump bypasses both of these controls."
+  },
+  {
+   "id": "p03-018",
+   "question": "An administrator changes the unlock password for a 2 TB BitLocker volume, and the operation finishes in a few seconds. Why does the entire volume NOT need to be encrypted again?",
+   "options": [
+    "A DEK encrypts the data and only the KEK protecting it changes",
+    "BitLocker encrypts only temporary files and the page file",
+    "The user's private key encrypts the data directly on disk",
+    "The volume stores all of its data only in the form of hashes"
+   ],
+   "justification": "The data is encrypted by a symmetric key (DEK or MEK), and that key is protected by a key encryption key. Changing the higher-level key requires re-encrypting only the small DEK, not the whole drive. BitLocker encrypts the entire volume, private keys are not used for bulk encryption, and the volume does not store data as hashes."
+  },
+  {
+   "id": "p03-019",
+   "question": "An online store replaces the card numbers in its database with random values. Only a separate server knows the real number and returns it to the payment system when the card has to be charged. Which of the following techniques is this?",
+   "options": [
+    "Data masking",
+    "Deidentification",
+    "Tokenization",
+    "Steganography"
+   ],
+   "justification": "Tokenization substitutes data with a token, and the original can only be recovered with access to the token server, exactly as in this store. Data masking hides part of a field, such as the digits of a card number, and cannot be reversed. Deidentification removes data that identifies a person, and steganography hides a message inside another file."
+  },
+  {
+   "id": "p03-020",
+   "question": "An attacker has a password hash from a stolen database and generates every possible value one by one until its hash matches the stolen one. Which of the following attacks is this?",
+   "options": [
+    "Password salting",
+    "Brute force attack",
+    "Data tokenization",
+    "Key stretching"
+   ],
+   "justification": "A brute force attack discovers a value by generating every possible value and looking for a match. Salting and key stretching are defenses against such attacks, not the attack itself. Tokenization replaces data with a token and has nothing to do with cracking hashes."
+  },
+  {
+   "id": "p03-021",
+   "question": "An administrator tries to enable EFS encryption for files on a USB flash drive formatted with FAT32, but the option is unavailable. Which of the following is the MOST likely cause?",
+   "options": [
+    "The flash drive does not have a built-in TPM",
+    "EFS encrypts only entire system partitions",
+    "FAT32 supports only firmware-based encryption",
+    "File encryption requires file system support"
+   ],
+   "justification": "Volume and file encryption usually require support from the file system, and EFS encrypts individual files. A TPM is not a requirement here. EFS encrypts files and folders rather than whole partitions, and firmware encryption applies to self-encrypting drives, not to the file system."
+  },
+  {
+   "id": "p03-022",
+   "question": "A company wants to ensure that theft of database files or database backups does not expose the data. The company does not want to change the application or the administrators' permissions. Which of the following is the BEST fit?",
+   "options": [
+    "Record-level encryption",
+    "Tokenization",
+    "Database-level encryption",
+    "Data masking"
+   ],
+   "justification": "Database-level encryption encrypts pages when they are written to disk and decrypts them when they are loaded into memory, so stolen files and backups are unreadable while the database administrator still sees the data. Record-level encryption gives finer control but requires decisions about who reads which records. Tokenization and data masking change the values themselves and do not protect entire database files."
+  },
+  {
+   "id": "p03-023",
+   "question": "A hospital wants to encrypt each patient record separately so that a doctor can decrypt only the records of the doctor's own patients. Which of the following will BEST achieve this?",
+   "options": [
+    "Record-level encryption",
+    "Database-level encryption",
+    "Full disk encryption",
+    "Volume encryption"
+   ],
+   "justification": "Record-level encryption allows granular permissions that meet privacy requirements. Database-level encryption protects the whole database in the same way, so anyone authorized for the database sees all records. Full disk and volume encryption protect the media, not access to individual records."
+  },
+  {
+   "id": "p03-024",
+   "question": "Two systems exchange messages through an API. The receiver must verify that nobody altered a message and that it was sent by a party that knows the shared secret key. Which of the following BEST provides this?",
+   "options": [
+    "A plain SHA-256 hash",
+    "Key stretching",
+    "Salting",
+    "HMAC"
+   ],
+   "justification": "HMAC combines a hash function with a shared secret key, which provides message integrity and authentication. Anyone who altered the message can recompute a plain SHA-256 hash, so it does not authenticate the sender. Key stretching and salting are used to protect stored passwords."
+  },
+  {
+   "id": "p03-025",
+   "question": "A company wants to encrypt the traffic on its office wireless network. Which of the following transport encryption technologies is used for this purpose?",
+   "options": [
+    "IPsec",
+    "WPA",
+    "TLS",
+    "KMIP"
+   ],
+   "justification": "Wi-Fi Protected Access (WPA) is transport encryption, that is, encryption of data in transit on a wireless network. IPsec (Internet Protocol Security) protects IP traffic, and TLS protects application sessions. KMIP is a key management protocol, not transport encryption."
+  },
+  {
+   "id": "p03-026",
+   "question": "An agency records encrypted TLS traffic to a server for years and then steals the server's private key. Which of the following configurations would BEST prevent decryption of the recorded sessions?",
+   "options": [
+    "A longer RSA key in classic key exchange",
+    "Diffie-Hellman key agreement with PFS",
+    "A certificate with a SAN field instead of CN",
+    "A SHA-256 hash instead of SHA-1 in the certificate"
+   ],
+   "justification": "With classic RSA key exchange, the client sends the session key encrypted with the server's public key, so a thief with the private key can decrypt the recorded session keys. With Diffie-Hellman key agreement, the session key is never transmitted, and TLS 1.3 allows only such cipher suites with Perfect Forward Secrecy. A longer RSA key does not change this mechanism, and the SAN field and the hash algorithm in the certificate do not affect how the session key is established."
+  },
+  {
+   "id": "p03-027",
+   "question": "Why must the values sent in a Diffie-Hellman exchange be signed?",
+   "options": [
+    "To hide the public p and g values from an eavesdropper",
+    "To shorten the time needed to set up the session",
+    "To allow the session key to be sent as ciphertext",
+    "To prove they are authentic and prevent an on-path attack"
+   ],
+   "justification": "The values exchanged in D-H must be signed to prove their authenticity and prevent an on-path attack. The p and g values are public by design. A signature does not speed up session setup, and in key agreement the session key is never transmitted at all."
+  },
+  {
+   "id": "p03-028",
+   "question": "Which of the following describes how Diffie-Hellman key agreement differs from classic RSA key exchange?",
+   "options": [
+    "The parties derive a shared secret without sending a key",
+    "The client encrypts the session key with the server's public key",
+    "The server sends its private key to the client during the session",
+    "Both parties use the same session key for many years"
+   ],
+   "justification": "With key agreement, the client does not send an encrypted session key. Instead, both parties derive the same value through D-H. Encrypting the session key with the server's public key is exactly how classic RSA key exchange works. A private key is never sent, and session keys with PFS are ephemeral."
+  },
+  {
+   "id": "p03-029",
+   "question": "A team is upgrading a server to TLS 1.3. Which of the following changes in how the session key is established?",
+   "options": [
+    "Classic RSA key exchange becomes required",
+    "RSA can no longer be used even for signatures",
+    "Only cipher suites with PFS are allowed",
+    "The session no longer uses symmetric encryption"
+   ],
+   "justification": "TLS 1.3 allows only cipher suites with PFS, and RSA key exchange has been removed. RSA can still be used for signing. Session data is still encrypted with a fast symmetric key."
+  },
+  {
+   "id": "p03-030",
+   "question": "A database stores passwords as SHA-256 hashes, yet an attacker cracked most of them in a few hours. Which of the following is the MOST likely cause?",
+   "options": [
+    "SHA-256 can be reversed without finding a collision",
+    "SHA-256 hashes have a length that depends on the password",
+    "SHA-256 is a symmetric cipher with a public key",
+    "The passwords have low entropy and are easy to guess"
+   ],
+   "justification": "Data that users make up has low entropy, so brute force quickly finds matching values. SHA-256 is one-way and cannot be reversed. A hash has a fixed length, and SHA-256 is a hash function, not a cipher."
+  },
+  {
+   "id": "p03-031",
+   "question": "Which of the following techniques make it harder to crack stolen password hashes? Select TWO.",
+   "options": [
+    "Password salting",
+    "Data masking",
+    "Key stretching",
+    "Steganography"
+   ],
+   "justification": "Password salting adds a random value to each password and prevents the use of precomputed hash tables, and key stretching adds rounds that slow down brute force. Data masking hides parts of fields when they are displayed. Steganography hides messages in files and does not protect hashes."
+  },
+  {
+   "id": "p03-032",
+   "question": "A research team receives a medical data set from which all information that could identify patients has been permanently removed. Which of the following is the name of this technique?",
+   "options": [
+    "Tokenization",
+    "De-identification",
+    "Steganography",
+    "Key escrow agent"
+   ],
+   "justification": "De-identification is one of the obfuscation techniques. It removes or hides data that identifies a person. Tokenization replaces data with a token that the token server can reverse. Steganography hides a message in a carrier, and a key escrow agent stores copies of keys."
+  },
+  {
+   "id": "p03-033",
+   "question": "The DLP system raised no alerts, even though an employee sent ordinary holiday photos to a private address every day. Analysis showed that customer data was hidden in the pixels of those photos. Which of the following techniques did the employee use?",
+   "options": [
+    "Tokenization",
+    "Data masking",
+    "Steganography",
+    "Key stretching"
+   ],
+   "justification": "Steganography conceals a message within a covertext, such as an image, so the file looks ordinary, which is why DLP saw only photos. Tokenization substitutes data with a token held by a token server, and data masking redacts part of a field. Key stretching adds rounds when hashing passwords and does not hide data."
+  },
+  {
+   "id": "p03-034",
+   "question": "Which of the following is the PRIMARY purpose of a public key infrastructure (PKI)?",
+   "options": [
+    "Proving who a given public key belongs to",
+    "Speeding up encryption of large amounts of data",
+    "Hiding a message inside a carrier file",
+    "Replacing card numbers with tokens in a database"
+   ],
+   "justification": "PKI exists to prove the identity of the holder of a public key, which is a user or a computer. Fast encryption of large data sets is provided by a symmetric cipher. Hiding messages is steganography, and replacing data with tokens is tokenization."
+  },
+  {
+   "id": "p03-035",
+   "question": "A company issues certificates for VPN and Wi-Fi from an internal CA. When a new laptop outside the domain connects to the VPN, it reports that the server certificate is untrusted. Which of the following would BEST resolve the issue?",
+   "options": [
+    "Installing the company CA root certificate on the laptop",
+    "Generating a new CSR for the VPN server on the laptop",
+    "Revoking the VPN server certificate and issuing it again",
+    "Sending the server's private key to a key escrow agent"
+   ],
+   "justification": "Only machines that have the internal CA's root certificate installed trust that CA, and the client verifies the server certificate with the CA's public key from its trusted store. A CSR is created by the subject requesting a certificate, which is the server, not the client. Reissuing the certificate changes nothing when the laptop does not trust the issuer, and escrow concerns copies of keys."
+  },
+  {
+   "id": "p03-036",
+   "question": "Which of the following keys does a web browser use to verify the certificate authority's signature on a web server certificate?",
+   "options": [
+    "The CA's private key downloaded from the CRL",
+    "The server's private key sent in the CSR",
+    "The CA's public key from the trusted store",
+    "The session key negotiated for the connection"
+   ],
+   "justification": "The CA signs a certificate with its private key, and the client verifies that signature with the CA's public key from the trusted certificate store. The CA's private key is never given to clients or placed on a CRL. A CSR does not contain a private key, and the session key is created only after the certificate is verified."
+  },
+  {
+   "id": "p03-037",
+   "question": "Which of the following is NOT included in a server's digital certificate?",
+   "options": [
+    "The server's public key",
+    "The server's private key",
+    "The validity period",
+    "Subject identification data"
+   ],
+   "justification": "A certificate contains the subject's public key, information identifying the subject, and its purpose and validity period. The private key stays only with the subject and is never placed in the certificate. The other three elements are standard certificate contents."
+  },
+  {
+   "id": "p03-038",
+   "question": "A team deployed OCSP so that clients would receive certificate status in real time. Even so, a revoked certificate was reported as valid for several hours. Which of the following is the MOST likely cause?",
+   "options": [
+    "OCSP returns the status of many certificates at once",
+    "The certificate was revoked instead of suspended",
+    "The OCSP responder bases its answers on a CRL",
+    "The client verifies signatures with the CA's private key"
+   ],
+   "justification": "OCSP provides status in real time, but some implementations rely on a CRL, and a CRL covers only revocations already added to it. OCSP returns the status of one certificate per transaction, not many at once. Revoking instead of suspending does not make a certificate look valid, and the client does not have the CA's private key."
+  },
+  {
+   "id": "p03-039",
+   "question": "A root CA certificate is self-signed. On what, then, is trust in that certificate based?",
+   "options": [
+    "The signature applied by an intermediate CA",
+    "The names listed in the SAN field",
+    "The security procedures of that CA",
+    "The OCSP server response for the root"
+   ],
+   "justification": "A root certificate is self-signed, so users must trust the CA's security procedures. This is a matter of decision, not mathematics. An intermediate CA is signed by the root, not the other way around. The SAN field lists host names, and OCSP is used to check revocation."
+  },
+  {
+   "id": "p03-040",
+   "question": "A small company has a single certificate authority that issues certificates directly to users and computers, with no intermediate CAs. Which of the following is the name of this model?",
+   "options": [
+    "Single CA",
+    "Hierarchical CA",
+    "Self-signed",
+    "Third-party CA"
+   ],
+   "justification": "In the single CA model, the CA issues certificates directly to subjects. The hierarchical model has root, intermediate, and leaf certificates. A self-signed certificate works without a PKI and provides no root of trust, and a third-party CA is an external authority with widely recognized trust."
+  },
+  {
+   "id": "p03-041",
+   "question": "A company is ordering a TLS certificate for a new server. In the correct process, which of the following generates the key pair?",
+   "options": [
+    "The certificate authority after verification",
+    "The intermediate CA that issues the certificate",
+    "The OCSP server that handles client requests",
+    "The server that then sends the CSR"
+   ],
+   "justification": "With a CSR, the subject generates the key pair and sends the public key to the CA in the CSR. The CA verifies the identity, signs, and issues the certificate, but it does not generate the subject's keys. An intermediate CA also only signs certificates, and OCSP reports certificate status."
+  },
+  {
+   "id": "p03-042",
+   "question": "An administrator emailed a .pfx file containing the server's private key to the CA to \"speed up certificate issuance.\" Which of the following BEST describes this mistake?",
+   "options": [
+    "The CSR should also include the private key in hashed form",
+    "The private key left the subject but should stay on the host",
+    "The file should have been sent over OCSP instead of email",
+    "The CA should have generated the key pair for the server itself"
+   ],
+   "justification": "The subject does not send its private key because only the subject may know it, so the key must stay on the host or on a smart card. A CSR contains only the public key and does not contain the private key in any form. OCSP is used to check certificate status, and the CA does not generate the subject's keys."
+  },
+  {
+   "id": "p03-043",
+   "question": "A CA received a CSR from a company. Which of the following does the CA do before signing and issuing the certificate?",
+   "options": [
+    "Generates a private key for the subject",
+    "Verifies the identity of the subject",
+    "Adds the certificate to the CRL",
+    "Splits the key among several agents"
+   ],
+   "justification": "The CA first verifies the identity of the subject and only then signs and issues the certificate. The CA does not generate the subject's keys. Revoked certificates are placed on the CRL, and splitting a key among agents relates to M-of-N control in key escrow."
+  },
+  {
+   "id": "p03-044",
+   "question": "An online store has a dozen or so subdomains of sklep.pl, and new ones are added every month. The administrator wants to protect them with a single certificate without adding each new name. Which of the following BEST enables this?",
+   "options": [
+    "Names added one by one to the CN field",
+    "A self-signed certificate for the domain",
+    "A separate intermediate CA for subdomains",
+    "Wildcard *.sklep.pl in the SAN field"
+   ],
+   "justification": "SAN allows multiple host names and a wildcard for subdomains, so *.sklep.pl also covers new subdomains. CN is a deprecated way of recording a single FQDN. A self-signed certificate provides no root of trust, and an intermediate CA issues certificates but does not reduce the number of names to add."
+  },
+  {
+   "id": "p03-045",
+   "question": "An internal application has a certificate with the host name only in the Common Name field and no SAN extension. New browsers reject the connection. Which of the following is the cause?",
+   "options": [
+    "Browsers read the SAN, and the CN is deprecated",
+    "A certificate with a CN must be signed by a root CA",
+    "The CN field can contain only host IP addresses",
+    "A missing SAN means the certificate was revoked"
+   ],
+   "justification": "The CN is an old way of recording the FQDN that standards have deprecated, and host names are now recorded as structured identifiers in the SAN. The type of the signing CA has nothing to do with the CN field. The CN held an FQDN, not only IP addresses, and a missing SAN does not mean the certificate was revoked."
+  },
+  {
+   "id": "p03-046",
+   "question": "A server certificate expires in a week, and its key was never leaked and is still secure. Which of the following key life cycle stages should be performed now?",
+   "options": [
+    "Revocation with a reason code",
+    "Renewal before expiration",
+    "Suspension until replacement",
+    "Handing the key to escrow"
+   ],
+   "justification": "The key life cycle includes generation, storage, revocation, and expiration and renewal. An approaching expiration with a secure key means renewal. Revocation invalidates a certificate early, suspension puts a certificate on hold, and escrow means storing copies of keys with a trusted third party."
+  },
+  {
+   "id": "p03-047",
+   "question": "The private key for a web server certificate was pushed to a public Git repository. Which of the following should be done with the certificate FIRST?",
+   "options": [
+    "Move its private key to key escrow",
+    "Renew it using the existing key",
+    "Add a new host name to the SAN field",
+    "Revoke it and provide a reason code"
+   ],
+   "justification": "Certificate revocation includes a reason code, and a revoked certificate is placed on the CRL and reported with that status by OCSP. An exposed private key therefore requires revoking the certificate. Renewing with the same key or changing the SAN keeps the compromised key in use, and a copy in key escrow invalidates nothing."
+  },
+  {
+   "id": "p03-048",
+   "question": "A client checks certificate status only through a downloaded CRL. Why might it accept a certificate that was revoked an hour ago?",
+   "options": [
+    "A CRL contains only suspended certificates",
+    "A CRL is published periodically and can be outdated",
+    "A CRL requires a query for each certificate separately",
+    "A CRL is signed by the web server instead of the CA"
+   ],
+   "justification": "A CRL is published periodically, so it can be outdated, unlike OCSP, which provides status on request. A CRL contains both revoked and suspended certificates. Querying a single certificate is a feature of OCSP, and the CRL is published by the CA."
+  },
+  {
+   "id": "p03-049",
+   "question": "A PKI team is documenting a procedure for managing cryptographic keys. Which of the following are stages of the key life cycle? Select TWO.",
+   "options": [
+    "Key stretching",
+    "Tokenization",
+    "Key generation",
+    "Key expiration"
+   ],
+   "justification": "The key life cycle includes generation, storage, revocation, and expiration and renewal. Key stretching is a technique for strengthening password hashes. Tokenization replaces data with a token and is not a stage in the life of a key."
+  },
+  {
+   "id": "p03-050",
+   "question": "Each administrator keeps their own SSH keys on their laptop and servers, and the company has no record of how many keys exist or when they were changed. Which of the following key management models does this situation describe?",
+   "options": [
+    "Centralized key management",
+    "M-of-N control",
+    "Decentralized key management",
+    "Key escrow"
+   ],
+   "justification": "In decentralized key management, each host or account stores its own private key, so nobody has a complete inventory. With centralized key management, a KMS generates and stores keys in one place. M-of-N control and key escrow relate to recovering copies of keys."
+  },
+  {
+   "id": "p03-051",
+   "question": "A company wants to protect cryptographic keys that are already loaded into system memory. Which of the following is BEST suited for this purpose?",
+   "options": [
+    "Secure enclave",
+    "Key escrow agent",
+    "KMIP",
+    "TPM"
+   ],
+   "justification": "A secure enclave protects keys loaded into system memory. A key escrow agent stores copies of keys, and KMIP is a protocol for communicating with a key management system. A TPM is a cryptoprocessor in the CPU or on the motherboard, not protection for keys already loaded into memory."
+  },
+  {
+   "id": "p03-052",
+   "question": "Keys generated on freshly cloned virtual machines turned out to be partly predictable despite their long length. Which of the following is the MOST likely cause?",
+   "options": [
+    "Too little entropy in the random number generator",
+    "A key that is too long for the available CPU power",
+    "A missing SAN extension in the host certificate",
+    "No OCSP server on the network of these machines"
+   ],
+   "justification": "Entropy and random number generation are a challenge when creating keys, because without good randomness even a long key can be predicted, and freshly created virtual machines often have little entropy. Length alone does not make a key predictable. SAN and OCSP relate to certificates, not to key randomness."
+  },
+  {
+   "id": "p03-053",
+   "question": "Which of the following PKI components verifies the identity of subjects and maintains a repository of the certificates and public keys issued to them?",
+   "options": [
+    "Key recovery agent",
+    "Secure enclave",
+    "Certificate authority",
+    "Subject"
+   ],
+   "justification": "A CA is a repository of certificates and public keys issued to verified subjects. A key recovery agent holds part of a key under M-of-N control, a secure enclave protects keys in memory, and the subject is the user or computer that receives a certificate."
+  },
+  {
+   "id": "p03-054",
+   "question": "A company stores copies of private keys in case they are lost. Which of the following risks is MOST associated with such copies?",
+   "options": [
+    "A key copy shortens the validity period of the owner's certificate",
+    "Anyone with access to the copies can impersonate the owner",
+    "The existence of copies blocks status checks through OCSP",
+    "Every copy forces the root CA certificate to be reissued"
+   ],
+   "justification": "Anyone with access to key copies in key escrow can impersonate the real owner. That is why the recovery process is protected with M-of-N control. A copy does not change the validity period, does not affect OCSP, and does not require a new root CA."
+  },
+  {
+   "id": "p03-055",
+   "question": "A cluster of twelve payment servers must use shared keys stored in a single separate tamper-resistant device. Which of the following BEST provides this?",
+   "options": [
+    "TPM",
+    "Secure enclave",
+    "Key escrow",
+    "HSM"
+   ],
+   "justification": "An HSM is a cryptoprocessor in a separate device or virtual appliance, with a reduced attack surface and a tamper-evident enclosure. A TPM is built into the CPU or motherboard of a single computer, so it cannot serve the whole cluster. A secure enclave protects keys in the memory of one system, and key escrow means storing copies of keys, not a device for using them."
+  },
+  {
+   "id": "p03-056",
+   "question": "A user forgot the password for an internal portal that stores passwords as SHA-256 hashes. A help desk technician wants to read the original password and tell it to the user. Which of the following should the technician do?",
+   "options": [
+    "Decrypt the hash with the portal server's private key",
+    "Read the password from the salt value stored with the hash",
+    "Run the SHA-256 function in the reverse direction",
+    "Set a new password because a hash cannot be reversed"
+   ],
+   "justification": "A hash function is one-way: the plaintext cannot be recovered from the digest, it can only be guessed, so the only option is to set a new password. Decrypting with a private key makes no sense because a hash is not ciphertext. A salt is a random value added before hashing, not a stored copy of the password, and running SHA-256 in reverse is impossible precisely because it is one-way."
+  },
+  {
+   "id": "p03-057",
+   "question": "Alice is sending a contract to Bob. Only Bob must be able to read the content, and Bob must be able to verify that the contract really came from Alice. Which keys will Alice use? Select TWO.",
+   "options": [
+    "Bob's public key to encrypt the content",
+    "Bob's private key to encrypt the content",
+    "Alice's public key to sign the hash",
+    "Alice's private key to sign the hash"
+   ],
+   "justification": "Confidentiality comes from encrypting with the recipient's public key, so only Bob can read the content with his private key. A signature is created by encrypting the hash with the sender's private key, and Bob verifies it with Alice's public key. Alice does not know Bob's private key and should never have it. Alice's public key is available to everyone, so an operation with it would not prove who sent the contract."
+  },
+  {
+   "id": "p03-058",
+   "question": "A company is launching a customer portal that users access through a web browser. Which of the following BEST encrypts user sessions between the browser and the portal server?",
+   "options": [
+    "Internet Protocol Security (IPsec)",
+    "Wi-Fi Protected Access 3 (WPA3)",
+    "Transport Layer Security (TLS)",
+    "Hash-based Message Authentication Code (HMAC)"
+   ],
+   "justification": "TLS protects application sessions, such as web traffic between a browser and a server. IPsec encrypts IP traffic at the network layer, typically between a branch office and headquarters. WPA3 secures only the wireless network, and HMAC provides message integrity and authentication but does not encrypt the session by itself."
+  },
+  {
+   "id": "p03-059",
+   "question": "A bank has implemented database-level encryption, which encrypts pages as they are written to disk. Which of the following threats does this solution NOT protect against?",
+   "options": [
+    "The database administrator reading card numbers",
+    "Theft of a backup copy of the database files",
+    "Database files being read from a removed disk",
+    "An intruder copying the data files from the server"
+   ],
+   "justification": "Database-level encryption decrypts pages as they are loaded into memory, so an administrator working through the DBMS still sees the data in plaintext. Only column-level or record-level encryption protects against that. Theft of a backup, reading a removed disk and copying the data files all give the attacker only encrypted pages."
+  },
+  {
+   "id": "p03-060",
+   "question": "Several people use a shared workstation, and the entire disk is encrypted with BitLocker. An accountant wants her files to be unreadable to other users who sign in to the same computer. Which of the following would BEST meet this requirement?",
+   "options": [
+    "A self-encrypting drive",
+    "Encrypting the system partition with a key in the TPM",
+    "Full disk encryption with a longer key",
+    "Encrypting files and folders with EFS on NTFS"
+   ],
+   "justification": "Full disk encryption protects against theft of the hardware, but while the system is running the data is available to signed-in accounts that have permissions. EFS encrypts files for a specific user, so it also protects them from other people on the same computer. A self-encrypting drive, partition encryption with a TPM and a longer full disk encryption key all still work at the level of the whole storage device and do not distinguish between users."
+  },
+  {
+   "id": "p03-061",
+   "question": "Alice sends Bob a large file using a hybrid scheme: she encrypted the file with a symmetric key and encrypted that key with Bob's public key. Which of the following must Bob do FIRST to read the file?",
+   "options": [
+    "Decrypt the file with Alice's public key",
+    "Decrypt the symmetric key with his own private key",
+    "Decrypt the file with his own public key",
+    "Calculate the symmetric key from Alice's public key"
+   ],
+   "justification": "In hybrid encryption, asymmetric cryptography protects only the small session key, so Bob first opens that envelope with his private key and only then decrypts the file with the symmetric key. Alice's public key plays no part in this encryption. Bob cannot decrypt with his own public key what was encrypted with it, and a symmetric key cannot be derived from any public key."
+  },
+  {
+   "id": "p03-062",
+   "question": "A PKI architect is designing a hierarchy with a root CA and several intermediate CAs. The root CA will be kept powered off and offline, and the intermediate CAs will issue the certificates. Which of the following is the MOST important benefit of this design?",
+   "options": [
+    "Leaf certificates no longer need a validity period",
+    "Clients no longer need the root CA in their trust store",
+    "Only a breached intermediate is revoked, not the root",
+    "Intermediate CAs generate the servers' private keys"
+   ],
+   "justification": "When the root CA is offline and intermediate CAs issue the certificates, a compromised intermediate only needs its certificate revoked, and the root and the clients' trust remain intact. Leaf certificates still have a validity period. Clients still need to trust the root CA certificate because the chain starts there, and the key pair is generated by the subject itself, not by any CA."
+  },
+  {
+   "id": "p03-063",
+   "question": "A company has a wildcard certificate for *.firma.pl. It works for sklep.firma.pl, but browsers report a name mismatch error for api.test.firma.pl. Which of the following is the MOST likely cause?",
+   "options": [
+    "The host name is not entered in the Common Name field",
+    "A wildcard certificate cannot contain a SAN field",
+    "The subdomain requires a separate root CA in the trust store",
+    "A wildcard covers only one level of subdomains"
+   ],
+   "justification": "The wildcard *.firma.pl matches only one level of names, so it covers sklep.firma.pl but not api.test.firma.pl. Browsers check the name in the SAN anyway, and the Common Name is deprecated. The wildcard is written precisely in the SAN, and an additional subdomain does not need a separate root CA."
+  }
+ ]
+}

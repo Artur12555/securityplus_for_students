@@ -1,0 +1,1318 @@
+{
+  "module": "m13",
+  "title": "Moduł 13: Analiza wskaźników złośliwej aktywności",
+  "questions": [
+    {
+      "id": "p13-001",
+      "module": "m13",
+      "lesson": "13.1",
+      "domain": 2,
+      "objective": "2.5",
+      "difficulty": 1,
+      "question": "Analityk opisuje próbkę: trafia do ofiary jako załącznik e-mail, a po uruchomieniu szyfruje pliki użytkownika. Jak w tej klasyfikacji nazywa się samo szyfrowanie plików?",
+      "options": [
+        "Vector",
+        "Indicator of compromise",
+        "Payload",
+        "Tactic"
+      ],
+      "correct": 2,
+      "justification": "Payload to działanie malware, które realizuje cel atakującego, tutaj szyfrowanie plików. Vector to sposób dostarczenia i uruchomienia, tutaj załącznik e-mail. Indicator of compromise to ślad po udanym ataku, a tactic to ogólny opis zachowania atakującego.",
+      "tags": [
+        "payload",
+        "malware classification"
+      ]
+    },
+    {
+      "id": "p13-002",
+      "module": "m13",
+      "lesson": "13.1",
+      "domain": 2,
+      "objective": "2.5",
+      "difficulty": 2,
+      "question": "Użytkownik otwiera arkusz kalkulacyjny z załącznika i włącza zawartość aktywną. Kod osadzony w dokumencie kopiuje się do innych arkuszy na dysku. Jaki to typ wirusa?",
+      "options": [
+        "Script/macro virus",
+        "Boot virus",
+        "Memory resident virus",
+        "Non-resident file infector"
+      ],
+      "correct": 0,
+      "justification": "Script/macro virus siedzi w dokumencie z makrami i uruchamia się w aplikacji biurowej. Boot virus infekuje sektor rozruchowy nośnika. Memory resident virus po uruchomieniu nosiciela zostaje w pamięci jako proces. Non-resident file infector dopisuje się do plików wykonywalnych, a nie do dokumentów z makrami.",
+      "tags": [
+        "virus",
+        "macro"
+      ]
+    },
+    {
+      "id": "p13-003",
+      "module": "m13",
+      "lesson": "13.1",
+      "domain": 2,
+      "objective": "2.5",
+      "difficulty": 2,
+      "question": "W nocy kilkadziesiąt serwerów zaczyna kolejno skanować sieć i infekować się nawzajem przez udziały sieciowe, bez żadnej akcji użytkownika. Łącza są zapchane, a procesy padają. Co NAJPRAWDOPODOBNIEJ działa w sieci?",
+      "options": [
+        "Trojan",
+        "Logic bomb",
+        "Macro virus",
+        "Worm"
+      ],
+      "correct": 3,
+      "justification": "Worm replikuje się sam w pamięci i przez sieć, bez udziału użytkownika. Zużywa pasmo i wywraca procesy. Trojan wymaga, aby użytkownik uruchomił pozornie legalny program. Logic bomb czeka na zdarzenie i sama się nie rozsyła. Macro virus potrzebuje dokumentu i otwarcia go przez użytkownika.",
+      "tags": [
+        "worm",
+        "propagation"
+      ]
+    },
+    {
+      "id": "p13-004",
+      "module": "m13",
+      "lesson": "13.1",
+      "domain": 2,
+      "objective": "2.3",
+      "difficulty": 1,
+      "question": "Który termin opisuje sytuację, w której atakujący zamiast własnych plików wykonywalnych używa wbudowanych narzędzi skryptowych systemu, na przykład PowerShell lub WMI?",
+      "options": [
+        "Typosquatting",
+        "Living off the land",
+        "Credential stuffing",
+        "Sheep dip"
+      ],
+      "correct": 1,
+      "justification": "Living off the land to praca na wbudowanych narzędziach skryptowych systemu, typowa dla fileless malware. Typosquatting to rejestracja domen podobnych do prawdziwych. Credential stuffing to ponowne użycie wykradzionych danych logowania. Sheep dip to odizolowany komputer do skanowania podejrzanych nośników.",
+      "tags": [
+        "living off the land",
+        "fileless malware"
+      ]
+    },
+    {
+      "id": "p13-005",
+      "module": "m13",
+      "lesson": "13.1",
+      "domain": 2,
+      "objective": "2.5",
+      "difficulty": 1,
+      "question": "Po instalacji darmowego konwertera PDF przeglądarka użytkownika ma nową stronę startową, inną wyszukiwarkę i co chwilę przekierowuje na strony z reklamami. Z jakim zagrożeniem mamy do czynienia?",
+      "options": [
+        "Keylogger",
+        "Adware",
+        "Rootkit",
+        "Ransomware"
+      ],
+      "correct": 1,
+      "justification": "Adware zmienia ustawienia przeglądarki i przekierowuje użytkownika na reklamy. Keylogger po cichu zapisuje naciśnięcia klawiszy i nie zmienia ustawień przeglądarki. Rootkit działa z wysokimi uprawnieniami i ukrywa obecność atakującego. Ransomware blokuje system lub szyfruje dane dla okupu.",
+      "tags": [
+        "adware",
+        "PUP"
+      ]
+    },
+    {
+      "id": "p13-006",
+      "module": "m13",
+      "lesson": "13.1",
+      "domain": 2,
+      "objective": "2.5",
+      "difficulty": 2,
+      "question": "Dzień po tym, jak konto zwolnionego administratora zostało usunięte z katalogu, skrypt na serwerze kasuje bazę klientów. Kod od miesięcy czekał w zaplanowanym zadaniu i sprawdzał, czy to konto jeszcze istnieje. Co NAJLEPIEJ opisuje ten kod?",
+      "options": [
+        "Computer worm",
+        "Trojan horse",
+        "Spyware",
+        "Logic bomb"
+      ],
+      "correct": 3,
+      "justification": "Logic bomb to złośliwy kod, który czeka uśpiony na zdarzenie, tutaj usunięcie konta, i dopiero wtedy wykonuje szkodliwe działanie. Computer worm sam rozprzestrzenia się po sieci, a tu kod siedział w jednym miejscu. Trojan horse udaje użyteczny program, żeby skłonić ofiarę do instalacji. Spyware po cichu zbiera dane o użytkowniku i nie niszczy danych.",
+      "tags": [
+        "logic bomb",
+        "malware"
+      ]
+    },
+    {
+      "id": "p13-007",
+      "module": "m13",
+      "lesson": "13.1",
+      "domain": 2,
+      "objective": "2.5",
+      "difficulty": 2,
+      "question": "Podczas audytu fizycznego znaleziono niewielką przejściówkę USB między klawiaturą a komputerem w dziale finansów. Skan EDR tego komputera niczego nie wykrył. Co NAJPRAWDOPODOBNIEJ znaleziono?",
+      "options": [
+        "Hardware keylogger",
+        "Kernel-level keylogger",
+        "Software keylogger",
+        "Firmware rootkit"
+      ],
+      "correct": 0,
+      "justification": "Hardware keylogger to fizyczne urządzenie wpięte między klawiaturę a komputer, więc oprogramowanie ochronne na hoście go nie widzi. Kernel-level i software keylogger to kod w systemie, który EDR może wykryć, a nie przejściówka. Firmware rootkit siedzi w oprogramowaniu układowym, a nie w osobnym urządzeniu na kablu.",
+      "tags": [
+        "keylogger",
+        "hardware"
+      ]
+    },
+    {
+      "id": "p13-008",
+      "module": "m13",
+      "lesson": "13.1",
+      "domain": 2,
+      "objective": "2.5",
+      "difficulty": 2,
+      "question": "SIEM pokazuje, że 40 stacji roboczych co 60 sekund łączy się z tą samą rzadką domeną zewnętrzną i pobiera krótkie polecenia do wykonania. Co NAJLEPIEJ opisuje to zachowanie?",
+      "options": [
+        "Worm skanujący sieć lokalną",
+        "Logic bomb czekająca na datę",
+        "Botnet sterowany przez serwer C2",
+        "Adware przekierowujący przeglądarkę"
+      ],
+      "correct": 2,
+      "justification": "Regularne beacony wielu hostów do jednego serwera i pobieranie poleceń to obraz botnetu z kanałem command and control (C2). Worm skanuje i infekuje kolejne hosty, a nie odpytuje cyklicznie jednej domeny. Logic bomb czeka na zdarzenie i nie odbiera poleceń. Adware przekierowuje przeglądarkę na reklamy.",
+      "tags": [
+        "botnet",
+        "C2"
+      ]
+    },
+    {
+      "id": "p13-009",
+      "module": "m13",
+      "lesson": "13.1",
+      "domain": 2,
+      "objective": "2.5",
+      "difficulty": 2,
+      "question": "Pracownik zainstalował na swoim komputerze nieautoryzowane narzędzie zdalnego pulpitu z domyślnym hasłem, aby łączyć się z domu. Jak NAJLEPIEJ sklasyfikować ten problem bezpieczeństwa?",
+      "options": [
+        "Rootkit",
+        "Logic bomb",
+        "Spyware",
+        "Backdoor"
+      ],
+      "correct": 3,
+      "justification": "Backdoor to każdy sposób dostępu z pominięciem zwykłej autoryzacji, także taki, który powstał przez błędną konfigurację lub nieautoryzowane oprogramowanie. Rootkit ukrywa obecność atakującego na uprawnieniach SYSTEM lub root. Logic bomb uruchamia się po zdarzeniu. Spyware monitoruje i zapisuje aktywność użytkownika.",
+      "tags": [
+        "backdoor",
+        "unauthorized software"
+      ]
+    },
+    {
+      "id": "p13-010",
+      "module": "m13",
+      "lesson": "13.1",
+      "domain": 2,
+      "objective": "2.5",
+      "difficulty": 3,
+      "question": "Na serwerze Linux narzędzia ps i netstat nie pokazują procesu, który według firewalla łączy się z zewnętrznym adresem. Okazuje się, że pliki tych narzędzi podmieniono, a logi z nocy włamania wyczyszczono. Kod działał z uprawnieniami root. Co NAJPRAWDOPODOBNIEJ zainstalowano?",
+      "options": [
+        "Remote access trojan",
+        "Logic bomb",
+        "Rootkit",
+        "Keylogger"
+      ],
+      "correct": 2,
+      "justification": "Rootkity mają charakterystyczne cechy: działają z uprawnieniami SYSTEM lub root, podmieniają kluczowe pliki i narzędzia systemowe oraz czyszczą logi, żeby ukryć swoją obecność. Remote access trojan daje atakującemu zdalny dostęp, ale sama ta cecha nie tłumaczy podmiany narzędzi. Logic bomb czeka na zdarzenie wyzwalające. Keylogger zapisuje naciśnięcia klawiszy.",
+      "tags": [
+        "rootkit",
+        "SYSTEM/root"
+      ]
+    },
+    {
+      "id": "p13-011",
+      "module": "m13",
+      "lesson": "13.1",
+      "domain": 2,
+      "objective": "2.5",
+      "difficulty": 1,
+      "question": "Po zalogowaniu użytkownik widzi tylko pełnoekranowy komunikat z żądaniem zapłaty zamiast pulpitu. Technik uruchamia komputer z nośnika ratunkowego i wszystkie pliki da się odczytać. Jaki to typ ransomware?",
+      "options": [
+        "Crypto-ransomware",
+        "Nuisance ransomware",
+        "Cryptojacking",
+        "Logic bomb"
+      ],
+      "correct": 1,
+      "justification": "Nuisance ransomware blokuje dostęp, na przykład podmieniając powłokę systemu, ale nie szyfruje danych, dlatego pliki są czytelne. Crypto-ransomware szyfruje pliki lub całe dyski. Cryptojacking kopie kryptowalutę na cudzych zasobach. Logic bomb to sposób wyzwalania, a nie żądanie okupu.",
+      "tags": [
+        "ransomware",
+        "nuisance"
+      ]
+    },
+    {
+      "id": "p13-012",
+      "module": "m13",
+      "lesson": "13.1",
+      "domain": 5,
+      "objective": "5.5",
+      "difficulty": 3,
+      "question": "Raport threat intelligence opisuje, jak grupa uzyskuje dostęp początkowy: w phishingu wysyła plik ISO z ukrytym skrótem LNK, który uruchamia polecenie rundll32. Którym elementem TTP jest ten opis z plikiem ISO, skrótem LNK i poleceniem rundll32?",
+      "options": [
+        "Procedure",
+        "Technique",
+        "Tactic",
+        "Indicator of compromise"
+      ],
+      "correct": 0,
+      "justification": "Procedure opisuje dokładne wykonanie techniki, czyli konkretny plik i polecenie. Technique mówi, jak atakujący posuwa się naprzód, na przykład phishing z załącznikiem. Tactic to ogólny opis zachowania, jak dostęp początkowy. Indicator of compromise to ślad udanego ataku, a nie opis sposobu działania.",
+      "tags": [
+        "TTP",
+        "procedure"
+      ]
+    },
+    {
+      "id": "p13-013",
+      "module": "m13",
+      "lesson": "13.1",
+      "domain": 2,
+      "objective": "2.5",
+      "difficulty": 1,
+      "question": "Zespół SOC otrzymuje od partnera listę hashy plików, adresów IP i domen powiązanych z udanymi włamaniami jednej kampanii. Jak nazywa się taki zestaw danych?",
+      "options": [
+        "Indicators of compromise",
+        "Tactics, techniques, procedures",
+        "Plaintext strings",
+        "Attack vectors"
+      ],
+      "correct": 0,
+      "justification": "Indicators of compromise to ślady udanego ataku na zasób lub sieć, na przykład hashe, adresy IP i domeny. TTP opisują zachowanie i sposób działania atakującego, a nie konkretne artefakty. Plaintext strings to ciągi znaków wyciągane z próbki lub zrzutu pamięci, a attack vector to sposób dostarczenia malware.",
+      "tags": [
+        "IoC",
+        "threat intelligence"
+      ]
+    },
+    {
+      "id": "p13-014",
+      "module": "m13",
+      "lesson": "13.1",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 2,
+      "question": "Analityk dostał podejrzany plik wykonywalny z pendrive'a znalezionego na parkingu. Chce go uruchomić w odizolowanym środowisku i obserwować, jakie pliki tworzy i z jakimi adresami się łączy, bez ryzyka dla sieci firmy. Czego powinien użyć?",
+      "options": [
+        "Jump server",
+        "Sandbox",
+        "Honeypot",
+        "Proxy server"
+      ],
+      "correct": 1,
+      "justification": "Sandbox to odizolowane środowisko, w którym można bezpiecznie uruchomić podejrzaną próbkę i obserwować jej zachowanie. Jump server służy do kontrolowanego dostępu administracyjnego do innych systemów. Honeypot jest przynętą, która ma zwabić atakującego, a nie miejscem analizy próbki. Proxy server pośredniczy w ruchu sieciowym i nie izoluje uruchamianego pliku.",
+      "tags": [
+        "sandboxing",
+        "malicious USB"
+      ]
+    },
+    {
+      "id": "p13-015",
+      "module": "m13",
+      "lesson": "13.1",
+      "domain": 2,
+      "objective": "2.5",
+      "difficulty": 2,
+      "question": "W logach proxy analityk widzi połączenia stacji do domeny rnicrosoft-update.com, a firma korzysta wyłącznie z oficjalnych serwerów aktualizacji. Jaki wskaźnik NAJLEPIEJ opisuje to zdarzenie?",
+      "options": [
+        "Impossible travel",
+        "Unusual resource usage",
+        "Typosquatted domain",
+        "Account lockout"
+      ],
+      "correct": 2,
+      "justification": "Domena, która podszywa się pod znaną nazwę podobnymi znakami (rn zamiast m), to typosquatted domain, sieciowy wskaźnik złośliwej aktywności. Impossible travel dotyczy logowań z odległych miejsc w zbyt krótkim czasie. Unusual resource usage to wskaźnik systemowy, a account lockout to wskaźnik konta.",
+      "tags": [
+        "network indicators",
+        "typosquatting"
+      ]
+    },
+    {
+      "id": "p13-016",
+      "module": "m13",
+      "lesson": "13.1",
+      "domain": 2,
+      "objective": "2.5",
+      "difficulty": 3,
+      "question": "Na kontrolerze domeny w dzienniku Security brakuje wszystkich zdarzeń z trzech godzin w nocy, a pozostałe dzienniki są ciągłe. Jak NAJLEPIEJ potraktować tę lukę?",
+      "options": [
+        "Jako typową rotację dziennika",
+        "Jako objaw ataku DoS na DNS",
+        "Jako skutek clipboard hijacking",
+        "Jako możliwe ukrywanie śladów"
+      ],
+      "correct": 3,
+      "justification": "Brakujące logi mogą oznaczać, że atakujący zaciera ślady, edytując lub czyszcząc dzienniki. Rotacja dziennika nie wycina selektywnie kilku godzin z jednego dziennika. DoS na DNS nie usuwa wpisów z dziennika Security. Clipboard hijacking podmienia schowek i nie ma związku z logami.",
+      "tags": [
+        "log manipulation",
+        "missing logs"
+      ]
+    },
+    {
+      "id": "p13-017",
+      "module": "m13",
+      "lesson": "13.1",
+      "domain": 2,
+      "objective": "2.5",
+      "difficulty": 3,
+      "question": "Analityk ma nieznany plik wykonywalny i chce szybko poznać adresy URL serwera C2 oraz polecenia ukryte w próbce, bez jej uruchamiania. Którą metodę powinien zastosować NAJPIERW?",
+      "options": [
+        "Uruchomienie próbki w sandboxie",
+        "Porównanie hasha z kopią wzorcową",
+        "Wyszukanie plaintext strings w pliku",
+        "Monitorowanie ruchu do złych IP"
+      ],
+      "correct": 2,
+      "justification": "Plaintext strings wyciągnięte z pliku pokazują adresy, polecenia i inne ciągi, które zdradzają działanie malware i komunikację C2, a próbki nie trzeba uruchamiać. Sandbox wymaga uruchomienia próbki. Porównanie hasha potwierdza integralność lub tożsamość pliku, ale nie pokazuje jego zawartości. Ruch sieciowy pojawi się dopiero wtedy, gdy malware już działa.",
+      "tags": [
+        "plaintext strings",
+        "malware analysis"
+      ]
+    },
+    {
+      "id": "p13-018",
+      "module": "m13",
+      "lesson": "13.2",
+      "domain": 2,
+      "objective": "2.5",
+      "difficulty": 1,
+      "question": "Przy wpłatomacie w holu firmy ochrona znalazła telefon z włączoną kamerą, ustawiony tak, że widać klawiaturę PIN. Jaki atak fizyczny przygotowano?",
+      "options": [
+        "Shoulder surfing",
+        "Tailgating",
+        "Forced entry",
+        "RFID card cloning"
+      ],
+      "correct": 0,
+      "justification": "Shoulder surfing polega na podglądaniu ekranów lub wpisywanych danych, także przez kamerę albo telefon zostawiony w pobliżu. Tailgating to wejście za uprawnioną osobą do strefy chronionej. Forced entry to włamanie siłą. RFID cloning to kopiowanie kart dostępu.",
+      "tags": [
+        "shoulder surfing",
+        "physical attacks"
+      ]
+    },
+    {
+      "id": "p13-019",
+      "module": "m13",
+      "lesson": "13.2",
+      "domain": 2,
+      "objective": "2.5",
+      "difficulty": 1,
+      "question": "Ochrona znajduje na czytniku kart przy bramce parkingu dodatkową nakładkę z elektroniką, która odczytuje dane każdej przyłożonej karty. Jak nazywa się ten atak?",
+      "options": [
+        "Tailgating",
+        "Shoulder surfing",
+        "Forced entry",
+        "Skimming"
+      ],
+      "correct": 3,
+      "justification": "Skimming to przechwytywanie danych z karty, na przykład przez nakładkę na czytniku. Tailgating to wejście za kimś bez użycia własnej karty. Shoulder surfing to obserwowanie ekranu lub klawiatury. Forced entry to fizyczne pokonanie zabezpieczeń siłą.",
+      "tags": [
+        "skimming",
+        "access card attacks"
+      ]
+    },
+    {
+      "id": "p13-020",
+      "module": "m13",
+      "lesson": "13.2",
+      "domain": 2,
+      "objective": "2.5",
+      "difficulty": 2,
+      "question": "Atakujący podłączył laptop do portu SPAN przełącznika i czyta hasła FTP przesyłane otwartym tekstem, niczego w ruchu nie zmieniając. Który rodzaj ataku to opisuje?",
+      "options": [
+        "Active sniffing",
+        "Passive sniffing",
+        "ARP spoofing",
+        "DNS poisoning"
+      ],
+      "correct": 1,
+      "justification": "Passive sniffing to samo przechwytywanie i czytanie ruchu w otwartym tekście, bez ingerencji w ruch. Active sniffing manipuluje ruchem, aby go przechwycić. ARP spoofing podmienia mapowanie adresów MAC i IP, czyli aktywnie ingeruje w sieć. DNS poisoning fałszuje rekordy DNS.",
+      "tags": [
+        "sniffing",
+        "passive"
+      ]
+    },
+    {
+      "id": "p13-021",
+      "module": "m13",
+      "lesson": "13.2",
+      "domain": 2,
+      "objective": "2.5",
+      "difficulty": 3,
+      "question": "Serwer WWW odrzuca nowe połączenia. W tabeli połączeń są tysiące wpisów w stanie SYN_RECV z losowych adresów, a odpowiedzi ACK nie przychodzą. Pasmo łącza jest wykorzystane w 30%. Który atak NAJPRAWDOPODOBNIEJ trwa?",
+      "options": [
+        "HTTP flood",
+        "SYN flood",
+        "Slowloris",
+        "DNS amplification"
+      ],
+      "correct": 1,
+      "justification": "SYN flood to protokołowy DDoS, który wyczerpuje tabelę połączeń, a półotwarte połączenia (SYN_RECV bez ACK) są jednym ze wskaźników DDoS. HTTP flood i Slowloris to aplikacyjne DDoS skierowane na serwer WWW, które zalewają go żądaniami albo wyczerpują otwarte połączenia. DNS amplification to atak wolumetryczny, który zapycha pasmo, a tu pasmo ma zapas.",
+      "tags": [
+        "SYN flood",
+        "protocol DDoS"
+      ]
+    },
+    {
+      "id": "p13-022",
+      "module": "m13",
+      "lesson": "13.2",
+      "domain": 2,
+      "objective": "2.5",
+      "difficulty": 2,
+      "question": "Sklep internetowy zwalnia, bo tysiące adresów z botnetu wysyłają poprawne, kompletne żądania GET do kosztownej strony wyszukiwania. Pasmo łącza ma jeszcze duży zapas. Jaki to atak?",
+      "options": [
+        "SYN flood",
+        "DRDoS",
+        "ARP poisoning",
+        "HTTP flood"
+      ],
+      "correct": 3,
+      "justification": "HTTP flood to aplikacyjny DDoS, który zalewa serwer WWW poprawnymi żądaniami, więc pasmo nie musi być wyczerpane. SYN flood atakuje warstwę transportową półotwartymi połączeniami. DRDoS to wolumetryczny atak odbitym ruchem, który zapycha łącze. ARP poisoning służy do przechwytywania ruchu w sieci lokalnej.",
+      "tags": [
+        "HTTP flood",
+        "application DDoS"
+      ]
+    },
+    {
+      "id": "p13-023",
+      "module": "m13",
+      "lesson": "13.2",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 2,
+      "question": "Publiczne API firmy zalewają żądania z kilkunastu adresów, a każdy z nich wysyła tysiące żądań na minutę. Zespół chce ograniczyć liczbę żądań, które jedno źródło może wysłać w danym czasie. Które działanie to realizuje?",
+      "options": [
+        "Rate limiting",
+        "Blackholing",
+        "Load balancing",
+        "Traffic scrubbing"
+      ],
+      "correct": 0,
+      "justification": "W mitygacji DDoS rate limiting ogranicza liczbę żądań, a o to chodzi zespołowi. Blackholing porzuca ruch kierowany do celu, więc odcina także legalnych klientów. Load balancing i redundancja rozkładają obciążenie, ale nie limitują żądań jednego źródła. Traffic scrubbing oczyszcza ruch z ataku, ale nie jest limitem żądań na źródło.",
+      "tags": [
+        "DDoS mitigation",
+        "rate limiting"
+      ]
+    },
+    {
+      "id": "p13-024",
+      "module": "m13",
+      "lesson": "13.2",
+      "domain": 2,
+      "objective": "2.5",
+      "difficulty": 2,
+      "question": "Analityk sprawdza podejrzenie ARP poisoning w sieci biurowej. Które DWA objawy NAJBARDZIEJ to potwierdzają? (Wybierz DWIE.)",
+      "options": [
+        "Dużo nieudanych zapytań do DNS",
+        "Niezamówione odpowiedzi ARP w ruchu",
+        "Blokady kont po błędnych hasłach",
+        "Częste zmiany wpisów w tablicy ARP"
+      ],
+      "correct": [
+        1,
+        3
+      ],
+      "justification": "Niezamówione odpowiedzi ARP i częste zmiany w buforze ARP to bezpośrednie wskaźniki zatrucia ARP. Duża liczba nieudanych zapytań DNS wskazuje raczej na problemy lub ataki DNS. Blokady kont świadczą o atakach na hasła, a nie o przechwytywaniu ruchu w warstwie 2.",
+      "tags": [
+        "ARP poisoning",
+        "on-path indicators"
+      ]
+    },
+    {
+      "id": "p13-025",
+      "module": "m13",
+      "lesson": "13.2",
+      "domain": 2,
+      "objective": "2.5",
+      "difficulty": 3,
+      "question": "Firma nie może w tym kwartale wymienić przełączników bez obsługi DAI. Chce, aby dane przesyłane między użytkownikami a aplikacjami pozostały poufne, nawet jeśli ktoś przeprowadzi udany on-path attack w sieci lokalnej. Co NAJLEPIEJ to zapewni?",
+      "options": [
+        "Statyczne wpisy w tablicach DNS",
+        "Wyłączenie protokołu DHCP w sieci",
+        "Szyfrowanie ruchu przez TLS lub VPN",
+        "Częstsze czyszczenie buforów ARP"
+      ],
+      "correct": 2,
+      "justification": "Szyfrowanie przez HTTPS, TLS, SSH lub VPN chroni poufność danych nawet wtedy, gdy atakujący przechwyci ruch. Statyczne wpisy DNS nie dotyczą przekierowania w warstwie 2. Wyłączenie DHCP nie zatrzyma zatruwania ARP. Czyszczenie buforów ARP daje chwilową ulgę, bo atakujący ponownie je zatruje.",
+      "tags": [
+        "on-path attack",
+        "TLS"
+      ]
+    },
+    {
+      "id": "p13-026",
+      "module": "m13",
+      "lesson": "13.2",
+      "domain": 2,
+      "objective": "2.5",
+      "difficulty": 3,
+      "question": "Kilka nowych laptopów w sieci dostaje adres IP z nieznanego serwera, który podaje im jako resolver DNS maszynę atakującego. Która kontrola na przełącznikach NAJLEPIEJ zapobiegnie temu problemowi?",
+      "options": [
+        "DNSSEC",
+        "Dynamic ARP inspection",
+        "802.11w",
+        "DHCP snooping"
+      ],
+      "correct": 3,
+      "justification": "Rogue DHCP przekierowuje ruch DNS, a DHCP snooping na przełącznikach chroni przed fałszywymi serwerami DHCP. DNSSEC weryfikuje odpowiedzi DNS, ale nie zatrzyma fałszywego serwera DHCP. Dynamic ARP inspection chroni przed zatruwaniem ARP. 802.11w chroni ramki zarządzające Wi-Fi, a nie sieć przewodową.",
+      "tags": [
+        "rogue DHCP",
+        "DHCP snooping"
+      ]
+    },
+    {
+      "id": "p13-027",
+      "module": "m13",
+      "lesson": "13.2",
+      "domain": 2,
+      "objective": "2.5",
+      "difficulty": 3,
+      "question": "Tylko jedna stacja w firmie otwiera fałszywą stronę banku. Inne stacje korzystające z tego samego serwera DNS trafiają na właściwą stronę, a zapytanie nslookup z tej stacji zwraca prawidłowy adres. Co jest NAJBARDZIEJ prawdopodobną przyczyną?",
+      "options": [
+        "Zatruty bufor serwera DNS",
+        "Rogue DHCP w całej sieci",
+        "Fałszywy wpis w pliku HOSTS",
+        "Wyłączona weryfikacja DNSSEC"
+      ],
+      "correct": 2,
+      "justification": "Większość systemów sprawdza plik HOSTS przed innymi metodami rozwiązywania nazw, a nslookup pyta bezpośrednio serwer DNS, więc fałszywe mapowanie dotyczy tylko jednej stacji. Zatruty bufor serwera DNS przekierowałby wielu użytkowników. Rogue DHCP dotknąłby kolejnych hostów w sieci. Brak DNSSEC nie wyjaśnia, czemu serwer zwraca poprawny adres.",
+      "tags": [
+        "DNS attacks",
+        "HOSTS file"
+      ]
+    },
+    {
+      "id": "p13-028",
+      "module": "m13",
+      "lesson": "13.2",
+      "domain": 2,
+      "objective": "2.5",
+      "difficulty": 2,
+      "question": "Pracownik marketingu podłączył do gniazdka w sali konferencyjnej własny router Wi-Fi z siecią „Marketing-Szybki”, aby mieć lepszy zasięg. Jak NAJLEPIEJ sklasyfikować to urządzenie?",
+      "options": [
+        "Evil twin",
+        "Rogue access point",
+        "Jamming device",
+        "Disassociation tool"
+      ],
+      "correct": 1,
+      "justification": "Rogue access point to nieautoryzowany punkt dostępu w sieci firmowej, który może być niezłośliwym backdoorem postawionym dla wygody. Evil twin podszywa się pod prawdziwą sieć firmową, a tu nazwa jest inna. Jamming i disassociation to ataki na dostępność Wi-Fi, a nie dodatkowy punkt dostępu.",
+      "tags": [
+        "rogue access point",
+        "wireless"
+      ]
+    },
+    {
+      "id": "p13-029",
+      "module": "m13",
+      "lesson": "13.2",
+      "domain": 2,
+      "objective": "2.5",
+      "difficulty": 2,
+      "question": "W lobby biurowca pojawia się sieć o tej samej nazwie co firmowe Wi-Fi, z silniejszym sygnałem. Laptopy, które się z nią łączą, dostają ostrzeżenia o certyfikatach. Co NAJPRAWDOPODOBNIEJ się dzieje?",
+      "options": [
+        "Evil twin",
+        "KRACK",
+        "Jamming",
+        "Disassociation"
+      ],
+      "correct": 0,
+      "justification": "Evil twin podszywa się pod legalny punkt dostępu, aby przeprowadzić on-path attack, co zdradzają ostrzeżenia o certyfikatach. KRACK atakuje 4-way handshake WPA i WPA2, a nie tworzy nowej sieci. Jamming zagłusza pasmo i uniemożliwia łączność. Disassociation rozłącza klientów, ale sama nie udostępnia im sieci.",
+      "tags": [
+        "evil twin",
+        "on-path attack"
+      ]
+    },
+    {
+      "id": "p13-030",
+      "module": "m13",
+      "lesson": "13.2",
+      "domain": 2,
+      "objective": "2.5",
+      "difficulty": 2,
+      "question": "Klienci sieci Wi-Fi w hali magazynowej co kilka minut tracą połączenie. WIDS rejestruje masowe sfałszowane ramki rozłączające. Które rozwiązanie NAJLEPIEJ ograniczy ten problem?",
+      "options": [
+        "Ochrona ramek zarządzających 802.11w",
+        "Filtrowanie adresów MAC klientów",
+        "Ukrycie rozgłaszania nazwy SSID",
+        "Zmiana kanału radiowego punktu"
+      ],
+      "correct": 0,
+      "justification": "Disassociation korzysta ze sfałszowanych ramek zarządzających, a 802.11w je uwierzytelnia, więc klient ignoruje fałszywe rozłączenia. Filtrowanie MAC i ukrycie SSID łatwo obejść i nie chronią ramek zarządzających. Zmiana kanału nic nie da, bo atakujący po prostu przestroi swoje urządzenie.",
+      "tags": [
+        "disassociation",
+        "802.11w"
+      ]
+    },
+    {
+      "id": "p13-031",
+      "module": "m13",
+      "lesson": "13.2",
+      "domain": 2,
+      "objective": "2.5",
+      "difficulty": 1,
+      "question": "Formularz logowania pokazuje „Nie ma takiego użytkownika” dla nieistniejących kont i „Błędne hasło” dla istniejących. Który atak ułatwia takie zachowanie formularza?",
+      "options": [
+        "Pass the hash",
+        "User enumeration",
+        "Downgrade attack",
+        "Session prediction"
+      ],
+      "correct": 1,
+      "justification": "Różne komunikaty błędów zdradzają, które konta istnieją, co umożliwia user enumeration przed atakiem na hasła. Pass the hash używa przechwyconego hasha NTLM. Downgrade attack wymusza słabsze szyfrowanie. Session prediction zgaduje identyfikatory sesji, a nie nazwy kont.",
+      "tags": [
+        "user enumeration",
+        "password attacks"
+      ]
+    },
+    {
+      "id": "p13-032",
+      "module": "m13",
+      "lesson": "13.2",
+      "domain": 2,
+      "objective": "2.5",
+      "difficulty": 2,
+      "question": "Atakujący wykradł z serwera kopię bazy z hashami haseł i łamie je na własnej karcie graficznej. Dlaczego polityka blokady konta po pięciu nieudanych próbach tu NIE pomaga?",
+      "options": [
+        "Bo to atak typu password spraying",
+        "Bo konta mają włączone MFA",
+        "Bo to atak offline poza usługą",
+        "Bo hashe są chronione przez salting"
+      ],
+      "correct": 2,
+      "justification": "Offline attack działa na wykradzionych hashach poza systemem uwierzytelniania, więc nie dotyczą go blokady kont. Password spraying to atak online, który unika blokad małą liczbą prób na konto. MFA nie wyjaśnia braku blokad. Salting utrudnia łamanie, ale nie jest powodem, dla którego blokada nie działa.",
+      "tags": [
+        "offline attack",
+        "account lockout"
+      ]
+    },
+    {
+      "id": "p13-033",
+      "module": "m13",
+      "lesson": "13.2",
+      "domain": 2,
+      "objective": "2.5",
+      "difficulty": 1,
+      "question": "Narzędzie do łamania haseł bierze słowa z listy, na przykład „Kwiecien”, i dopisuje do nich cyfry, wielkie litery oraz zamiany typu „e” na „3”. Jak nazywa się ta metoda?",
+      "options": [
+        "Brute force attack",
+        "Dictionary attack",
+        "Password spraying",
+        "Hybrid attack"
+      ],
+      "correct": 3,
+      "justification": "Hybrid attack łączy listę słów z wariantami, czyli dopisanymi cyframi i podmianami znaków. Dictionary attack używa samych słów z listy bez modyfikacji. Brute force sprawdza każdą kombinację znaków. Password spraying próbuje kilku popularnych haseł na wielu kontach.",
+      "tags": [
+        "hybrid attack",
+        "dictionary"
+      ]
+    },
+    {
+      "id": "p13-034",
+      "module": "m13",
+      "lesson": "13.2",
+      "domain": 2,
+      "objective": "2.5",
+      "difficulty": 2,
+      "question": "W ciągu godziny portal klienta notuje tysiące logowań z różnych adresów, z czego kilkaset udanych za pierwszym razem. Pary login i hasło pochodzą z niedawnego wycieku innego serwisu. Jaki to atak?",
+      "options": [
+        "Password spraying",
+        "Brute force attack",
+        "Credential stuffing",
+        "User enumeration"
+      ],
+      "correct": 2,
+      "justification": "Credential stuffing wykorzystuje skradzione pary login i hasło z innych serwisów, dlatego część prób udaje się za pierwszym razem. Password spraying próbuje kilku popularnych haseł na wielu kontach. Brute force testuje wszystkie kombinacje, więc nie trafia od razu. User enumeration tylko ustala, które konta istnieją.",
+      "tags": [
+        "credential stuffing",
+        "password reuse"
+      ]
+    },
+    {
+      "id": "p13-035",
+      "module": "m13",
+      "lesson": "13.2",
+      "domain": 2,
+      "objective": "2.5",
+      "difficulty": 3,
+      "question": "Po serii ataków MFA fatigue i stron phishingowych przechwytujących kody jednorazowe firma chce zmienić drugi składnik dla administratorów. Które rozwiązanie NAJLEPIEJ odpowiada na oba zagrożenia?",
+      "options": [
+        "Sprzętowy klucz bezpieczeństwa",
+        "Kody jednorazowe wysyłane SMS-em",
+        "Powiadomienia push w aplikacji",
+        "Kody TOTP z aplikacji w telefonie"
+      ],
+      "correct": 0,
+      "justification": "Sprzętowy klucz wymaga fizycznej obecności i nie wyświetla kodu, który dałoby się przepisać na fałszywej stronie. Nie da się go też zatwierdzić zdalnie, jak powiadomienia push. Kody SMS i TOTP można wyłudzić na stronie phishingowej. Powiadomienia push to właśnie cel MFA fatigue.",
+      "tags": [
+        "MFA bypass",
+        "hardware token"
+      ]
+    },
+    {
+      "id": "p13-036",
+      "module": "m13",
+      "lesson": "13.2",
+      "domain": 2,
+      "objective": "2.5",
+      "difficulty": 2,
+      "question": "Atakujący zrzucił z pamięci stacji roboczej hash NTLM administratora. Nie zna hasła ani nie próbuje go złamać, tylko przekazuje sam hash przy logowaniu na kolejne serwery i uzyskuje dostęp. Jak nazywa się ten atak?",
+      "options": [
+        "Password spraying",
+        "Brute force attack",
+        "Birthday attack",
+        "Pass the hash"
+      ],
+      "correct": 3,
+      "justification": "Pass the hash to atak typu credential replay: przechwycony hash służy do uwierzytelnienia bez znajomości hasła w postaci jawnej. Password spraying próbuje jednego popularnego hasła na wielu kontach. Brute force attack sprawdza kolejne kombinacje haseł, a tu nikt hasła nie zgaduje. Birthday attack szuka kolizji funkcji hash i nie dotyczy logowania.",
+      "tags": [
+        "pass the hash",
+        "credential replay"
+      ]
+    },
+    {
+      "id": "p13-037",
+      "module": "m13",
+      "lesson": "13.2",
+      "domain": 2,
+      "objective": "2.5",
+      "difficulty": 2,
+      "question": "W logach dostawcy tożsamości analityk widzi, że z kilkudziesięciu adresów chmurowych wykonano po jednej próbie logowania na niemal każde konto w katalogu, z tym samym popularnym, sezonowym hasłem. Tempo prób jest dobrane tak, by nie przekroczyć progu blokady konta. Który atak NAJPRAWDOPODOBNIEJ trwa?",
+      "options": [
+        "Brute force attack",
+        "Password spraying",
+        "Credential stuffing",
+        "Dictionary attack"
+      ],
+      "correct": 1,
+      "justification": "Password spraying sprawdza jedno popularne hasło na bardzo wielu kontach, po jednej próbie na konto, żeby nie uruchomić blokady. Brute force attack próbuje wielu kombinacji na jednym koncie i szybko wywołałby blokadę. Credential stuffing używa różnych par login i hasło z wycieku. Dictionary attack sprawdza wiele haseł ze słownika na tym samym koncie.",
+      "tags": [
+        "password spraying",
+        "account lockout"
+      ]
+    },
+    {
+      "id": "p13-038",
+      "module": "m13",
+      "lesson": "13.2",
+      "domain": 2,
+      "objective": "2.5",
+      "difficulty": 3,
+      "question": "Od rana kilkuset pracowników korzystających z firmowego resolvera trafia na fałszywą stronę logowania do poczty. Zapytanie skierowane bezpośrednio do tego resolvera zwraca adres IP atakującego, a pliki HOSTS na stacjach są czyste. Co jest NAJBARDZIEJ prawdopodobną przyczyną?",
+      "options": [
+        "Fałszywe wpisy w plikach HOSTS",
+        "Zatruty bufor serwera DNS",
+        "Rogue access point w biurze",
+        "Typosquatted domain w mailu"
+      ],
+      "correct": 1,
+      "justification": "DNS server cache poisoning wstawia fałszywe rekordy do bufora serwera, więc przekierowani są wszyscy jego klienci, a sam resolver zwraca adres atakującego. Fałszywy wpis w pliku HOSTS dotyczy pojedynczych stacji, a pliki są czyste. Rogue access point nie zmienia odpowiedzi samego resolvera. Typosquatted domain wymaga wpisania innej, podobnej nazwy, a tu prawidłowa nazwa daje zły adres.",
+      "tags": [
+        "DNS cache poisoning",
+        "DNS attacks"
+      ]
+    },
+    {
+      "id": "p13-039",
+      "module": "m13",
+      "lesson": "13.2",
+      "domain": 2,
+      "objective": "2.5",
+      "difficulty": 3,
+      "question": "Łącze firmy zapychają ogromne odpowiedzi DNS przychodzące z tysięcy otwartych resolverów w internecie, choć serwery firmy nie wysyłały żadnych zapytań. Każda odpowiedź jest wielokrotnie większa niż typowe zapytanie. Jaki atak NAJPRAWDOPODOBNIEJ trwa?",
+      "options": [
+        "TCP SYN flood",
+        "HTTP GET flood",
+        "ARP cache poisoning",
+        "DNS amplification"
+      ],
+      "correct": 3,
+      "justification": "DNS amplification to odmiana reflected DDoS (DRDoS): atakujący wysyła małe zapytania z podrobionym adresem ofiary, a resolvery odsyłają jej znacznie większe odpowiedzi. TCP SYN flood wyczerpuje tablicę połączeń półotwartymi sesjami TCP. HTTP GET flood zalewa serwer WWW poprawnymi żądaniami aplikacyjnymi. ARP cache poisoning działa w sieci lokalnej i służy do przechwytywania ruchu, a nie do zapychania łącza.",
+      "tags": [
+        "DDoS",
+        "amplification",
+        "DRDoS"
+      ]
+    },
+    {
+      "id": "p13-040",
+      "module": "m13",
+      "lesson": "13.2",
+      "domain": 2,
+      "objective": "2.5",
+      "difficulty": 2,
+      "question": "IDS wykrywa, że w trakcie negocjacji połączenia ktoś w sieci usuwa z komunikatów klienta nowsze wersje TLS, więc serwer zgadza się na stary protokół ze słabym szyfrem. Jaki to atak?",
+      "options": [
+        "Downgrade attack",
+        "Birthday attack",
+        "Collision attack",
+        "Replay attack"
+      ],
+      "correct": 0,
+      "justification": "Downgrade attack wymusza starszą wersję protokołu szyfrującego lub słabe cipher suites. Birthday attack i collision attack dotyczą znajdowania kolizji hashy, na przykład do podrobienia podpisu. Replay attack powtarza przechwycone dane uwierzytelniające lub sesję.",
+      "tags": [
+        "downgrade attack",
+        "TLS"
+      ]
+    },
+    {
+      "id": "p13-041",
+      "module": "m13",
+      "lesson": "13.2",
+      "domain": 2,
+      "objective": "2.4",
+      "difficulty": 2,
+      "question": "Atakujący przygotowuje dwie wersje umowy, uczciwą i fałszywą, o identycznym skrócie słabej funkcji hash. Ofiara podpisuje uczciwą wersję, a podpis pasuje też do fałszywej. Który atak umożliwia znalezienie takiej pary NAJSKUTECZNIEJ?",
+      "options": [
+        "Downgrade attack",
+        "Rainbow table attack",
+        "Birthday attack",
+        "Pass-the-hash attack"
+      ],
+      "correct": 2,
+      "justification": "Birthday attack pozwala szybciej znaleźć kolizję, czyli dwa wejścia o tym samym skrócie, a to wystarczy do podrobienia podpisu cyfrowego. Downgrade attack wymusza słabsze szyfrowanie połączenia. Rainbow table odwraca niesolone hashe haseł. Pass the hash używa samego hasha do logowania.",
+      "tags": [
+        "birthday attack",
+        "collision"
+      ]
+    },
+    {
+      "id": "p13-042",
+      "module": "m13",
+      "lesson": "13.2",
+      "domain": 2,
+      "objective": "2.5",
+      "difficulty": 2,
+      "question": "Malware na stacji księgowości koduje wykradane dane w zapytaniach DNS do jednej zewnętrznej domeny i w ten sposób omija proxy, które kontroluje tylko ruch WWW. Który wskaźnik NAJLEPIEJ opisuje ten ruch?",
+      "options": [
+        "Zatruty bufor serwera DNS",
+        "Fałszywy wpis w pliku HOSTS",
+        "Rogue DHCP zmieniający resolver",
+        "Kanał ukryty przez DNS tunneling"
+      ],
+      "correct": 3,
+      "justification": "Ukrywanie danych w zapytaniach DNS to DNS tunneling, czyli covert channel, wymieniony wśród wskaźników ataków sieciowych obok skoków ruchu i ruchu do podejrzanych adresów. Zatruty bufor serwera DNS i fałszywy wpis w pliku HOSTS przekierowują użytkowników na zły adres, a nie wynoszą danych. Rogue DHCP podsuwa klientom fałszywy serwer DNS.",
+      "tags": [
+        "DNS tunneling",
+        "covert channel"
+      ]
+    },
+    {
+      "id": "p13-043",
+      "module": "m13",
+      "lesson": "13.3",
+      "domain": 2,
+      "objective": "2.5",
+      "difficulty": 2,
+      "question": "Klient bankowości zmienia w adresie parametr accountId=1001 na 1002 i widzi historię rachunku innego klienta o takich samych uprawnieniach. Który termin NAJLEPIEJ opisuje ten atak?",
+      "options": [
+        "Vertical privilege escalation",
+        "Server-side request forgery",
+        "Horizontal privilege escalation",
+        "Buffer overflow"
+      ],
+      "correct": 2,
+      "justification": "Horizontal privilege escalation daje dostęp do danych lub funkcji innego użytkownika na tym samym poziomie uprawnień. Vertical privilege escalation podnosi uprawnienia, na przykład do administratora. SSRF zmusza serwer do wysłania żądań. Buffer overflow nadpisuje sąsiednią pamięć.",
+      "tags": [
+        "privilege escalation",
+        "horizontal"
+      ]
+    },
+    {
+      "id": "p13-044",
+      "module": "m13",
+      "lesson": "13.3",
+      "domain": 2,
+      "objective": "2.5",
+      "difficulty": 2,
+      "question": "Usługa sieciowa pada za każdym razem, gdy w polu nazwy użytkownika przychodzi ciąg kilku tysięcy znaków „A”. Zrzut pamięci pokazuje nadpisany adres powrotu. Który atak NAJPRAWDOPODOBNIEJ trwa?",
+      "options": [
+        "SQL injection",
+        "Buffer overflow",
+        "Command injection",
+        "Directory traversal"
+      ],
+      "correct": 1,
+      "justification": "Buffer overflow to wysłanie danych większych niż bufor, które nadpisują sąsiednią pamięć, w tym adres powrotu. SQL injection wstrzykuje polecenia do zapytań bazy. Command injection uruchamia polecenia powłoki. Directory traversal sięga po pliki poza katalogiem serwisu.",
+      "tags": [
+        "buffer overflow",
+        "application attacks"
+      ]
+    },
+    {
+      "id": "p13-045",
+      "module": "m13",
+      "lesson": "13.3",
+      "domain": 2,
+      "objective": "2.5",
+      "difficulty": 2,
+      "question": "Tester zauważa, że aplikacja nadaje identyfikatory sesji kolejnymi liczbami: 50211, 50212, 50213. Który atak jest przez to NAJBARDZIEJ ułatwiony?",
+      "options": [
+        "Session prediction",
+        "XML injection",
+        "Directory traversal",
+        "Server-side request forgery"
+      ],
+      "correct": 0,
+      "justification": "Przewidywalne identyfikatory sesji umożliwiają session prediction, czyli odgadnięcie identyfikatora innego użytkownika i przejęcie jego sesji. XML injection dotyczy dokumentów XML. Directory traversal sięga po pliki poza katalogiem serwisu. SSRF zmusza serwer do wysyłania żądań.",
+      "tags": [
+        "session prediction",
+        "cookie hijacking"
+      ]
+    },
+    {
+      "id": "p13-046",
+      "module": "m13",
+      "lesson": "13.3",
+      "domain": 2,
+      "objective": "2.5",
+      "difficulty": 2,
+      "question": "Zalogowana do bankowości użytkowniczka otwiera stronę forum, na której ukryto odnośnik do adresu przelewu w jej banku. Przeglądarka wysyła żądanie razem z jej aktywną sesją i przelew zostaje wykonany. Który atak to opisuje?",
+      "options": [
+        "CSRF",
+        "SSRF",
+        "Persistent XSS",
+        "Session prediction"
+      ],
+      "correct": 0,
+      "justification": "CSRF przekazuje adres URL do innej witryny, w której użytkownik ma uwierzytelnioną sesję, więc przeglądarka ofiary wykonuje żądanie atakującego jako confused deputy. SSRF zmusza do wysłania żądania serwer, a nie przeglądarkę. Persistent XSS zapisuje skrypt w atakowanej aplikacji. Session prediction polega na odgadnięciu identyfikatora sesji.",
+      "tags": [
+        "CSRF",
+        "confused deputy"
+      ]
+    },
+    {
+      "id": "p13-047",
+      "module": "m13",
+      "lesson": "13.3",
+      "domain": 2,
+      "objective": "2.5",
+      "difficulty": 1,
+      "question": "Analityk znajduje w żądaniu do API dokument zaczynający się od <!DOCTYPE foo [<!ENTITY bar SYSTEM \"file:///etc/passwd\">]>. Jaki atak próbowano przeprowadzić?",
+      "options": [
+        "LDAP injection",
+        "XML External Entity",
+        "Command injection",
+        "Cross-site scripting"
+      ],
+      "correct": 1,
+      "justification": "XML External Entity (XXE) definiuje encję, która odwołuje się do pliku lokalnego, i w ten sposób wyciąga dane z serwera. LDAP injection modyfikuje zapytania katalogowe. Command injection uruchamia polecenia powłoki. Cross-site scripting wstrzykuje skrypt wykonywany w przeglądarce.",
+      "tags": [
+        "XXE",
+        "XML injection"
+      ]
+    },
+    {
+      "id": "p13-048",
+      "module": "m13",
+      "lesson": "13.3",
+      "domain": 2,
+      "objective": "2.5",
+      "difficulty": 2,
+      "question": "W sekcji komentarzy forum ktoś zapisał wpis z ukrytym kodem JavaScript. Każdy, kto otworzy ten wątek, wysyła swoje ciasteczko sesji na obcy serwer. Który atak to opisuje?",
+      "options": [
+        "CSRF",
+        "SQL injection",
+        "Persistent XSS",
+        "SSRF"
+      ],
+      "correct": 2,
+      "justification": "Przy persistent XSS złośliwy skrypt zostaje zapisany na serwerze i uruchamia się w przeglądarce każdego, kto otworzy stronę, więc atakujący zbiera ciasteczka. CSRF wysyła żądania w imieniu zalogowanego użytkownika, ale nie zapisuje skryptu na stronie. SQL injection atakuje bazę danych. SSRF zmusza serwer do wysyłania żądań.",
+      "tags": [
+        "XSS",
+        "persistent"
+      ]
+    },
+    {
+      "id": "p13-049",
+      "module": "m13",
+      "lesson": "13.3",
+      "domain": 2,
+      "objective": "2.5",
+      "difficulty": 2,
+      "question": "W logu serwera WWW analityk widzi żądanie GET /tools/ping?ip=10.0.0.1|cat%20/etc/shadow. Który atak NAJPRAWDOPODOBNIEJ próbowano wykonać?",
+      "options": [
+        "LDAP injection",
+        "XML External Entity",
+        "Session prediction",
+        "Command injection"
+      ],
+      "correct": 3,
+      "justification": "Command injection zmusza serwer do uruchomienia poleceń powłoki systemu, tu doklejonych do parametru znakiem potoku. LDAP injection modyfikuje filtry zapytań katalogowych. XXE używa encji w dokumencie XML. Session prediction zgaduje identyfikatory sesji.",
+      "tags": [
+        "command injection",
+        "URL analysis"
+      ]
+    },
+    {
+      "id": "p13-050",
+      "module": "m13",
+      "lesson": "13.3",
+      "domain": 2,
+      "objective": "2.5",
+      "difficulty": 2,
+      "question": "W logu serwera WWW analityk widzi żądanie GET /download?file=../../../../etc/passwd z kodem odpowiedzi 200. Który atak NAJPRAWDOPODOBNIEJ się powiódł?",
+      "options": [
+        "Server-side request forgery",
+        "Session prediction",
+        "Directory traversal",
+        "XML External Entity"
+      ],
+      "correct": 2,
+      "justification": "Directory traversal używa sekwencji ../ w parametrze, żeby wyjść poza katalog serwisu i odczytać pliki systemu, tutaj /etc/passwd. Server-side request forgery zmusza serwer do wysłania żądania pod wskazany adres. Session prediction polega na odgadywaniu identyfikatorów sesji. XML External Entity wymaga przesłania dokumentu XML z definicją encji, a tu jest zwykły parametr adresu URL.",
+      "tags": [
+        "directory traversal",
+        "web server logs"
+      ]
+    },
+    {
+      "id": "p13-051",
+      "module": "m13",
+      "lesson": "13.3",
+      "domain": 2,
+      "objective": "2.5",
+      "difficulty": 2,
+      "question": "W logu ruchu aplikacji sklepu analityk widzi w parametrze wyszukiwania ciąg ' OR 1=1-- , a w logu błędów zaraz potem komunikaty o błędnej składni zapytania do bazy danych. Który atak NAJPRAWDOPODOBNIEJ próbowano przeprowadzić?",
+      "options": [
+        "SQL injection",
+        "LDAP injection",
+        "XML External Entity",
+        "Directory traversal"
+      ],
+      "correct": 0,
+      "justification": "Ciąg ' OR 1=1-- zamyka cudzysłów i dopisuje warunek zawsze prawdziwy, a błędy składni zapytań do bazy potwierdzają próbę SQL injection. LDAP injection używa składni filtrów katalogowych z nawiasami i gwiazdkami. XML External Entity wymaga dokumentu XML z definicją encji. Directory traversal używa sekwencji ../ do odczytu plików spoza katalogu serwisu.",
+      "tags": [
+        "SQL injection",
+        "injection"
+      ]
+    },
+    {
+      "id": "p13-052",
+      "module": "m13",
+      "lesson": "13.3",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 2,
+      "question": "Audyt pokazuje, że formularz resetu hasła wysyła nowe hasło jako parametr zapytania w adresie URL żądania GET, więc trafia ono do logów serwera i historii przeglądarki. Jaka zmiana NAJLEPIEJ rozwiązuje problem?",
+      "options": [
+        "Zakodowanie hasła przez percent encoding",
+        "Zmiana metody żądania na metodę HEAD",
+        "Skrócenie adresu URL formularza resetu",
+        "Przesyłanie danych w ciele żądania POST"
+      ],
+      "correct": 3,
+      "justification": "Adresy URL trafiają do logów i historii przeglądarki, więc parametry zapytania ujawniają wrażliwe dane. Ciało żądania POST tam nie trafia. Percent encoding tylko koduje znaki i nie ukrywa wartości. HEAD nie przesyła treści, więc formularz nie zadziała. Skrócenie adresu nie usuwa parametru.",
+      "tags": [
+        "URL analysis",
+        "query parameters"
+      ]
+    },
+    {
+      "id": "p13-053",
+      "module": "m13",
+      "lesson": "13.3",
+      "domain": 4,
+      "objective": "4.8",
+      "difficulty": 2,
+      "question": "Analityk chce sprawdzić, czy próby SQL injection wywołały po stronie aplikacji błędy składni zapytań do bazy. Które źródło danych serwera WWW powinien przejrzeć NAJPIERW?",
+      "options": [
+        "Traffic log",
+        "Error log",
+        "HTTP headers",
+        "DNS query log"
+      ],
+      "correct": 1,
+      "justification": "Error log zapisuje błędy zgłaszane przez serwer i aplikację, w tym komunikaty o błędnych zapytaniach, które wywołały wstrzyknięte dane. Traffic log pokazuje same żądania i kody statusu, bez treści błędu. Nagłówki HTTP opisują żądanie, a nie wynik jego przetworzenia. Log DNS nie dotyczy przetwarzania żądań aplikacji.",
+      "tags": [
+        "web server logs",
+        "error log"
+      ]
+    },
+    {
+      "id": "p13-054",
+      "module": "m13",
+      "lesson": "13.3",
+      "domain": 2,
+      "objective": "2.5",
+      "difficulty": 1,
+      "question": "Atakujący przechwycił ciasteczko sesji zalogowanego użytkownika i wysyła je w swoich żądaniach, aby korzystać z jego sesji bez znajomości hasła. Jak nazywa się taki atak?",
+      "options": [
+        "Downgrade attack",
+        "Replay attack",
+        "Birthday attack",
+        "Buffer overflow"
+      ],
+      "correct": 1,
+      "justification": "Replay attack ponownie wysyła przechwycone ciasteczko sesji i daje dostęp do uwierzytelnionej sesji bez hasła. Downgrade attack wymusza słabsze szyfrowanie połączenia. Birthday attack szuka kolizji funkcji hash. Buffer overflow nadpisuje pamięć sąsiadującą z buforem.",
+      "tags": [
+        "replay attack",
+        "session cookie"
+      ]
+    },
+    {
+      "id": "p13-055",
+      "module": "m13",
+      "lesson": "13.1",
+      "domain": 2,
+      "objective": "2.5",
+      "difficulty": 3,
+      "question": "Na serwerze z każdą reinstalacją systemu wraca ten sam złośliwy kod, nawet po wymianie dysku twardego na nowy. Analiza wykazuje zmodyfikowany kod w pamięci UEFI płyty głównej. Co NAJPRAWDOPODOBNIEJ zainfekowało serwer?",
+      "options": [
+        "Bootkit w sektorze rozruchowym",
+        "Firmware rootkit",
+        "User-mode rootkit",
+        "Fileless malware w pamięci RAM"
+      ],
+      "correct": 1,
+      "justification": "Firmware rootkit siedzi w oprogramowaniu układowym, tu w UEFI płyty głównej, więc przetrwa reinstalację systemu i wymianę dysku. Bootkit infekuje kod rozruchowy na dysku, a ten dysk wymieniono. User-mode rootkit działa w systemie operacyjnym i znika razem z nim. Fileless malware żyje w pamięci i rejestrze, więc nie wraca po czystej instalacji na nowym dysku.",
+      "tags": [
+        "rootkit",
+        "firmware rootkit",
+        "bootkit"
+      ]
+    },
+    {
+      "id": "p13-056",
+      "module": "m13",
+      "lesson": "13.1",
+      "domain": 2,
+      "objective": "2.5",
+      "difficulty": 2,
+      "question": "Pracowniczka zgłasza, że były partner zna jej lokalizację i treść jej SMS-ów. Na jej prywatnym telefonie technik znajduje ukrytą aplikację, która po cichu wysyła na obcy serwer lokalizację, wiadomości i nagrania rozmów. Jak NAJLEPIEJ sklasyfikować to oprogramowanie?",
+      "options": [
+        "Stalkerware",
+        "Adware",
+        "Cryptojacking",
+        "Nuisance ransomware"
+      ],
+      "correct": 0,
+      "justification": "Stalkerware to odmiana spyware, która potajemnie śledzi konkretną osobę: lokalizację, wiadomości i rozmowy. Adware zmienia ustawienia przeglądarki i wyświetla reklamy. Cryptojacking zużywa zasoby urządzenia do kopania kryptowalut. Nuisance ransomware blokuje użytkownikowi dostęp i żąda okupu, a nie zbiera danych po cichu.",
+      "tags": [
+        "stalkerware",
+        "spyware",
+        "data harvesting"
+      ]
+    },
+    {
+      "id": "p13-057",
+      "module": "m13",
+      "lesson": "13.1",
+      "domain": 5,
+      "objective": "5.5",
+      "difficulty": 2,
+      "question": "Zespół threat intelligence mapuje raport o grupie APT na MITRE ATT&CK. Jeden wpis mówi tylko, że na tym etapie grupa chce utrzymać dostęp do sieci po restarcie hostów, bez opisu metody. Którym elementem TTP jest ten wpis?",
+      "options": [
+        "Technique",
+        "Procedure",
+        "Tactic",
+        "Indicator of compromise"
+      ],
+      "correct": 2,
+      "justification": "Tactic opisuje zachowanie i cel atakującego na danym etapie, na przykład utrzymanie dostępu (persistence), bez mówienia jak. Technique mówiłaby, jak grupa ten cel osiąga, a procedure opisywałaby dokładny sposób wykonania techniki. Indicator of compromise to ślad udanego ataku, na przykład hash pliku lub adres IP, a nie opis zamiaru.",
+      "tags": [
+        "TTP",
+        "tactic",
+        "MITRE ATT&CK"
+      ]
+    },
+    {
+      "id": "p13-058",
+      "module": "m13",
+      "lesson": "13.2",
+      "domain": 2,
+      "objective": "2.5",
+      "difficulty": 3,
+      "question": "Bezprzewodowe skanery w magazynie co chwilę tracą łączność. WIDS nie rejestruje żadnych ramek rozłączających ani obcych punktów dostępowych, ale analizator widma pokazuje na całym kanale silny, ciągły szum radiowy. Który atak NAJPRAWDOPODOBNIEJ trwa?",
+      "options": [
+        "Evil twin",
+        "Disassociation",
+        "Rogue access point",
+        "Jamming"
+      ],
+      "correct": 3,
+      "justification": "Jamming zagłusza kanał radiowy silnym szumem, więc urządzenia nie mogą się komunikować, co widać w analizatorze widma. Disassociation wysyła sfałszowane ramki rozłączające, a WIDS ich nie widzi. Evil twin i rogue access point to dodatkowe punkty dostępowe, a WIDS nie wykrył żadnego obcego punktu.",
+      "tags": [
+        "jamming",
+        "wireless attacks",
+        "RF"
+      ]
+    },
+    {
+      "id": "p13-059",
+      "module": "m13",
+      "lesson": "13.2",
+      "domain": 2,
+      "objective": "2.5",
+      "difficulty": 3,
+      "question": "Firma jest celem wolumetrycznego DDoS o natężeniu 80 Gb/s, a jej łącze internetowe ma 10 Gb/s i jest całkowicie zapchane, zanim ruch dotrze do firewalla brzegowego. Które działanie NAJLEPIEJ przywróci dostępność usług?",
+      "options": [
+        "Rate limiting na serwerach WWW firmy",
+        "Nowe reguły ACL na firewallu brzegowym",
+        "Traffic scrubbing u dostawcy łącza",
+        "Dodatkowe serwery za load balancerem"
+      ],
+      "correct": 2,
+      "justification": "Wolumetryczny DDoS zapycha samo pasmo, więc ruch trzeba odfiltrować przed łączem firmy, na przykład przez traffic scrubbing u dostawcy lub w chmurze. Rate limiting i reguły ACL działają na sprzęcie firmy, do którego dobry ruch i tak nie dociera przez zapchane łącze. Dodatkowe serwery za load balancerem zwiększają moc obliczeniową, ale nie poszerzają zapchanego łącza.",
+      "tags": [
+        "volumetric DDoS",
+        "traffic scrubbing",
+        "DDoS mitigation"
+      ]
+    },
+    {
+      "id": "p13-060",
+      "module": "m13",
+      "lesson": "13.2",
+      "domain": 2,
+      "objective": "2.5",
+      "difficulty": 1,
+      "question": "Atakujący z czytnikiem schowanym w torbie stoi w windzie obok pracownika z kartą zbliżeniową. Następnego dnia otwiera drzwi biura kartą, którą system rozpoznaje jako kartę tego pracownika. Jaki atak przeprowadzono?",
+      "options": [
+        "RFID cloning",
+        "Tailgating",
+        "Shoulder surfing",
+        "Forced entry"
+      ],
+      "correct": 0,
+      "justification": "RFID cloning to odczytanie karty zbliżeniowej z bliska i zrobienie jej duplikatu, którym atakujący otwiera drzwi jako pracownik. Tailgating to wejście do strefy chronionej tuż za uprawnioną osobą, bez własnej karty. Shoulder surfing to podglądanie ekranu albo wpisywanych danych. Forced entry to fizyczne włamanie, a tu drzwi otwarto kartą.",
+      "tags": [
+        "RFID cloning",
+        "access card attacks",
+        "physical attacks"
+      ]
+    },
+    {
+      "id": "p13-061",
+      "module": "m13",
+      "lesson": "13.3",
+      "domain": 2,
+      "objective": "2.5",
+      "difficulty": 3,
+      "question": "Aplikacja ma funkcję testowania webhooków: serwer wysyła żądanie pod adres podany przez użytkownika i pokazuje odpowiedź. Atakujący podaje adres wewnętrznej bazy http://10.0.5.20:9200/_cat/indices, która nie wymaga logowania, i widzi listę jej indeksów. Który atak przeprowadził?",
+      "options": [
+        "Cross-site request forgery",
+        "Directory traversal",
+        "XML External Entity",
+        "Server-side request forgery"
+      ],
+      "correct": 3,
+      "justification": "Server-side request forgery zmusza serwer do wysłania żądania HTTP z parametrami wybranymi przez atakującego, a słabe uwierzytelnianie między usługami wewnętrznymi pozwala odczytać dane. Cross-site request forgery wykorzystuje przeglądarkę ofiary i jej sesję, a nie serwer. Directory traversal sięga po pliki spoza katalogu serwisu na tym samym serwerze. XML External Entity wymaga dokumentu XML z zewnętrzną encją, a tu podano zwykły adres URL.",
+      "tags": [
+        "SSRF",
+        "forgery attacks"
+      ]
+    },
+    {
+      "id": "p13-062",
+      "module": "m13",
+      "lesson": "13.3",
+      "domain": 2,
+      "objective": "2.5",
+      "difficulty": 2,
+      "question": "W logach intranetowej książki adresowej analityk widzi, że w polu wyszukiwania pracowników wpisano ciąg *)(|(objectClass=*), a aplikacja zwróciła wszystkie obiekty katalogu, łącznie z kontami serwisowymi. Który atak NAJPRAWDOPODOBNIEJ przeprowadzono?",
+      "options": [
+        "SQL injection",
+        "LDAP injection",
+        "XML injection",
+        "Command injection"
+      ],
+      "correct": 1,
+      "justification": "Nawiasy, operator | i warunek objectClass=* to składnia filtrów LDAP, więc atakujący zmienił zapytanie do katalogu tak, by pasowało do każdego obiektu. SQL injection używałby składni SQL, na przykład apostrofu i OR 1=1. XML injection operuje na znacznikach dokumentu XML. Command injection przemyca polecenia powłoki systemu operacyjnego.",
+      "tags": [
+        "LDAP injection",
+        "injection attacks"
+      ]
+    }
+  ]
+}

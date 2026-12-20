@@ -1,0 +1,1317 @@
+{
+  "module": "m11",
+  "title": "Moduł 11: Rozszerzanie możliwości zabezpieczeń aplikacji",
+  "questions": [
+    {
+      "id": "p11-001",
+      "module": "m11",
+      "lesson": "11.1",
+      "domain": 3,
+      "objective": "3.2",
+      "difficulty": 2,
+      "question": "Szpital chce, aby lekarze wymieniali się wiadomościami o pacjentach na telefonach służbowych, a dostawca komunikatora nie mógł odczytać ich treści. Które rozwiązanie NAJLEPIEJ spełnia ten wymóg?",
+      "options": [
+        "Zwykłe SMS-y przez sieć operatora",
+        "Poczta wysyłana przez SMTP na porcie 25",
+        "Komunikator z szyfrowaniem E2EE",
+        "Czat w portalu dostępnym przez HTTP"
+      ],
+      "correct": 2,
+      "justification": "Komunikatory E2EE, takie jak Signal, szyfrują treść na urządzeniach końcowych, a część organizacji ochrony zdrowia wymaga takiego rozwiązania. SMS nie ma szyfrowania końcowego i operator widzi treść. SMTP na porcie 25 domyślnie przesyła pocztę otwartym tekstem, a HTTP nie szyfruje ruchu wcale.",
+      "tags": [
+        "E2EE",
+        "healthcare"
+      ]
+    },
+    {
+      "id": "p11-002",
+      "module": "m11",
+      "lesson": "11.1",
+      "domain": 3,
+      "objective": "3.2",
+      "difficulty": 1,
+      "question": "Która cecha NAJLEPIEJ opisuje protokoły uznawane za niebezpieczne, takie jak Telnet czy FTP?",
+      "options": [
+        "Przesyłają dane otwartym tekstem",
+        "Wymagają certyfikatu serwera",
+        "Działają wyłącznie po UDP",
+        "Szyfrują tylko nagłówki pakietów"
+      ],
+      "correct": 0,
+      "justification": "Protokoły niebezpieczne przesyłają dane, w tym hasła, otwartym tekstem i zwykle nie da się ich zabezpieczyć, więc należy ich unikać. Wymaganie certyfikatu to cecha protokołów bezpiecznych, takich jak TLS czy LDAPS. Telnet i FTP działają po TCP, a szyfrowania nagłówków nie mają wcale.",
+      "tags": [
+        "insecure protocols",
+        "cleartext"
+      ]
+    },
+    {
+      "id": "p11-003",
+      "module": "m11",
+      "lesson": "11.1",
+      "domain": 3,
+      "objective": "3.2",
+      "difficulty": 2,
+      "question": "Administrator zamienia stary protokół na jego bezpieczny odpowiednik. Jaki jest typowy koszt takiej zmiany?",
+      "options": [
+        "Utrata części funkcji usługi",
+        "Brak możliwości uwierzytelnienia",
+        "Konieczność rezygnacji z TCP",
+        "Bardziej złożona konfiguracja"
+      ],
+      "correct": 3,
+      "justification": "Bezpieczne protokoły robią to samo co ich niebezpieczne odpowiedniki, ale trudniej je skonfigurować (certyfikaty, klucze, wersje). Funkcje usługi zostają te same. Bezpieczne protokoły wzmacniają uwierzytelnianie, zamiast je usuwać, i dalej korzystają z TCP.",
+      "tags": [
+        "secure protocols"
+      ]
+    },
+    {
+      "id": "p11-004",
+      "module": "m11",
+      "lesson": "11.1",
+      "domain": 3,
+      "objective": "3.2",
+      "difficulty": 2,
+      "question": "Firma używa już TLS w HTTPS. Do czego poza HTTPS NAJBARDZIEJ typowo stosuje się TLS?",
+      "options": [
+        "Przekazywanie pułapek SNMP",
+        "Virtual Private Networking (VPN)",
+        "Rozgłaszanie zapytań ARP",
+        "Przydzielanie adresów przez DHCP"
+      ],
+      "correct": 1,
+      "justification": "Najczęstsze zastosowania TLS to HTTPS i VPN. Pułapki SNMP, ARP i DHCP to protokoły infrastrukturalne, które same nie korzystają z TLS jako warstwy ochrony.",
+      "tags": [
+        "TLS",
+        "VPN"
+      ]
+    },
+    {
+      "id": "p11-005",
+      "module": "m11",
+      "lesson": "11.1",
+      "domain": 2,
+      "objective": "2.5",
+      "difficulty": 3,
+      "question": "Zespół utrzymuje stary terminal płatniczy, który obsługuje tylko TLS 1.0, a serwer ma włączone TLS 1.0, 1.2 i 1.3. Dlaczego pozostawienie TLS 1.0 na serwerze jest ryzykowne także dla nowoczesnych klientów?",
+      "options": [
+        "Klient straci możliwość weryfikacji DNSSEC",
+        "Atakujący może wymusić downgrade attack",
+        "Serwer przestanie przyjmować certyfikaty",
+        "Ruch zostanie przekierowany na port 990"
+      ],
+      "correct": 1,
+      "justification": "Zalecenie jest proste: używać tylko TLS 1.3 lub nowszego i wyłączyć pozostałe wersje, bo atakujący w pozycji on-path może zmusić strony do wynegocjowania słabszej wersji (downgrade attack). DNSSEC dotyczy odpowiedzi DNS, a nie wersji TLS. Starsza wersja nie blokuje certyfikatów, a port 990 to implicit FTPS.",
+      "tags": [
+        "TLS",
+        "downgrade attack"
+      ]
+    },
+    {
+      "id": "p11-006",
+      "module": "m11",
+      "lesson": "11.1",
+      "domain": 1,
+      "objective": "1.3",
+      "difficulty": 2,
+      "question": "Firma wdraża TLS na serwerze WWW obsługującym sklep. Czego TLS używa, aby klient mógł uwierzytelnić serwer przed nawiązaniem szyfrowanej sesji?",
+      "options": [
+        "Hasła PSK wspólnego z klientami",
+        "Rekordu SPF opublikowanego w DNS",
+        "Community name agenta SNMP",
+        "Certyfikatu cyfrowego serwera"
+      ],
+      "correct": 3,
+      "justification": "TLS korzysta z certyfikatów do uwierzytelnienia i szyfrowania, więc klient sprawdza certyfikat serwera wystawiony przez zaufany urząd. Hasło PSK wspólne z klientami nie potwierdza tożsamości publicznego serwera. Rekord SPF wskazuje serwery wysyłające pocztę, a community name to ciąg dostępowy SNMP.",
+      "tags": [
+        "TLS",
+        "certificates"
+      ]
+    },
+    {
+      "id": "p11-007",
+      "module": "m11",
+      "lesson": "11.1",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 3,
+      "question": "Zarząd pyta, dlaczego firma wdraża DLP właśnie dla poczty, skoro dane wrażliwe są też w innych systemach. Która cecha poczty NAJLEPIEJ to uzasadnia?",
+      "options": [
+        "Łatwość wysyłki sprzyja nieostrożności",
+        "SMTP zawsze szyfruje treść end-to-end",
+        "Poczta nie przenosi załączników z danymi",
+        "DKIM ujawnia treść wiadomości w DNS"
+      ],
+      "correct": 0,
+      "justification": "Poczta jest częstym kanałem utraty danych, bo jest wygodna i zachęca do nieostrożnego obchodzenia się z danymi wrażliwymi, a GDPR, HIPAA i PCI DSS wymagają ich ochrony. SMTP domyślnie nie szyfruje treści end-to-end, poczta jak najbardziej przenosi załączniki, a DKIM publikuje w DNS tylko klucz do weryfikacji podpisu.",
+      "tags": [
+        "DLP",
+        "email"
+      ]
+    },
+    {
+      "id": "p11-008",
+      "module": "m11",
+      "lesson": "11.1",
+      "domain": 1,
+      "objective": "1.3",
+      "difficulty": 1,
+      "question": "Jak nazywa się zestaw algorytmów, który klient i serwer uzgadniają, aby zabezpieczyć połączenie TLS?",
+      "options": [
+        "Key escrow",
+        "Certificate chain",
+        "Cipher suite",
+        "Session ticket"
+      ],
+      "correct": 2,
+      "justification": "Cipher suite to zestaw algorytmów, które chronią połączenie TLS (szyfrowanie masowe, tryb, skrót, a przed TLS 1.3 także wymiana klucza i podpis). Key escrow to przechowywanie kluczy przez stronę trzecią. Certificate chain to łańcuch zaufania certyfikatów, a session ticket służy do wznawiania sesji.",
+      "tags": [
+        "cipher suite"
+      ]
+    },
+    {
+      "id": "p11-009",
+      "module": "m11",
+      "lesson": "11.1",
+      "domain": 4,
+      "objective": "4.5",
+      "difficulty": 2,
+      "question": "Aplikacja łączy się z katalogiem LDAP bez podawania nazwy ani hasła. Jak nazywa się ten tryb?",
+      "options": [
+        "Simple bind z DN i hasłem",
+        "Uwierzytelnienie przez SASL",
+        "No authentication (anonymous bind)",
+        "Połączenie LDAPS na porcie 636"
+      ],
+      "correct": 2,
+      "justification": "Najsłabszy tryb LDAP to brak uwierzytelnienia, czyli anonimowe połączenie bez poświadczeń. Simple bind wymaga distinguished name i hasła. SASL korzysta z mechanizmu takiego jak Kerberos, a LDAPS to tunel z certyfikatem na porcie 636.",
+      "tags": [
+        "LDAP",
+        "anonymous bind"
+      ]
+    },
+    {
+      "id": "p11-010",
+      "module": "m11",
+      "lesson": "11.1",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 2,
+      "question": "Napastnik przejął konto pracownika helpdesku i w panelu DNS zmienił rekord A portalu firmy, kierując klientów na swój serwer. Które działanie NAJLEPIEJ zapobiegnie takiej zmianie w przyszłości?",
+      "options": [
+        "Kontrola dostępu do zmian rekordów DNS",
+        "Szyfrowanie zapytań DNS od klientów",
+        "Wymuszenie zatwierdzonych resolverów",
+        "Filtrowanie DNS na stacjach roboczych"
+      ],
+      "correct": 0,
+      "justification": "Dobre praktyki bezpieczeństwa DNS obejmują kontrolę dostępu, która nie pozwala nieuprawnionym kontom zmieniać rekordów. Szyfrowanie zapytań chroni ich poufność, ale nie powstrzyma zmiany rekordu w samej strefie. Zatwierdzone resolvery i filtrowanie DNS chronią klientów przed złymi domenami, a tu fałszywy wpis pochodzi z oficjalnej strefy firmy.",
+      "tags": [
+        "DNS security",
+        "access controls"
+      ]
+    },
+    {
+      "id": "p11-011",
+      "module": "m11",
+      "lesson": "11.1",
+      "domain": 3,
+      "objective": "3.2",
+      "difficulty": 1,
+      "question": "Który port jest domyślny dla LDAPS?",
+      "options": [
+        "389",
+        "993",
+        "161",
+        "636"
+      ],
+      "correct": 3,
+      "justification": "LDAPS zestawia bezpieczny tunel na porcie 636 z użyciem certyfikatu cyfrowego. Port 389 to zwykły LDAP, 993 to IMAPS, a 161 to zapytania SNMP.",
+      "tags": [
+        "LDAPS",
+        "ports"
+      ]
+    },
+    {
+      "id": "p11-012",
+      "module": "m11",
+      "lesson": "11.1",
+      "domain": 4,
+      "objective": "4.4",
+      "difficulty": 2,
+      "question": "Audyt wykrywa, że drukarki sieciowe mają włączone SNMP z community „public”, choć nikt go nie używa. Co powinien zrobić administrator NAJPIERW?",
+      "options": [
+        "Zmienić community na „private”",
+        "Wyłączyć SNMP na tych drukarkach",
+        "Przenieść pułapki na port 161",
+        "Zezwolić na SNMP tylko z VLAN gości"
+      ],
+      "correct": 1,
+      "justification": "Nieużywane SNMP trzeba wyłączyć, i to na każdym urządzeniu: przełącznikach, firewallach i drukarkach. Zmiana na „private” to nadal domyślna nazwa, a sama zmiana nazwy nie usuwa zbędnej usługi. Pułapki trafiają na port 162, a zezwolenie z sieci gości poszerza dostęp zamiast go zawężać.",
+      "tags": [
+        "SNMP",
+        "hardening"
+      ]
+    },
+    {
+      "id": "p11-013",
+      "module": "m11",
+      "lesson": "11.1",
+      "domain": 4,
+      "objective": "4.4",
+      "difficulty": 3,
+      "question": "Zespół musi utrzymać monitoring SNMP przełączników i chce ograniczyć ryzyko przechwycenia danych zarządzania. Które DWA działania NAJLEPIEJ to realizują? (Wybierz DWIE.)",
+      "options": [
+        "Migracja monitoringu na SNMP v3",
+        "Przeniesienie zapytań na port 162",
+        "Niedomyślne nazwy community i ACL",
+        "Włączenie SNMP na wszystkich hostach"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "justification": "Dobre praktyki SNMP to wersja 3 (z uwierzytelnianiem i szyfrowaniem) oraz niedomyślne nazwy community z ograniczeniem dostępu przez ACL. Port 162 służy do pułapek, a nie do zapytań, i zmiana portu nic nie chroni. Włączanie SNMP wszędzie zwiększa powierzchnię ataku.",
+      "tags": [
+        "SNMP v3",
+        "ACL"
+      ]
+    },
+    {
+      "id": "p11-014",
+      "module": "m11",
+      "lesson": "11.1",
+      "domain": 4,
+      "objective": "4.4",
+      "difficulty": 2,
+      "question": "Stacja zarządzająca okresowo odpytuje agentów SNMP na routerach o liczniki interfejsów. Na który port i protokół trafiają te zapytania?",
+      "options": [
+        "UDP 162",
+        "UDP 161",
+        "TCP 22",
+        "TCP 636"
+      ],
+      "correct": 1,
+      "justification": "Zapytania do urządzeń SNMP idą na UDP 161, a UDP 162 przyjmuje pułapki i alerty wysyłane przez agentów. TCP 22 to SSH, a TCP 636 to LDAPS.",
+      "tags": [
+        "SNMP",
+        "ports"
+      ]
+    },
+    {
+      "id": "p11-015",
+      "module": "m11",
+      "lesson": "11.1",
+      "domain": 3,
+      "objective": "3.2",
+      "difficulty": 1,
+      "question": "Który protokół służy głównie do zdalnego dostępu do powłoki, ale może też tunelować inne protokoły?",
+      "options": [
+        "FTP",
+        "SNMP",
+        "SMTP",
+        "SSH"
+      ],
+      "correct": 3,
+      "justification": "SSH służy przede wszystkim do zdalnego dostępu do powłoki i jest bardzo wszechstronny, bo może tunelować inne protokoły, na przykład FTP w postaci SFTP. FTP przesyła pliki otwartym tekstem, SNMP zarządza urządzeniami, a SMTP przesyła pocztę.",
+      "tags": [
+        "SSH",
+        "tunneling"
+      ]
+    },
+    {
+      "id": "p11-016",
+      "module": "m11",
+      "lesson": "11.1",
+      "domain": 3,
+      "objective": "3.2",
+      "difficulty": 2,
+      "question": "Partner biznesowy łączy się z serwerem FTP na porcie 21, a sesja po wysłaniu odpowiedniej komendy przechodzi na TLS. Która odmiana FTP jest używana?",
+      "options": [
+        "Explicit TLS (FTPES)",
+        "Implicit SSL (FTPS)",
+        "SFTP (FTP przez SSH)",
+        "File transfer over HTTPS"
+      ],
+      "correct": 0,
+      "justification": "Explicit TLS (FTPES) zaczyna na porcie 21 i podnosi niezabezpieczone połączenie do bezpiecznego. Implicit SSL (FTPS) jest zabezpieczony od początku i działa na porcie 990. SFTP to FTP tunelowany przez SSH na porcie 22, a file transfer over HTTPS przesyła pliki przez aplikacje webowe i API, nie przez serwer FTP.",
+      "tags": [
+        "FTPES",
+        "FTPS"
+      ]
+    },
+    {
+      "id": "p11-017",
+      "module": "m11",
+      "lesson": "11.1",
+      "domain": 3,
+      "objective": "3.2",
+      "difficulty": 2,
+      "question": "Firewall dostawcy przepuszcza do serwera plików tylko port TCP 990. Którą odmianę bezpiecznego transferu plików powinien skonfigurować klient?",
+      "options": [
+        "Explicit TLS (FTPES)",
+        "SFTP przez SSH",
+        "Implicit FTPS",
+        "Zwykłe FTP"
+      ],
+      "correct": 2,
+      "justification": "Implicit FTPS to FTP zabezpieczony TLS od początku połączenia na porcie 990. FTPES startuje na porcie 21, SFTP działa przez SSH na porcie 22, a zwykłe FTP przesyła dane otwartym tekstem na porcie 21.",
+      "tags": [
+        "FTPS",
+        "ports"
+      ]
+    },
+    {
+      "id": "p11-018",
+      "module": "m11",
+      "lesson": "11.1",
+      "domain": 3,
+      "objective": "3.2",
+      "difficulty": 3,
+      "question": "Firma udostępnia klientom wymianę dokumentów przez portal HTTPS i API w chmurze. Które działanie NAJLEPIEJ ogranicza ryzyko tej usługi poza samym szyfrowaniem?",
+      "options": [
+        "Przeniesienie usługi na anonimowe FTP",
+        "Wyłączenie logowania, aby ułatwić dostęp",
+        "Skanowanie plików na malware i least privilege",
+        "Zastąpienie HTTPS zwykłym HTTP w sieci LAN"
+      ],
+      "correct": 2,
+      "justification": "Transfer plików przez HTTPS wymaga uwierzytelnienia, skanowania na malware, szyfrowania i monitoringu. Least privilege dodatkowo zmniejsza ryzyko. Anonimowe FTP i HTTP rezygnują z ochrony poufności. Wyłączenie logowania usuwa uwierzytelnienie.",
+      "tags": [
+        "file transfer",
+        "least privilege"
+      ]
+    },
+    {
+      "id": "p11-019",
+      "module": "m11",
+      "lesson": "11.1",
+      "domain": 3,
+      "objective": "3.2",
+      "difficulty": 2,
+      "question": "Klient pocztowy wysyła wiadomość przez SMTP na porcie 587, a serwer przed przesłaniem danych podnosi połączenie do TLS. Jak nazywa się ten mechanizm?",
+      "options": [
+        "STARTTLS",
+        "S/MIME",
+        "DKIM",
+        "DMARC"
+      ],
+      "correct": 0,
+      "justification": "STARTTLS podnosi istniejące połączenie, na przykład SMTP, do szyfrowanego TLS. S/MIME szyfruje i podpisuje samą wiadomość od nadawcy do odbiorcy. DKIM i DMARC dotyczą uwierzytelniania domeny nadawcy, a nie szyfrowania kanału.",
+      "tags": [
+        "STARTTLS",
+        "SMTP"
+      ]
+    },
+    {
+      "id": "p11-020",
+      "module": "m11",
+      "lesson": "11.1",
+      "domain": 3,
+      "objective": "3.2",
+      "difficulty": 3,
+      "question": "Pracownik chce mieć tę samą skrzynkę zsynchronizowaną na laptopie, telefonie i tablecie, z szyfrowanym połączeniem. Który protokół i port NAJLEPIEJ pasują?",
+      "options": [
+        "POP3S na porcie 995",
+        "SMTP na porcie 25",
+        "SMTPS na porcie 465",
+        "IMAPS na porcie 993"
+      ],
+      "correct": 3,
+      "justification": "IMAP synchronizuje pocztę między wieloma urządzeniami, a IMAPS zabezpiecza go TLS na porcie 993. POP3S pobiera pocztę z serwera do jednego klienta, więc nie synchronizuje urządzeń. SMTP i SMTPS służą do wysyłania poczty, nie do dostępu do skrzynki.",
+      "tags": [
+        "IMAPS",
+        "mailbox access"
+      ]
+    },
+    {
+      "id": "p11-021",
+      "module": "m11",
+      "lesson": "11.1",
+      "domain": 3,
+      "objective": "3.2",
+      "difficulty": 2,
+      "question": "Które DWA protokoły służą do dostępu do skrzynki pocztowej (mailbox access), a nie do przesyłania poczty między serwerami? (Wybierz DWIE.)",
+      "options": [
+        "SMTP",
+        "IMAPS",
+        "SMTPS",
+        "POP3S"
+      ],
+      "correct": [
+        1,
+        3
+      ],
+      "justification": "Dostęp do skrzynki dają IMAP i POP3, w wersjach zabezpieczonych IMAPS (993) i POP3S (995). SMTP i SMTPS przesyłają pocztę między systemami (mail transfer), na portach 25, 587 i 465.",
+      "tags": [
+        "mailbox access",
+        "IMAPS",
+        "POP3S"
+      ]
+    },
+    {
+      "id": "p11-022",
+      "module": "m11",
+      "lesson": "11.1",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 2,
+      "question": "Gdzie publikuje się politykę SPF, która wskazuje serwery uprawnione do wysyłania poczty z domeny?",
+      "options": [
+        "W nagłówku każdej wiadomości",
+        "W rekordzie TXT w DNS domeny",
+        "W certyfikacie S/MIME nadawcy",
+        "W bazie MIB serwera pocztowego"
+      ],
+      "correct": 1,
+      "justification": "SPF to metoda walidacji poczty: lista uprawnionych nadawców jest zapisana w rekordzie TXT w DNS. Nagłówek wiadomości zawiera podpis DKIM, a nie politykę SPF. Certyfikat S/MIME dotyczy szyfrowania i podpisu treści, a MIB to baza SNMP.",
+      "tags": [
+        "SPF",
+        "DNS TXT"
+      ]
+    },
+    {
+      "id": "p11-023",
+      "module": "m11",
+      "lesson": "11.1",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 3,
+      "question": "Odbiorca chce sprawdzić podpis cyfrowy, którym domena nadawcy opatrzyła wiadomość, za pomocą klucza opublikowanego w DNS tej domeny. Który mechanizm to umożliwia?",
+      "options": [
+        "SPF",
+        "DKIM",
+        "STARTTLS",
+        "DNS filtering"
+      ],
+      "correct": 1,
+      "justification": "W DKIM nadawca podpisuje wiadomość cyfrowo, a odbiorca weryfikuje podpis na podstawie rekordu DKIM w DNS nadawcy. SPF też korzysta z DNS, ale tylko wskazuje uprawnionych nadawców i niczego nie podpisuje. STARTTLS szyfruje kanał przesyłania, a DNS filtering blokuje dostęp do domen.",
+      "tags": [
+        "DKIM",
+        "digital signature"
+      ]
+    },
+    {
+      "id": "p11-024",
+      "module": "m11",
+      "lesson": "11.1",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 2,
+      "question": "Właściciel domeny chce dostawać raporty pokazujące, które systemy wysyłają pocztę w jego imieniu, aby wykryć nieuprawnione wysyłki. Który mechanizm to zapewnia?",
+      "options": [
+        "SPF",
+        "DKIM",
+        "S/MIME",
+        "DMARC"
+      ],
+      "correct": 3,
+      "justification": "DMARC korzysta z wyników SPF i DKIM, określa reguły obsługi wiadomości i wysyła raporty o aktywności pocztowej, w tym o systemach wysyłających i nieuprawnionych wysyłkach. SPF i DKIM same nie raportują. S/MIME szyfruje i podpisuje pojedyncze wiadomości.",
+      "tags": [
+        "DMARC",
+        "reporting"
+      ]
+    },
+    {
+      "id": "p11-025",
+      "module": "m11",
+      "lesson": "11.1",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 2,
+      "question": "Domena nie ma żadnego rekordu SPF ani DKIM. Administrator chce od razu wdrożyć DMARC z polityką odrzucania. Dlaczego to podejście NIE zadziała zgodnie z oczekiwaniami?",
+      "options": [
+        "DMARC opiera się na wynikach SPF i DKIM",
+        "DMARC działa tylko z certyfikatami S/MIME",
+        "DMARC wymaga włączenia SNMP v3",
+        "DMARC filtruje tylko zapytania DNS"
+      ],
+      "correct": 0,
+      "justification": "DMARC używa wyników sprawdzeń SPF i DKIM, aby określić reguły postępowania z wiadomościami, więc bez nich nie ma czego oceniać. S/MIME, SNMP v3 i filtrowanie zapytań DNS nie są wymaganiami DMARC.",
+      "tags": [
+        "DMARC",
+        "SPF",
+        "DKIM"
+      ]
+    },
+    {
+      "id": "p11-026",
+      "module": "m11",
+      "lesson": "11.1",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 2,
+      "question": "Użytkownik klika link w mailu, ale brama pocztowa wcześniej podmieniła adres tak, że kliknięcie prowadzi do usługi sprawdzającej reputację, zanim otworzy się strona docelowa. Jak nazywa się ta technika?",
+      "options": [
+        "Sender Policy Framework",
+        "Policy-based encryption",
+        "URL sanitization",
+        "DNS footprinting"
+      ],
+      "correct": 2,
+      "justification": "Email gateway może przepisywać linki (URL sanitization, link anonymization, safe linking, web link transformation), aby sprawdzić je w chwili kliknięcia. SPF weryfikuje serwer nadawcy. Policy-based encryption szyfruje wiadomości po dopasowaniu reguł, a DNS footprinting to atak na transfer strefy.",
+      "tags": [
+        "email gateway",
+        "safe linking"
+      ]
+    },
+    {
+      "id": "p11-027",
+      "module": "m11",
+      "lesson": "11.1",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 2,
+      "question": "Firma chce jednego punktu kontroli dla całej poczty przychodzącej i wychodzącej, z filtrami antyspamowymi, antywirusem i wykrywaniem BEC. Które rozwiązanie NAJLEPIEJ to zapewnia?",
+      "options": [
+        "Rekord DMARC",
+        "Serwer IMAPS",
+        "Email gateway",
+        "Resolver z DNSSEC"
+      ],
+      "correct": 2,
+      "justification": "Email gateway to punkt kontroli całej poczty przychodzącej i wychodzącej, z filtrami antyspamowymi, skanerami antywirusowymi i wykrywaniem phishingu oraz Business Email Compromise. DMARC tylko określa reguły dla wyników SPF i DKIM. IMAPS daje dostęp do skrzynki, a DNSSEC weryfikuje odpowiedzi DNS.",
+      "tags": [
+        "email gateway",
+        "BEC"
+      ]
+    },
+    {
+      "id": "p11-028",
+      "module": "m11",
+      "lesson": "11.1",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 3,
+      "question": "Firma chce, aby wiadomości zawierające słowo „Poufne” albo numery kont były automatycznie szyfrowane bez decyzji użytkownika. Co NAJLEPIEJ to realizuje?",
+      "options": [
+        "Policy-based encryption z S/MIME",
+        "Rekord SPF z listą serwerów",
+        "Implicit FTPS dla załączników",
+        "Podpis DKIM na serwerze wysyłającym"
+      ],
+      "correct": 0,
+      "justification": "Policy-based encryption wymusza S/MIME, gdy wiadomość pasuje do słów kluczowych. S/MIME szyfruje treść, daje poufność i integralność, ale wymaga PKI. SPF i DKIM uwierzytelniają domenę, ale nie szyfrują treści. FTPS nie dotyczy poczty.",
+      "tags": [
+        "S/MIME",
+        "policy-based encryption"
+      ]
+    },
+    {
+      "id": "p11-029",
+      "module": "m11",
+      "lesson": "11.1",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 2,
+      "question": "Pracownik próbuje wysłać do prywatnej skrzynki arkusz z numerami kart płatniczych klientów. Które rozwiązanie NAJLEPIEJ zatrzyma taki wyciek?",
+      "options": [
+        "Rekord SPF dla domeny firmy",
+        "Filtrowanie DNS z Pi-hole",
+        "Szyfrowanie kanału przez STARTTLS",
+        "Email DLP z regułą blokowania"
+      ],
+      "correct": 3,
+      "justification": "DLP szuka w mailach i załącznikach danych wrażliwych i zgodnie z regułami może zablokować wiadomość, ostrzec nadawcę albo ją zaszyfrować. SPF nie analizuje treści. Pi-hole blokuje domeny, a STARTTLS tylko szyfruje kanał, więc dane i tak dotrą do odbiorcy.",
+      "tags": [
+        "DLP",
+        "PCI DSS"
+      ]
+    },
+    {
+      "id": "p11-030",
+      "module": "m11",
+      "lesson": "11.1",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 1,
+      "question": "Które działanie NIE jest typową akcją reguły email DLP?",
+      "options": [
+        "Zablokowanie wiadomości",
+        "Podpisanie rekordu DNSSEC",
+        "Ostrzeżenie nadawcy",
+        "Automatyczne zaszyfrowanie"
+      ],
+      "correct": 1,
+      "justification": "Typowe akcje DLP dla poczty to zablokowanie wiadomości, powiadomienie nadawcy i automatyczne szyfrowanie. Podpisywanie zestawów rekordów (RRset) to funkcja DNSSEC, niezwiązana z DLP.",
+      "tags": [
+        "DLP"
+      ]
+    },
+    {
+      "id": "p11-031",
+      "module": "m11",
+      "lesson": "11.1",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 2,
+      "question": "Firma chce zablokować dostęp do znanych domen malware na wszystkich urządzeniach w sieci, w tym drukarkach i IoT, bez instalowania agentów. Co NAJLEPIEJ to zapewni?",
+      "options": [
+        "Antywirus na każdym laptopie",
+        "DNS filtering na resolverze",
+        "Rekordy SPF i DKIM",
+        "SNMP v3 na przełącznikach"
+      ],
+      "correct": 1,
+      "justification": "DNS filtering porównuje zapytania z bazą domen i blokuje złośliwe strony dla wszystkich urządzeń korzystających z resolvera. Antywirus chroni tylko hosty z agentem. SPF, DKIM i SNMP nie filtrują ruchu do stron.",
+      "tags": [
+        "DNS filtering"
+      ]
+    },
+    {
+      "id": "p11-032",
+      "module": "m11",
+      "lesson": "11.1",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 1,
+      "question": "Firma filtruje DNS na resolverze w biurze, ale handlowcy pracują z laptopami w hotelach i u klientów, poza siecią firmy. Które wdrożenie NAJLEPIEJ obejmie ich ochroną?",
+      "options": [
+        "Ograniczenie transferów strefy DNS",
+        "Rekord SPF z listą serwerów firmy",
+        "Filtr DNS tylko na resolverze w biurze",
+        "Agent endpoint z filtrowaniem DNS"
+      ],
+      "correct": 3,
+      "justification": "Filtrowanie DNS można wdrożyć w narzędziach ochrony endpointów, więc agent na laptopie blokuje złośliwe domeny w każdej sieci. Filtr na resolverze w biurze działa tylko dla urządzeń, które z niego korzystają. Ograniczenie transferów strefy chroni serwer DNS firmy, a SPF dotyczy poczty.",
+      "tags": [
+        "DNS filtering",
+        "agent-based"
+      ]
+    },
+    {
+      "id": "p11-033",
+      "module": "m11",
+      "lesson": "11.1",
+      "domain": 2,
+      "objective": "2.5",
+      "difficulty": 1,
+      "question": "Atakujący z zewnątrz wykonuje transfer strefy z wewnętrznego serwera DNS do kontrolowanego przez siebie serwera i poznaje nazwy oraz adresy hostów. Jak nazywa się ta technika?",
+      "options": [
+        "DNS footprinting",
+        "DNS poisoning",
+        "Downgrade attack",
+        "Business Email Compromise"
+      ],
+      "correct": 0,
+      "justification": "DNS footprinting to zdobywanie informacji o sieci prywatnej przez transfer strefy z jej serwera DNS do nieuprawnionego serwera. DNS poisoning podsuwa fałszywe odpowiedzi, downgrade attack obniża wersję protokołu, a BEC to oszustwo pocztowe.",
+      "tags": [
+        "DNS footprinting",
+        "zone transfer"
+      ]
+    },
+    {
+      "id": "p11-034",
+      "module": "m11",
+      "lesson": "11.1",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 2,
+      "question": "Stacje robocze w firmie mogą korzystać z dowolnego publicznego resolvera DNS, co omija firmowe filtrowanie. Które działanie NAJLEPIEJ to naprawia?",
+      "options": [
+        "Wyłączenie rekordów TXT w strefie",
+        "Przeniesienie DNS na port 162",
+        "Wymuszenie zatwierdzonych resolverów",
+        "Włączenie SASL na kontrolerze"
+      ],
+      "correct": 2,
+      "justification": "Dobre praktyki bezpieczeństwa DNS obejmują używanie tylko zatwierdzonych resolverów, ograniczanie transferów strefy, kontrolę dostępu do zmian rekordów i szyfrowanie ruchu DNS. Usunięcie rekordów TXT zepsułoby SPF. Port 162 to pułapki SNMP, a SASL dotyczy LDAP.",
+      "tags": [
+        "DNS security",
+        "resolver"
+      ]
+    },
+    {
+      "id": "p11-035",
+      "module": "m11",
+      "lesson": "11.1",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 3,
+      "question": "Firma obawia się, że atakujący podszyje się pod odpowiedzi DNS i skieruje klientów na fałszywą stronę. Które rozwiązanie NAJLEPIEJ pozwala resolverom zweryfikować autentyczność odpowiedzi?",
+      "options": [
+        "DNS filtering",
+        "DMARC",
+        "DNSSEC",
+        "LDAPS"
+      ],
+      "correct": 2,
+      "justification": "DNSSEC ogranicza spoofing i poisoning, bo serwer autorytatywny podpisuje zestawy rekordów (RRset) kluczem, a resolver weryfikuje podpis. DNS filtering blokuje znane złe domeny, ale nie sprawdza autentyczności odpowiedzi. DMARC dotyczy poczty, a LDAPS katalogów.",
+      "tags": [
+        "DNSSEC",
+        "spoofing"
+      ]
+    },
+    {
+      "id": "p11-036",
+      "module": "m11",
+      "lesson": "11.2",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 1,
+      "question": "Aplikacja w chmurze publicznej przeszła hardening przy wdrożeniu, ale kolejne zmiany zespołów stopniowo otwierają zbędne uprawnienia i porty. Co NAJLEPIEJ pozwoli wychwytywać takie odstępstwa?",
+      "options": [
+        "Regularne audyty i monitoring konfiguracji",
+        "Podpisywanie kodu przy każdym wydaniu",
+        "Fuzz testing interfejsów API aplikacji",
+        "Walidacja danych wejściowych w przeglądarce"
+      ],
+      "correct": 0,
+      "justification": "Cloud hardening to least privilege, szyfrowanie danych oraz regularne audyty i monitoring, które wykrywają zmiany odbiegające od przyjętej konfiguracji. Code signing potwierdza wydawcę i integralność kodu, fuzz testing szuka błędów obsługi wejścia, a walidacja w przeglądarce jest łatwa do obejścia i nie dotyczy konfiguracji chmury.",
+      "tags": [
+        "cloud hardening",
+        "audits",
+        "monitoring"
+      ]
+    },
+    {
+      "id": "p11-037",
+      "module": "m11",
+      "lesson": "11.2",
+      "domain": 4,
+      "objective": "4.6",
+      "difficulty": 2,
+      "question": "Zespół przenosi testy bezpieczeństwa i kontrolę jakości na wcześniejsze etapy tworzenia aplikacji, do potoku CI/CD przy każdym commicie. Jaka korzyść NAJBARDZIEJ wynika z tej zmiany?",
+      "options": [
+        "Odłożenie testów do końca projektu",
+        "Brak potrzeby przeglądów kodu",
+        "Jedno duże wdrożenie po roku prac",
+        "Wcześniejsze i tańsze wykrywanie błędów"
+      ],
+      "correct": 3,
+      "justification": "Shift left oznacza testy i kontrolę jakości wcześniej w procesie tworzenia, więc błędy i podatności wychodzą, zanim trafią na produkcję, gdy ich poprawka jest tańsza. Odkładanie testów, rezygnacja z przeglądów kodu i jedno duże wdrożenie to przeciwieństwo tego podejścia.",
+      "tags": [
+        "shift left",
+        "CI/CD"
+      ]
+    },
+    {
+      "id": "p11-038",
+      "module": "m11",
+      "lesson": "11.2",
+      "domain": 2,
+      "objective": "2.4",
+      "difficulty": 2,
+      "question": "Endpoint API zwraca pełne dane osobowe klientów każdemu, kto zna adres URL, bez logowania. Którą podatność to opisuje?",
+      "options": [
+        "Dead code",
+        "Data exposure",
+        "Code reuse",
+        "Memory leak"
+      ],
+      "correct": 1,
+      "justification": "Data exposure oznacza, że dane wrażliwe są dostępne bez właściwej autoryzacji, a chronią przed tym silna kontrola dostępu i szyfrowanie w ruchu i w spoczynku. Dead code to nieużywany kod, code reuse to ponowne użycie kodu, a memory leak to problem zarządzania pamięcią.",
+      "tags": [
+        "data exposure"
+      ]
+    },
+    {
+      "id": "p11-039",
+      "module": "m11",
+      "lesson": "11.2",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 2,
+      "question": "Programista kopiuje moduł parsowania plików z innego, starszego projektu firmy. Co powinien zrobić przed włączeniem go do nowej aplikacji?",
+      "options": [
+        "Usunąć z niego obsługę błędów dla wydajności",
+        "Przetestować go pod kątem bezpieczeństwa",
+        "Przenieść walidację do przeglądarki klienta",
+        "Podpisać go cyfrowo zamiast testowania"
+      ],
+      "correct": 1,
+      "justification": "Ponowne użycie kodu oszczędza czas i daje spójność, ale taki kod trzeba gruntownie przetestować pod kątem bezpieczeństwa. Usunięcie obsługi błędów i walidacja tylko po stronie klienta osłabiają aplikację. Code signing potwierdza pochodzenie, ale nie gwarantuje bezpieczeństwa kodu.",
+      "tags": [
+        "code reuse"
+      ]
+    },
+    {
+      "id": "p11-040",
+      "module": "m11",
+      "lesson": "11.2",
+      "domain": 2,
+      "objective": "2.4",
+      "difficulty": 1,
+      "question": "Przegląd kodu ujawnia funkcję administracyjną, której nic nie wywołuje od kilku wersji, ale wciąż jest kompilowana. Jak nazywa się ten problem?",
+      "options": [
+        "Data exposure",
+        "Code signing",
+        "Fuzz testing",
+        "Dead code"
+      ],
+      "correct": 3,
+      "justification": "Dead code to nieużywany kod, który bywa źródłem ryzyka, dlatego trzeba go regularnie przeglądać i usuwać. Data exposure to dostęp do danych bez autoryzacji. Code signing i fuzz testing to techniki ochrony, a nie podatności.",
+      "tags": [
+        "dead code"
+      ]
+    },
+    {
+      "id": "p11-041",
+      "module": "m11",
+      "lesson": "11.2",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 3,
+      "question": "Zespół mobilny chce dodać zewnętrzne SDK do analityki, aby przyspieszyć prace. Co NAJLEPIEJ ogranicza ryzyko tej decyzji?",
+      "options": [
+        "Testy i walidacja SDK przed użyciem",
+        "Usunięcie logowania błędów z aplikacji",
+        "Wyłączenie sandboxa aplikacji mobilnej",
+        "Przeniesienie sekretów do kodu klienta"
+      ],
+      "correct": 0,
+      "justification": "Biblioteki i SDK firm trzecich przyspieszają rozwój, ale mogą wnosić podatności z zewnątrz, więc trzeba je testować i weryfikować przed użyciem. Usuwanie logów, wyłączanie sandboxa i umieszczanie sekretów w kodzie klienta zwiększają ryzyko.",
+      "tags": [
+        "third-party libraries",
+        "SDK"
+      ]
+    },
+    {
+      "id": "p11-042",
+      "module": "m11",
+      "lesson": "11.2",
+      "domain": 2,
+      "objective": "2.4",
+      "difficulty": 2,
+      "question": "Aplikacja po błędzie bazy danych wyświetla użytkownikowi pełny stack trace z nazwami tabel. Jak NAJLEPIEJ poprawić obsługę błędów?",
+      "options": [
+        "Wyświetlać stack trace tylko zalogowanym klientom",
+        "Wyłączyć logowanie błędów na serwerze aplikacji",
+        "Logować szczegóły, a użytkownikowi dać ogólny komunikat",
+        "Przenieść komunikaty błędów do kodu JavaScript"
+      ],
+      "correct": 2,
+      "justification": "Przy bezpiecznej obsłudze błędów szczegóły trafiają do logów, a użytkownik widzi tylko ogólny komunikat. Pokazywanie stack trace zalogowanym klientom nadal ujawnia strukturę bazy. Wyłączenie logowania odbiera dane do analizy, a kod JavaScript jest widoczny dla każdego.",
+      "tags": [
+        "error handling"
+      ]
+    },
+    {
+      "id": "p11-043",
+      "module": "m11",
+      "lesson": "11.2",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 2,
+      "question": "Zespół wysyła do parsera tysiące losowo zmienionych plików, aby sprawdzić, czy aplikacja się zawiesi. Jak nazywa się ta technika?",
+      "options": [
+        "Static analysis",
+        "Code signing",
+        "Fuzz testing",
+        "Stored procedures"
+      ],
+      "correct": 2,
+      "justification": "Fuzz testing szuka podatności przez podawanie losowych danych wejściowych, w wariantach mutation-based (zmiany istniejących próbek) i generation-based (dane tworzone od zera). Analiza statyczna czyta kod bez uruchamiania. Code signing potwierdza pochodzenie, a stored procedures centralizują logikę bazy.",
+      "tags": [
+        "fuzzing",
+        "mutation-based"
+      ]
+    },
+    {
+      "id": "p11-044",
+      "module": "m11",
+      "lesson": "11.2",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 3,
+      "question": "Firma chce, aby aplikacja nie wykonywała dowolnych zapytań SQL, a tylko wywoływała zatwierdzone operacje w bazie z ograniczonymi uprawnieniami. Co NAJLEPIEJ to realizuje?",
+      "options": [
+        "Stored procedures",
+        "Client-side validation",
+        "Structured exception handler",
+        "Dead code removal"
+      ],
+      "correct": 0,
+      "justification": "Stored procedures centralizują wielokrotnie używaną logikę bazy i poprawiają bezpieczeństwo oraz kontrolę dostępu, bo aplikacja dostaje prawo tylko do ich wywołania. Walidacja po stronie klienta jest łatwa do obejścia. SEH obsługuje wyjątki, a usuwanie dead code nie ogranicza zapytań do bazy.",
+      "tags": [
+        "stored procedures"
+      ]
+    },
+    {
+      "id": "p11-045",
+      "module": "m11",
+      "lesson": "11.2",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 2,
+      "question": "Które praktyki programistyczne NAJLEPIEJ zapobiegają buffer overflow? (Wybierz DWIE.)",
+      "options": [
+        "Walidacja tylko w przeglądarce",
+        "Pokazywanie błędów użytkownikowi",
+        "Walidacja danych wejściowych",
+        "Stałe rozmiary buforów w kodzie"
+      ],
+      "correct": [
+        2,
+        3
+      ],
+      "justification": "Przed przepełnieniem bufora chronią walidacja wejścia, stałe rozmiary buforów i kontrola format strings. Walidację po stronie klienta da się ominąć, a pokazywanie błędów ujawnia informacje i nie chroni pamięci.",
+      "tags": [
+        "buffer overflow",
+        "memory management"
+      ]
+    },
+    {
+      "id": "p11-046",
+      "module": "m11",
+      "lesson": "11.2",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 3,
+      "question": "Programista dodał w formularzu sprawdzanie formatu numeru PESEL w JavaScript, aby szybciej informować użytkownika o literówkach. Jak NAJLEPIEJ ocenić to rozwiązanie?",
+      "options": [
+        "Wystarczające, bo przeglądarka blokuje złe dane",
+        "Niebezpieczne, więc należy je całkowicie usunąć",
+        "Zbędne, bo wystarczy filtrowanie DNS na bramie",
+        "Przydatne, ale serwer musi sprawdzać ponownie"
+      ],
+      "correct": 3,
+      "justification": "Walidacja po stronie klienta poprawia wygodę i wydajność, ale da się ją obejść, więc kontrole bezpieczeństwa musi wykonać serwer. Przeglądarka nie gwarantuje niczego, bo żądanie można wysłać bezpośrednio. Usuwanie wygodnej walidacji nie jest konieczne, a DNS filtering nie ma tu zastosowania.",
+      "tags": [
+        "client-side validation",
+        "server-side validation"
+      ]
+    },
+    {
+      "id": "p11-047",
+      "module": "m11",
+      "lesson": "11.2",
+      "domain": 3,
+      "objective": "3.1",
+      "difficulty": 2,
+      "question": "Firma przenosi aplikację do chmury publicznej i zakłada, że dostawca odpowiada za całe bezpieczeństwo. Co pokazuje błąd tego założenia?",
+      "options": [
+        "Policy-based encryption",
+        "Shared responsibility model",
+        "Sender Policy Framework",
+        "Supported versions extension"
+      ],
+      "correct": 1,
+      "justification": "W shared responsibility model dostawca zabezpiecza platformę, a klient odpowiada za bezpieczeństwo swoich aplikacji i ich konfiguracji. Pozostałe pojęcia dotyczą szyfrowania poczty, uwierzytelniania nadawców i negocjacji TLS.",
+      "tags": [
+        "shared responsibility model",
+        "cloud"
+      ]
+    },
+    {
+      "id": "p11-048",
+      "module": "m11",
+      "lesson": "11.2",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 3,
+      "question": "Zespół chce, aby narzędzie analizowało kod źródłowy już w momencie commita, zanim powstanie jakakolwiek działająca wersja aplikacji. Które podejście pasuje NAJLEPIEJ?",
+      "options": [
+        "DAST",
+        "SAST",
+        "IAST",
+        "Fuzz testing"
+      ],
+      "correct": 1,
+      "justification": "SAST analizuje kod źródłowy przed wdrożeniem, więc wspiera podejście shift left. DAST i fuzz testing wymagają działającej aplikacji. IAST łączy analizę kodu z testami w czasie działania, więc też potrzebuje uruchomionej aplikacji.",
+      "tags": [
+        "SAST",
+        "shift left"
+      ]
+    },
+    {
+      "id": "p11-049",
+      "module": "m11",
+      "lesson": "11.2",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 2,
+      "question": "Pentester pokazuje, że skrypt wstrzyknięty na stronę może odczytać ciasteczko sesji przez document.cookie. Który atrybut ciasteczka NAJLEPIEJ temu zapobiega?",
+      "options": [
+        "Secure",
+        "SameSite",
+        "Expires",
+        "HttpOnly"
+      ],
+      "correct": 3,
+      "justification": "Atrybut HttpOnly blokuje dostęp do ciasteczka z JavaScriptu, więc wstrzyknięty skrypt go nie odczyta. Secure wymusza wysyłanie ciasteczka tylko przez HTTPS, SameSite ogranicza wysyłanie ciasteczka w żądaniach z innych witryn, a Expires skraca czas życia ciasteczka, ale nie blokuje odczytu.",
+      "tags": [
+        "secure cookies",
+        "HttpOnly"
+      ]
+    },
+    {
+      "id": "p11-050",
+      "module": "m11",
+      "lesson": "11.2",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 3,
+      "question": "Dostawca publikuje aktualizację podpisaną ważnym certyfikatem code signing. Co ten podpis gwarantuje?",
+      "options": [
+        "Integralność pakietu i tożsamość wydawcy",
+        "Brak błędów i podatności w całym kodzie",
+        "Przejście testów SAST i DAST przed wydaniem",
+        "Zgodność pakietu z wymaganiami PCI DSS"
+      ],
+      "correct": 0,
+      "justification": "Code signing weryfikuje integralność oprogramowania i tożsamość wydawcy, ale nie gwarantuje, że kod jest bezpieczny lub wolny od błędów. Podpis nie mówi nic o wykonanych testach ani o zgodności z regulacjami.",
+      "tags": [
+        "code signing"
+      ]
+    },
+    {
+      "id": "p11-051",
+      "module": "m11",
+      "lesson": "11.2",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 2,
+      "question": "Pole „kraj” w formularzu przyjmuje dowolny tekst. Który sposób walidacji jest NAJLEPSZY według dobrych praktyk?",
+      "options": [
+        "Blocklisting znanych złych znaków",
+        "Walidacja tylko w przeglądarce",
+        "Allowlisting dozwolonych wartości",
+        "Brak walidacji przy szyfrowaniu TLS"
+      ],
+      "correct": 2,
+      "justification": "Walidacja wejścia sprawdza i oczyszcza niezaufane dane, a allowlisting ma przewagę nad blocklistingiem, bo listy zakazanych wzorców zawsze coś pomijają. Walidacja w przeglądarce jest do obejścia, a TLS chroni transmisję, nie poprawność danych.",
+      "tags": [
+        "input validation",
+        "allowlisting"
+      ]
+    },
+    {
+      "id": "p11-052",
+      "module": "m11",
+      "lesson": "11.2",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 3,
+      "question": "Pentester zgłasza, że ciasteczko sesji aplikacji jest ustawiane bez żadnych atrybutów i pozostaje ważne przez rok. Które DWA działania NAJLEPIEJ wzmocnią ochronę danych sesji? (Wybierz DWIE.)",
+      "options": [
+        "Atrybuty Secure, HttpOnly i SameSite",
+        "Ograniczenie ważności przez expiration",
+        "Sprawdzanie ciasteczka tylko w przeglądarce",
+        "Pokazywanie błędów sesji użytkownikowi"
+      ],
+      "correct": [
+        0,
+        1
+      ],
+      "justification": "Secure cookies chronią dane sesji i uwierzytelnienia: należy używać atrybutów Secure, HttpOnly i SameSite oraz ograniczać czas życia ciasteczka ustawieniami expiration. Kontrole wykonywane tylko po stronie klienta da się obejść, a błędy powinny trafiać do logów, nie do interfejsu użytkownika.",
+      "tags": [
+        "secure cookies",
+        "HttpOnly",
+        "SameSite"
+      ]
+    },
+    {
+      "id": "p11-053",
+      "module": "m11",
+      "lesson": "11.2",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 2,
+      "question": "Programista pyta, po co walidować i oczyszczać wszystkie dane przychodzące z formularzy aplikacji. Przed jaką klasą ataków ta praktyka NAJBARDZIEJ chroni?",
+      "options": [
+        "Injection attacks",
+        "Downgrade attacks",
+        "DNS footprinting",
+        "Business Email Compromise"
+      ],
+      "correct": 0,
+      "justification": "Input validation sprawdza i oczyszcza niezaufane dane wejściowe, co pomaga zapobiegać atakom typu injection. Downgrade attack wymusza starszą wersję TLS, DNS footprinting wykorzystuje transfer strefy DNS, a BEC to oszustwo pocztowe wykrywane przez email gateway.",
+      "tags": [
+        "input validation",
+        "injection"
+      ]
+    },
+    {
+      "id": "p11-054",
+      "module": "m11",
+      "lesson": "11.2",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 2,
+      "question": "Analityk musi uruchomić podejrzany załącznik, aby zobaczyć jego zachowanie, bez ryzyka dla systemu i sieci. Co powinien wykorzystać?",
+      "options": [
+        "Sandbox",
+        "Email DLP",
+        "DNSSEC",
+        "Code signing"
+      ],
+      "correct": 0,
+      "justification": "Sandboxing izoluje oprogramowanie od systemu i sieci i pozwala bezpiecznie uruchomić malware do analizy. DLP chroni przed wyciekiem danych, DNSSEC weryfikuje odpowiedzi DNS, a code signing potwierdza pochodzenie kodu, nie izoluje go.",
+      "tags": [
+        "sandboxing",
+        "malware analysis"
+      ]
+    },
+    {
+      "id": "p11-055",
+      "module": "m11",
+      "lesson": "11.2",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 1,
+      "question": "Przeglądarka uruchamia każdą kartę w osobnym procesie bez dostępu do funkcji systemu operacyjnego. Jaki mechanizm bezpieczeństwa to opisuje?",
+      "options": [
+        "Stored procedures",
+        "DNS filtering",
+        "Fuzz testing",
+        "Software sandboxing"
+      ],
+      "correct": 3,
+      "justification": "Sandboxing odcina oprogramowanie od funkcji systemu operacyjnego. Stosują go powszechnie przeglądarki i same systemy operacyjne. Stored procedures dotyczą baz danych, DNS filtering blokuje domeny, a fuzz testing to metoda testowania.",
+      "tags": [
+        "sandboxing",
+        "browser"
+      ]
+    },
+    {
+      "id": "p11-056",
+      "module": "m11",
+      "lesson": "11.1",
+      "domain": 3,
+      "objective": "3.2",
+      "difficulty": 2,
+      "question": "Handlowiec pobiera pocztę na jeden laptop i chce, aby wiadomości znikały z serwera po pobraniu, a połączenie było szyfrowane. Na który port domyślnie łączy się jego klient pocztowy?",
+      "options": [
+        "TCP 993 dla IMAPS",
+        "TCP 995 dla POP3S",
+        "TCP 465 dla SMTPS",
+        "TCP 587 dla SMTP"
+      ],
+      "correct": 1,
+      "justification": "Pobieranie poczty z serwera do jednego klienta to POP3, a jego szyfrowana wersja POP3S działa domyślnie na porcie 995. Port 993 należy do IMAPS, który synchronizuje skrzynkę na wielu urządzeniach. Porty 465 i 587 obsługują SMTP, czyli wysyłanie poczty, a nie dostęp do skrzynki.",
+      "tags": [
+        "POP3S",
+        "ports",
+        "mailbox access"
+      ]
+    },
+    {
+      "id": "p11-057",
+      "module": "m11",
+      "lesson": "11.1",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 3,
+      "question": "Administrator tłumaczy zarządowi, w jaki sposób DNSSEC pozwala resolverowi stwierdzić, że odpowiedź DNS nie została sfałszowana. Który opis jest poprawny?",
+      "options": [
+        "Resolver porównuje domenę z bazą złośliwych domen",
+        "Serwer szyfruje zapytania i odpowiedzi klienta",
+        "Serwer strefy podpisuje kluczem zestaw rekordów",
+        "Serwer przekazuje strefę tylko zaufanym hostom"
+      ],
+      "correct": 2,
+      "justification": "DNSSEC dodaje proces walidacji odpowiedzi DNS. Serwer autorytatywny strefy podpisuje kluczem pakiet rekordów (RRset), a resolver sprawdza ten podpis. Porównywanie z bazą złośliwych domen to DNS filtering, szyfrowanie ruchu DNS chroni poufność, ale nie dowodzi autentyczności odpowiedzi, a ograniczenie transferów strefy chroni przed DNS footprinting.",
+      "tags": [
+        "DNSSEC",
+        "RRset"
+      ]
+    },
+    {
+      "id": "p11-058",
+      "module": "m11",
+      "lesson": "11.1",
+      "domain": 3,
+      "objective": "3.2",
+      "difficulty": 3,
+      "question": "Pracownicy łączą się przez hotelowe Wi-Fi, a operator tej sieci może podglądać, jakie domeny odwiedzają, czytając ich zapytania DNS. Które działanie NAJLEPIEJ ukryje treść tych zapytań?",
+      "options": [
+        "Wdrożenie DNSSEC dla domeny firmy",
+        "Szyfrowanie ruchu DNS do zaufanego resolvera",
+        "Ograniczenie transferów strefy do serwerów firmy",
+        "Kontrola dostępu do zmian rekordów w strefie"
+      ],
+      "correct": 1,
+      "justification": "Szyfrowanie ruchu DNS chroni poufność zapytań, więc operator sieci nie odczyta nazw domen. DNSSEC podpisuje odpowiedzi i chroni przed ich sfałszowaniem, ale nie szyfruje zapytań. Ograniczenie transferów strefy i kontrola dostępu do zmian rekordów zabezpieczają serwer DNS firmy, a nie ruch klienta w obcej sieci.",
+      "tags": [
+        "DNS security",
+        "encrypted DNS"
+      ]
+    },
+    {
+      "id": "p11-059",
+      "module": "m11",
+      "lesson": "11.2",
+      "domain": 2,
+      "objective": "2.4",
+      "difficulty": 1,
+      "question": "Jak nazywa się mechanizm w kodzie, który przechwytuje wyjątki i pozwala aplikacji obsłużyć błąd w kontrolowany sposób, zamiast się zawiesić?",
+      "options": [
+        "Server-side input validation",
+        "Defined buffer size constant",
+        "Structured exception handler",
+        "Generation-based fuzz testing"
+      ],
+      "correct": 2,
+      "justification": "Structured exception handler (SEH) przechwytuje wyjątki i pozwala aplikacji bezpiecznie obsłużyć błąd, a szczegóły zapisać w logach zamiast pokazywać użytkownikowi. Server-side input validation sprawdza dane wejściowe, defined buffer size constant chroni przed buffer overflow, a generation-based fuzz testing to metoda testowania, nie mechanizm obsługi błędów w działającym kodzie.",
+      "tags": [
+        "error handling",
+        "SEH"
+      ]
+    },
+    {
+      "id": "p11-060",
+      "module": "m11",
+      "lesson": "11.2",
+      "domain": 3,
+      "objective": "3.3",
+      "difficulty": 2,
+      "question": "Baza aplikacji przechowuje numery PESEL klientów. Zespół wymusił już kontrolę dostępu do API. Które dodatkowe działanie NAJLEPIEJ ograniczy skutki data exposure, gdy ktoś skopiuje pliki bazy z serwera?",
+      "options": [
+        "Fuzz testing parsera aplikacji",
+        "Szyfrowanie danych w spoczynku",
+        "Podpisanie kodu aplikacji",
+        "Walidacja danych w przeglądarce"
+      ],
+      "correct": 1,
+      "justification": "Przed data exposure chroni silna kontrola dostępu oraz szyfrowanie danych w ruchu i w spoczynku, więc skopiowane pliki bazy bez klucza są bezużyteczne. Fuzz testing szuka błędów w obsłudze wejścia, podpis kodu potwierdza wydawcę, a walidacja w przeglądarce nie chroni plików na serwerze.",
+      "tags": [
+        "data exposure",
+        "data at rest",
+        "encryption"
+      ]
+    },
+    {
+      "id": "p11-061",
+      "module": "m11",
+      "lesson": "11.2",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 2,
+      "question": "Aplikacja webowa zapisuje w logach tysiące nieudanych logowań na jedno konto, ale zespół odkrywa to dopiero po tygodniu, podczas rutynowego przeglądu. Co NAJLEPIEJ skróci czas wykrycia takich zdarzeń?",
+      "options": [
+        "Przeniesienie aplikacji do sandboxa",
+        "Podpisanie kodu aplikacji certyfikatem",
+        "Włączenie alertów w czasie rzeczywistym",
+        "Usunięcie nieużywanego kodu z aplikacji"
+      ],
+      "correct": 2,
+      "justification": "Lepsze logowanie i alerty w czasie rzeczywistym wspierają wykrywanie zagrożeń i reakcję, bo zespół dowiaduje się o ataku od razu, a nie przy przeglądzie. Sandbox izoluje oprogramowanie od systemu, podpis kodu potwierdza integralność i wydawcę, a usunięcie dead code zmniejsza powierzchnię ataku. Żadne z nich nie przyspiesza wykrycia.",
+      "tags": [
+        "monitoring",
+        "real-time alerting"
+      ]
+    },
+    {
+      "id": "p11-062",
+      "module": "m11",
+      "lesson": "11.2",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 3,
+      "question": "Aplikacja w chmurze publicznej korzysta z konta serwisowego z pełnymi uprawnieniami administratora całej subskrypcji, choć tylko czyta dane z jednego kontenera. Które działanie NAJLEPIEJ wzmocni bezpieczeństwo tej aplikacji?",
+      "options": [
+        "Ograniczenie roli konta do tego jednego kontenera",
+        "Przeniesienie walidacji danych do przeglądarki",
+        "Przekazanie całej odpowiedzialności dostawcy chmury",
+        "Wydłużenie czasu ważności ciasteczek sesji"
+      ],
+      "correct": 0,
+      "justification": "Least privilege to podstawa cloud hardening, więc konto serwisowe powinno mieć tylko uprawnienia do odczytu jednego kontenera. Walidację w przeglądarce da się obejść, model współdzielonej odpowiedzialności nie pozwala przerzucić bezpieczeństwa aplikacji na dostawcę, a dłuższa ważność ciasteczek zwiększa ryzyko przejęcia sesji.",
+      "tags": [
+        "cloud hardening",
+        "least privilege",
+        "shared responsibility model"
+      ]
+    }
+  ]
+}

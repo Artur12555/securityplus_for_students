@@ -1,0 +1,687 @@
+{
+ "module": "m10",
+ "questions": [
+  {
+   "id": "p10-001",
+   "question": "An administrator installs a new file server and disables every service, port, and interface beyond those required for file sharing. Which of the following principles is the administrator applying?",
+   "options": [
+    "Principle of least privilege",
+    "Principle of separation of duties",
+    "Configuration drift",
+    "Principle of least functionality"
+   ],
+   "justification": "The principle of least functionality means a system runs only the functions, services, and ports its role requires, which reduces the attack surface. Least privilege applies to account permissions, not system services. Separation of duties splits tasks between people, and configuration drift is the gradual divergence of settings over time, not a principle."
+  },
+  {
+   "id": "p10-002",
+   "question": "A salesperson lost a company laptop containing customer proposals on a train. Which of the following controls BEST protects the data stored on its drive from being read by whoever finds it?",
+   "options": [
+    "Host-based firewall",
+    "Application allow list",
+    "Full disk encryption (FDE)",
+    "Network segmentation"
+   ],
+   "justification": "Full disk encryption encrypts the entire drive, so without the key the data on a lost or stolen laptop is unreadable. A host-based firewall filters network traffic and does not protect data at rest. An application allow list controls which programs can run, and network segmentation divides the network and does not help once the device is outside the company."
+  },
+  {
+   "id": "p10-003",
+   "question": "A security team wants to receive an alert every time someone changes critical registry keys on Windows servers. Which of the following solutions BEST meets this requirement?",
+   "options": [
+    "Application block list on the servers",
+    "HIDS with registry monitoring",
+    "Removable media encryption",
+    "Unidirectional gateway (data diode)"
+   ],
+   "justification": "Together with a baseline configuration, a HIDS alerts on registry changes, and registry auditing is used to verify configuration. An application block list prevents specific programs from running. Removable media encryption protects data on removable media, and a unidirectional gateway restricts ICS network traffic to a single direction."
+  },
+  {
+   "id": "p10-004",
+   "question": "A company has 800 Windows workstations in an Active Directory domain and wants to enforce the same security settings on all of them centrally. Which of the following mechanisms should the company use?",
+   "options": [
+    "Group Policy Objects (GPO)",
+    "SELinux policy modules",
+    "Application block list",
+    "Removable media encryption"
+   ],
+   "justification": "Group Policy provides centralized configuration management for computers in a Windows domain, and GPOs enforce a secure baseline configuration. SELinux is a MAC mechanism for Linux systems. An application block list only blocks specified programs, and removable media encryption protects data on removable media."
+  },
+  {
+   "id": "p10-005",
+   "question": "A Linux server administrator needs to implement mandatory access control (MAC) on the servers. Which of the following should the administrator use?",
+   "options": [
+    "Group Policy in a Windows domain",
+    "Read and write file permissions",
+    "SELinux (mandatory access control)",
+    "User behavior analytics (UBA)"
+   ],
+   "justification": "For configuration enforcement, SELinux provides mandatory access control on Linux systems. Group Policy centrally manages Windows computers, and read and write permissions are ordinary file system permissions. UBA analyzes user behavior and does not enforce anything."
+  },
+  {
+   "id": "p10-006",
+   "question": "An audit reveals that servers built from the same template a year ago now have different settings because administrators made small manual changes over that time. Which of the following attack surface vectors does this situation describe?",
+   "options": [
+    "Weak configuration",
+    "Configuration drift",
+    "Social engineering",
+    "Software vulnerabilities"
+   ],
+   "justification": "Configuration drift is the gradual departure of systems from the approved baseline configuration through undocumented changes. Weak configuration means settings that were weak from the start, such as a default password. Social engineering targets people, and software vulnerabilities are flaws in program code."
+  },
+  {
+   "id": "p10-007",
+   "question": "A newly connected network printer still has the factory default administrator password and Telnet enabled because no one changed the vendor settings. Which of the following attack surface vectors does this describe?",
+   "options": [
+    "Configuration drift",
+    "Social engineering",
+    "Lack of security controls",
+    "Weak configuration"
+   ],
+   "justification": "Weak configuration covers poor settings, such as default passwords or insecure protocols that no one disabled. Configuration drift would require a previously correct configuration that the system moved away from over time. Social engineering is about manipulating people. Lack of security controls means protections are missing entirely, while here the problem is the poor configuration of existing features."
+  },
+  {
+   "id": "p10-008",
+   "question": "A warehouse control system runs on an operating system that is no longer supported by the vendor and will not receive any more patches, and it cannot be replaced for another two years. Which of the following is the BEST action until then?",
+   "options": [
+    "Implement compensating controls around it",
+    "Enable automatic updates from the internet",
+    "Remove the system from the IT asset inventory",
+    "Disable event logging on this host"
+   ],
+   "justification": "When a legacy system cannot be patched, the risk is reduced with compensating controls such as isolation in a separate segment and strict access control. Automatic updates achieve nothing because no patches exist anymore, and connecting the host to the internet increases the risk. Removing it from the inventory hides the problem, and disabling logging removes visibility into events."
+  },
+  {
+   "id": "p10-009",
+   "question": "A company wants to block one specific remote access tool from running, while employees remain free to install and run other programs. Which of the following approaches is the BEST fit?",
+   "options": [
+    "Application allow list",
+    "Full disk encryption",
+    "Application block list",
+    "Mandatory access control"
+   ],
+   "justification": "An application block list permits most programs and blocks only those on the list, so it fits blocking one tool while keeping that freedom. An application allow list would block everything that has not been approved, which removes the freedom. Full disk encryption protects data on the drive, and mandatory access control governs access to resources, not a list of permitted programs."
+  },
+  {
+   "id": "p10-010",
+   "question": "Which of the following BEST describes an application allow list as opposed to an application block list?",
+   "options": [
+    "It denies execution of any process that has not been approved",
+    "It allows any process to run unless it is on a deny list",
+    "It detects known malicious files based on their signatures",
+    "It encrypts executable files before they are allowed to run"
+   ],
+   "justification": "An allow list blocks everything by default and runs only explicitly approved processes. Allowing everything except what is on a deny list describes a block list. Signature-based detection is an antivirus feature, and encrypting executables is not a function of application control."
+  },
+  {
+   "id": "p10-011",
+   "question": "Employees in the audit department need to read a report file on a server. They must not be able to modify or execute it. Which of the following file permissions should be granted to this group to BEST follow the principle of least privilege?",
+   "options": [
+    "Read and Write",
+    "Read only",
+    "Read, Write, and Execute",
+    "Write and Execute"
+   ],
+   "justification": "Among risk mitigation strategies, the principle of least privilege is applied through read, write, and execute file system permissions. A group that only needs to read the file should receive Read only. Any set that includes Write allows the file to be changed, and Execute allows it to be run, so those grant more than needed."
+  },
+  {
+   "id": "p10-012",
+   "question": "A vendor released a critical patch for an ERP system used across the company. Which of the following should the administrator do FIRST before deploying it to production?",
+   "options": [
+    "Deploy the patch immediately to all servers",
+    "Permanently disable automatic updates",
+    "Move the ERP system to a separate subnet",
+    "Test the patch in a staging environment"
+   ],
+   "justification": "A patch is tested in a staging environment first so it does not take down a critical production system. Deploying it everywhere immediately skips that test. Permanently disabling automatic updates does not address this patch, and moving the system to a subnet is segmentation, not a step in the patching process."
+  },
+  {
+   "id": "p10-013",
+   "question": "In a company with 2,000 computers, each department installs updates on its own, so many machines are a month behind. Which of the following solutions would BEST improve this process?",
+   "options": [
+    "User and entity behavior analytics",
+    "Removable media encryption",
+    "Application block list",
+    "Centralized patch management"
+   ],
+   "justification": "Centralized patch management organizes updates across the whole environment and shows which systems are behind. UEBA detects behavioral anomalies and does not install patches. Removable media encryption protects data on removable media, and an application block list blocks selected programs but does not update systems."
+  },
+  {
+   "id": "p10-014",
+   "question": "Workstations run signature-based antivirus, yet an attacker still executed a previously unknown script. The company wants an agent on each host that collects system data and logs for analysis and provides early threat detection. Which of the following should the company implement?",
+   "options": [
+    "More frequent antivirus signature updates",
+    "Endpoint detection and response (EDR)",
+    "A host-based firewall on every laptop",
+    "An application block list for known tools"
+   ],
+   "justification": "EDR is an agent that collects system data and logs for analysis by a monitoring system to detect threats early. Signature-based antivirus detects only known threats, so more frequent signature updates will not catch an unknown script. A host-based firewall filters traffic, and a block list only affects programs that are on the list."
+  },
+  {
+   "id": "p10-015",
+   "question": "IoT sensors in a building run firmware that is three years old and are managed over unencrypted Telnet. Which of the following hardening techniques would BEST remove these weaknesses?",
+   "options": [
+    "Encrypting removable media and drives",
+    "Protecting physical USB and console ports",
+    "Updating firmware and using secure protocols",
+    "Secure decommissioning and asset inventory"
+   ],
+   "justification": "Hardening techniques include updating firmware and using secure protocols, which directly addresses old firmware and unencrypted management. Encrypting media and drives protects stored data, and protecting physical ports prevents devices from being connected. Decommissioning with an asset inventory concerns retiring hardware."
+  },
+  {
+   "id": "p10-016",
+   "question": "Salespeople work from hotel Wi-Fi networks and connect to company systems. Which of the following encryption techniques would BEST protect all traffic between a laptop and the corporate network?",
+   "options": [
+    "Virtual private network (VPN)",
+    "Full disk encryption (FDE)",
+    "Removable media encryption",
+    "Email encryption"
+   ],
+   "justification": "A VPN is one of the encryption techniques used in hardening, and it encrypts traffic between the device and the corporate network. FDE protects data stored on the drive, and removable media encryption protects data on removable media. Email encryption protects only email messages."
+  },
+  {
+   "id": "p10-017",
+   "question": "Which of the following BEST explains why traditional signature-based antivirus often fails to detect completely new malware?",
+   "options": [
+    "It runs only on servers that are joined to a domain",
+    "It recognizes only threats that are already known",
+    "It requires full disk encryption to be enabled",
+    "It analyzes only traffic on the corporate network"
+   ],
+   "justification": "Signature-based antivirus detects and blocks known threats based on their signatures, so new code without a signature gets through. It is not limited to domain servers and does not require disk encryption. It scans files and processes on the host, not just network traffic."
+  },
+  {
+   "id": "p10-018",
+   "question": "A company is deploying an endpoint protection agent to 4,000 computers in 12 branch offices. During the pilot, each branch installed it manually with different settings. Which of the following practices would BEST prevent this during the full rollout?",
+   "options": [
+    "Monitoring the health of the agents",
+    "Secure decommissioning of devices",
+    "Encrypting all removable media",
+    "Standardizing the agent configuration"
+   ],
+   "justification": "Deploying endpoint protection involves a deployment plan, standardized configuration, and automated deployment. Standardization removes the differences in settings between branches. Monitoring agents shows which ones have stopped reporting but does not make their configuration consistent. Decommissioning concerns retiring hardware, and media encryption concerns data protection."
+  },
+  {
+   "id": "p10-019",
+   "question": "An EDR solution reports that a laptop in the finance department is communicating with a C2 server. Which of the following steps would BEST stop the threat from spreading to other devices during the investigation?",
+   "options": [
+    "Isolating that single device",
+    "Segmenting the entire network into new subnets",
+    "Retiring the laptop and wiping its drive",
+    "Adding the process to a block list"
+   ],
+   "justification": "Isolation cuts off a single device from the rest of the network, which stops the threat from spreading while the host is investigated. Rebuilding the network into subnets is a long segmentation project, not a quick response. Wiping the drive destroys evidence before the investigation, and a block list stops one known process but does not cut off the whole host."
+  },
+  {
+   "id": "p10-020",
+   "question": "Company laptops already use full disk encryption. However, field employees must carry customer files on USB flash drives. Which of the following would BEST protect this data if a flash drive is lost?",
+   "options": [
+    "FDE on additional laptops",
+    "Host-based firewall and IPS",
+    "Removable media encryption",
+    "Email encryption for attachments"
+   ],
+   "justification": "Removable media encryption encrypts data on removable media, so a lost flash drive will not expose the files. FDE protects the laptop drive and does not cover data copied to a flash drive. A host-based firewall and IPS filter network traffic, and email encryption protects messages, not files carried on media."
+  },
+  {
+   "id": "p10-021",
+   "question": "During a physical penetration test, someone plugged a device that emulates a keyboard into an unused USB port at the reception desk, and it typed malicious commands. Which of the following hardening techniques would BEST prevent this from happening again?",
+   "options": [
+    "Encrypting all removable media",
+    "Encrypting email and attachments",
+    "Changing default device passwords",
+    "Protecting and blocking physical ports"
+   ],
+   "justification": "Protecting physical ports, which means disabling or controlling unused USB ports, prevents unauthorized devices from being connected. Media encryption protects data but will not stop a device that emulates a keyboard. Email encryption concerns messages, and changing default passwords does not address physical access to ports."
+  },
+  {
+   "id": "p10-022",
+   "question": "The IT department is unpacking new IP cameras and is about to connect them to the network. Which of the following hardening steps should be performed FIRST?",
+   "options": [
+    "Enable removable media encryption",
+    "Change the default administrator passwords",
+    "Deploy UEBA for employee accounts",
+    "Register the cameras as decommissioned"
+   ],
+   "justification": "Changing default passwords is a basic hardening step for every new device, because factory passwords are publicly known. Removable media encryption does not apply to cameras. UEBA analyzes account behavior and does not secure the device, and registering devices as decommissioned belongs to the end of the life cycle."
+  },
+  {
+   "id": "p10-023",
+   "question": "A company is retiring 150 old laptops. Which of the following actions BEST follows secure decommissioning practices?",
+   "options": [
+    "Securely erase the data and update the asset inventory",
+    "Pass the laptops on without wiping their drives",
+    "Leave the device accounts active in the domain",
+    "Disable only the EDR and antivirus agents"
+   ],
+   "justification": "Decommissioning requires secure retirement of the device and an up-to-date asset inventory, so data does not leak and hardware does not disappear from the records. Passing laptops on without wiping them risks a data leak. Active device accounts leave an unnecessary entry point into the domain, and disabling the agents alone secures nothing."
+  },
+  {
+   "id": "p10-024",
+   "question": "A month after protection agents were deployed on 3,000 computers, it turned out that several hundred of them had stopped sending data to the console. Which of the following deployment practices was missing?",
+   "options": [
+    "A hardware retirement plan",
+    "Removable media encryption",
+    "Monitoring of agent health",
+    "Physical port protection"
+   ],
+   "justification": "Monitoring agents is one of the endpoint protection deployment practices, and it reveals devices that have stopped reporting. A hardware retirement plan concerns the end of the device life cycle. Media encryption protects data, and physical port protection blocks devices from being connected rather than checking whether agents work."
+  },
+  {
+   "id": "p10-025",
+   "question": "A company wants deviations of servers from the baseline configuration to be detected and reverted automatically, without waiting for a quarterly audit. Which of the following approaches BEST accomplishes this?",
+   "options": [
+    "Automated configuration management with continuous compliance monitoring",
+    "Manual quarterly comparison of server settings against documentation",
+    "User and entity behavior analytics across the entire corporate network",
+    "Replacing the antivirus with a newer signature-based product"
+   ],
+   "justification": "Configuration enforcement combines standard baselines, automated configuration management, and continuous compliance monitoring, which together detect and revert drift. Manual quarterly comparison is exactly what the company wants to avoid. UEBA detects behavioral anomalies, not configuration changes, and antivirus does not manage system settings."
+  },
+  {
+   "id": "p10-026",
+   "question": "On a Friday evening, an administrator changed a server's firewall rules without submitting a request or getting approval, which caused an outage of the sales system. Which of the following processes was missing?",
+   "options": [
+    "Patch management",
+    "Decommissioning",
+    "Configuration drift",
+    "Change management"
+   ],
+   "justification": "Change management requires a change to be requested, assessed, and approved before it is implemented, and it is one of the ways to enforce configuration. Patch management concerns deploying patches, and decommissioning is retiring devices. Configuration drift is a result of such undocumented changes, not a missing process."
+  },
+  {
+   "id": "p10-027",
+   "question": "Which of the following terms refers to an approved, documented set of secure settings against which all workstations and servers are compared?",
+   "options": [
+    "Configuration drift",
+    "Change management request",
+    "Baseline configuration",
+    "Asset inventory"
+   ],
+   "justification": "A baseline configuration is a secure, approved template of settings for workstations and servers, enforced through GPOs and checked with compliance tools. Configuration drift is the departure from that template. A change request asks for a change, and an asset inventory records hardware, not settings."
+  },
+  {
+   "id": "p10-028",
+   "question": "A PLC in a manufacturing plant does not support modern encryption and cannot be replaced. Which of the following measures would BEST reduce the risk? Select TWO.",
+   "options": [
+    "Installing an EDR agent on the PLC",
+    "Strict segmentation of the industrial network",
+    "Full disk encryption on the PLC",
+    "Strong authentication for access to the PLC"
+   ],
+   "justification": "For ICS/SCADA devices that do not support modern encryption, strict network segmentation and strong authentication are recommended. An EDR agent usually cannot be installed on a controller running an RTOS. Full disk encryption would require the very cryptographic support that the device lacks."
+  },
+  {
+   "id": "p10-029",
+   "question": "A company has IP cameras and IoT sensors in its building that cannot run an EDR agent or antivirus. Which of the following BEST reduces the risk that a compromised device is used to attack the rest of the network?",
+   "options": [
+    "Group Policy for cameras and sensors",
+    "Separate network segment for IoT",
+    "Antivirus on the workstations",
+    "Removable media encryption"
+   ],
+   "justification": "Segmentation places IoT devices in a separate subnet with their own access rules, so a compromised camera cannot reach other systems. It is a typical compensating control when host protection cannot run on the device. Group Policy works in a Windows domain, not on cameras, antivirus on workstations does not protect the IoT devices themselves, and media encryption protects data on USB drives."
+  },
+  {
+   "id": "p10-030",
+   "question": "A plant wants its OT control network to have its own switches and its own cabling, sharing no network hardware with the office network, although data may flow between them through a firewall. Which of the following describes this separation?",
+   "options": [
+    "Physical segmentation",
+    "Logical segmentation",
+    "Screened subnet",
+    "Microservices"
+   ],
+   "justification": "Physical segmentation separates networks with dedicated hardware and cabling, so a VLAN misconfiguration on a shared switch cannot connect OT to the office. Logical segmentation divides the network on the same hardware, for example with VLANs. A screened subnet is a zone for externally reachable services, and microservices are a way of building applications."
+  },
+  {
+   "id": "p10-031",
+   "question": "Employees read company email on smartphones they bought privately. Which of the following deployment models does this describe?",
+   "options": [
+    "Corporate owned, business only (COBO)",
+    "Corporate owned, personally enabled (COPE)",
+    "Bring your own device (BYOD)",
+    "Choose your own device (CYOD)"
+   ],
+   "justification": "Bring your own device (BYOD) means employees bring their own devices to work. COBO and COPE are company-owned devices, used for work only or also for personal use. With CYOD, the employee chooses a device from the company's offering instead of bringing a personal one."
+  },
+  {
+   "id": "p10-032",
+   "question": "A company wants employees to be able to install only IT-approved apps on corporate phones. Which of the following MDM features would be BEST to use?",
+   "options": [
+    "Conditional access to email",
+    "Application allow list",
+    "Application geofencing",
+    "Remote lock and wipe"
+   ],
+   "justification": "MDM manages lists of allowed and blocked apps, and an allow list permits only programs the company has approved. Conditional access decides whether a device gets access to resources, geofencing limits operation to a geographic area, and remote lock and wipe protect the data on a lost phone."
+  },
+  {
+   "id": "p10-033",
+   "question": "A company wants an app containing customer data to work on field technicians' phones only on the plant premises and to lock once they leave. Which of the following features would be BEST to use?",
+   "options": [
+    "Assisted GPS",
+    "GPS tagging",
+    "Remote wipe",
+    "Geofencing"
+   ],
+   "justification": "Geofencing creates a virtual boundary based on real-world geography, and MDM can use it to block apps outside the defined area. Assisted GPS only speeds up getting a position fix, GPS tagging adds coordinates to photos, and remote wipe erases the device instead of restricting the app to a location."
+  },
+  {
+   "id": "p10-034",
+   "question": "An employee's phone has an outdated operating system and the screen lock disabled, so it cannot download corporate email until it meets the requirements. Which of the following MDM mechanisms enforces this?",
+   "options": [
+    "Geofencing rules",
+    "Mobile tethering",
+    "Payment tokenization",
+    "Conditional access"
+   ],
+   "justification": "MDM enforces device compliance with baseline requirements through conditional access, so only devices that comply with the policy are granted access. Geofencing restricts operation to a geographic area. Tethering shares a connection, and tokenization protects payment data."
+  },
+  {
+   "id": "p10-035",
+   "question": "A company wants a single system to track, configure, and secure all corporate phones, that is, enforce a screen lock passcode, install apps, and remotely lock lost devices. Which of the following BEST provides this?",
+   "options": [
+    "Mobile device management (MDM)",
+    "Data loss prevention (DLP)",
+    "Network access control (NAC)",
+    "Extended detection and response (XDR)"
+   ],
+   "justification": "MDM is the process and technology for tracking, controlling, and securing an organization's mobile devices, including enforcing settings, deploying apps, and remote lock. DLP detects and blocks data leaks, NAC decides whether devices may access the network, and XDR correlates threat detection across many layers, but none of them configures phones."
+  },
+  {
+   "id": "p10-036",
+   "question": "An employee lost a corporate phone, and the IT department learned about it only the next day. Which of the following configurations BEST protected the data on the device during that time?",
+   "options": [
+    "Bluetooth and NFC always enabled",
+    "Screen lock with data encryption",
+    "GPS location service enabled",
+    "Hotspot with a strong password"
+   ],
+   "justification": "Mobile devices are easily lost, so a screen lock combined with encryption of user data protects the stored data before IT can remotely wipe the phone. Enabled Bluetooth and NFC only increase the attack surface, GPS location can help find the phone but does not protect the data, and a hotspot password protects the shared connection, not the device storage."
+  },
+  {
+   "id": "p10-037",
+   "question": "Which of the following BEST explains why smartphones usually encrypt the user data area rather than the entire storage including the operating system?",
+   "options": [
+    "Flash memory in phones does not allow any form of encryption",
+    "Encrypting user data requires a constant GPS connection",
+    "Full encryption makes normal use of the phone difficult",
+    "Mobile operating systems encrypt data only on SD memory cards"
+   ],
+   "justification": "Full encryption of the whole device makes the phone harder to use, for example for answering calls before it is unlocked, so the user data area is encrypted instead. Flash memory can be encrypted, and encryption does not require GPS. Mobile operating systems encrypt data in internal storage, and memory cards can be encrypted additionally."
+  },
+  {
+   "id": "p10-038",
+   "question": "Which of the following is the PRIMARY security concern related to location services on mobile devices?",
+   "options": [
+    "User privacy",
+    "Processor performance",
+    "Flash memory encryption",
+    "Battery capacity"
+   ],
+   "justification": "The primary concern with location services is privacy, which is why the user must grant an app permission as always, while in use, or never. Processor performance and battery are usability issues, not security issues. Memory encryption has no connection to sharing location."
+  },
+  {
+   "id": "p10-039",
+   "question": "An employee posted a photo taken in a secret laboratory on social media. Even though the post had no caption, someone used it to determine the exact location of the facility. Which of the following revealed the location?",
+   "options": [
+    "Geofencing around the laboratory",
+    "GPS tagging in EXIF metadata",
+    "An indoor positioning system in the building",
+    "Tethering from the employee's phone"
+   ],
+   "justification": "GPS tagging adds geographic metadata to photos and videos, for example in EXIF, so the photo itself reveals where it was taken. Geofencing creates a virtual boundary but is not recorded in the photo. An indoor positioning system determines location inside a building, and tethering shares an internet connection."
+  },
+  {
+   "id": "p10-040",
+   "question": "The GPS trackers in a company's trucks suddenly lose their position on the same stretch of road because they receive no satellite signal at all. Which of the following attacks is MOST likely taking place?",
+   "options": [
+    "GPS spoofing",
+    "Evil twin",
+    "Bluejacking",
+    "GPS jamming"
+   ],
+   "justification": "GPS jamming drowns out the satellite signal, so the receiver cannot determine any position. With GPS spoofing, the receiver gets a fake signal and shows a false location instead of losing it. An evil twin is a fake Wi-Fi network, and bluejacking is sending unsolicited messages over Bluetooth."
+  },
+  {
+   "id": "p10-041",
+   "question": "The phones of a transport company's drivers show that the trucks are parked at the depot, when in fact they are on the road. The GPS signal is being received normally. Which of the following attacks is MOST likely taking place?",
+   "options": [
+    "GPS jamming",
+    "Geofencing",
+    "GPS spoofing",
+    "Evil twin attack"
+   ],
+   "justification": "In GPS spoofing, the attacker transmits a fake signal, so the receiver works but reports a false position. GPS jamming blocks the signal and the device loses its position, but here the signal is received. Geofencing is a virtual boundary, not an attack, and an evil twin is a rogue Wi-Fi network that does not change the GPS reading."
+  },
+  {
+   "id": "p10-042",
+   "question": "Salespeople copy files containing customer data from their phones to personal cloud services over the cellular network. Which of the following solutions would BEST limit this data leakage?",
+   "options": [
+    "Bluetooth Secure Connections",
+    "Indoor positioning system",
+    "Data loss prevention (DLP)",
+    "Assisted GPS"
+   ],
+   "justification": "On cellular connections, data exposure is limited by user training and DLP controls that detect and block the transfer of sensitive data. Bluetooth Secure Connections protects Bluetooth links. An indoor positioning system and Assisted GPS are used for location."
+  },
+  {
+   "id": "p10-043",
+   "question": "An employee's phone in a coffee shop automatically connected to a network with the same name as the shop's real Wi-Fi, but it was set up by an attacker. Which of the following BEST describes this network?",
+   "options": [
+    "Evil twin",
+    "Wi-Fi Direct",
+    "Ad hoc network",
+    "Personal area network"
+   ],
+   "justification": "An evil twin is a rogue access point that impersonates a legitimate network, and phones prefer Wi-Fi by default, which makes the attack easier. Wi-Fi Direct is a direct connection between two devices through a software access point. An ad hoc network is direct communication without an access point, and a PAN connects peripherals to a phone."
+  },
+  {
+   "id": "p10-044",
+   "question": "A bank wants to make sure that the store's payment terminal never receives the customer's real card number when the customer pays contactlessly with a phone. Which of the following mobile wallet mechanisms provides this?",
+   "options": [
+    "Geofencing",
+    "Pairing",
+    "Masking",
+    "Tokenization"
+   ],
+   "justification": "Mobile wallets use tokenization, so instead of the card number the terminal receives a token that has no value outside that transaction. Geofencing limits operation to an area, pairing connects Bluetooth devices, and masking hides part of the data when it is displayed but does not replace the card number in the transaction itself."
+  },
+  {
+   "id": "p10-045",
+   "question": "Hands-free kits in company cars pair with any phone after the factory PIN 0000 is entered. Which of the following Bluetooth security issues does this describe?",
+   "options": [
+    "Device discovery",
+    "Weak PIN-based authentication",
+    "BlueBorne malware infection",
+    "NFC relay attack"
+   ],
+   "justification": "Bluetooth security issues include weak PIN-based authentication and authorization, and a fixed PIN of 0000 lets anyone connect. Device discovery is a device being visible to others nearby, and BlueBorne is a malware infection over Bluetooth. A relay attack targets NFC."
+  },
+  {
+   "id": "p10-046",
+   "question": "Researchers warn about a vulnerability that lets malware spread between nearby devices over Bluetooth without pairing or any user action. Which of the following terms describes this threat?",
+   "options": [
+    "BlueBorne",
+    "Bluejacking",
+    "Bluesnarfing",
+    "Device discovery"
+   ],
+   "justification": "BlueBorne is an example of malware infection over Bluetooth. Bluejacking and bluesnarfing are other Bluetooth threats, but they are not malware infections. Device discovery is a device being detectable by nearby devices, which is a risk rather than malware."
+  },
+  {
+   "id": "p10-047",
+   "question": "A company wants to reduce the risk of Bluetooth attacks on corporate phones. Which of the following actions BEST serve this goal? Select TWO.",
+   "options": [
+    "Disabling device discoverability",
+    "A fixed 0000 PIN for pairing",
+    "Connecting only after pairing consent",
+    "Bluetooth enabled around the clock"
+   ],
+   "justification": "Discoverability by nearby devices is a known Bluetooth issue, so turning it off reduces exposure, and pairing with a key exchange and required consent blocks unknown connections. A fixed 0000 PIN is weak authentication that everyone knows, and keeping Bluetooth on all the time only extends the time the phone is exposed."
+  },
+  {
+   "id": "p10-048",
+   "question": "Which of the following Bluetooth mechanisms requires a cryptographic key exchange and user consent before a new device can connect to a phone?",
+   "options": [
+    "Discovery",
+    "Pairing",
+    "Tethering",
+    "Geofencing"
+   ],
+   "justification": "Pairing is a cryptographic key exchange that requires consent for the connection. Discovery is a device being visible to others nearby, which is a risk in itself. Tethering shares an internet connection, and geofencing is a virtual geographic boundary."
+  },
+  {
+   "id": "p10-049",
+   "question": "One criminal stands next to a victim on a tram while an accomplice stands at a payment terminal in a store. Their devices forward NFC communication between the victim's wallet and the terminal in real time. Which of the following attacks does this describe?",
+   "options": [
+    "Skimming",
+    "Bluejacking",
+    "Relay attack",
+    "Signal interference"
+   ],
+   "justification": "A relay attack forwards NFC communication in real time over a greater distance, so the terminal believes the wallet is nearby. Skimming secretly reads card data without forwarding the transaction to a terminal. Bluejacking concerns Bluetooth, and signal interference disrupts communication instead of forwarding it."
+  },
+  {
+   "id": "p10-050",
+   "question": "Without a secure application, NFC communication is exposed to eavesdropping and on-path attacks. Which of the following BEST explains why?",
+   "options": [
+    "NFC operates over a range of many kilometers",
+    "NFC always requires PIN-based pairing",
+    "NFC transmits data only through GPS",
+    "The NFC standard does not require encryption"
+   ],
+   "justification": "NFC does not require encryption, so eavesdropping and on-path attacks are possible unless the application protects the data itself. NFC has a range of a few centimeters, not kilometers. It does not require PIN pairing like legacy Bluetooth, and it does not use GPS."
+  },
+  {
+   "id": "p10-051",
+   "question": "At night, an employee reports losing a company phone with access to email and the CRM. Which of the following should the IT department do FIRST?",
+   "options": [
+    "Change the company deployment model from COPE to CYOD",
+    "Remotely lock and wipe the phone through MDM",
+    "Enable geofencing for the company CRM application",
+    "Wait a week to see whether the device turns up"
+   ],
+   "justification": "MDM provides remote lock and wipe, which immediately protects the data on a lost device. Changing the deployment model is a decision for the future and does not protect this phone. Geofencing will not secure data already stored on the device, and waiting leaves the data unprotected."
+  },
+  {
+   "id": "p10-052",
+   "question": "On a crowded subway, someone holds a hidden reader close to passengers' pockets and secretly reads data from their contactless cards. Which of the following attacks does this describe?",
+   "options": [
+    "Relay attack",
+    "Bluesnarfing",
+    "Evil twin",
+    "Skimming"
+   ],
+   "justification": "Skimming is secretly reading data from a card or NFC device with a nearby reader. A relay attack forwards a live transaction to a distant terminal, while here the data is only collected. Bluesnarfing steals data over Bluetooth, and an evil twin is a rogue Wi-Fi network."
+  },
+  {
+   "id": "p10-053",
+   "question": "A company already runs EDR on all of its laptops. Analysts now want to combine events from endpoints, email, network and cloud in a single console to see the full attack chain. Which of the following BEST meets this requirement?",
+   "options": [
+    "Extended detection and response (XDR)",
+    "Host-based intrusion prevention (HIPS)",
+    "User and entity behavior analytics",
+    "Signature-based antivirus with updates"
+   ],
+   "justification": "XDR extends EDR with data from multiple layers such as email, network and cloud and correlates it in one place. HIPS protects a single host and does not combine data from other sources. UEBA analyzes user behavior for anomalies, and antivirus detects known threats by signature on one device."
+  },
+  {
+   "id": "p10-054",
+   "question": "A company divides its network into separate subnets for accounting, production and guests, each with its own access rules and security controls. Which of the following BEST describes this protection technique?",
+   "options": [
+    "Isolation",
+    "Decommissioning",
+    "Segmentation",
+    "Configuration drift"
+   ],
+   "justification": "Segmentation divides systems into segments or subnets with distinct security controls and access permissions. Isolation cuts off a single device within the network, decommissioning is the secure retirement of equipment, and configuration drift is the unwanted divergence of settings from the baseline."
+  },
+  {
+   "id": "p10-055",
+   "question": "Workstations are patched and compliant with the baseline configuration. Even so, most infections in the last year started with employees who ran a file themselves after a call from a fake help desk. Which of the following attack surface vectors is MOST prevalent here?",
+   "options": [
+    "Software vulnerabilities",
+    "Social engineering",
+    "Configuration drift",
+    "Weak configuration"
+   ],
+   "justification": "Social engineering means manipulating a person into acting in the attacker's favor, here running a file after a fake phone call. Software vulnerabilities and weak configuration do not fit because the systems are patched and match the baseline, and configuration drift would mean settings moving away from that baseline."
+  },
+  {
+   "id": "p10-056",
+   "question": "Sales staff connect their laptops to hotel Wi-Fi networks shared with other guests' devices. The company wants each laptop to reject unwanted inbound connections from that network on its own. Which of the following hardening techniques BEST meets this requirement?",
+   "options": [
+    "Full disk encryption",
+    "Email encryption",
+    "Application block list",
+    "Host-based firewall"
+   ],
+   "justification": "A host-based firewall runs on the laptop itself and filters inbound traffic no matter which network the device is on. Full disk encryption protects data on the disk after theft, email encryption protects message content, and an application block list controls which programs can run, not which traffic reaches the host."
+  },
+  {
+   "id": "p10-057",
+   "question": "The security team wants to collect logs from EDR agents, servers and firewalls in one place, correlate them and get alerts on suspicious patterns. Which of the following tools BEST meets this requirement?",
+   "options": [
+    "SIEM platform",
+    "SELinux module",
+    "Group Policy",
+    "Application allow list"
+   ],
+   "justification": "A SIEM collects logs from many sources, correlates them and generates alerts, which makes it a core endpoint monitoring tool alongside EDR/XDR. SELinux enforces mandatory access control on Linux, Group Policy centrally configures Windows, and an allow list controls which applications can run."
+  },
+  {
+   "id": "p10-058",
+   "question": "Conference attendees receive unsolicited messages on their phones sent over Bluetooth by an unknown sender. No data was taken from the phones. Which of the following attacks does this describe?",
+   "options": [
+    "Bluesnarfing",
+    "Skimming",
+    "Bluejacking",
+    "BlueBorne"
+   ],
+   "justification": "Bluejacking is sending unsolicited messages over Bluetooth to nearby discoverable devices without stealing data. Bluesnarfing means pulling data off the phone, BlueBorne is a vulnerability that lets malware spread over Bluetooth, and skimming is covertly reading contactless cards over NFC."
+  },
+  {
+   "id": "p10-059",
+   "question": "An audit found that office employees share internet access from their company phones with their laptops, bypassing the corporate proxy and web filter. Which of the following would BEST close this gap?",
+   "options": [
+    "Enable geofencing for corporate apps",
+    "Block tethering and hotspots through MDM",
+    "Enforce encryption of user data",
+    "Deploy tokenization in the mobile wallet"
+   ],
+   "justification": "Tethering and hotspots turn the phone into a separate internet link outside the corporate network's control, and MDM can block these features centrally. Geofencing restricts apps to a defined area, encryption protects data stored on the phone, and tokenization protects card data during payments."
+  },
+  {
+   "id": "p10-060",
+   "question": "A simple flashlight app on a corporate phone requests location access with the \"always\" setting. Which of the following is the BEST action from a privacy standpoint?",
+   "options": [
+    "Deny the app access to location",
+    "Enable the Assisted GPS service",
+    "Disable encryption of user data",
+    "Put the app in a company geofence"
+   ],
+   "justification": "The primary concern with location services is privacy, and the user grants each app the always, while in use, or never permission. A flashlight does not need location, so never is the right choice. Assisted GPS only speeds up getting a position fix, disabling encryption weakens data protection, and a geofence does not take away the app's access to the device location."
+  },
+  {
+   "id": "p10-061",
+   "question": "After a conference, it turned out that someone had copied the contacts and calendar from an employee's phone, which had been left in Bluetooth discoverable mode, without the employee's knowledge. Which of the following attacks does this describe?",
+   "options": [
+    "Bluejacking",
+    "Relay attack",
+    "Evil twin",
+    "Bluesnarfing"
+   ],
+   "justification": "Bluesnarfing is the theft of data such as contacts or a calendar over Bluetooth from a discoverable device. Bluejacking only sends unsolicited messages and copies nothing, a relay attack forwards NFC communication to a distant terminal, and an evil twin is a fake Wi-Fi network."
+  },
+  {
+   "id": "p10-062",
+   "question": "Company phones automatically join remembered Wi-Fi networks, so while traveling they may connect to an evil twin. The company wants traffic to its systems to stay protected even then. Which of the following BEST meets this requirement?",
+   "options": [
+    "Geofencing for corporate apps",
+    "Full encryption of data on the phone",
+    "An enforced VPN for all traffic",
+    "Bluetooth Secure Connections via MDM"
+   ],
+   "justification": "An enforced VPN encrypts all traffic from the phone to the company, so the operator of the fake network cannot read or modify it. Geofencing restricts apps to a location but does not protect transmissions, on-device encryption protects data at rest, and Bluetooth Secure Connections applies to Bluetooth links, not Wi-Fi."
+  }
+ ]
+}

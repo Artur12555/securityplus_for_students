@@ -1,0 +1,1305 @@
+{
+  "module": "m14",
+  "title": "Moduł 14: Koncepcje ładu i nadzoru nad bezpieczeństwem",
+  "questions": [
+    {
+      "id": "p14-001",
+      "module": "m14",
+      "lesson": "14.1",
+      "domain": 5,
+      "objective": "5.1",
+      "difficulty": 1,
+      "question": "Jak nazywa się formalnie zatwierdzony, ściśle egzekwowany zbiór reguł, który określa, jak wykonać dane zadanie?",
+      "options": [
+        "Policy",
+        "Guideline",
+        "Playbook",
+        "Security advisory"
+      ],
+      "correct": 0,
+      "justification": "Policy to ściśle egzekwowany zbiór reguł, który określa, jak wykonać zadanie, i porządkuje organizację wokół wspólnych celów. Guideline jest tylko zaleceniem. Playbook opisuje kroki w konkretnej sytuacji, a security advisory informuje o podatności i o tym, jak ograniczyć ryzyko.",
+      "tags": [
+        "policy"
+      ]
+    },
+    {
+      "id": "p14-002",
+      "module": "m14",
+      "lesson": "14.1",
+      "domain": 5,
+      "objective": "5.1",
+      "difficulty": 1,
+      "question": "Kierownik marketingu publikuje zalecenia, jak zespół ma bezpiecznie korzystać z mediów społecznościowych. Nie są obowiązkowe, ale wyznaczają kierunek codziennej pracy działu. Jaki to typ dokumentu?",
+      "options": [
+        "Policy",
+        "Procedure",
+        "Standard",
+        "Guideline"
+      ],
+      "correct": 3,
+      "justification": "Guidelines to rekomendacje dla danej roli lub działu, bez ścisłego egzekwowania. Policy i standard są obowiązkowe. Procedure opisuje konkretne kroki wykonania zadania.",
+      "tags": [
+        "guidelines"
+      ]
+    },
+    {
+      "id": "p14-003",
+      "module": "m14",
+      "lesson": "14.1",
+      "domain": 5,
+      "objective": "5.1",
+      "difficulty": 1,
+      "question": "Nowy pracownik musi podpisać dokument, który mówi, do czego wolno mu używać służbowego laptopa, poczty i internetu. Jak nazywa się taka polityka?",
+      "options": [
+        "Change management policy",
+        "SDLC policy",
+        "Acceptable use policy",
+        "Incident response policy"
+      ],
+      "correct": 2,
+      "justification": "Acceptable Use Policy (AUP) określa dozwolone i zabronione sposoby korzystania z zasobów firmy. Change management policy dotyczy zmian w systemach. SDLC policy obejmuje tworzenie oprogramowania, a incident response policy reagowanie na incydenty.",
+      "tags": [
+        "AUP"
+      ]
+    },
+    {
+      "id": "p14-004",
+      "module": "m14",
+      "lesson": "14.1",
+      "domain": 5,
+      "objective": "5.1",
+      "difficulty": 2,
+      "question": "Firma potrzebuje dokumentu, który opisze, jak najważniejsze funkcje biznesowe mają działać podczas długiego zakłócenia, na przykład gdy główne biuro jest niedostępne. Który dokument NAJLEPIEJ to obejmuje?",
+      "options": [
+        "Acceptable use policy",
+        "Information security policy",
+        "SDLC policy",
+        "Continuity of operations plan"
+      ],
+      "correct": 3,
+      "justification": "COOP, czyli continuity of operations plan, opisuje, jak utrzymać najważniejsze funkcje organizacji w czasie zakłócenia. AUP reguluje korzystanie z zasobów przez użytkowników. Information security policy wyznacza ogólne zasady ochrony informacji, a SDLC policy dotyczy cyklu wytwarzania oprogramowania.",
+      "tags": [
+        "COOP",
+        "business continuity"
+      ]
+    },
+    {
+      "id": "p14-005",
+      "module": "m14",
+      "lesson": "14.1",
+      "domain": 5,
+      "objective": "5.1",
+      "difficulty": 3,
+      "question": "Kierownik chce ukarać pracownika za instalowanie nieautoryzowanego oprogramowania, ale okazuje się, że w firmie nie ma żadnego zatwierdzonego dokumentu, który tego zabrania. Co jest NAJWIĘKSZYM problemem?",
+      "options": [
+        "Brak playbooka do obsługi incydentu",
+        "Brak formalnej, zatwierdzonej polityki",
+        "Brak standardu szyfrowania danych",
+        "Brak okna serwisowego dla zmian"
+      ],
+      "correct": 1,
+      "justification": "Bez formalnego, zatwierdzonego dokumentu nie ma czego egzekwować, więc zakaz musi wynikać z polityki. Playbook opisuje kroki reakcji, ale nie tworzy zakazu. Standard szyfrowania i okno serwisowe nie mają związku z tym naruszeniem.",
+      "tags": [
+        "policy",
+        "enforcement"
+      ]
+    },
+    {
+      "id": "p14-006",
+      "module": "m14",
+      "lesson": "14.1",
+      "domain": 4,
+      "objective": "4.7",
+      "difficulty": 2,
+      "question": "SOC chce, aby każdy analityk obsługiwał zgłoszenie podejrzanego maila phishingowego w dokładnie tych samych krokach. Który dokument NAJLEPIEJ to zapewni?",
+      "options": [
+        "Guideline",
+        "Policy",
+        "Playbook",
+        "Industry standard"
+      ],
+      "correct": 2,
+      "justification": "Playbook to procedura krok po kroku dla konkretnego zadania lub sytuacji, więc ujednolica obsługę phishingu. Guideline tylko zaleca. Policy mówi, co jest wymagane, ale nie rozpisuje kroków. Industry standard opisuje dobre praktyki branżowe, nie lokalny proces SOC.",
+      "tags": [
+        "playbook",
+        "procedures"
+      ]
+    },
+    {
+      "id": "p14-007",
+      "module": "m14",
+      "lesson": "14.1",
+      "domain": 4,
+      "objective": "4.5",
+      "difficulty": 1,
+      "question": "Pracownik odchodzi z firmy za porozumieniem stron. Które DWA działania są częścią offboardingu? (Wybierz DWIE.)",
+      "options": [
+        "Przeprowadzenie background checku",
+        "Wyłączenie kont i odebranie dostępów",
+        "Przydzielenie nowego sprzętu",
+        "Odzyskanie firmowych zasobów"
+      ],
+      "correct": [
+        1,
+        3
+      ],
+      "justification": "Offboarding obejmuje wyłączenie kont, odebranie dostępów oraz odzyskanie firmowych zasobów i ochronę danych. Background check jest elementem rekrutacji. Przydzielenie sprzętu należy do onboardingu.",
+      "tags": [
+        "offboarding"
+      ]
+    },
+    {
+      "id": "p14-008",
+      "module": "m14",
+      "lesson": "14.1",
+      "domain": 1,
+      "objective": "1.2",
+      "difficulty": 2,
+      "question": "Administrator chce zmienić regułę na firewallu brzegowym. Czym w formalnym procesie zgłasza zmianę do przeglądu i zatwierdzenia?",
+      "options": [
+        "Security advisory",
+        "Incident playbook",
+        "Request for Change",
+        "Version control"
+      ],
+      "correct": 2,
+      "justification": "RFC (Request for Change) to formalny proces przeglądu i zatwierdzania zmian. Dzięki niemu zmiany podlegają governance, zgodności i audytowi. Security advisory informuje o podatnościach. Incident playbook opisuje kroki obsługi incydentu, a version control śledzi wersje kodu i dokumentów.",
+      "tags": [
+        "RFC",
+        "change management"
+      ]
+    },
+    {
+      "id": "p14-009",
+      "module": "m14",
+      "lesson": "14.1",
+      "domain": 5,
+      "objective": "5.1",
+      "difficulty": 2,
+      "question": "Dlaczego regulacje często odsyłają do standardów zamiast zawierać wszystkie szczegóły techniczne?",
+      "options": [
+        "Standardy są zawsze bezpłatne dla firm",
+        "Standard można zmienić bez zmiany prawa",
+        "Standardy zastępują polityki organizacji",
+        "Regulacje nie mogą zawierać wymagań"
+      ],
+      "correct": 1,
+      "justification": "Regulacje zostawiają szczegóły standardom, a standard można zaktualizować bez procesu legislacyjnego. Sama regulacja się wtedy nie zmienia. To, czy standard jest bezpłatny, nie ma tu znaczenia. Standardy nie zastępują polityk, a regulacje jak najbardziej zawierają wymagania.",
+      "tags": [
+        "standards",
+        "regulations"
+      ]
+    },
+    {
+      "id": "p14-010",
+      "module": "m14",
+      "lesson": "14.1",
+      "domain": 5,
+      "objective": "5.1",
+      "difficulty": 2,
+      "question": "Dokument wewnętrzny określa, że drzwi serwerowni mają czytnik kart, a rejestr wejść przechowuje się 90 dni. Szczegóły aktualizuje zespół ochrony obiektu. Jaki to typ dokumentu?",
+      "options": [
+        "Internal standard",
+        "Guideline",
+        "Acceptable use policy",
+        "Playbook"
+      ],
+      "correct": 0,
+      "justification": "To wewnętrzny standard bezpieczeństwa fizycznego: zawiera konkretne, obowiązkowe szczegóły i zarządzają nim specjaliści. Guideline nie jest obowiązkowy. AUP dotyczy korzystania z zasobów przez użytkowników, a playbook opisuje kroki obsługi konkretnej sytuacji.",
+      "tags": [
+        "internal standards",
+        "physical security"
+      ]
+    },
+    {
+      "id": "p14-011",
+      "module": "m14",
+      "lesson": "14.1",
+      "domain": 5,
+      "objective": "5.1",
+      "difficulty": 1,
+      "question": "Która pozycja jest przykładem standardu branżowego (industry standard)?",
+      "options": [
+        "GDPR",
+        "PCI DSS",
+        "CCPA",
+        "FERPA"
+      ],
+      "correct": 1,
+      "justification": "PCI DSS to standard branżowy, obok serii ISO 27000, NIST 800 Special Publications i FIPS. GDPR i CCPA to przepisy o prywatności. FERPA to amerykańska ustawa o dokumentacji edukacyjnej.",
+      "tags": [
+        "industry standards",
+        "NIST"
+      ]
+    },
+    {
+      "id": "p14-012",
+      "module": "m14",
+      "lesson": "14.1",
+      "domain": 5,
+      "objective": "5.1",
+      "difficulty": 1,
+      "question": "Polski sklep internetowy przetwarza dane osobowe klientów z Unii Europejskiej. Która regulacja dotyczy go NAJBARDZIEJ?",
+      "options": [
+        "CCPA",
+        "GLBA",
+        "GDPR",
+        "FISMA"
+      ],
+      "correct": 2,
+      "justification": "GDPR to unijne prawo o ochronie prywatności danych osobowych. CCPA dotyczy Kalifornii. GLBA obejmuje amerykański sektor finansowy, a FISMA federalne agencje USA.",
+      "tags": [
+        "GDPR",
+        "privacy"
+      ]
+    },
+    {
+      "id": "p14-013",
+      "module": "m14",
+      "lesson": "14.1",
+      "domain": 5,
+      "objective": "5.1",
+      "difficulty": 2,
+      "question": "Po pożarze serwerowni zespół IT potrzebuje dokumentu, który krok po kroku opisuje odtworzenie systemów i danych w zapasowym ośrodku po katastrofie. Który dokument NAJLEPIEJ to obejmuje?",
+      "options": [
+        "Acceptable use policy",
+        "Change management policy",
+        "Information security policy",
+        "Disaster recovery plan"
+      ],
+      "correct": 3,
+      "justification": "Disaster recovery plan opisuje, jak po katastrofie odtworzyć systemy IT i dane, na przykład w zapasowym ośrodku. Acceptable use policy określa dozwolone użycie zasobów firmy przez pracowników. Change management policy reguluje planowanie i zatwierdzanie zmian. Information security policy wyznacza ogólne cele i zasady bezpieczeństwa, a nie kroki odtwarzania systemów.",
+      "tags": [
+        "disaster recovery",
+        "plans"
+      ]
+    },
+    {
+      "id": "p14-014",
+      "module": "m14",
+      "lesson": "14.1",
+      "domain": 5,
+      "objective": "5.1",
+      "difficulty": 2,
+      "question": "Dokument wewnętrzny wymaga AES-256 dla danych na dyskach laptopów i minimum TLS 1.2 dla ruchu do aplikacji. Zespół kryptografii aktualizuje te wymagania co roku, a polityka bezpieczeństwa tylko do niego odsyła. Jaki to typ dokumentu?",
+      "options": [
+        "Guideline",
+        "Playbook",
+        "Encryption standard",
+        "Security advisory"
+      ],
+      "correct": 2,
+      "justification": "Encryption standard to standard wewnętrzny z konkretnymi wymaganiami szyfrowania, zarządzany przez specjalistów i zmieniany bez zmiany polityki. Guideline jest tylko zaleceniem, a te wymagania są obowiązkowe. Playbook opisuje kroki obsługi konkretnej sytuacji. Security advisory to komunikat o podatności lub zagrożeniu z zaleceniami.",
+      "tags": [
+        "standards",
+        "encryption"
+      ]
+    },
+    {
+      "id": "p14-015",
+      "module": "m14",
+      "lesson": "14.1",
+      "domain": 5,
+      "objective": "5.1",
+      "difficulty": 2,
+      "question": "Firma chce mieć zatwierdzony dokument, który określa, kto może ogłosić incydent bezpieczeństwa, jakie role ma zespół reagowania i kogo trzeba powiadomić. Który dokument NAJLEPIEJ to obejmuje?",
+      "options": [
+        "Acceptable use policy",
+        "SDLC policy",
+        "Change management policy",
+        "Incident response policy"
+      ],
+      "correct": 3,
+      "justification": "Incident response policy ustala zasady reagowania na incydenty: uprawnienia do ogłoszenia incydentu, role zespołu i obowiązki powiadamiania. Acceptable use policy dotyczy dozwolonego korzystania z zasobów firmy. SDLC policy opisuje bezpieczeństwo w cyklu tworzenia oprogramowania. Change management policy reguluje zatwierdzanie i wdrażanie zmian.",
+      "tags": [
+        "incident response",
+        "policies"
+      ]
+    },
+    {
+      "id": "p14-016",
+      "module": "m14",
+      "lesson": "14.1",
+      "domain": 5,
+      "objective": "5.1",
+      "difficulty": 2,
+      "question": "Który z tych dokumentów NIE jest przykładem standardu wewnętrznego (internal standard)?",
+      "options": [
+        "Acceptable use policy",
+        "Password standard",
+        "Access control standard",
+        "Encryption standard"
+      ],
+      "correct": 0,
+      "justification": "Acceptable use policy to polityka: ogólne zasady korzystania z zasobów firmy, a nie standard ze szczegółami technicznymi. Password standard, access control standard i encryption standard to typowe standardy wewnętrzne, które podają konkretne wymagania i mogą zmieniać się częściej niż polityka.",
+      "tags": [
+        "standards",
+        "AUP"
+      ]
+    },
+    {
+      "id": "p14-017",
+      "module": "m14",
+      "lesson": "14.1",
+      "domain": 5,
+      "objective": "5.1",
+      "difficulty": 1,
+      "question": "Prywatna klinika w USA przechowuje elektroniczną dokumentację medyczną pacjentów. Która regulacja ją obowiązuje?",
+      "options": [
+        "GLBA",
+        "PCI DSS",
+        "FISMA",
+        "HIPAA"
+      ],
+      "correct": 3,
+      "justification": "HIPAA chroni dane pacjentów w amerykańskim sektorze ochrony zdrowia. GLBA dotyczy usług finansowych. FISMA obejmuje federalne systemy rządowe, a PCI DSS dane kart płatniczych.",
+      "tags": [
+        "HIPAA",
+        "healthcare"
+      ]
+    },
+    {
+      "id": "p14-018",
+      "module": "m14",
+      "lesson": "14.1",
+      "domain": 5,
+      "objective": "5.4",
+      "difficulty": 2,
+      "question": "Sklep internetowy zleca agencji wysyłkę newslettera do swoich klientów. Agencja przetwarza ich adresy e-mail wyłącznie według instrukcji sklepu i sama nie decyduje o celach przetwarzania. Jaką rolę pełni AGENCJA?",
+      "options": [
+        "Owner",
+        "Controller",
+        "Processor",
+        "Custodian"
+      ],
+      "correct": 2,
+      "justification": "Processor przetwarza dane w imieniu administratora danych i według jego instrukcji, jak agencja wysyłająca newsletter. Controller decyduje o celach przetwarzania i tę rolę pełni sklep. Owner ustala wymagania ochrony danych w organizacji. Custodian wdraża i utrzymuje zabezpieczenia danych w firmie, na przykład kopie zapasowe.",
+      "tags": [
+        "controller vs. processor",
+        "data roles"
+      ]
+    },
+    {
+      "id": "p14-019",
+      "module": "m14",
+      "lesson": "14.1",
+      "domain": 5,
+      "objective": "5.5",
+      "difficulty": 3,
+      "question": "Firma ma oddziały w 30 krajach i chce oprzeć program bezpieczeństwa na jednym zbiorze dobrych praktyk, uznawanym przez klientów i audytorów we wszystkich tych krajach i niezależnym od branży. Jaki typ dokumentu NAJLEPIEJ wybrać?",
+      "options": [
+        "Region-specific standard",
+        "Internal guideline",
+        "Security advisory",
+        "International standard"
+      ],
+      "correct": 3,
+      "justification": "International standard, na przykład z serii ISO 27000, jest uznawany w wielu krajach i nie zależy od branży, więc pasuje do firmy działającej w 30 krajach. Region-specific standard obowiązuje tylko w jednym regionie. Internal guideline to zalecenie wewnętrzne, którego zewnętrzni klienci i audytorzy nie uznają za wzorzec. Security advisory informuje o konkretnej podatności.",
+      "tags": [
+        "international standards",
+        "frameworks"
+      ]
+    },
+    {
+      "id": "p14-020",
+      "module": "m14",
+      "lesson": "14.1",
+      "domain": 5,
+      "objective": "5.1",
+      "difficulty": 2,
+      "question": "Polityka bezpieczeństwa mówi tylko, że hasła mają być silne. Osobny dokument zespołu IAM podaje szczegóły: minimum 14 znaków, zakaz ponownego użycia 10 ostatnich haseł i sprawdzanie haseł z wycieków. Jaki to dokument?",
+      "options": [
+        "Password standard",
+        "Acceptable use policy",
+        "Guideline",
+        "Playbook"
+      ],
+      "correct": 0,
+      "justification": "Password standard to standard wewnętrzny, który rozwija ogólną zasadę z polityki w konkretne, obowiązkowe wymagania dla haseł. Acceptable use policy określa dozwolone korzystanie z zasobów firmy. Guideline jest tylko zaleceniem, a tu wymagania są obowiązkowe. Playbook opisuje kroki obsługi konkretnej sytuacji.",
+      "tags": [
+        "standards",
+        "passwords"
+      ]
+    },
+    {
+      "id": "p14-021",
+      "module": "m14",
+      "lesson": "14.1",
+      "domain": 5,
+      "objective": "5.1",
+      "difficulty": 3,
+      "question": "Sklep przyjmuje płatności kartami, a prawnik twierdzi, że firma nie podlega żadnej ustawie o kartach. Audytor odpowiada, że i tak musi spełnić wymagania dla danych kart. Skąd wynika ten obowiązek?",
+      "options": [
+        "Z ustawy federalnej GLBA",
+        "Z umowy dotyczącej PCI DSS",
+        "Z przepisów federalnych FISMA",
+        "Z wytycznych sektorowych NERC"
+      ],
+      "correct": 1,
+      "justification": "PCI DSS to zobowiązanie umowne, nie ustawa. Obowiązek wynika z umowy z organizacjami kartowymi i bankiem. GLBA to ustawa dla sektora finansowego. FISMA dotyczy agencji federalnych, a NERC sektora energii.",
+      "tags": [
+        "PCI DSS",
+        "contractual obligation"
+      ]
+    },
+    {
+      "id": "p14-022",
+      "module": "m14",
+      "lesson": "14.1",
+      "domain": 5,
+      "objective": "5.1",
+      "difficulty": 3,
+      "question": "Zarząd pyta, jak wykazać audytorowi zgodność z wymaganiami prawnymi i regulacyjnymi. Co NAJLEPIEJ do tego posłuży?",
+      "options": [
+        "Wewnętrzne wytyczne działu IT",
+        "Prywatne notatki administratorów",
+        "Frameworki i benchmarki konfiguracji",
+        "Raporty z testów wydajności"
+      ],
+      "correct": 2,
+      "justification": "Frameworki, benchmarki i przewodniki konfiguracji pomagają wykazać zgodność z wymaganiami prawnymi i regulacyjnymi. Wytyczne działu są tylko zaleceniami. Notatki administratorów nie są formalnym dowodem, a testy wydajności nie dotyczą zgodności.",
+      "tags": [
+        "compliance",
+        "benchmarks"
+      ]
+    },
+    {
+      "id": "p14-023",
+      "module": "m14",
+      "lesson": "14.1",
+      "domain": 5,
+      "objective": "5.1",
+      "difficulty": 2,
+      "question": "Pojawiło się nowe zagrożenie dla środowiska chmurowego, a polityki i standardy firmy nie były przeglądane od trzech lat. Który element governance zaniedbano?",
+      "options": [
+        "Monitoring and revision",
+        "Data custodianship",
+        "Fail-forward planning",
+        "Desired state management"
+      ],
+      "correct": 0,
+      "justification": "Monitoring and revision oznacza regularny przegląd polityk, standardów i procedur oraz dostosowanie praktyk do nowych ryzyk. Data custodianship to wdrażanie kontroli dla danych. Fail-forward planning dotyczy nieudanych zmian, a desired state management konfiguracji systemów.",
+      "tags": [
+        "governance",
+        "monitoring and revision"
+      ]
+    },
+    {
+      "id": "p14-024",
+      "module": "m14",
+      "lesson": "14.1",
+      "domain": 5,
+      "objective": "5.1",
+      "difficulty": 1,
+      "question": "Producent publikuje komunikat o nowej podatności w swoim routerze wraz z zaleceniami, jak ograniczyć ryzyko. Jak nazywa się taki komunikat?",
+      "options": [
+        "Incident playbook",
+        "Internal guideline",
+        "Request for Change",
+        "Security advisory"
+      ],
+      "correct": 3,
+      "justification": "Security advisory informuje o podatnościach i zagrożeniach, podaje zalecenia, jak ograniczyć ryzyko, i wspiera vulnerability management oraz incident response. Incident playbook to procedura krok po kroku. Request for Change (RFC) służy do zatwierdzania zmian, a internal guideline to ogólne zalecenie dla działu.",
+      "tags": [
+        "security advisories"
+      ]
+    },
+    {
+      "id": "p14-025",
+      "module": "m14",
+      "lesson": "14.1",
+      "domain": 5,
+      "objective": "5.1",
+      "difficulty": 2,
+      "question": "Zarząd zatwierdza dokument najwyższego poziomu, który określa cele programu bezpieczeństwa, odpowiedzialność kierownictwa i zasady, z których wywodzą się pozostałe polityki. Jak nazywa się ten dokument?",
+      "options": [
+        "Acceptable use policy",
+        "Change management policy",
+        "Incident response policy",
+        "Information security policy"
+      ],
+      "correct": 3,
+      "justification": "Information security policy to nadrzędna polityka bezpieczeństwa, zatwierdzana przez zarząd, z której wywodzą się bardziej szczegółowe polityki i standardy. Acceptable use policy dotyczy tylko korzystania z zasobów przez pracowników. Change management policy reguluje tylko zatwierdzanie zmian. Incident response policy obejmuje tylko reagowanie na incydenty i sama wywodzi się z polityki nadrzędnej.",
+      "tags": [
+        "information security policy",
+        "policies"
+      ]
+    },
+    {
+      "id": "p14-026",
+      "module": "m14",
+      "lesson": "14.1",
+      "domain": 5,
+      "objective": "5.4",
+      "difficulty": 2,
+      "question": "Klientka z Polski żąda od sklepu internetowego usunięcia wszystkich jej danych osobowych, bo nie chce już korzystać z jego usług. Z którego prawa wynikającego z GDPR korzysta?",
+      "options": [
+        "Data correction",
+        "Opt-out",
+        "Right to be forgotten",
+        "Processing restriction"
+      ],
+      "correct": 2,
+      "justification": "Right to be forgotten daje osobie prawo żądania usunięcia jej danych osobowych. Data correction dotyczy poprawienia błędnych danych, a nie ich usunięcia. Opt-out to rezygnacja z określonego przetwarzania, na przykład z marketingu. Processing restriction ogranicza sposób przetwarzania danych, ale ich nie kasuje.",
+      "tags": [
+        "privacy",
+        "right to be forgotten",
+        "GDPR"
+      ]
+    },
+    {
+      "id": "p14-027",
+      "module": "m14",
+      "lesson": "14.1",
+      "domain": 3,
+      "objective": "3.3",
+      "difficulty": 2,
+      "question": "Dyrektor finansowy decyduje, jakie wymagania ochrony obowiązują dla danych księgowych i kto może je odczytywać. Jaką rolę pełni?",
+      "options": [
+        "Custodian",
+        "Processor",
+        "Controller",
+        "Owner"
+      ],
+      "correct": 3,
+      "justification": "Owner definiuje wymagania ochrony danych. Custodian wdraża i utrzymuje kontrole techniczne. Processor przetwarza dane w imieniu administratora, a controller zarządza zgodnością i przetwarzaniem.",
+      "tags": [
+        "data owner",
+        "data governance"
+      ]
+    },
+    {
+      "id": "p14-028",
+      "module": "m14",
+      "lesson": "14.1",
+      "domain": 3,
+      "objective": "3.3",
+      "difficulty": 2,
+      "question": "Administrator wykonuje kopie zapasowe bazy i konfiguruje jej szyfrowanie zgodnie z wymaganiami ustalonymi przez dyrektora działu. Jaka jest rola administratora?",
+      "options": [
+        "Custodian",
+        "Owner",
+        "Controller",
+        "Processor"
+      ],
+      "correct": 0,
+      "justification": "Custodian wdraża i utrzymuje kontrole bezpieczeństwa dla danych. Owner ustala wymagania ochrony. Controller odpowiada za zgodność i decyzje o przetwarzaniu, a processor przetwarza dane w imieniu controllera.",
+      "tags": [
+        "data custodian",
+        "data governance"
+      ]
+    },
+    {
+      "id": "p14-029",
+      "module": "m14",
+      "lesson": "14.1",
+      "domain": 3,
+      "objective": "3.3",
+      "difficulty": 3,
+      "question": "Firma decyduje o celach przetwarzania danych klientów, odpowiada za zgodność z GDPR i zleca wysyłkę newslettera zewnętrznej agencji. Jaką rolę pełni FIRMA?",
+      "options": [
+        "Processor",
+        "Controller",
+        "Custodian",
+        "Owner"
+      ],
+      "correct": 1,
+      "justification": "Controller zarządza zgodnością i przetwarzaniem danych oraz zleca przetwarzanie processorowi, którym jest tu agencja. Custodian wdraża kontrole techniczne. Owner definiuje wymagania ochrony konkretnego zbioru danych, ale nie opisuje relacji z podmiotem zewnętrznym.",
+      "tags": [
+        "data controller",
+        "GDPR"
+      ]
+    },
+    {
+      "id": "p14-030",
+      "module": "m14",
+      "lesson": "14.2",
+      "domain": 1,
+      "objective": "1.2",
+      "difficulty": 1,
+      "question": "Kto w zarządzaniu zmianą odpowiada za wdrożenie zmiany i za jej rezultat?",
+      "options": [
+        "Stakeholders",
+        "Owner",
+        "Data processor",
+        "Custodian"
+      ],
+      "correct": 1,
+      "justification": "Owners odpowiadają za wdrożenie zmiany i jej wyniki. Stakeholders przeglądają i wspierają proponowane zmiany. Data processor i custodian to role z data governance, a nie z procesu zmian.",
+      "tags": [
+        "change management",
+        "owner"
+      ]
+    },
+    {
+      "id": "p14-031",
+      "module": "m14",
+      "lesson": "14.2",
+      "domain": 1,
+      "objective": "1.2",
+      "difficulty": 2,
+      "question": "Planowana wymiana serwera CRM dotknie dział sprzedaży i obsługi klienta, więc ich kierownicy mają przejrzeć i poprzeć zmianę. Kim są w procesie zmiany?",
+      "options": [
+        "Owners",
+        "Custodians",
+        "Stakeholders",
+        "Processors"
+      ],
+      "correct": 2,
+      "justification": "Stakeholders to osoby, których zmiana dotyczy, i to oni przeglądają oraz wspierają propozycję. Owners odpowiadają za wdrożenie. Custodians i processors to role związane z danymi.",
+      "tags": [
+        "stakeholders",
+        "change management"
+      ]
+    },
+    {
+      "id": "p14-032",
+      "module": "m14",
+      "lesson": "14.2",
+      "domain": 1,
+      "objective": "1.2",
+      "difficulty": 1,
+      "question": "Przed zatwierdzeniem aktualizacji systemu płacowego zespół ocenia, które procesy i grupy użytkowników odczują skutki zmiany. Jak nazywa się ta czynność?",
+      "options": [
+        "Impact analysis",
+        "Backout plan",
+        "Maintenance window",
+        "Version control"
+      ],
+      "correct": 0,
+      "justification": "Impact analysis ocenia skutki zmiany przed jej wdrożeniem. Backout plan opisuje wycofanie nieudanej zmiany. Maintenance window to zaplanowany czas wdrożenia, a version control śledzi wersje kodu i dokumentów.",
+      "tags": [
+        "impact analysis"
+      ]
+    },
+    {
+      "id": "p14-033",
+      "module": "m14",
+      "lesson": "14.2",
+      "domain": 1,
+      "objective": "1.2",
+      "difficulty": 2,
+      "question": "Komitet zmian odmawia zatwierdzenia poprawki, bo zespół nie potrafi wykazać, że działa ona poprawnie w środowisku testowym. Czego brakuje we wniosku?",
+      "options": [
+        "Impact analysis",
+        "SOP",
+        "Allow list",
+        "Test results"
+      ],
+      "correct": 3,
+      "justification": "Test results potwierdzają poprawność zmiany przed wdrożeniem produkcyjnym. Impact analysis ocenia skutki, ale nie dowodzi działania. SOP zapewnia spójne wdrażanie, a allow list przyspiesza zaufane zmiany.",
+      "tags": [
+        "test results",
+        "change management"
+      ]
+    },
+    {
+      "id": "p14-034",
+      "module": "m14",
+      "lesson": "14.2",
+      "domain": 1,
+      "objective": "1.2",
+      "difficulty": 3,
+      "question": "Wdrożenie nowej wersji API nie powiodło się, a po migracji schematu bazy nie da się wrócić do starej wersji. Zespół szybko wdraża kolejną poprawkę. Który plan zastosowano?",
+      "options": [
+        "Backout plan",
+        "Fail-forward plan",
+        "Impact analysis",
+        "Maintenance window"
+      ],
+      "correct": 1,
+      "justification": "Fail-forward plan rozwiązuje problem kolejną poprawką, gdy cofnięcie zmiany nie wchodzi w grę. Backout plan zakłada powrót do poprzedniego stanu, co tu jest niemożliwe. Impact analysis i maintenance window to elementy planowania przed wdrożeniem.",
+      "tags": [
+        "fail-forward",
+        "backout plan"
+      ]
+    },
+    {
+      "id": "p14-035",
+      "module": "m14",
+      "lesson": "14.2",
+      "domain": 1,
+      "objective": "1.2",
+      "difficulty": 1,
+      "question": "Zatwierdzona zmiana wymaga restartu systemu sprzedaży. Kiedy NAJLEPIEJ ją przeprowadzić?",
+      "options": [
+        "W zaplanowanym oknie serwisowym",
+        "Zaraz po zatwierdzeniu wniosku",
+        "W godzinach największego ruchu",
+        "Po pierwszej skardze klienta"
+      ],
+      "correct": 0,
+      "justification": "Maintenance window ogranicza zakłócenia, bo zmianę wykonuje się w uzgodnionym czasie, gdy najmniej przeszkadza. Wdrożenie od razu po zatwierdzeniu lub w szczycie ruchu mocniej uderza w biznes. Czekanie na skargę klienta nie ma związku z planowaniem zmian.",
+      "tags": [
+        "maintenance window"
+      ]
+    },
+    {
+      "id": "p14-036",
+      "module": "m14",
+      "lesson": "14.2",
+      "domain": 1,
+      "objective": "1.2",
+      "difficulty": 2,
+      "question": "Różni administratorzy wdrażają tę samą zmianę na serwerach różnymi metodami, co prowadzi do błędów. Co NAJLEPIEJ zapewni spójność wdrożeń?",
+      "options": [
+        "Deny list zmian",
+        "Security advisory",
+        "Procedura SOP",
+        "Impact analysis"
+      ],
+      "correct": 2,
+      "justification": "SOP (standard operating procedure) daje spójne wdrożenia, bo każdy wykonuje te same kroki. Deny list blokuje niedozwolone zmiany. Security advisory informuje o podatnościach, a impact analysis ocenia skutki zmiany.",
+      "tags": [
+        "SOP",
+        "change management"
+      ]
+    },
+    {
+      "id": "p14-037",
+      "module": "m14",
+      "lesson": "14.2",
+      "domain": 1,
+      "objective": "1.2",
+      "difficulty": 3,
+      "question": "Firma chce, aby wnioski o instalację klientów P2P były zawsze odrzucane bez rozpatrywania. Co NAJLEPIEJ to zapewni?",
+      "options": [
+        "Allow list",
+        "Deny list",
+        "Fail-forward plan",
+        "Maintenance window"
+      ],
+      "correct": 1,
+      "justification": "Deny list zawiera zablokowane oprogramowanie, sprzęt i typy zmian. Allow list przyspiesza zmiany zaufane, czyli działa odwrotnie. Fail-forward plan i maintenance window dotyczą wdrażania, a nie blokowania kategorii zmian.",
+      "tags": [
+        "deny list"
+      ]
+    },
+    {
+      "id": "p14-038",
+      "module": "m14",
+      "lesson": "14.2",
+      "domain": 1,
+      "objective": "1.2",
+      "difficulty": 3,
+      "question": "Planowana zmiana dotyczy konfiguracji systemu przetwarzającego dane kart płatniczych. Jak NAJLEPIEJ ją potraktować?",
+      "options": [
+        "Jako zaufana zmiana z allow listy",
+        "Jako zmiana bez potrzeby dokumentacji",
+        "Jako zmiana wdrażana poza procesem",
+        "Jako zmiana z wyższym zatwierdzeniem"
+      ],
+      "correct": 3,
+      "justification": "Zmiany w systemach krytycznych, z danymi wrażliwymi lub objętych regulacjami to restricted activities, które wymagają dodatkowej kontroli i wyższego poziomu zatwierdzenia. Allow lista jest dla zmian zaufanych i rutynowych. Pominięcie dokumentacji lub procesu łamie zasady change management.",
+      "tags": [
+        "restricted activities",
+        "change management"
+      ]
+    },
+    {
+      "id": "p14-039",
+      "module": "m14",
+      "lesson": "14.2",
+      "domain": 1,
+      "objective": "1.2",
+      "difficulty": 3,
+      "question": "Który przykład pokazuje allow listę jako kontrolę TECHNICZNĄ, a nie jako element procesu zmian?",
+      "options": [
+        "Lista typowych zmian zatwierdzanych od ręki",
+        "Blokada uruchamiania aplikacji spoza listy",
+        "Lista członków komitetu zmian",
+        "Harmonogram okien serwisowych"
+      ],
+      "correct": 1,
+      "justification": "Allow i deny listy to także kontrole techniczne, na przykład mechanizmy ograniczania uruchamiania oprogramowania i reguły firewalla. Lista typowych zmian zatwierdzanych od ręki to proceduralna allow lista w change management. Skład komitetu i harmonogram okien to elementy organizacyjne.",
+      "tags": [
+        "allow list",
+        "technical controls"
+      ]
+    },
+    {
+      "id": "p14-040",
+      "module": "m14",
+      "lesson": "14.2",
+      "domain": 1,
+      "objective": "1.2",
+      "difficulty": 2,
+      "question": "Przed restartem serwera pocztowego kierownik zmiany wysyła komunikat do użytkowników i właścicieli usług zależnych. Któremu celowi to służy?",
+      "options": [
+        "Informowaniu interesariuszy o przestoju",
+        "Zastąpieniu formalnej analizy wpływu zmiany",
+        "Ominięciu procesu zatwierdzania zmiany",
+        "Wydłużeniu zaplanowanego okna serwisowego"
+      ],
+      "correct": 0,
+      "justification": "Zarządzanie zmianą obejmuje komunikację: stakeholderzy dowiadują się z niej o przestoju i postępach prac. Komunikat nie zastępuje impact analysis ani zatwierdzenia. Nie służy też wydłużaniu okna serwisowego.",
+      "tags": [
+        "stakeholders",
+        "downtime"
+      ]
+    },
+    {
+      "id": "p14-041",
+      "module": "m14",
+      "lesson": "14.2",
+      "domain": 1,
+      "objective": "1.2",
+      "difficulty": 2,
+      "question": "Firma planuje poprawkę dla piętnastoletniej aplikacji produkcyjnej, krytycznej dla biznesu. Na co trzeba zwrócić szczególną uwagę?",
+      "options": [
+        "Brak potrzeby testowania",
+        "Problemy z kompatybilnością",
+        "Automatyczny fail-forward",
+        "Krótszy proces zatwierdzania"
+      ],
+      "correct": 1,
+      "justification": "Systemy legacy są często krytyczne i trudne w zarządzaniu, a zmiany w nich powodują problemy z kompatybilnością. Brak testów i skrócone zatwierdzanie zwiększają ryzyko. Fail-forward nie jest automatyczny ani zawsze możliwy.",
+      "tags": [
+        "legacy systems"
+      ]
+    },
+    {
+      "id": "p14-042",
+      "module": "m14",
+      "lesson": "14.2",
+      "domain": 1,
+      "objective": "1.2",
+      "difficulty": 1,
+      "question": "Które DWIE zmiany zwykle wymagają przestoju lub restartu? (Wybierz DWIE.)",
+      "options": [
+        "Instalacja poprawki systemu",
+        "Przegląd raportu z systemu SIEM",
+        "Wymiana przełącznika rdzeniowego",
+        "Lektura wytycznych działu IT"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "justification": "Aktualizacje i poprawki oprogramowania (software upgrades and patches) oraz zmiany infrastruktury (infrastructure changes) zwykle wymagają restartu lub przestoju. Przegląd raportu SIEM i lektura wytycznych nie zmieniają systemów, więc nie powodują przerwy w działaniu.",
+      "tags": [
+        "downtime",
+        "patches"
+      ]
+    },
+    {
+      "id": "p14-043",
+      "module": "m14",
+      "lesson": "14.2",
+      "domain": 1,
+      "objective": "1.2",
+      "difficulty": 1,
+      "question": "Po błędnej edycji pliku konfiguracyjnego administrator chce zobaczyć historię zmian i przywrócić poprzednią wersję pliku. Co mu to umożliwia?",
+      "options": [
+        "Deny list",
+        "Impact analysis",
+        "Security advisory",
+        "Version control"
+      ],
+      "correct": 3,
+      "justification": "Version control śledzi zmiany w kodzie i dokumentach, przechowuje historię i pozwala wrócić do wcześniejszej wersji. Deny list blokuje niedozwolone zmiany. Impact analysis ocenia skutki przed wdrożeniem, a security advisory informuje o podatnościach.",
+      "tags": [
+        "version control"
+      ]
+    },
+    {
+      "id": "p14-044",
+      "module": "m14",
+      "lesson": "14.2",
+      "domain": 1,
+      "objective": "1.2",
+      "difficulty": 2,
+      "question": "Zespół zmienił procedurę tworzenia kopii zapasowych. Co NAJLEPIEJ zrobić ze starą wersją dokumentu?",
+      "options": [
+        "Usunąć ją, aby nie myliła ludzi",
+        "Zarchiwizować i jasno oznaczyć nową",
+        "Zostawić ją bez zmian obok nowej",
+        "Przekazać ją wyłącznie audytorom"
+      ],
+      "correct": 1,
+      "justification": "Przy aktualizacji dokumentacji starsze wersje się archiwizuje, a nowe wyraźnie oznacza. Usunięcie niszczy historię potrzebną do audytu. Pozostawienie obu wersji bez oznaczeń myli ludzi, a przekazanie tylko audytorom nie rozwiązuje problemu wersji.",
+      "tags": [
+        "documentation",
+        "version control"
+      ]
+    },
+    {
+      "id": "p14-045",
+      "module": "m14",
+      "lesson": "14.2",
+      "domain": 1,
+      "objective": "1.2",
+      "difficulty": 3,
+      "question": "Po zmianie topologii sieci nikt nie poprawił diagramów, a pół roku później zespół odtwarza środowisko po awarii według starych schematów. Który cel zarządzania zmianą zawiódł?",
+      "options": [
+        "Utrzymanie dokumentacji zgodnej ze stanem systemów",
+        "Przyspieszenie zatwierdzania zaufanych zmian",
+        "Ograniczenie restartów w godzinach pracy",
+        "Blokowanie niedozwolonego oprogramowania"
+      ],
+      "correct": 0,
+      "justification": "Change management ma zapewnić, że dokumentacja odzwierciedla zmiany w systemach, bo od tego zależą rzetelne zapisy, szkolenia i recovery planning. Przyspieszanie zaufanych zmian to rola allow listy. Ograniczanie restartów dotyczy okien serwisowych, a blokowanie oprogramowania deny listy.",
+      "tags": [
+        "documentation",
+        "recovery planning"
+      ]
+    },
+    {
+      "id": "p14-046",
+      "module": "m14",
+      "lesson": "14.3",
+      "domain": 4,
+      "objective": "4.6",
+      "difficulty": 1,
+      "question": "Gdy HR zatwierdza zatrudnienie, skrypt tworzy konto, nadaje grupy według roli i wymusza MFA. Jaki to przypadek użycia automatyzacji?",
+      "options": [
+        "User provisioning",
+        "Ticket management",
+        "Anomaly detection",
+        "Desired state management"
+      ],
+      "correct": 0,
+      "justification": "User provisioning automatyzuje tworzenie użytkowników i zasobów oraz nakłada kontrolę dostępu i ustawienia bezpieczeństwa. Ticket management dotyczy zgłoszeń. Anomaly detection wykrywa nietypową aktywność, a desired state management pilnuje konfiguracji systemów.",
+      "tags": [
+        "provisioning",
+        "automation"
+      ]
+    },
+    {
+      "id": "p14-047",
+      "module": "m14",
+      "lesson": "14.3",
+      "domain": 4,
+      "objective": "4.6",
+      "difficulty": 2,
+      "question": "Kierownik SOC chce, aby każdy alert krytyczny sam tworzył zgłoszenie z przypisanym właścicielem i śledzonym statusem, co poprawi rozliczalność zespołu. Jaki to przypadek użycia automatyzacji?",
+      "options": [
+        "Provisioning",
+        "Ticket management",
+        "Desired state management",
+        "Version control"
+      ],
+      "correct": 1,
+      "justification": "Ticket management automatyzuje tworzenie i śledzenie zgłoszeń, co poprawia spójność reakcji i accountability. Provisioning dotyczy kont i zasobów. Desired state management wymusza konfiguracje, a version control śledzi wersje plików.",
+      "tags": [
+        "ticket management"
+      ]
+    },
+    {
+      "id": "p14-048",
+      "module": "m14",
+      "lesson": "14.3",
+      "domain": 4,
+      "objective": "4.6",
+      "difficulty": 1,
+      "question": "Skrypt porównuje logowania z typowym zachowaniem kont i wysyła alert, gdy ktoś loguje się o trzeciej w nocy z innego kraju. Jaki to przypadek użycia automatyzacji?",
+      "options": [
+        "Provisioning",
+        "Desired state management",
+        "Anomaly detection",
+        "Ticket management"
+      ],
+      "correct": 2,
+      "justification": "Anomaly detection wykrywa nietypową aktywność i może wyzwalać automatyczne alerty oraz reakcje. Provisioning tworzy konta. Desired state management koryguje konfiguracje, a ticket management prowadzi zgłoszenia.",
+      "tags": [
+        "anomaly detection"
+      ]
+    },
+    {
+      "id": "p14-049",
+      "module": "m14",
+      "lesson": "14.3",
+      "domain": 4,
+      "objective": "4.6",
+      "difficulty": 1,
+      "question": "Jak nazywa się zjawisko, w którym konfiguracja serwerów stopniowo odbiega od zatwierdzonego baseline'u przez ręczne zmiany?",
+      "options": [
+        "Fail-forward",
+        "Dependency",
+        "Restricted activity",
+        "Configuration drift"
+      ],
+      "correct": 3,
+      "justification": "Configuration drift to odchylenie od zatwierdzonej konfiguracji, które wykrywa i koryguje desired state management. Fail-forward to sposób reakcji na nieudaną zmianę. Dependency to zależność między usługami, a restricted activity to zmiana wymagająca wyższego zatwierdzenia.",
+      "tags": [
+        "configuration drift"
+      ]
+    },
+    {
+      "id": "p14-050",
+      "module": "m14",
+      "lesson": "14.3",
+      "domain": 4,
+      "objective": "4.6",
+      "difficulty": 2,
+      "question": "Alert trafia do narzędzia, które wzbogaca dane, czeka na decyzję analityka, izoluje host i zamyka zgłoszenie. Który termin NAJLEPIEJ opisuje cały ten ciąg kroków?",
+      "options": [
+        "Integration",
+        "Workflow",
+        "Automation",
+        "Provisioning"
+      ],
+      "correct": 1,
+      "justification": "Workflow to uporządkowany ciąg zadań, decyzji i procesów, który prowadzi do określonego wyniku. Automation to pojedyncze działanie bez udziału człowieka. Integration to łączenie systemów, żeby wymieniały dane, a provisioning to tworzenie kont i zasobów.",
+      "tags": [
+        "workflow",
+        "orchestration"
+      ]
+    },
+    {
+      "id": "p14-051",
+      "module": "m14",
+      "lesson": "14.3",
+      "domain": 4,
+      "objective": "4.6",
+      "difficulty": 2,
+      "question": "Skrypt samodzielnie resetuje hasło konta po potwierdzeniu tożsamości użytkownika, bez udziału administratora. Który termin opisuje to pojedyncze działanie?",
+      "options": [
+        "Workflow",
+        "Integration",
+        "Automation",
+        "Guardrail"
+      ],
+      "correct": 2,
+      "justification": "Automation to pojedyncze działanie wykonywane bez interwencji człowieka. Workflow to cały ciąg zadań i decyzji. Integration łączy systemy, żeby wymieniały dane, a guardrail ogranicza zakres działania automatyzacji.",
+      "tags": [
+        "automation"
+      ]
+    },
+    {
+      "id": "p14-052",
+      "module": "m14",
+      "lesson": "14.3",
+      "domain": 4,
+      "objective": "4.6",
+      "difficulty": 3,
+      "question": "Skrypt masowo zmieniający uprawnienia ma działać na wszystkich serwerach firmy. Które zabezpieczenie NAJLEPIEJ ograniczy szkody, jeśli skrypt zadziała błędnie?",
+      "options": [
+        "Guardrails ograniczające zakres",
+        "Wyłączenie logowania działań",
+        "Uruchomienie z kontem domeny",
+        "Pominięcie przeglądu kodu"
+      ],
+      "correct": 0,
+      "justification": "Skrypt równie szybko naprawia, co psuje, dlatego automatyzację otacza się guardrails, które ograniczają zakres i skutki błędów. Wyłączenie logowania utrudnia wykrycie problemu. Konto z szerokimi uprawnieniami zwiększa szkody, a brak przeglądu kodu podnosi ryzyko błędu.",
+      "tags": [
+        "guardrails",
+        "scripting"
+      ]
+    },
+    {
+      "id": "p14-053",
+      "module": "m14",
+      "lesson": "14.3",
+      "domain": 4,
+      "objective": "4.6",
+      "difficulty": 3,
+      "question": "Zespół zautomatyzował kilkadziesiąt powiązanych procesów i nikt już nie rozumie zależności między nimi. Które ryzyko wdrożenia automatyzacji to ilustruje?",
+      "options": [
+        "Reduced downtime",
+        "Process complexity",
+        "Proactive response",
+        "Baseline enforcement"
+      ],
+      "correct": 1,
+      "justification": "Przy automatyzacji trzeba zarządzać złożonością i ryzykiem procesów (process complexity), a tu złożoność wymknęła się spod kontroli. Reduced downtime, proactive response i egzekwowanie baseline'ów to korzyści automatyzacji, a nie ryzyka.",
+      "tags": [
+        "complexity",
+        "automation"
+      ]
+    },
+    {
+      "id": "p14-054",
+      "module": "m14",
+      "lesson": "14.3",
+      "domain": 4,
+      "objective": "4.6",
+      "difficulty": 1,
+      "question": "Które DWIE korzyści daje automatyzacja operacji bezpieczeństwa? (Wybierz DWIE.)",
+      "options": [
+        "Egzekwowanie baseline'ów bezpieczeństwa",
+        "Wyeliminowanie potrzeby testów",
+        "Zmniejszenie pracy ręcznej zespołu",
+        "Brak potrzeby nadzoru nad skryptami"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "justification": "Automatyzacja egzekwuje baseline'y i standardy konfiguracji oraz zmniejsza ręczną pracę zespołu. Testy i staging przed wdrożeniem nadal są potrzebne. Nadzór pozostaje potrzebny, bo błędny skrypt może wyrządzić szerokie szkody.",
+      "tags": [
+        "automation benefits",
+        "baselines"
+      ]
+    },
+    {
+      "id": "p14-055",
+      "module": "m14",
+      "lesson": "14.3",
+      "domain": 4,
+      "objective": "4.6",
+      "difficulty": 2,
+      "question": "Firma rośnie z 50 do 2000 serwerów, a ręczne wdrożenia stają się powolne i niespójne. Która korzyść automatyzacji procesów end-to-end jest tu NAJWAŻNIEJSZA?",
+      "options": [
+        "Większa liczba wyjątków",
+        "Dłuższe okna serwisowe",
+        "Skalowalność i spójność",
+        "Więcej ręcznych przeglądów"
+      ],
+      "correct": 2,
+      "justification": "Automatyzacja procesów end-to-end poprawia spójność, szybkość, dokładność i skalowalność. Więcej wyjątków i ręcznych przeglądów to przeciwieństwo tej korzyści. Dłuższe okna serwisowe zwiększają przestoje.",
+      "tags": [
+        "scalability",
+        "automation"
+      ]
+    },
+    {
+      "id": "p14-056",
+      "module": "m14",
+      "lesson": "14.1",
+      "domain": 5,
+      "objective": "5.6",
+      "difficulty": 1,
+      "question": "Nowy analityk SOC pierwszego dnia dostaje służbowy laptop, konto z poświadczeniami do systemów i przechodzi szkolenie z zasad bezpieczeństwa. Którą procedurą kadrową jest ten etap?",
+      "options": [
+        "Onboarding",
+        "Offboarding",
+        "Background check",
+        "Recruitment"
+      ],
+      "correct": 0,
+      "justification": "Onboarding obejmuje szkolenie, założenie poświadczeń i przydział sprzętu nowej osobie. Offboarding to odwrotny proces przy odejściu: wyłączenie kont i odzyskanie zasobów. Background check to weryfikacja kandydata przed zatrudnieniem. Recruitment to sam nabór, który kończy się, zanim pracownik dostanie dostęp.",
+      "tags": [
+        "onboarding",
+        "personnel management"
+      ]
+    },
+    {
+      "id": "p14-057",
+      "module": "m14",
+      "lesson": "14.1",
+      "domain": 5,
+      "objective": "5.1",
+      "difficulty": 2,
+      "question": "Administrator konfiguruje serwery według publicznego zbioru zalecanych ustawień bezpieczeństwa dla danego systemu operacyjnego, a wynik porównania z tym zbiorem przekazuje audytorowi. Czego używa?",
+      "options": [
+        "Playbook",
+        "Benchmark",
+        "Security advisory",
+        "Request for Change"
+      ],
+      "correct": 1,
+      "justification": "Benchmark to uznany zbiór zalecanych ustawień konfiguracji, a zgodność z nim pomaga wykazać spełnienie wymagań prawnych i regulacyjnych. Playbook opisuje kroki obsługi konkretnej sytuacji. Security advisory informuje o nowej podatności lub zagrożeniu. Request for Change to wniosek o zatwierdzenie zmiany w procesie zarządzania zmianą.",
+      "tags": [
+        "benchmarks",
+        "compliance"
+      ]
+    },
+    {
+      "id": "p14-058",
+      "module": "m14",
+      "lesson": "14.1",
+      "domain": 4,
+      "objective": "4.5",
+      "difficulty": 3,
+      "question": "Administrator z uprawnieniami do systemów produkcyjnych zostaje zwolniony dyscyplinarnie ze skutkiem natychmiastowym. Co dział IT powinien zrobić NAJPIERW?",
+      "options": [
+        "Zarchiwizować jego skrzynkę pocztową",
+        "Odebrać mu służbowy telefon i laptop",
+        "Wyłączyć jego konta i cofnąć dostępy",
+        "Zaktualizować schemat organizacyjny"
+      ],
+      "correct": 2,
+      "justification": "Przy offboardingu, zwłaszcza w nagłym zwolnieniu, najpierw wyłącza się konta i cofa dostępy, bo to od razu odcina możliwość szkodliwych działań. Odebranie sprzętu też należy do offboardingu, ale samo nie blokuje zdalnego dostępu. Archiwizacja poczty może poczekać. Schemat organizacyjny nie ma wpływu na bezpieczeństwo.",
+      "tags": [
+        "offboarding",
+        "deprovisioning"
+      ]
+    },
+    {
+      "id": "p14-059",
+      "module": "m14",
+      "lesson": "14.1",
+      "domain": 5,
+      "objective": "5.1",
+      "difficulty": 1,
+      "question": "Który termin opisuje dopasowanie praktyk bezpieczeństwa do przepisów, regulacji i celów biznesowych oraz nadzór kierownictwa nad zgodnością i ryzykiem?",
+      "options": [
+        "Change management",
+        "Version control",
+        "Automation",
+        "Governance"
+      ],
+      "correct": 3,
+      "justification": "Governance łączy praktyki bezpieczeństwa z prawem, regulacjami i celami firmy oraz zapewnia nadzór nad zgodnością i ryzykiem. Change management kontroluje i dokumentuje zmiany w systemach. Version control śledzi historię zmian w kodzie i dokumentach. Automation wykonuje pojedyncze działania bez udziału człowieka.",
+      "tags": [
+        "governance",
+        "compliance"
+      ]
+    },
+    {
+      "id": "p14-060",
+      "module": "m14",
+      "lesson": "14.2",
+      "domain": 1,
+      "objective": "1.2",
+      "difficulty": 3,
+      "question": "Audytor prosi o dowód, kto i kiedy zatwierdził zmianę reguł firewalla w strefie płatności oraz jakie testy poprzedziły jej wdrożenie. Co NAJLEPIEJ dostarczy taki dowód?",
+      "options": [
+        "Zatwierdzony wniosek RFC z dokumentacją",
+        "Historia wersji pliku z regułami firewalla",
+        "Logi zdarzeń firewalla zebrane w SIEM",
+        "Aktualny diagram sieci strefy płatności"
+      ],
+      "correct": 0,
+      "justification": "Formalny wniosek RFC przechodzi przegląd i zatwierdzenie, a zarządzanie zmianą dokumentuje plan i testy, więc wspiera audytowalność. Historia wersji pokazuje, co i kiedy zmieniono w pliku, ale nie kto zatwierdził zmianę i jak ją testowano. Logi firewalla w SIEM pokazują ruch i zdarzenia, a nie decyzję o zmianie. Diagram sieci pokazuje obecny stan, bez historii zatwierdzeń.",
+      "tags": [
+        "RFC",
+        "change management",
+        "auditability"
+      ]
+    },
+    {
+      "id": "p14-061",
+      "module": "m14",
+      "lesson": "14.3",
+      "domain": 4,
+      "objective": "4.6",
+      "difficulty": 3,
+      "question": "Firma chce, aby każda nowo tworzona maszyna wirtualna w chmurze od pierwszej minuty miała szyfrowanie dysku, agenta EDR i właściwe reguły firewalla, bez ręcznej konfiguracji. Który przypadek użycia automatyzacji NAJLEPIEJ to opisuje?",
+      "options": [
+        "Desired state management",
+        "Ticket management",
+        "Resource provisioning",
+        "Anomaly detection"
+      ],
+      "correct": 2,
+      "justification": "Provisioning automatyzuje wdrażanie użytkowników i zasobów, a przy tym od razu nakłada kontrole dostępu i ustawienia bezpieczeństwa. Desired state management pilnuje zatwierdzonej konfiguracji już działających systemów i koryguje dryf, a tu chodzi o moment tworzenia maszyny. Ticket management tworzy i śledzi zgłoszenia. Anomaly detection wykrywa nietypową aktywność.",
+      "tags": [
+        "provisioning",
+        "automation"
+      ]
+    },
+    {
+      "id": "p14-062",
+      "module": "m14",
+      "lesson": "14.3",
+      "domain": 4,
+      "objective": "4.6",
+      "difficulty": 2,
+      "question": "Skrypt co pięć minut sprawdza zajętość dysku serwera logów i gdy przekroczy 85%, sam archiwizuje stare pliki, zanim usługa przestanie przyjmować dane. Którą korzyść automatyzacji NAJLEPIEJ ilustruje?",
+      "options": [
+        "Egzekwowanie baseline'ów",
+        "Zarządzanie zgłoszeniami",
+        "Kontrolę wersji dokumentów",
+        "Proaktywne reagowanie"
+      ],
+      "correct": 3,
+      "justification": "Skrypt usuwa problem, zanim spowoduje awarię, więc to proaktywne reagowanie, które przy okazji zmniejsza przestoje. Egzekwowanie baseline'ów dotyczy utrzymania zatwierdzonej konfiguracji, a nie miejsca na dysku. Zarządzanie zgłoszeniami tworzy i śledzi incydenty. Kontrola wersji śledzi zmiany w kodzie i dokumentach.",
+      "tags": [
+        "automation benefits",
+        "proactive response"
+      ]
+    }
+  ]
+}

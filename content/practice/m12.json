@@ -1,0 +1,1307 @@
+{
+  "module": "m12",
+  "title": "Moduł 12: Reagowanie na incydenty, informatyka śledcza i monitorowanie",
+  "questions": [
+    {
+      "id": "p12-001",
+      "module": "m12",
+      "lesson": "12.1",
+      "domain": 4,
+      "objective": "4.7",
+      "difficulty": 2,
+      "question": "Zespół IR bada sprawę pracownika podejrzanego o kopiowanie poufnych danych na prywatny dysk. Którą rolę spoza zespołu technicznego NAJLEPIEJ włączyć do reakcji ze względu na możliwe konsekwencje dyscyplinarne?",
+      "options": [
+        "Public Relations",
+        "First responders",
+        "Incident analysts",
+        "Human Resources"
+      ],
+      "correct": 3,
+      "justification": "Na etapie przygotowania uwzględnia się role spoza technicznej reakcji: Legal, HR i Public Relations. Sprawa pracownicza z możliwymi konsekwencjami dyscyplinarnymi wymaga udziału HR. Public Relations zajmuje się komunikacją z otoczeniem, a incident analysts i first responders to role techniczne.",
+      "tags": [
+        "CIRT",
+        "Human Resources"
+      ]
+    },
+    {
+      "id": "p12-002",
+      "module": "m12",
+      "lesson": "12.1",
+      "domain": 4,
+      "objective": "4.7",
+      "difficulty": 1,
+      "question": "Które działanie w planie komunikacji podczas incydentu NAJLEPIEJ zapobiega przypadkowemu ujawnieniu informacji (inadvertent disclosure)?",
+      "options": [
+        "Udostępnianie danych na zasadzie need-to-know",
+        "Publikowanie szczegółów incydentu w intranecie",
+        "Wysyłanie aktualizacji na listę całej firmy",
+        "Informowanie mediów przed zespołem IR"
+      ],
+      "correct": 0,
+      "justification": "Plan komunikacji ma zapobiegać przypadkowemu ujawnieniu, dlatego dane o incydencie udostępnia się tylko na zasadzie need-to-know. Publikacja w intranecie i wysyłka do całej firmy poszerzają krąg odbiorców. Informowanie mediów przed zespołem IR odwraca właściwą kolejność i grozi wyciekiem.",
+      "tags": [
+        "communication plan",
+        "need-to-know"
+      ]
+    },
+    {
+      "id": "p12-003",
+      "module": "m12",
+      "lesson": "12.1",
+      "domain": 4,
+      "objective": "4.7",
+      "difficulty": 1,
+      "question": "Który element przygotowania do reakcji na incydent wskazuje zaufane osoby i podmioty, z którymi należy się kontaktować w trakcie incydentu?",
+      "options": [
+        "Playbook",
+        "Chain of custody",
+        "Runbook",
+        "Call list"
+      ],
+      "correct": 3,
+      "justification": "Call list jest częścią planu komunikacji i wskazuje zaufane strony, z którymi zespół się kontaktuje. Playbook i runbook opisują procedury postępowania, a nie listę kontaktów. Chain of custody dokumentuje obchodzenie się z dowodami.",
+      "tags": [
+        "call list",
+        "communication plan"
+      ]
+    },
+    {
+      "id": "p12-004",
+      "module": "m12",
+      "lesson": "12.1",
+      "domain": 4,
+      "objective": "4.7",
+      "difficulty": 2,
+      "question": "Firma chce, aby dla malware, DDoS i wycieku danych istniały osobne standardowe procedury prowadzące analityka od wykrycia przez containment aż po lessons learned. Co powinna przygotować?",
+      "options": [
+        "Call list",
+        "Communication plan",
+        "Playbooks",
+        "Post-incident report"
+      ],
+      "correct": 2,
+      "justification": "Playbooks to standardowe procedury dla konkretnych typów incydentów, które prowadzą analityka przez detekcję, analizę, containment, odzyskiwanie i lessons learned. Communication plan dotyczy przekazywania informacji, call list to lista kontaktów, a post-incident report powstaje po zakończonym incydencie.",
+      "tags": [
+        "playbook",
+        "IRP"
+      ]
+    },
+    {
+      "id": "p12-005",
+      "module": "m12",
+      "lesson": "12.1",
+      "domain": 4,
+      "objective": "4.7",
+      "difficulty": 3,
+      "question": "Podczas ćwiczenia członkowie zespołu po kolei pokazują w swoich konsolach dokładne kroki, które wykonaliby w opisanym scenariuszu, ale nikt nie atakuje produkcyjnych systemów. Jaki to rodzaj testu?",
+      "options": [
+        "Simulation",
+        "Tabletop exercise",
+        "Threat hunting",
+        "Walkthrough"
+      ],
+      "correct": 3,
+      "justification": "W walkthrough członkowie zespołu pokazują krok po kroku, co by zrobili. Tabletop exercise to dyskusja nad scenariuszem prowadzona przez facylitatora, bez pokazywania czynności. Simulation zakłada symulowane włamanie przez red team, a threat hunting nie jest testem planu IR.",
+      "tags": [
+        "walkthrough",
+        "testing"
+      ]
+    },
+    {
+      "id": "p12-006",
+      "module": "m12",
+      "lesson": "12.1",
+      "domain": 4,
+      "objective": "4.7",
+      "difficulty": 1,
+      "question": "Red team przeprowadza kontrolowane wtargnięcie do środowiska, a obrońcy muszą je wykryć i zareagować na bieżąco. Który rodzaj testowania reakcji na incydent to opisuje?",
+      "options": [
+        "Root cause analysis",
+        "Simulation",
+        "Walkthrough",
+        "Tabletop exercise"
+      ],
+      "correct": 1,
+      "justification": "Simulation to test, w którym red team wykonuje symulowane włamanie, a zespół reaguje. Tabletop exercise i walkthrough nie obejmują ataku na systemy. Root cause analysis to działanie po incydencie, a nie forma testu.",
+      "tags": [
+        "simulation",
+        "red team"
+      ]
+    },
+    {
+      "id": "p12-007",
+      "module": "m12",
+      "lesson": "12.1",
+      "domain": 4,
+      "objective": "4.7",
+      "difficulty": 1,
+      "question": "Kto koordynuje początkową reakcję zaraz po wykryciu incydentu przez alert lub zgłoszenie?",
+      "options": [
+        "First responders",
+        "Public Relations",
+        "Zewnętrzni regulatorzy",
+        "Dział prawny"
+      ],
+      "correct": 0,
+      "justification": "Na etapie identyfikacji i detekcji first responders koordynują początkową reakcję. Public Relations i dział prawny wspierają reakcję w swoich obszarach, a regulatorzy są adresatami zewnętrznych powiadomień.",
+      "tags": [
+        "first responders",
+        "detection"
+      ]
+    },
+    {
+      "id": "p12-008",
+      "module": "m12",
+      "lesson": "12.1",
+      "domain": 4,
+      "objective": "4.7",
+      "difficulty": 2,
+      "question": "Śledztwo potwierdza, że atakujący wykradł dane osobowe klientów. Które działanie wynika wprost z wymagań prawnych i regulacyjnych?",
+      "options": [
+        "Wewnętrzny advisory tylko dla zespołu IR",
+        "Zewnętrzne powiadomienie klientów i regulatorów",
+        "Usunięcie logów z okresu trwania incydentu",
+        "Negocjacje z atakującym o zwrot danych"
+      ],
+      "correct": 1,
+      "justification": "Przy incydencie z danymi wrażliwymi prawo wymaga zewnętrznego powiadomienia (external notification) klientów, partnerów i regulatorów, z informacją o skutkach i działaniach naprawczych. Advisory wyłącznie dla zespołu IR tego nie spełnia. Usuwanie logów niszczy dowody, a negocjacje z atakującym nie zastępują obowiązku zgłoszenia.",
+      "tags": [
+        "external notification",
+        "advisories"
+      ]
+    },
+    {
+      "id": "p12-009",
+      "module": "m12",
+      "lesson": "12.1",
+      "domain": 4,
+      "objective": "4.7",
+      "difficulty": 2,
+      "question": "Grupa ransomware żąda okupu i grozi publikacją wykradzionych danych. Zarząd po konsultacji z prawnikami upoważnia specjalistów do kontaktu z napastnikami, aby zyskać czas na odtworzenie systemów. Jak nazywa się to działanie?",
+      "options": [
+        "Root cause analysis",
+        "Tabletop exercise",
+        "Threat hunting",
+        "Negotiation"
+      ],
+      "correct": 3,
+      "justification": "Negotiation, czyli rozmowy z threat actors, to jedno z działań na etapie ograniczania skutków incydentu, prowadzone pod nadzorem zarządu i prawników. Root cause analysis to działanie po incydencie, tabletop exercise to test planu na scenariuszu, a threat hunting to proaktywne szukanie wskaźników ataku.",
+      "tags": [
+        "negotiation",
+        "ransomware"
+      ]
+    },
+    {
+      "id": "p12-010",
+      "module": "m12",
+      "lesson": "12.1",
+      "domain": 4,
+      "objective": "4.7",
+      "difficulty": 1,
+      "question": "Czym threat hunting różni się od klasycznej reakcji na incydent?",
+      "options": [
+        "Proaktywnie szuka wskaźników, które nie dały alertu",
+        "Służy wyłącznie do raportowania po incydencie",
+        "Polega na odtworzeniu systemów z kopii zapasowych",
+        "Reaguje dopiero na potwierdzone zgłoszenie użytkownika"
+      ],
+      "correct": 0,
+      "justification": "Threat hunting jest proaktywny, a klasyczna reakcja na incydent czeka na sygnał. Hunter dogłębnie przeszukuje dane pod kątem wskaźników, które nie wywołały alertu. Reakcja na zgłoszenie jest reaktywna, odtwarzanie z kopii to recovery, a raportowanie to działanie po incydencie.",
+      "tags": [
+        "threat hunting"
+      ]
+    },
+    {
+      "id": "p12-011",
+      "module": "m12",
+      "lesson": "12.1",
+      "domain": 5,
+      "objective": "5.1",
+      "difficulty": 3,
+      "question": "Analityk pierwszej linii dostaje alert o zablokowanym koncie uprzywilejowanym i potrzebuje dokładnej listy czynności dla tej jednej sytuacji, krok po kroku. Który dokument powinien otworzyć?",
+      "options": [
+        "Incident response plan",
+        "Runbook",
+        "Communication plan",
+        "Post-incident report"
+      ],
+      "correct": 1,
+      "justification": "Runbook to procedura reakcji opisana krok po kroku, która pozwala każdemu analitykowi wykonać te same czynności w ten sam sposób. Incident response plan opisuje cały proces i role na wysokim poziomie, communication plan dotyczy przekazywania informacji, a post-incident report powstaje dopiero po incydencie.",
+      "tags": [
+        "runbook"
+      ]
+    },
+    {
+      "id": "p12-012",
+      "module": "m12",
+      "lesson": "12.1",
+      "domain": 5,
+      "objective": "5.5",
+      "difficulty": 3,
+      "question": "Analityk opisuje incydent jako sekwencję etapów: rekonesans, uzbrojenie, dostarczenie, wykorzystanie, instalacja, dowodzenie i kontrola, działania na celach. Którego modelu używa?",
+      "options": [
+        "Cyber Kill Chain",
+        "Diamond Model",
+        "Order of volatility",
+        "Root cause analysis"
+      ],
+      "correct": 0,
+      "justification": "Cyber Kill Chain opisuje atak jako sekwencję etapów od rekonesansu do działań na celach i pomaga dopasować incydent do playbooka. Diamond Model analizuje relacje między przeciwnikiem, możliwościami, infrastrukturą i ofiarą, a nie kolejne etapy. Order of volatility ustala kolejność zbierania dowodów, a root cause analysis szuka przyczyny źródłowej po incydencie.",
+      "tags": [
+        "Cyber Kill Chain",
+        "attack frameworks"
+      ]
+    },
+    {
+      "id": "p12-013",
+      "module": "m12",
+      "lesson": "12.1",
+      "domain": 4,
+      "objective": "4.7",
+      "difficulty": 3,
+      "question": "Zespół chce powstrzymać rozprzestrzenianie się malware z zainfekowanego serwera, ale musi zachować dowody w pamięci RAM do analizy. Co NAJLEPIEJ zrobić?",
+      "options": [
+        "Natychmiast przywrócić serwer z kopii zapasowej",
+        "Wyłączyć serwer i od razu sformatować jego dysk",
+        "Odłączyć hosta od sieci bez wyłączania zasilania",
+        "Usunąć malware i pozostawić hosta w sieci"
+      ],
+      "correct": 2,
+      "justification": "Isolation-based containment odcina hosta od sieci, a pozostawienie zasilania chroni ulotne dowody w RAM. Strategia containment zależy od potrzeby zachowania dowodów. Wyłączenie i formatowanie oraz przywracanie z kopii niszczą dowody, a usuwanie malware z hosta, który dalej jest w sieci, nie powstrzymuje rozprzestrzeniania.",
+      "tags": [
+        "containment",
+        "isolation"
+      ]
+    },
+    {
+      "id": "p12-014",
+      "module": "m12",
+      "lesson": "12.1",
+      "domain": 4,
+      "objective": "4.7",
+      "difficulty": 2,
+      "question": "Po odtworzeniu serwerów z czystych obrazów zespół chce sprawdzić, czy luka wykorzystana przez napastnika jest rzeczywiście zamknięta. Który krok fazy eradication and recovery to opisuje?",
+      "options": [
+        "Root cause analysis",
+        "Isolation-based containment",
+        "Reaudit security controls",
+        "Tabletop exercise"
+      ],
+      "correct": 2,
+      "justification": "Faza eradication and recovery obejmuje rekonstrukcję systemów, ponowny audyt kontroli bezpieczeństwa i powiadomienie zainteresowanych stron. Reaudit security controls potwierdza, że kontrole znów działają. Root cause analysis należy do działań po incydencie, isolation-based containment to wcześniejsza faza ograniczania, a tabletop exercise to test planu.",
+      "tags": [
+        "eradication",
+        "recovery"
+      ]
+    },
+    {
+      "id": "p12-015",
+      "module": "m12",
+      "lesson": "12.1",
+      "domain": 4,
+      "objective": "4.7",
+      "difficulty": 1,
+      "question": "Który dokument po incydencie zawiera lessons learned oraz opis skutków operacyjnych, finansowych, prawnych i reputacyjnych?",
+      "options": [
+        "Communication plan",
+        "Incident response plan",
+        "Chain of custody",
+        "Post-incident report"
+      ],
+      "correct": 3,
+      "justification": "Post-incident reporting (PIR) dokumentuje lessons learned i skutki operacyjne, finansowe, prawne, regulacyjne i reputacyjne, aby poprawić przyszłą reakcję. Communication plan i incident response plan powstają na etapie przygotowania, a chain of custody dotyczy obchodzenia się z dowodami.",
+      "tags": [
+        "PIR",
+        "lessons learned"
+      ]
+    },
+    {
+      "id": "p12-016",
+      "module": "m12",
+      "lesson": "12.2",
+      "domain": 4,
+      "objective": "4.7",
+      "difficulty": 1,
+      "question": "Śledczy od początku zakłada winę pracownika i w raporcie pomija znalezione dowody, które nie pasują do tej tezy. Którą zasadę etyki zawodowej narusza?",
+      "options": [
+        "Analiza wolna od uprzedzeń",
+        "Powtarzalność metod analizy",
+        "Procedura legal hold",
+        "Dokumentacja chain of custody"
+      ],
+      "correct": 0,
+      "justification": "Etyka zawodowa wymaga analizy bez uprzedzeń, a pomijanie niewygodnych dowodów to właśnie stronniczość. Powtarzalność metod dotyczy tego, czy inny ekspert dojdzie do tego samego wyniku. Legal hold to zatrzymanie danych jako dowodu, a chain of custody dokumentuje obieg dowodu, nie treść wniosków.",
+      "tags": [
+        "reporting",
+        "ethics",
+        "bias"
+      ]
+    },
+    {
+      "id": "p12-017",
+      "module": "m12",
+      "lesson": "12.2",
+      "domain": 4,
+      "objective": "4.7",
+      "difficulty": 2,
+      "question": "Firma prowadzi wyłącznie wewnętrzne dochodzenie wobec pracownika i nie planuje kierować sprawy do sądu. Jak NAJLEPIEJ zbierać dowody?",
+      "options": [
+        "Dopiero po zakończeniu przywracania systemów",
+        "Tylko zrzutami ekranu wykonanymi przez kierownika",
+        "Dowolnie, bo dowody i tak nie trafią do sądu",
+        "Według tych samych standardów co w sprawie sądowej"
+      ],
+      "correct": 3,
+      "justification": "Te same standardy zbierania dowodów stosuje się także w dochodzeniu wewnętrznym, bo sprawa może później trafić do sądu, a dokumentacja przesądza o dopuszczalności. Swobodne zbieranie i zrzuty ekranu kierownika nie zapewniają wiarygodności. Czekanie do końca recovery grozi utratą dowodów.",
+      "tags": [
+        "digital forensics",
+        "admissibility"
+      ]
+    },
+    {
+      "id": "p12-018",
+      "module": "m12",
+      "lesson": "12.2",
+      "domain": 4,
+      "objective": "4.7",
+      "difficulty": 2,
+      "question": "Które z poniższych źródeł dowodów jest NAJMNIEJ ulotne zgodnie z order of volatility?",
+      "options": [
+        "Zdalne logi i dane monitoringu",
+        "Dane na dysku hosta",
+        "Nośniki archiwalne i wydruki",
+        "Zawartość pamięci RAM"
+      ],
+      "correct": 2,
+      "justification": "Order of volatility zaczyna się od rejestrów, cache i RAM. Dalej są dane na dyskach, zdalne logi, konfiguracja fizyczna i topologia, a na końcu nośniki archiwalne i wydruki. RAM, dysk i zdalne logi są więc bardziej ulotne niż nośniki archiwalne.",
+      "tags": [
+        "order of volatility"
+      ]
+    },
+    {
+      "id": "p12-019",
+      "module": "m12",
+      "lesson": "12.2",
+      "domain": 4,
+      "objective": "4.8",
+      "difficulty": 3,
+      "question": "Firma chce, aby zrzut pamięci stacji roboczej wykonywał się automatycznie w chwili wykrycia podejrzanej aktywności, zanim ktokolwiek ją wyłączy lub zrestartuje. Które narzędzie NAJLEPIEJ to zapewni?",
+      "options": [
+        "EDR na stacjach roboczych",
+        "Kolektor rekordów NetFlow",
+        "Skaner podatności agentless",
+        "Sprzętowy write blocker"
+      ],
+      "correct": 0,
+      "justification": "Jedną z funkcji EDR jest wykonanie zrzutu pamięci na żywo po wykryciu podejrzanej aktywności, więc ulotne dowody z RAM zostają zachowane. NetFlow zbiera metadane ruchu, skaner podatności szuka luk, a write blocker chroni nośniki trwałe przed zapisem i nie pobiera pamięci.",
+      "tags": [
+        "memory dump",
+        "EDR"
+      ]
+    },
+    {
+      "id": "p12-020",
+      "module": "m12",
+      "lesson": "12.2",
+      "domain": 4,
+      "objective": "4.8",
+      "difficulty": 2,
+      "question": "Analityk podejrzewa malware działające wyłącznie w pamięci, które trzyma klucze szyfrujące w RAM i utrzymuje aktywne połączenia sieciowe. Jaki rodzaj pozyskania dowodów powinien wykonać?",
+      "options": [
+        "Obraz dysku poleceniem dd",
+        "Wyciągnięcie wtyczki z hosta",
+        "Zbieranie rekordów NetFlow",
+        "Zrzut pamięci (memory dump)"
+      ],
+      "correct": 3,
+      "justification": "System memory dump odzyskuje dowody z pamięci ulotnej (non-persistent), których nie ma na dysku: klucze kryptograficzne, połączenia sieciowe, dane rejestru i tymczasowe systemy plików. Wyciągnięcie wtyczki (static acquisition by pulling the plug) i obraz dysku tracą zawartość RAM, a NetFlow pokazuje tylko metadane ruchu.",
+      "tags": [
+        "memory dump",
+        "live acquisition"
+      ]
+    },
+    {
+      "id": "p12-021",
+      "module": "m12",
+      "lesson": "12.2",
+      "domain": 4,
+      "objective": "4.8",
+      "difficulty": 2,
+      "question": "Dlaczego narzędzia do obrazowania dysku tworzą kopię bit po bicie, zamiast kopiować pliki przez system operacyjny?",
+      "options": [
+        "Aby skompresować obraz do mniejszego rozmiaru",
+        "Aby uchwycić artefakty ukryte przed systemem plików",
+        "Aby szyfrować dane podczas kopiowania nośnika",
+        "Aby skrócić czas wykonywania kopii nośnika"
+      ],
+      "correct": 1,
+      "justification": "Narzędzia do obrazowania kopiują nośnik bit po bicie z pominięciem systemu plików, więc łapią też artefakty, których system plików nie pokazuje, na przykład usunięte dane. Kopia bit po bicie nie jest szybsza, nie kompresuje obrazu i nie służy do szyfrowania.",
+      "tags": [
+        "disk imaging",
+        "bit-level copy"
+      ]
+    },
+    {
+      "id": "p12-022",
+      "module": "m12",
+      "lesson": "12.2",
+      "domain": 4,
+      "objective": "4.8",
+      "difficulty": 2,
+      "question": "Śledczy musi wykonać obraz dysku serwera, którego nie wolno wyłączyć, bo obsługuje produkcję. Który stan urządzenia przy pozyskaniu obrazu powinien wybrać?",
+      "options": [
+        "Live acquisition bez wyłączania",
+        "Static acquisition po zamknięciu",
+        "Static acquisition przez odcięcie zasilania",
+        "Kopia plików w Eksploratorze"
+      ],
+      "correct": 0,
+      "justification": "Przy obrazowaniu dysku wyróżnia się trzy stany urządzenia: live acquisition, static acquisition przez zamknięcie hosta i static acquisition przez wyciągnięcie wtyczki. Tylko live acquisition nie wymaga wyłączenia serwera. Oba warianty static zatrzymują system, a kopiowanie plików przez system operacyjny pomija artefakty ukryte przed systemem plików.",
+      "tags": [
+        "live acquisition",
+        "disk imaging"
+      ]
+    },
+    {
+      "id": "p12-023",
+      "module": "m12",
+      "lesson": "12.2",
+      "domain": 4,
+      "objective": "4.7",
+      "difficulty": 1,
+      "question": "Analityk otrzymał obraz dysku dowodowego wraz z zapisanym skrótem. Na czym powinien prowadzić analizę, aby nie podważyć wartości dowodu?",
+      "options": [
+        "Na oryginalnym dysku dowodowym",
+        "Na kopii obrazu o zgodnym skrócie",
+        "Na dysku po restarcie systemu",
+        "Na plikach skopiowanych w Eksploratorze"
+      ],
+      "correct": 1,
+      "justification": "Dowodu nie wolno zmieniać, dlatego analizuje się kopię obrazu, a zgodny skrót potwierdza, że jest identyczna z oryginałem. Praca na oryginale grozi jego zmianą, restart systemu modyfikuje dane na dysku, a kopiowanie plików przez Eksplorator pomija artefakty ukryte przed systemem plików i zmienia metadane.",
+      "tags": [
+        "preservation",
+        "forensic copy"
+      ]
+    },
+    {
+      "id": "p12-024",
+      "module": "m12",
+      "lesson": "12.2",
+      "domain": 4,
+      "objective": "4.8",
+      "difficulty": 2,
+      "question": "Podejrzana maszyna wirtualna działa w klastrze. Co pozwoli NAJSZYBCIEJ uchwycić w jednym momencie pamięć, uruchomione procesy, połączenia sieciowe i stan dysku?",
+      "options": [
+        "Polecenie dd",
+        "Legal hold",
+        "Zbieranie NetFlow",
+        "Snapshot"
+      ],
+      "correct": 3,
+      "justification": "Snapshot to zapis stanu systemu w jednym momencie (point-in-time capture): RAM, stan dysku, usunięte artefakty, procesy, połączenia sieciowe, czas systemowy i zalogowanych użytkowników. Polecenie dd kopiuje tylko nośnik, NetFlow daje metadane ruchu, a legal hold to podstawa prawna zatrzymania, nie metoda pozyskania.",
+      "tags": [
+        "snapshot",
+        "acquisition"
+      ]
+    },
+    {
+      "id": "p12-025",
+      "module": "m12",
+      "lesson": "12.2",
+      "domain": 4,
+      "objective": "4.7",
+      "difficulty": 2,
+      "question": "Dysk z dowodami został już zobrazowany i zahaszowany. Które DWA działania NAJLEPIEJ chronią sam fizyczny nośnik do czasu rozprawy? (Wybierz DWIE.)",
+      "options": [
+        "Zwrócenie dysku właścicielowi do dalszej pracy",
+        "Podłączenie dysku do sieci w celu backupu",
+        "Zapakowanie nośnika w worek tamper-evident",
+        "Przechowywanie w bezpiecznym, chronionym magazynie"
+      ],
+      "correct": [
+        2,
+        3
+      ],
+      "justification": "Ochrona dowodu obejmuje zabezpieczenie w workach tamper-evident oraz przechowywanie w bezpiecznym miejscu chronionym przed zagrożeniami środowiskowymi. Zwrot dysku właścicielowi przerywa chain of custody, a podłączanie go do sieci grozi zmianą zawartości.",
+      "tags": [
+        "chain of custody",
+        "tamper-evident"
+      ]
+    },
+    {
+      "id": "p12-026",
+      "module": "m12",
+      "lesson": "12.2",
+      "domain": 4,
+      "objective": "4.7",
+      "difficulty": 2,
+      "question": "Biegły drugiej strony powtarza analizę na kopii obrazu tymi samymi narzędziami i dochodzi do identycznych wniosków. Którą zasadę etyki zawodowej potwierdza ta sytuacja?",
+      "options": [
+        "Metody analizy są powtarzalne",
+        "Dowód objęto procedurą legal hold",
+        "Analiza jest wolna od uprzedzeń",
+        "Raport zawiera opis zawartości danych"
+      ],
+      "correct": 0,
+      "justification": "Etyka raportowania wymaga powtarzalnych metod analizy: inny ekspert powinien dojść do tego samego wyniku. Brak uprzedzeń dotyczy postawy analityka, a nie odtwarzalności. Legal hold to zatrzymanie dowodu, a opis zawartości danych to element raportu, nie zasada etyczna.",
+      "tags": [
+        "reporting",
+        "ethics"
+      ]
+    },
+    {
+      "id": "p12-027",
+      "module": "m12",
+      "lesson": "12.2",
+      "domain": 4,
+      "objective": "4.7",
+      "difficulty": 2,
+      "question": "Kancelaria musi przekazać drugiej stronie tysiące wiadomości e-mail, usuwając duplikaty, oznaczając istotne dokumenty i chroniąc je przed zmianą. Jaki proces to opisuje?",
+      "options": [
+        "SIEM correlation",
+        "SOAR orchestration",
+        "E-discovery",
+        "Packet analysis"
+      ],
+      "correct": 2,
+      "justification": "E-discovery przetwarza Electronically Stored Information: identyfikuje i deduplikuje pliki, umożliwia wyszukiwanie i tagowanie, chroni dostęp i ułatwia ujawnienie. Korelacja w SIEM wykrywa zagrożenia, SOAR automatyzuje reakcję, a packet analysis bada ruch sieciowy.",
+      "tags": [
+        "e-discovery",
+        "ESI"
+      ]
+    },
+    {
+      "id": "p12-028",
+      "module": "m12",
+      "lesson": "12.3",
+      "domain": 4,
+      "objective": "4.8",
+      "difficulty": 1,
+      "question": "Dyrektor ds. bezpieczeństwa chce widzieć ogólne wskaźniki stanu bezpieczeństwa organizacji, a nie pojedyncze alerty do zbadania. Który widok jest odpowiedni?",
+      "options": [
+        "Manager dashboard",
+        "Runbook",
+        "Analyst dashboard",
+        "Packet capture"
+      ],
+      "correct": 0,
+      "justification": "Manager dashboard pokazuje ogólne wskaźniki stanu. Analyst dashboard pokazuje alerty i wizualizacje, które analityk musi ocenić i zbadać. Packet capture to surowy ruch sieciowy, a runbook to procedura krok po kroku.",
+      "tags": [
+        "dashboard"
+      ]
+    },
+    {
+      "id": "p12-029",
+      "module": "m12",
+      "lesson": "12.3",
+      "domain": 4,
+      "objective": "4.8",
+      "difficulty": 2,
+      "question": "Audytor chce potwierdzić, że plik logów wyeksportowany do dochodzenia nie został zmieniony od chwili zebrania. Co powinien zrobić?",
+      "options": [
+        "Sprawdzić datę ostatniej modyfikacji pliku",
+        "Policzyć liczbę wierszy w pliku logów",
+        "Porównać skrót SHA-256 z zapisaną wartością",
+        "Otworzyć plik w Windows Event Viewer"
+      ],
+      "correct": 2,
+      "justification": "Skrót kryptograficzny, na przykład SHA-256, potwierdza, że plik się nie zmienił. Datę modyfikacji łatwo sfałszować, podgląd w Event Viewer nic nie dowodzi, a liczba wierszy nie wykryje zmiany treści wpisu.",
+      "tags": [
+        "integrity",
+        "SHA-256"
+      ]
+    },
+    {
+      "id": "p12-030",
+      "module": "m12",
+      "lesson": "12.3",
+      "domain": 4,
+      "objective": "4.8",
+      "difficulty": 2,
+      "question": "Atakujący z uprawnieniami administratora na serwerze może czyścić lokalne logi. Co NAJLEPIEJ chroni integralność tych logów?",
+      "options": [
+        "Zwiększenie rozmiaru lokalnego pliku logów",
+        "Kompresowanie logów na tym samym serwerze",
+        "Wyłączenie logowania udanych zdarzeń na hoście",
+        "Centralne logowanie z ochroną przed zapisem"
+      ],
+      "correct": 3,
+      "justification": "Integralność logów chroni się przez centralne logowanie, kontrolę dostępu, nośniki chronione przed zapisem i znaczniki czasu. Logi wysłane poza serwer nie są w zasięgu lokalnego administratora. Większy plik, mniej zdarzeń czy kompresja na tym samym hoście nie powstrzymują usunięcia.",
+      "tags": [
+        "log integrity",
+        "centralized logging"
+      ]
+    },
+    {
+      "id": "p12-031",
+      "module": "m12",
+      "lesson": "12.3",
+      "domain": 4,
+      "objective": "4.8",
+      "difficulty": 1,
+      "question": "Jak nazywa się część zdarzenia w logu, która podaje źródło zdarzenia i czas jego wystąpienia?",
+      "options": [
+        "Event metadata",
+        "Event message",
+        "Correlation rule",
+        "Packet payload"
+      ],
+      "correct": 0,
+      "justification": "Dane zdarzenia dzielą się na event message, czyli konkretne powiadomienie, oraz event metadata, czyli źródło i czas zdarzenia. Correlation rule to reguła w SIEM, a packet payload to zawartość pakietu sieciowego.",
+      "tags": [
+        "event metadata",
+        "log data"
+      ]
+    },
+    {
+      "id": "p12-032",
+      "module": "m12",
+      "lesson": "12.3",
+      "domain": 4,
+      "objective": "4.8",
+      "difficulty": 1,
+      "question": "Surowe wpisy z wielu urządzeń trzeba rozbić na czytelne pola: czas, nazwę użytkownika, adres IP i typ zdarzenia. Jak nazywa się ten proces?",
+      "options": [
+        "Log parsing",
+        "Packet capture",
+        "Legal hold",
+        "Port mirroring"
+      ],
+      "correct": 0,
+      "justification": "Log parsing przekształca surowe logi w czytelny format z polami takimi jak czas, użytkownik, adres IP i typ zdarzenia, co ułatwia budowę osi czasu. Port mirroring kopiuje ruch, packet capture zapisuje pakiety, a legal hold dotyczy zatrzymania dowodów.",
+      "tags": [
+        "log parsing"
+      ]
+    },
+    {
+      "id": "p12-033",
+      "module": "m12",
+      "lesson": "12.3",
+      "domain": 4,
+      "objective": "4.4",
+      "difficulty": 2,
+      "question": "Firma chce zbierać w jednym miejscu zdarzenia z routerów, przełączników, serwerów Linux i aplikacji, aby system monitoringu generował na ich podstawie alerty. Który protokół jest do tego standardowo używany?",
+      "options": [
+        "Syslog",
+        "SNMP",
+        "NetFlow",
+        "SCAP"
+      ],
+      "correct": 0,
+      "justification": "Syslog centralizuje logi zdarzeń z urządzeń sieciowych, serwerów i aplikacji, a systemy monitoringu i SIEM generują na ich podstawie alerty. SNMP raportuje stan i awarie urządzeń, NetFlow zbiera metadane ruchu, a SCAP standaryzuje kontrole konfiguracji.",
+      "tags": [
+        "syslog",
+        "log aggregation"
+      ]
+    },
+    {
+      "id": "p12-034",
+      "module": "m12",
+      "lesson": "12.3",
+      "domain": 4,
+      "objective": "4.8",
+      "difficulty": 2,
+      "question": "Z udziału sieciowego na serwerze Windows zniknął ważny plik projektu. Śledczy chce ustalić, które konto go usunęło. Które logi NAJLEPIEJ na to odpowiedzą?",
+      "options": [
+        "Logi serwera DHCP w domenie",
+        "Rekordy NetFlow z przełącznika",
+        "Logi aplikacji WWW na serwerze",
+        "Logi audytu systemu plików"
+      ],
+      "correct": 3,
+      "justification": "Logi security i audit rejestrują zdarzenia uwierzytelniania, autoryzacji i systemu plików, więc przy włączonym audycie pokażą konto, które usunęło plik. Logi DHCP mówią tylko, kto dostał jaki adres IP, NetFlow zawiera metadane ruchu bez operacji na plikach, a logi aplikacji WWW nie dotyczą udziału plików.",
+      "tags": [
+        "audit logs",
+        "file system events"
+      ]
+    },
+    {
+      "id": "p12-035",
+      "module": "m12",
+      "lesson": "12.3",
+      "domain": 4,
+      "objective": "4.8",
+      "difficulty": 1,
+      "question": "Administrator Windows szuka zdarzeń nieudanych prób logowania do kont domenowych na serwerze. Który dziennik powinien przejrzeć?",
+      "options": [
+        "System log",
+        "Security log",
+        "Application log",
+        "Setup log"
+      ],
+      "correct": 1,
+      "justification": "Logi security i audit rejestrują zdarzenia uwierzytelniania i autoryzacji. W Windows trafiają do dziennika Security. Application log zbiera zdarzenia aplikacji, System log zdarzenia komponentów systemu, a Setup log dotyczy instalacji.",
+      "tags": [
+        "Windows logs",
+        "security log"
+      ]
+    },
+    {
+      "id": "p12-036",
+      "module": "m12",
+      "lesson": "12.3",
+      "domain": 4,
+      "objective": "4.8",
+      "difficulty": 3,
+      "question": "Firma korzysta z domyślnych ustawień logowania w Windows i podczas dochodzenia nie widzi, jakie procesy i skrypty PowerShell uruchomił napastnik. Co NAJLEPIEJ poprawi audit trail?",
+      "options": [
+        "Krótsza retencja dziennika aplikacji",
+        "Szczegółowe logowanie procesów i skryptów",
+        "Częstsze skanowanie podatności hostów",
+        "Zapis logów lokalnie w pliku tekstowym"
+      ],
+      "correct": 1,
+      "justification": "Domyślne logowanie rzadko wystarcza. Przy współczesnych zagrożeniach trzeba szczegółowo rejestrować tworzenie procesów i wykonywanie skryptów, często za pomocą Sysmon. Skany podatności nie rejestrują działań napastnika, krótsza retencja usuwa dane, a format pliku nie dodaje brakujących zdarzeń.",
+      "tags": [
+        "audit log",
+        "Sysmon"
+      ]
+    },
+    {
+      "id": "p12-037",
+      "module": "m12",
+      "lesson": "12.3",
+      "domain": 4,
+      "objective": "4.8",
+      "difficulty": 2,
+      "question": "Kierownik SOC chce sprawdzić, czy liczba wykryć malware na stacjach roboczych rośnie z tygodnia na tydzień. Które źródło danych jest NAJLEPSZE?",
+      "options": [
+        "Logi serwera DHCP",
+        "Wyniki skanu zgodności",
+        "Logi endpoint security",
+        "Metadane plików pakietu Office"
+      ],
+      "correct": 2,
+      "justification": "Logi oprogramowania zabezpieczającego na hostach podsumowują liczbę wykryć i pokazują poziom zagrożenia. Logi DHCP dotyczą przydzielania adresów, metadane plików opisują dokumenty, a skan zgodności porównuje konfigurację z benchmarkiem.",
+      "tags": [
+        "endpoint logs"
+      ]
+    },
+    {
+      "id": "p12-038",
+      "module": "m12",
+      "lesson": "12.3",
+      "domain": 4,
+      "objective": "4.8",
+      "difficulty": 3,
+      "question": "EDR zgłasza podejrzany proces na stacji roboczej. Które źródło NAJLEPIEJ pokaże, z jakimi adresami w internecie ta stacja łączyła się przez granicę sieci?",
+      "options": [
+        "macOS unified logging",
+        "Manager dashboard",
+        "Firewall logs",
+        "Application logs"
+      ],
+      "correct": 2,
+      "justification": "Logi firewalla zawierają dane o ruchu i dostępie, więc łatwo powiązać złośliwą aktywność na hoście z połączeniami sieciowymi. Logi aplikacji opisują działanie programów, unified logging dotyczy macOS, a manager dashboard pokazuje tylko ogólne wskaźniki.",
+      "tags": [
+        "firewall logs",
+        "correlation"
+      ]
+    },
+    {
+      "id": "p12-039",
+      "module": "m12",
+      "lesson": "12.3",
+      "domain": 4,
+      "objective": "4.8",
+      "difficulty": 3,
+      "question": "IDS zgłosił alert dotyczący pobrania podejrzanego pliku. Analityk chce odzyskać sam plik binarny przesłany w tej sesji. Które źródło danych to umożliwia?",
+      "options": [
+        "Packet capture",
+        "Logi firewalla",
+        "Komunikaty SNMP",
+        "Rekordy NetFlow"
+      ],
+      "correct": 0,
+      "justification": "Packet capture zapisuje pakiety, które wyzwoliły regułę, i pozwala przejść od alertu do analizy pakietów, w tym wyodrębnić dane binarne i ustalić użyte narzędzia. NetFlow i logi firewalla zawierają tylko metadane połączeń, a SNMP monitoruje stan urządzeń.",
+      "tags": [
+        "packet capture",
+        "IDS"
+      ]
+    },
+    {
+      "id": "p12-040",
+      "module": "m12",
+      "lesson": "12.3",
+      "domain": 4,
+      "objective": "4.8",
+      "difficulty": 2,
+      "question": "Śledczy potwierdził już, że napastnik zalogował się na serwer kontem serwisowym. Teraz chce ustalić, co napastnik zrobił w tej sesji. Które logi NAJLEPIEJ odpowiedzą na to pytanie?",
+      "options": [
+        "Access logs",
+        "Accounting logs",
+        "Rekordy NetFlow",
+        "Komunikaty heartbeat"
+      ],
+      "correct": 1,
+      "justification": "Access logs odpowiadają na pytanie, kto się dostał, a accounting logs na pytanie, co zrobił. Połączenie logów i danych śledzenia pozwala zbudować oś czasu ataku. NetFlow to metadane ruchu sieciowego, a heartbeat sygnalizuje tylko dostępność urządzenia.",
+      "tags": [
+        "accounting logs",
+        "access logs"
+      ]
+    },
+    {
+      "id": "p12-041",
+      "module": "m12",
+      "lesson": "12.3",
+      "domain": 4,
+      "objective": "4.8",
+      "difficulty": 1,
+      "question": "Które źródło danych pokaże, że serwer miał niezałataną podatność, zanim został zaatakowany?",
+      "options": [
+        "Manager dashboard",
+        "Logi aplikacji webowej",
+        "Kopia ruchu z port mirroring",
+        "Raport skanera podatności"
+      ],
+      "correct": 3,
+      "justification": "Logi i alerty skanerów podatności to jedno ze źródeł danych w dochodzeniu. Pokazują luki wykryte w systemach. Logi aplikacji opisują jej działanie, port mirroring kopiuje ruch, a manager dashboard prezentuje ogólny stan bez szczegółów luk.",
+      "tags": [
+        "vulnerability scan",
+        "data sources"
+      ]
+    },
+    {
+      "id": "p12-042",
+      "module": "m12",
+      "lesson": "12.4",
+      "domain": 4,
+      "objective": "4.4",
+      "difficulty": 3,
+      "question": "Przełączniki i routery w firmie nie pozwalają na instalację agentów. Jak SIEM NAJLEPIEJ zbierze z nich logi?",
+      "options": [
+        "Ręczny eksport logów raz w miesiącu",
+        "Sensor/sniffer przechwytujący pakiety",
+        "Agent zainstalowany na urządzeniu",
+        "Listener/collector przyjmujący syslog"
+      ],
+      "correct": 3,
+      "justification": "Listener/collector przyjmuje logi przesyłane zdalnie, na przykład protokołem syslog, i nie wymaga instalowania oprogramowania. Agent wymaga instalacji, co tu odpada. Sensor/sniffer zbiera pakiety i przepływy, a nie logi urządzeń, a ręczny eksport nie zapewnia ciągłego monitoringu.",
+      "tags": [
+        "SIEM",
+        "log collection"
+      ]
+    },
+    {
+      "id": "p12-043",
+      "module": "m12",
+      "lesson": "12.4",
+      "domain": 4,
+      "objective": "4.4",
+      "difficulty": 2,
+      "question": "Firewall zapisuje adres źródłowy w polu src, a serwer WWW w polu client_ip. Co SIEM robi, aby jedna reguła korelacyjna działała na obu źródłach?",
+      "options": [
+        "Kopiuje ruch przez port mirroring",
+        "Archiwizuje logi na nośniku",
+        "Przenosi alert do kwarantanny",
+        "Normalizuje pola podczas agregacji"
+      ],
+      "correct": 3,
+      "justification": "Przy agregacji SIEM sprowadza różne formaty logów do wspólnych pól, dzięki czemu można je przeszukiwać i korelować. Port mirroring kopiuje ruch sieciowy, archiwizacja przechowuje dane, a kwarantanna izoluje zagrożenie.",
+      "tags": [
+        "SIEM",
+        "normalization"
+      ]
+    },
+    {
+      "id": "p12-044",
+      "module": "m12",
+      "lesson": "12.4",
+      "domain": 4,
+      "objective": "4.4",
+      "difficulty": 2,
+      "question": "Reguła korelacyjna SIEM wygenerowała alert o podejrzanym logowaniu administratora w nocy. Co analityk powinien zrobić NAJPIERW?",
+      "options": [
+        "Powiadomić regulatora o naruszeniu",
+        "Odtworzyć serwer z kopii zapasowej",
+        "Zweryfikować, czy alert jest prawdziwy",
+        "Zarchiwizować alert bez analizy"
+      ],
+      "correct": 2,
+      "justification": "Alert z reguły korelacyjnej trzeba najpierw zweryfikować, czyli potwierdzić, że to faktyczne zagrożenie. Odtwarzanie i powiadamianie regulatora mają sens dopiero po potwierdzeniu incydentu, a archiwizując alert bez analizy, łatwo przeoczyć atak.",
+      "tags": [
+        "alerting",
+        "validation"
+      ]
+    },
+    {
+      "id": "p12-045",
+      "module": "m12",
+      "lesson": "12.4",
+      "domain": 4,
+      "objective": "4.4",
+      "difficulty": 1,
+      "question": "Regulator wymaga, aby firma mogła udostępnić logi bezpieczeństwa sprzed dwóch lat. Która aktywność monitoringu spełnia ten wymóg?",
+      "options": [
+        "Port mirroring",
+        "Quarantine",
+        "Archiving",
+        "Alert tuning"
+      ],
+      "correct": 2,
+      "justification": "Archiwa przechowują dane na potrzeby dochodzeń i wymogów zgodności. Alert tuning ogranicza nietrafne alerty, kwarantanna izoluje zagrożenia, a port mirroring kopiuje bieżący ruch.",
+      "tags": [
+        "archiving",
+        "compliance"
+      ]
+    },
+    {
+      "id": "p12-046",
+      "module": "m12",
+      "lesson": "12.4",
+      "domain": 4,
+      "objective": "4.4",
+      "difficulty": 1,
+      "question": "Atakujący przeprowadził udany atak, ale SIEM nie wygenerował żadnego alertu. Jak nazywa się taki wynik detekcji?",
+      "options": [
+        "False negative",
+        "False positive",
+        "True negative",
+        "True positive"
+      ],
+      "correct": 0,
+      "justification": "False negative to brak alertu mimo złośliwej aktywności. False positive to alert bez złośliwej aktywności, true positive to alert przy rzeczywistym ataku, a true negative to brak alertu, gdy ataku nie ma.",
+      "tags": [
+        "false negative",
+        "alert tuning"
+      ]
+    },
+    {
+      "id": "p12-047",
+      "module": "m12",
+      "lesson": "12.4",
+      "domain": 4,
+      "objective": "4.4",
+      "difficulty": 2,
+      "question": "Kolejka SOC jest zapchana alertami o przepełnionych dyskach i restartach usług, które nie mają związku z bezpieczeństwem. Która technika tuningu NAJLEPIEJ rozwiąże ten problem?",
+      "options": [
+        "Deploying machine learning (ML) analysis",
+        "Redirecting infrastructure-related alerts",
+        "Isolating hosts that generated alerts",
+        "Converting log-only rules into alarms"
+      ],
+      "correct": 1,
+      "justification": "Redirecting infrastructure-related alerts kieruje alerty o stanie infrastruktury do zespołów operacyjnych zamiast do SOC. Analiza ML wspiera wykrywanie anomalii, ale nie porządkuje kolejki, zamiana reguł log-only na alarmy zwiększy szum, a izolowanie hostów to reakcja na incydent, nie tuning alertów.",
+      "tags": [
+        "alert tuning"
+      ]
+    },
+    {
+      "id": "p12-048",
+      "module": "m12",
+      "lesson": "12.4",
+      "domain": 4,
+      "objective": "4.4",
+      "difficulty": 3,
+      "question": "Analityk wycisza regułę SIEM, która generowała bardzo dużo alertów. Które ryzyko NAJBARDZIEJ wzrasta po takim tuningu?",
+      "options": [
+        "Więcej przypadków true positive",
+        "Więcej przypadków false negative",
+        "Więcej przypadków false positive",
+        "Wolniejsza normalizacja logów"
+      ],
+      "correct": 1,
+      "justification": "Wyciszanie reguł ogranicza fałszywe alarmy, ale zwiększa ryzyko, że prawdziwy atak nie wywoła alertu, czyli false negative. Dlatego po tuningu trzeba stale śledzić liczbę alertów i uwagi analityków. Liczba false positive spada, true positive nie rośnie, a normalizacja nie zależy od reguł alertów.",
+      "tags": [
+        "alert tuning",
+        "false negative"
+      ]
+    },
+    {
+      "id": "p12-049",
+      "module": "m12",
+      "lesson": "12.4",
+      "domain": 4,
+      "objective": "4.4",
+      "difficulty": 2,
+      "question": "Który mechanizm pozwala systemowi NMS otrzymać informację o przegrzaniu przełącznika lub awarii jego portu?",
+      "options": [
+        "NetFlow",
+        "SCAP",
+        "SNMP",
+        "Port mirroring"
+      ],
+      "correct": 2,
+      "justification": "Monitory sieci używają SNMP do zgłaszania awarii portu, zasilania, przegrzania czy wysokiego obciążenia CPU. NetFlow zbiera metadane ruchu, port mirroring kopiuje ruch do analizy, a SCAP standaryzuje kontrole konfiguracji.",
+      "tags": [
+        "SNMP",
+        "NMS"
+      ]
+    },
+    {
+      "id": "p12-050",
+      "module": "m12",
+      "lesson": "12.4",
+      "domain": 4,
+      "objective": "4.4",
+      "difficulty": 1,
+      "question": "Firma chce, aby sensor IDS otrzymywał kopię całego ruchu przechodzącego przez porty przełącznika w serwerowni. Co powinna skonfigurować?",
+      "options": [
+        "Heartbeat messages",
+        "NetFlow collection",
+        "Syslog forwarding",
+        "Port mirroring"
+      ],
+      "correct": 3,
+      "justification": "Port mirroring kopiuje ruch sieciowy do analizy i wspiera monitoring oraz detekcję włamań. NetFlow daje tylko metadane ruchu, a heartbeat messages sygnalizują dostępność urządzenia. Syslog przesyła logi, nie pakiety.",
+      "tags": [
+        "port mirroring",
+        "IDS"
+      ]
+    },
+    {
+      "id": "p12-051",
+      "module": "m12",
+      "lesson": "12.4",
+      "domain": 4,
+      "objective": "4.4",
+      "difficulty": 2,
+      "question": "Aplikacja SaaS używana przez firmę działa bardzo wolno. Zespół chce szybko ustalić, czy to problem po stronie dostawcy. Które źródło monitoringu jest NAJLEPSZE?",
+      "options": [
+        "Compliance scan serwerów",
+        "Proces e-discovery",
+        "Logi DLP z endpointów",
+        "Cloud service health"
+      ],
+      "correct": 3,
+      "justification": "Monitoring cloud service health pokazuje stan usług chmurowych, w tym awarie po stronie dostawcy. Compliance scan sprawdza konfigurację, DLP wykrywa wycieki danych, a e-discovery dotyczy ujawniania dokumentów.",
+      "tags": [
+        "cloud monitoring"
+      ]
+    },
+    {
+      "id": "p12-052",
+      "module": "m12",
+      "lesson": "12.4",
+      "domain": 4,
+      "objective": "4.4",
+      "difficulty": 2,
+      "question": "Które narzędzie wygeneruje alert, gdy pracownik wyśle plik z numerami kart płatniczych na prywatny adres e-mail?",
+      "options": [
+        "Data loss prevention",
+        "Antivirus",
+        "Vulnerability scanner",
+        "SNMP monitor"
+      ],
+      "correct": 0,
+      "justification": "DLP to jedno ze źródeł monitoringu systemów i wykrywa przesyłanie danych wrażliwych poza organizację. Antywirus wykrywa malware, skaner podatności szuka luk, a monitor SNMP sprawdza stan urządzeń sieciowych.",
+      "tags": [
+        "DLP",
+        "monitoring"
+      ]
+    },
+    {
+      "id": "p12-053",
+      "module": "m12",
+      "lesson": "12.4",
+      "domain": 4,
+      "objective": "4.4",
+      "difficulty": 2,
+      "question": "Firma chce, aby różne narzędzia sprawdzały konfigurację systemów według jednego standardu, który określa, co należy w systemach sprawdzić. Co powinna zastosować?",
+      "options": [
+        "SCAP",
+        "SOAR",
+        "SNMP",
+        "Syslog"
+      ],
+      "correct": 0,
+      "justification": "Security Content Automation Protocol standaryzuje kontrole bezpieczeństwa i zgodności oraz definiuje, co należy w systemach sprawdzić. SNMP monitoruje urządzenia, SOAR automatyzuje reakcję, a syslog przesyła logi.",
+      "tags": [
+        "SCAP",
+        "benchmarks"
+      ]
+    },
+    {
+      "id": "p12-054",
+      "module": "m12",
+      "lesson": "12.4",
+      "domain": 4,
+      "objective": "4.4",
+      "difficulty": 2,
+      "question": "Audytor pyta, czy wszystkie serwery spełniają wymagania przyjętego benchmarku bezpieczeństwa. Które działanie da odpowiedź?",
+      "options": [
+        "Packet capture",
+        "Compliance scan",
+        "Threat hunting",
+        "Tabletop exercise"
+      ],
+      "correct": 1,
+      "justification": "Compliance scan porównuje systemy z benchmarkami bezpieczeństwa i weryfikuje zgodność regulacyjną. Packet capture zapisuje ruch, threat hunting szuka wskaźników ataku, a tabletop exercise testuje plan reakcji.",
+      "tags": [
+        "compliance scan",
+        "benchmarks"
+      ]
+    },
+    {
+      "id": "p12-055",
+      "module": "m12",
+      "lesson": "12.4",
+      "domain": 4,
+      "objective": "4.4",
+      "difficulty": 3,
+      "question": "Każdy analityk SOC obsługuje zgłoszenia phishingu inaczej, a czas reakcji mocno się różni między zmianami. Co NAJLEPIEJ ujednolici i przyspieszy tę obsługę?",
+      "options": [
+        "Port mirroring na przełącznikach",
+        "Legal hold dla skrzynek pocztowych",
+        "Orkiestracja w platformie SOAR",
+        "Pełny packet capture ruchu"
+      ],
+      "correct": 2,
+      "justification": "Orkiestracja spina narzędzia i przepływy pracy, więc każdy alert jest obsługiwany szybko i tak samo. SOAR skraca czas reakcji i ogranicza błędy ludzkie. Port mirroring i packet capture dostarczają danych, ale nie ujednolicają procesu. Legal hold dotyczy zatrzymania dowodów.",
+      "tags": [
+        "SOAR",
+        "orchestration"
+      ]
+    },
+    {
+      "id": "p12-056",
+      "module": "m12",
+      "lesson": "12.1",
+      "domain": 4,
+      "objective": "4.7",
+      "difficulty": 2,
+      "question": "Po potwierdzeniu kampanii phishingowej wymierzonej w firmę zespół IR chce ostrzec pracowników i pozostałe zespoły reagowania, jak rozpoznać fałszywe wiadomości. Jak nazywa się taki komunikat?",
+      "options": [
+        "External notification",
+        "Internal advisory",
+        "Post-incident report",
+        "Legal hold notice"
+      ],
+      "correct": 1,
+      "justification": "Internal advisory informuje pracowników i zespoły reagowania o incydencie wewnątrz organizacji. External notification kieruje się do klientów, partnerów i regulatorów, zwłaszcza gdy incydent dotyczy danych wrażliwych. Post-incident report powstaje po zakończeniu incydentu, a legal hold dotyczy zatrzymania systemów jako dowodów.",
+      "tags": [
+        "advisories",
+        "communication plan"
+      ]
+    },
+    {
+      "id": "p12-057",
+      "module": "m12",
+      "lesson": "12.1",
+      "domain": 4,
+      "objective": "4.4",
+      "difficulty": 3,
+      "question": "Podczas klasyfikacji alertów analityk widzi, że jedna reguła codziennie zgłasza skanowanie portów z internetu, które firewall i tak blokuje. Zdarzenia mogą się jednak przydać w przyszłym śledztwie. Co powinien zrobić z tą regułą?",
+      "options": [
+        "Usunąć regułę razem z jej zdarzeniami",
+        "Podnieść jej poziom z alertu do alarmu",
+        "Obniżyć jej poziom do samego logowania",
+        "Eskalować każde zdarzenie do kierownika"
+      ],
+      "correct": 2,
+      "justification": "Podczas analizy alerty o niskim priorytecie obniża się do log-only, więc zdarzenia nadal są zapisywane i dostępne w śledztwie, ale nie zajmują analityków. Usunięcie reguły ze zdarzeniami odebrałoby dowody, a podniesienie do alarmu i eskalacja każdego zdarzenia tylko zwiększą szum przy ruchu, który i tak jest blokowany.",
+      "tags": [
+        "analysis",
+        "log only",
+        "alert tuning"
+      ]
+    },
+    {
+      "id": "p12-058",
+      "module": "m12",
+      "lesson": "12.2",
+      "domain": 4,
+      "objective": "4.7",
+      "difficulty": 2,
+      "question": "Technik podłącza zatrzymany dysk do stacji śledczej, aby wykonać jego obraz. Obawia się, że system operacyjny stacji przy montowaniu automatycznie zapisze coś na tym dysku. Czego powinien użyć?",
+      "options": [
+        "Torby zabezpieczającej z plombą",
+        "Sprzętowego write blockera",
+        "Formularza chain of custody",
+        "Snapshotu maszyny wirtualnej"
+      ],
+      "correct": 1,
+      "justification": "Write blocker przepuszcza tylko odczyt, więc stacja śledcza nie zmieni ani bitu na dysku dowodowym podczas obrazowania. Torba z plombą chroni fizyczny nośnik w transporcie i przechowywaniu, formularz chain of custody dokumentuje, kto miał dowód w rękach, a snapshot dotyczy maszyn wirtualnych, nie fizycznego dysku.",
+      "tags": [
+        "write blocker",
+        "preservation"
+      ]
+    },
+    {
+      "id": "p12-059",
+      "module": "m12",
+      "lesson": "12.2",
+      "domain": 4,
+      "objective": "4.8",
+      "difficulty": 3,
+      "question": "Włączoną stację roboczą trzeba wyłączyć i przewieźć do laboratorium. Zrzut RAM już wykonano, a wiadomo, że malware przy normalnym zamykaniu systemu usuwa swoje pliki z dysku. Jak NAJLEPIEJ wyłączyć stację, aby zachować stan dysku?",
+      "options": [
+        "Zamknąć system poleceniem shutdown",
+        "Uśpić system w trybie hibernacji",
+        "Odciąć zasilanie, wyciągając wtyczkę",
+        "Wylogować użytkownika i zostawić system"
+      ],
+      "correct": 2,
+      "justification": "Static acquisition by pulling the plug zatrzymuje system natychmiast, więc procedury zamykania i malware nie zdążą zmienić dysku. Zwykłe zamknięcie systemu uruchomi mechanizm, który usuwa pliki malware. Hibernacja zapisuje zawartość RAM na dysk i nadpisuje dane, a pozostawienie włączonego systemu nie pozwala go przewieźć.",
+      "tags": [
+        "static acquisition",
+        "pull the plug",
+        "device state"
+      ]
+    },
+    {
+      "id": "p12-060",
+      "module": "m12",
+      "lesson": "12.3",
+      "domain": 4,
+      "objective": "4.8",
+      "difficulty": 1,
+      "question": "Analityk chce ustalić, kto i kiedy utworzył dokument Word wysłany jako załącznik phishingowy, bez uruchamiania makr z tego pliku. Które źródło danych NAJLEPIEJ to pokaże?",
+      "options": [
+        "Rekordy NetFlow",
+        "Metadane pliku",
+        "Komunikaty SNMP",
+        "Manager dashboard"
+      ],
+      "correct": 1,
+      "justification": "Metadane pliku zapisują między innymi autora oraz daty utworzenia i modyfikacji, więc są częstym źródłem w dochodzeniach i analizie śledczej. NetFlow zawiera metadane ruchu, nie dokumentów, SNMP raportuje stan urządzeń, a manager dashboard pokazuje ogólne wskaźniki bezpieczeństwa.",
+      "tags": [
+        "metadata",
+        "file metadata"
+      ]
+    },
+    {
+      "id": "p12-061",
+      "module": "m12",
+      "lesson": "12.4",
+      "domain": 4,
+      "objective": "4.4",
+      "difficulty": 2,
+      "question": "Zespół chce, aby SIEM widział przepływy ruchu w segmencie z urządzeniami IoT, które nie generują żadnych logów i nie obsługują agentów. Która metoda zbierania danych NAJLEPIEJ to zapewni?",
+      "options": [
+        "Agent zainstalowany na każdym urządzeniu",
+        "Listener odbierający komunikaty syslog",
+        "Sensor przechwytujący pakiety w segmencie",
+        "Ręczny eksport logów raz w tygodniu"
+      ],
+      "correct": 2,
+      "justification": "Sensor (sniffer) przechwytuje pakiety i dane o przepływach ruchu, więc dostarcza do SIEM informacji nawet z urządzeń, które same niczego nie logują. Agent wymaga instalacji oprogramowania, czego te urządzenia nie obsługują, a listener syslog i ręczny eksport potrzebują logów, których te urządzenia nie tworzą.",
+      "tags": [
+        "SIEM",
+        "log collection",
+        "sensor"
+      ]
+    },
+    {
+      "id": "p12-062",
+      "module": "m12",
+      "lesson": "12.4",
+      "domain": 4,
+      "objective": "4.4",
+      "difficulty": 2,
+      "question": "NMS ma wykryć, że zdalny serwer w oddziale przestał działać, nawet jeśli serwer nie wysłał żadnego komunikatu o błędzie. Który mechanizm NAJLEPIEJ to umożliwia?",
+      "options": [
+        "SNMP trap message",
+        "Heartbeat message",
+        "Port mirroring",
+        "Compliance scan"
+      ],
+      "correct": 1,
+      "justification": "Heartbeat message to okresowy sygnał potwierdzający dostępność urządzenia, więc jego brak pokazuje NMS awarię nawet bez komunikatu o błędzie. SNMP trap musi wysłać sam agent, a niedziałający serwer go nie wyśle. Port mirroring kopiuje ruch do analizy, a compliance scan porównuje konfigurację z benchmarkiem.",
+      "tags": [
+        "heartbeat",
+        "NMS"
+      ]
+    }
+  ]
+}

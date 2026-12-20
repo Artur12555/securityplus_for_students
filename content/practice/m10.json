@@ -1,0 +1,1320 @@
+{
+  "module": "m10",
+  "title": "Moduł 10: Ocena możliwości zabezpieczeń punktów końcowych",
+  "questions": [
+    {
+      "id": "p10-001",
+      "module": "m10",
+      "lesson": "10.1",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 1,
+      "question": "Administrator instaluje nowy serwer plików i wyłącza na nim wszystkie usługi, porty i interfejsy, które nie są potrzebne do udostępniania plików. Którą zasadę stosuje?",
+      "options": [
+        "Principle of least privilege",
+        "Principle of separation of duties",
+        "Configuration drift",
+        "Principle of least functionality"
+      ],
+      "correct": 3,
+      "justification": "Principle of least functionality: system ma tylko te funkcje, usługi i porty, których wymaga jego rola. Dzięki temu powierzchnia ataku maleje. Least privilege dotyczy uprawnień kont, a nie usług systemu. Separation of duties dzieli zadania między ludzi. Configuration drift to rozjeżdżanie się konfiguracji w czasie, a nie zasada.",
+      "tags": [
+        "least functionality",
+        "hardening"
+      ]
+    },
+    {
+      "id": "p10-002",
+      "module": "m10",
+      "lesson": "10.1",
+      "domain": 3,
+      "objective": "3.3",
+      "difficulty": 1,
+      "question": "Handlowiec zgubił w pociągu firmowego laptopa z ofertami dla klientów. Która kontrola NAJLEPIEJ chroni dane zapisane na jego dysku przed odczytem przez znalazcę?",
+      "options": [
+        "Host-based firewall",
+        "Application allow list",
+        "Full disk encryption (FDE)",
+        "Network segmentation"
+      ],
+      "correct": 2,
+      "justification": "Full disk encryption szyfruje cały dysk, więc bez klucza dane na skradzionym lub zgubionym laptopie są nieczytelne. Host-based firewall filtruje ruch sieciowy i nie chroni danych w spoczynku. Application allow list kontroluje uruchamianie programów. Network segmentation dzieli sieć i nie pomaga, gdy urządzenie jest poza firmą.",
+      "tags": [
+        "FDE",
+        "data at rest"
+      ]
+    },
+    {
+      "id": "p10-003",
+      "module": "m10",
+      "lesson": "10.1",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 2,
+      "question": "Zespół bezpieczeństwa chce dostać alert za każdym razem, gdy ktoś zmieni krytyczne klucze rejestru na serwerach z Windows. Które rozwiązanie NAJLEPIEJ to zapewni?",
+      "options": [
+        "Application block list na serwerach",
+        "HIDS z monitorowaniem rejestru",
+        "Removable media encryption",
+        "Unidirectional gateway (data diode)"
+      ],
+      "correct": 1,
+      "justification": "Przy baseline configuration HIDS alarmuje o zmianach w rejestrze, a audyt rejestru służy do sprawdzania konfiguracji. Application block list blokuje uruchamianie wskazanych programów. Removable media encryption chroni dane na nośnikach. Unidirectional gateway ogranicza przepływ danych w sieci ICS do jednego kierunku.",
+      "tags": [
+        "HIDS",
+        "registry auditing"
+      ]
+    },
+    {
+      "id": "p10-004",
+      "module": "m10",
+      "lesson": "10.1",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 1,
+      "question": "Firma ma 800 stacji roboczych z Windows w domenie Active Directory i chce centralnie wymuszać na nich te same ustawienia zabezpieczeń. Którego mechanizmu użyje?",
+      "options": [
+        "Group Policy Objects (GPO)",
+        "SELinux policy modules",
+        "Application block list",
+        "Removable media encryption"
+      ],
+      "correct": 0,
+      "justification": "Group Policy to centralne zarządzanie konfiguracją komputerów w domenie Windows. Obiekty GPO wymuszają bezpieczną konfigurację bazową. SELinux to mechanizm MAC w systemach Linux. Application block list blokuje tylko wskazane programy. Removable media encryption chroni dane na nośnikach wymiennych.",
+      "tags": [
+        "Group Policy",
+        "GPO"
+      ]
+    },
+    {
+      "id": "p10-005",
+      "module": "m10",
+      "lesson": "10.1",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 1,
+      "question": "Administrator serwerów Linux ma wprowadzić na nich mandatory access control (MAC). Którego mechanizmu użyje?",
+      "options": [
+        "Group Policy w domenie Windows",
+        "Uprawnienia plików read i write",
+        "SELinux (mandatory access control)",
+        "User behavior analytics (UBA)"
+      ],
+      "correct": 2,
+      "justification": "Przy egzekwowaniu konfiguracji SELinux zapewnia mandatory access control w systemach Linux. Group Policy służy do centralnego zarządzania komputerami z Windows, uprawnienia plików read i write to zwykłe file system permissions, a UBA analizuje zachowanie użytkowników i niczego nie wymusza.",
+      "tags": [
+        "SELinux",
+        "MAC"
+      ]
+    },
+    {
+      "id": "p10-006",
+      "module": "m10",
+      "lesson": "10.1",
+      "domain": 2,
+      "objective": "2.4",
+      "difficulty": 2,
+      "question": "Audyt pokazuje, że serwery postawione rok temu z jednego wzorca mają dziś różne ustawienia, bo przez ten czas administratorzy ręcznie wprowadzali drobne zmiany. Który wektor powierzchni ataku opisuje ta sytuacja?",
+      "options": [
+        "Weak configuration",
+        "Configuration drift",
+        "Social engineering",
+        "Software vulnerabilities"
+      ],
+      "correct": 1,
+      "justification": "Configuration drift to stopniowe odchodzenie systemów od zatwierdzonej konfiguracji bazowej przez nieudokumentowane zmiany. Weak configuration to ustawienia słabe od początku, na przykład domyślne hasło. Social engineering atakuje ludzi. Software vulnerabilities to błędy w kodzie programów.",
+      "tags": [
+        "configuration drift",
+        "attack surface"
+      ]
+    },
+    {
+      "id": "p10-007",
+      "module": "m10",
+      "lesson": "10.1",
+      "domain": 2,
+      "objective": "2.4",
+      "difficulty": 2,
+      "question": "Nowo podłączona drukarka sieciowa ma fabryczne hasło administratora i włączony Telnet, bo nikt nie zmienił ustawień producenta. Który wektor powierzchni ataku to opisuje?",
+      "options": [
+        "Configuration drift",
+        "Social engineering",
+        "Lack of security controls",
+        "Weak configuration"
+      ],
+      "correct": 3,
+      "justification": "Weak configuration to słabe ustawienia, takie jak domyślne hasła czy niebezpieczne protokoły, których nikt nie wyłączył. Configuration drift wymagałby wcześniejszej poprawnej konfiguracji, od której system z czasem odszedł. Social engineering dotyczy manipulowania ludźmi. Lack of security controls oznacza brak zabezpieczeń, a tu problemem jest zła konfiguracja istniejących funkcji.",
+      "tags": [
+        "weak configuration",
+        "default passwords"
+      ]
+    },
+    {
+      "id": "p10-008",
+      "module": "m10",
+      "lesson": "10.1",
+      "domain": 1,
+      "objective": "1.1",
+      "difficulty": 3,
+      "question": "System sterujący w magazynie działa na systemie operacyjnym bez wsparcia producenta i nie dostanie już poprawek, a jego wymiana będzie możliwa dopiero za dwa lata. Co NAJLEPIEJ zrobić do tego czasu?",
+      "options": [
+        "Wdrożyć wokół niego kontrole kompensacyjne",
+        "Włączyć automatyczne aktualizacje z Internetu",
+        "Usunąć ten system z ewidencji zasobów IT",
+        "Wyłączyć logowanie zdarzeń na tym hoście"
+      ],
+      "correct": 0,
+      "justification": "Gdy systemu legacy nie da się załatać, ryzyko ogranicza się kontrolami kompensacyjnymi, takimi jak izolacja w osobnym segmencie i ścisła kontrola dostępu. Automatyczne aktualizacje nic nie dadzą, bo poprawek już nie ma, a łączenie hosta z Internetem zwiększa ryzyko. Usunięcie z ewidencji ukrywa problem, a wyłączenie logowania odbiera wgląd w zdarzenia.",
+      "tags": [
+        "compensating controls",
+        "legacy systems",
+        "unsupported products"
+      ]
+    },
+    {
+      "id": "p10-009",
+      "module": "m10",
+      "lesson": "10.1",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 2,
+      "question": "Firma chce zablokować uruchamianie jednego konkretnego narzędzia do zdalnego dostępu, ale pracownicy mają dalej swobodnie instalować i uruchamiać inne programy. Które podejście pasuje NAJLEPIEJ?",
+      "options": [
+        "Application allow list",
+        "Full disk encryption",
+        "Application block list",
+        "Mandatory access control"
+      ],
+      "correct": 2,
+      "justification": "Application block list dopuszcza większość programów i blokuje tylko te z listy, więc pasuje do zablokowania jednego narzędzia przy zachowaniu swobody. Application allow list blokowałaby wszystko, czego nie zatwierdzono, a to odbiera swobodę. Full disk encryption chroni dane na dysku. Mandatory access control steruje dostępem do zasobów, a nie listą dozwolonych programów.",
+      "tags": [
+        "block list",
+        "application control"
+      ]
+    },
+    {
+      "id": "p10-010",
+      "module": "m10",
+      "lesson": "10.1",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 1,
+      "question": "Która cecha opisuje application allow list w odróżnieniu od application block list?",
+      "options": [
+        "Odmawia uruchomienia procesu, którego nie zatwierdzono",
+        "Pozwala uruchomić każdy proces spoza listy zakazanych",
+        "Wykrywa znane złośliwe pliki po ich sygnaturach",
+        "Szyfruje pliki wykonywalne przed ich uruchomieniem"
+      ],
+      "correct": 0,
+      "justification": "Allow list domyślnie blokuje wszystko i uruchamia tylko jawnie zatwierdzone procesy. Dopuszczanie wszystkiego poza listą zakazanych to block list. Wykrywanie po sygnaturach to cecha antywirusa. Szyfrowanie plików wykonywalnych nie jest funkcją kontroli aplikacji.",
+      "tags": [
+        "allow list",
+        "application control"
+      ]
+    },
+    {
+      "id": "p10-011",
+      "module": "m10",
+      "lesson": "10.1",
+      "domain": 4,
+      "objective": "4.5",
+      "difficulty": 2,
+      "question": "Pracownicy działu kontroli mają tylko czytać plik raportu na serwerze. Nie mogą go zmieniać ani uruchamiać. Jakie uprawnienia do pliku NAJLEPIEJ nadać tej grupie zgodnie z least privilege?",
+      "options": [
+        "Read i Write",
+        "Tylko Read",
+        "Read, Write i Execute",
+        "Write i Execute"
+      ],
+      "correct": 1,
+      "justification": "Wśród strategii ograniczania ryzyka principle of least privilege łączy się z uprawnieniami systemu plików read, write i execute. Grupa, która ma tylko czytać, powinna dostać wyłącznie Read. Każdy zestaw z Write pozwala zmienić plik, a Execute pozwala go uruchomić, więc nadaje więcej, niż potrzeba.",
+      "tags": [
+        "file system permissions",
+        "least privilege"
+      ]
+    },
+    {
+      "id": "p10-012",
+      "module": "m10",
+      "lesson": "10.1",
+      "domain": 4,
+      "objective": "4.3",
+      "difficulty": 2,
+      "question": "Producent wydał krytyczną łatkę dla systemu ERP używanego w całej firmie. Co administrator powinien zrobić NAJPIERW przed wdrożeniem jej na produkcji?",
+      "options": [
+        "Wdrożyć łatkę od razu na wszystkich serwerach",
+        "Wyłączyć na stałe automatyczne aktualizacje",
+        "Przenieść system ERP do osobnej podsieci",
+        "Przetestować łatkę w środowisku staging"
+      ],
+      "correct": 3,
+      "justification": "Łatkę najpierw testuje się w środowisku staging, żeby nie zatrzymała krytycznego systemu na produkcji. Natychmiastowe wdrożenie wszędzie pomija ten test. Trwałe wyłączenie automatycznych aktualizacji nie rozwiązuje problemu tej łatki. Przeniesienie do podsieci to segmentacja, a nie krok procesu łatania.",
+      "tags": [
+        "patch management",
+        "staging"
+      ]
+    },
+    {
+      "id": "p10-013",
+      "module": "m10",
+      "lesson": "10.1",
+      "domain": 4,
+      "objective": "4.3",
+      "difficulty": 1,
+      "question": "W firmie z 2000 komputerów każdy dział sam instaluje aktualizacje, przez co wiele maszyn ma miesięczne zaległości. Które rozwiązanie NAJLEPIEJ usprawni ten proces?",
+      "options": [
+        "User and entity behavior analytics",
+        "Removable media encryption",
+        "Application block list",
+        "Centralized patch management"
+      ],
+      "correct": 3,
+      "justification": "Centralne zarządzanie łatkami porządkuje aktualizacje w całym środowisku i pokazuje, które systemy mają zaległości. UEBA wykrywa anomalie w zachowaniu i nie instaluje łatek. Removable media encryption chroni dane na nośnikach. Application block list blokuje wybrane programy, ale nie aktualizuje systemów.",
+      "tags": [
+        "patch management",
+        "centralized management"
+      ]
+    },
+    {
+      "id": "p10-014",
+      "module": "m10",
+      "lesson": "10.1",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 3,
+      "question": "Na stacjach roboczych działa antywirus oparty na sygnaturach, a mimo to atakujący uruchomił nieznany wcześniej skrypt. Firma chce, by agent na hostach zbierał dane systemowe i logi do analizy i dawał wczesne wykrycie zagrożeń. Co wdrożyć?",
+      "options": [
+        "Częstsze aktualizacje sygnatur antywirusa",
+        "Endpoint detection and response (EDR)",
+        "Host-based firewall na każdym laptopie",
+        "Application block list dla znanych narzędzi"
+      ],
+      "correct": 1,
+      "justification": "EDR to agent, który zbiera dane systemowe i logi do analizy przez system monitoringu, żeby wcześnie wykrywać zagrożenia. Antywirus sygnaturowy wykrywa tylko znane zagrożenia, więc częstsze aktualizacje sygnatur nie pomogą na nieznany skrypt. Host-based firewall filtruje ruch, a block list działa tylko na programy wpisane na listę.",
+      "tags": [
+        "EDR",
+        "fileless malware"
+      ]
+    },
+    {
+      "id": "p10-015",
+      "module": "m10",
+      "lesson": "10.1",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 2,
+      "question": "Czujniki IoT w budynku mają firmware sprzed trzech lat i są zarządzane przez nieszyfrowany Telnet. Która technika hardeningu NAJLEPIEJ usunie te słabości?",
+      "options": [
+        "Szyfrowanie nośników wymiennych i dysków",
+        "Ochrona fizycznych portów USB i konsoli",
+        "Aktualizacja firmware i bezpieczne protokoły",
+        "Bezpieczny decommissioning i ewidencja zasobów"
+      ],
+      "correct": 2,
+      "justification": "Techniki hardeningu obejmują aktualizację firmware i używanie bezpiecznych protokołów. To dokładnie odpowiada staremu firmware i nieszyfrowanemu zarządzaniu. Szyfrowanie nośników i dysków chroni przechowywane dane, ochrona portów fizycznych blokuje podłączanie urządzeń, a decommissioning z ewidencją zasobów dotyczy wycofywania sprzętu.",
+      "tags": [
+        "firmware",
+        "secure protocols",
+        "hardening"
+      ]
+    },
+    {
+      "id": "p10-016",
+      "module": "m10",
+      "lesson": "10.1",
+      "domain": 3,
+      "objective": "3.2",
+      "difficulty": 2,
+      "question": "Handlowcy pracują z hotelowych sieci Wi-Fi i łączą się z systemami firmy. Która technika szyfrowania NAJLEPIEJ ochroni cały ruch między laptopem a siecią firmową?",
+      "options": [
+        "Virtual private network (VPN)",
+        "Full disk encryption (FDE)",
+        "Removable media encryption",
+        "Email encryption"
+      ],
+      "correct": 0,
+      "justification": "Wśród technik szyfrowania stosowanych w hardeningu jest VPN. VPN szyfruje ruch między urządzeniem a siecią firmy. FDE chroni dane zapisane na dysku, removable media encryption dane na nośnikach wymiennych, a email encryption tylko wiadomości pocztowe.",
+      "tags": [
+        "VPN",
+        "encryption techniques"
+      ]
+    },
+    {
+      "id": "p10-017",
+      "module": "m10",
+      "lesson": "10.1",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 1,
+      "question": "Dlaczego klasyczny antywirus oparty na sygnaturach często nie wykryje zupełnie nowego złośliwego oprogramowania?",
+      "options": [
+        "Działa wyłącznie na serwerach w domenie",
+        "Rozpoznaje tylko już znane zagrożenia",
+        "Wymaga pełnego szyfrowania dysku",
+        "Analizuje tylko ruch w sieci firmowej"
+      ],
+      "correct": 1,
+      "justification": "Antywirus sygnaturowy wykrywa i blokuje znane zagrożenia na podstawie ich sygnatur, więc nowy kod bez sygnatury przechodzi. Nie jest ograniczony do serwerów w domenie. Nie wymaga szyfrowania dysku. Skanuje pliki i procesy na hoście, a nie tylko ruch sieciowy.",
+      "tags": [
+        "antivirus",
+        "signature-based detection"
+      ]
+    },
+    {
+      "id": "p10-018",
+      "module": "m10",
+      "lesson": "10.1",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 3,
+      "question": "Firma wdraża agenta endpoint protection na 4000 komputerów w 12 oddziałach. W pilotażu każdy oddział zainstalował go ręcznie i z innymi ustawieniami. Która praktyka NAJLEPIEJ zapobiegnie temu przy pełnym wdrożeniu?",
+      "options": [
+        "Monitorowanie stanu agentów",
+        "Bezpieczny decommissioning",
+        "Szyfrowanie nośników wymiennych",
+        "Standaryzacja konfiguracji agenta"
+      ],
+      "correct": 3,
+      "justification": "Wdrażanie endpoint protection obejmuje plan wdrożenia, standaryzację konfiguracji i automatyzację wdrożeń. Standaryzacja usuwa różnice ustawień między oddziałami. Monitorowanie agentów pokaże, które przestały raportować, ale nie ujednolici ich konfiguracji. Decommissioning dotyczy wycofywania sprzętu, a szyfrowanie nośników ochrony danych.",
+      "tags": [
+        "endpoint protection",
+        "standardize configurations"
+      ]
+    },
+    {
+      "id": "p10-019",
+      "module": "m10",
+      "lesson": "10.1",
+      "domain": 4,
+      "objective": "4.7",
+      "difficulty": 2,
+      "question": "EDR zgłasza, że laptop w dziale finansów komunikuje się z serwerem C2. Jaki krok NAJLEPIEJ zatrzyma rozprzestrzenianie się zagrożenia na inne urządzenia w trakcie dochodzenia?",
+      "options": [
+        "Izolacja tego jednego urządzenia",
+        "Segmentacja całej sieci na nowe podsieci",
+        "Wycofanie laptopa i wymazanie dysku",
+        "Dopisanie procesu do block listy"
+      ],
+      "correct": 0,
+      "justification": "Izolacja (isolation) odcina pojedyncze urządzenie od reszty sieci. Zagrożenie przestaje się rozprzestrzeniać, a host można spokojnie zbadać. Przebudowa sieci na podsieci to długi projekt segmentacji, a nie szybka reakcja. Wymazanie dysku niszczy dowody przed dochodzeniem. Block lista zatrzyma jeden znany proces, ale nie odetnie komunikacji całego hosta.",
+      "tags": [
+        "isolation",
+        "incident containment"
+      ]
+    },
+    {
+      "id": "p10-020",
+      "module": "m10",
+      "lesson": "10.1",
+      "domain": 3,
+      "objective": "3.3",
+      "difficulty": 3,
+      "question": "Na laptopach firmy działa już full disk encryption. Pracownicy terenowi muszą jednak przenosić pliki klientów na pendrive'ach. Co NAJLEPIEJ ochroni te dane, gdy pendrive zaginie?",
+      "options": [
+        "FDE na kolejnych laptopach",
+        "Host-based firewall i IPS",
+        "Removable media encryption",
+        "Email encryption załączników"
+      ],
+      "correct": 2,
+      "justification": "Removable media encryption szyfruje dane na nośnikach wymiennych, więc zgubiony pendrive nie ujawni plików. FDE chroni dysk laptopa i nie obejmuje danych skopiowanych na pendrive. Host-based firewall i IPS filtrują ruch sieciowy. Email encryption chroni wiadomości, a nie pliki noszone na nośnikach.",
+      "tags": [
+        "removable media encryption",
+        "data at rest"
+      ]
+    },
+    {
+      "id": "p10-021",
+      "module": "m10",
+      "lesson": "10.1",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 2,
+      "question": "Podczas testu fizycznego ktoś podłączył do wolnego portu USB w recepcji urządzenie udające klawiaturę, które wpisało złośliwe polecenia. Która technika hardeningu NAJLEPIEJ zapobiegnie powtórce?",
+      "options": [
+        "Szyfrowanie wszystkich nośników wymiennych",
+        "Szyfrowanie poczty i załączników",
+        "Zmiana domyślnych haseł urządzeń",
+        "Ochrona i blokowanie portów fizycznych"
+      ],
+      "correct": 3,
+      "justification": "Protecting physical ports, czyli wyłączanie lub kontrolowanie nieużywanych portów USB, blokuje podłączanie nieautoryzowanych urządzeń. Szyfrowanie nośników chroni dane, ale nie zatrzyma urządzenia udającego klawiaturę. Szyfrowanie poczty dotyczy wiadomości. Zmiana domyślnych haseł nie dotyczy fizycznego dostępu do portów.",
+      "tags": [
+        "physical ports",
+        "device control"
+      ]
+    },
+    {
+      "id": "p10-022",
+      "module": "m10",
+      "lesson": "10.1",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 2,
+      "question": "Dział IT rozpakowuje nowe kamery IP i ma je podłączyć do sieci. Który krok hardeningu powinien wykonać NAJPIERW?",
+      "options": [
+        "Włączyć szyfrowanie nośników wymiennych",
+        "Zmienić domyślne hasła administratora",
+        "Wdrożyć UEBA dla kont pracowników",
+        "Zarejestrować kamery jako wycofane"
+      ],
+      "correct": 1,
+      "justification": "Zmiana domyślnych haseł to podstawowy krok hardeningu każdego nowego urządzenia, bo fabryczne hasła są publicznie znane. Szyfrowanie nośników wymiennych nie dotyczy kamer. UEBA analizuje zachowanie kont, a nie zabezpiecza urządzenia. Rejestracja jako wycofane dotyczy decommissioningu na końcu cyklu życia.",
+      "tags": [
+        "default passwords",
+        "hardening"
+      ]
+    },
+    {
+      "id": "p10-023",
+      "module": "m10",
+      "lesson": "10.1",
+      "domain": 4,
+      "objective": "4.2",
+      "difficulty": 2,
+      "question": "Firma wycofuje 150 starych laptopów. Które działanie NAJLEPIEJ odpowiada zasadom bezpiecznego decommissioningu?",
+      "options": [
+        "Bezpiecznie usunąć dane i zaktualizować ewidencję",
+        "Przekazać laptopy dalej bez czyszczenia dysków",
+        "Zostawić konta urządzeń aktywne w domenie",
+        "Wyłączyć tylko agenty EDR i antywirus"
+      ],
+      "correct": 0,
+      "justification": "Decommissioning wymaga bezpiecznego wycofania urządzenia i aktualnej ewidencji zasobów, aby dane nie wyciekły, a sprzęt nie zniknął z rejestru. Przekazanie bez czyszczenia grozi wyciekiem. Aktywne konta urządzeń zostawiają niepotrzebne wejście do domeny. Samo wyłączenie agentów niczego nie zabezpiecza.",
+      "tags": [
+        "decommissioning",
+        "asset management"
+      ]
+    },
+    {
+      "id": "p10-024",
+      "module": "m10",
+      "lesson": "10.1",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 2,
+      "question": "Miesiąc po wdrożeniu agentów ochrony na 3000 komputerach okazało się, że kilkaset z nich przestało wysyłać dane do konsoli. Której praktyki wdrożeniowej zabrakło?",
+      "options": [
+        "Planu wycofania sprzętu",
+        "Szyfrowania nośników wymiennych",
+        "Monitorowania stanu agentów",
+        "Ochrony portów fizycznych"
+      ],
+      "correct": 2,
+      "justification": "Jedną z praktyk wdrażania endpoint protection jest monitorowanie agentów. Dzięki niemu widać urządzenia, które przestały raportować. Plan wycofania sprzętu dotyczy końca cyklu życia urządzeń. Szyfrowanie nośników chroni dane. Ochrona portów fizycznych blokuje podłączanie urządzeń, a nie sprawdza działania agentów.",
+      "tags": [
+        "endpoint protection",
+        "monitor agents"
+      ]
+    },
+    {
+      "id": "p10-025",
+      "module": "m10",
+      "lesson": "10.1",
+      "domain": 4,
+      "objective": "4.6",
+      "difficulty": 3,
+      "question": "Firma chce, aby odstępstwa serwerów od konfiguracji bazowej były wykrywane i cofane automatycznie, bez czekania na kwartalny audyt. Które podejście NAJLEPIEJ to realizuje?",
+      "options": [
+        "Automatyczne zarządzanie konfiguracją z ciągłą kontrolą zgodności",
+        "Ręczne porównywanie ustawień serwerów raz na kwartał z dokumentacją",
+        "Analiza zachowania użytkowników i podmiotów w całej sieci firmy",
+        "Wymiana antywirusa na nowszy produkt oparty na sygnaturach"
+      ],
+      "correct": 0,
+      "justification": "Configuration enforcement to standardowe baseline'y, automatyczne zarządzanie konfiguracją i ciągłe monitorowanie zgodności. Taki zestaw wykrywa dryf i go cofa. Ręczne porównywanie co kwartał to dokładnie to, czego firma chce uniknąć. UEBA wykrywa anomalie zachowania, a nie zmiany konfiguracji. Antywirus nie zarządza ustawieniami systemu.",
+      "tags": [
+        "configuration enforcement",
+        "configuration drift"
+      ]
+    },
+    {
+      "id": "p10-026",
+      "module": "m10",
+      "lesson": "10.1",
+      "domain": 1,
+      "objective": "1.2",
+      "difficulty": 2,
+      "question": "Administrator zmienił w piątek wieczorem reguły zapory serwera bez zgłoszenia i zatwierdzenia, co spowodowało awarię systemu sprzedaży. Którego procesu zabrakło?",
+      "options": [
+        "Patch management",
+        "Decommissioning",
+        "Configuration drift",
+        "Change management"
+      ],
+      "correct": 3,
+      "justification": "Change management wymaga, by zmianę zgłosić, ocenić i zatwierdzić przed wprowadzeniem. To jeden ze sposobów egzekwowania konfiguracji. Patch management dotyczy wdrażania łatek. Decommissioning to wycofywanie urządzeń. Configuration drift to skutek takich nieudokumentowanych zmian, a nie brakujący proces.",
+      "tags": [
+        "change management",
+        "configuration enforcement"
+      ]
+    },
+    {
+      "id": "p10-027",
+      "module": "m10",
+      "lesson": "10.1",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 1,
+      "question": "Jak nazywa się zatwierdzony, udokumentowany zestaw bezpiecznych ustawień, do którego porównuje się wszystkie stacje robocze i serwery?",
+      "options": [
+        "Configuration drift",
+        "Change management request",
+        "Baseline configuration",
+        "Asset inventory"
+      ],
+      "correct": 2,
+      "justification": "Baseline configuration to bezpieczny, zatwierdzony wzorzec ustawień dla stacji i serwerów, wymuszany przez GPO i sprawdzany narzędziami zgodności. Configuration drift to odchodzenie od tego wzorca. Change request to wniosek o zmianę. Asset inventory to ewidencja sprzętu, a nie ustawień.",
+      "tags": [
+        "baseline configuration"
+      ]
+    },
+    {
+      "id": "p10-028",
+      "module": "m10",
+      "lesson": "10.1",
+      "domain": 3,
+      "objective": "3.1",
+      "difficulty": 3,
+      "question": "Sterownik PLC w zakładzie nie obsługuje nowoczesnego szyfrowania, a nie da się go wymienić. Które DWA środki NAJLEPIEJ ograniczą ryzyko? (Wybierz DWIE.)",
+      "options": [
+        "Instalacja agenta EDR na sterowniku PLC",
+        "Ścisła segmentacja sieci przemysłowej",
+        "Pełne szyfrowanie dysku sterownika PLC",
+        "Silne uwierzytelnianie dostępu do sterownika"
+      ],
+      "correct": [
+        1,
+        3
+      ],
+      "justification": "Dla ICS/SCADA, które nie obsługują nowoczesnego szyfrowania, zaleca się ścisłą segmentację sieci i silne uwierzytelnianie. Agenta EDR zwykle nie da się zainstalować na sterowniku z RTOS. Pełne szyfrowanie dysku wymagałoby właśnie tej obsługi kryptografii, której urządzenie nie ma.",
+      "tags": [
+        "ICS/SCADA",
+        "segmentation"
+      ]
+    },
+    {
+      "id": "p10-029",
+      "module": "m10",
+      "lesson": "10.1",
+      "domain": 3,
+      "objective": "3.2",
+      "difficulty": 3,
+      "question": "Firma ma w budynku kamery IP i czujniki IoT, na których nie da się zainstalować agenta EDR ani antywirusa. Co NAJLEPIEJ ograniczy ryzyko, że przejęte urządzenie posłuży do ataku na resztę sieci?",
+      "options": [
+        "Group Policy dla kamer i czujników",
+        "Osobny segment sieci dla IoT",
+        "Antywirus na stacjach roboczych",
+        "Szyfrowanie nośników wymiennych"
+      ],
+      "correct": 1,
+      "justification": "Segmentation umieszcza urządzenia IoT w osobnej podsieci z własnymi zasadami dostępu, więc przejęta kamera nie dosięgnie innych systemów. To typowa kontrola kompensacyjna, gdy na urządzeniu nie da się uruchomić ochrony hosta. Group Policy działa w domenie Windows, a nie na kamerach, antywirus na stacjach nie chroni samych urządzeń IoT, a szyfrowanie nośników chroni dane na pendrive'ach.",
+      "tags": [
+        "IoT",
+        "segmentation",
+        "compensating controls"
+      ]
+    },
+    {
+      "id": "p10-030",
+      "module": "m10",
+      "lesson": "10.1",
+      "domain": 3,
+      "objective": "3.1",
+      "difficulty": 2,
+      "question": "Zakład chce, by sieć sterowania OT miała własne przełączniki i własne okablowanie, bez współdzielenia jakiegokolwiek sprzętu sieciowego z siecią biurową, choć dane mogą płynąć między nimi przez firewall. Jak nazywa się takie rozdzielenie?",
+      "options": [
+        "Physical segmentation",
+        "Logical segmentation",
+        "Screened subnet",
+        "Microservices"
+      ],
+      "correct": 0,
+      "justification": "Physical segmentation oddziela sieci osobnym sprzętem i okablowaniem, więc błąd konfiguracji VLAN na wspólnym przełączniku nie połączy OT z biurem. Logical segmentation dzieli sieć na tym samym sprzęcie, np. przez VLAN. Screened subnet to strefa dla usług dostępnych z zewnątrz, a microservices to sposób budowy aplikacji.",
+      "tags": [
+        "OT",
+        "physical segmentation"
+      ]
+    },
+    {
+      "id": "p10-031",
+      "module": "m10",
+      "lesson": "10.2",
+      "domain": 5,
+      "objective": "5.1",
+      "difficulty": 2,
+      "question": "Pracownicy czytają pocztę firmową na własnych, prywatnie kupionych smartfonach. Jak nazywa się takie podejście?",
+      "options": [
+        "Corporate owned, business only (COBO)",
+        "Corporate owned, personally enabled (COPE)",
+        "Bring your own device (BYOD)",
+        "Choose your own device (CYOD)"
+      ],
+      "correct": 2,
+      "justification": "Bring your own device (BYOD) oznacza, że pracownik przynosi do pracy własne urządzenie. COBO i COPE to urządzenia należące do firmy (corporate owned), odpowiednio tylko do pracy albo także do użytku prywatnego. W CYOD pracownik wybiera urządzenie z oferty firmy, a nie przynosi prywatnego.",
+      "tags": [
+        "BYOD",
+        "deployment models"
+      ]
+    },
+    {
+      "id": "p10-032",
+      "module": "m10",
+      "lesson": "10.2",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 1,
+      "question": "Firma chce, aby na służbowych telefonach można było instalować tylko aplikacje zatwierdzone przez dział IT. Którą funkcję MDM NAJLEPIEJ wykorzystać?",
+      "options": [
+        "Conditional access do poczty",
+        "Allow list aplikacji",
+        "Geofencing aplikacji",
+        "Zdalna blokada i wipe"
+      ],
+      "correct": 1,
+      "justification": "MDM zarządza listami dozwolonych i zablokowanych aplikacji, a allow list dopuszcza tylko programy zatwierdzone przez firmę. Conditional access decyduje, czy urządzenie dostanie dostęp do zasobów, geofencing ogranicza działanie do obszaru geograficznego, a zdalna blokada i wipe chronią dane zgubionego telefonu.",
+      "tags": [
+        "MDM",
+        "allow list",
+        "application control"
+      ]
+    },
+    {
+      "id": "p10-033",
+      "module": "m10",
+      "lesson": "10.2",
+      "domain": 3,
+      "objective": "3.3",
+      "difficulty": 2,
+      "question": "Firma chce, aby aplikacja z danymi klientów działała na telefonach serwisantów tylko na terenie zakładu i blokowała się po jego opuszczeniu. Którą funkcję NAJLEPIEJ zastosować?",
+      "options": [
+        "Assisted GPS",
+        "GPS tagging",
+        "Remote wipe",
+        "Geofencing"
+      ],
+      "correct": 3,
+      "justification": "Geofencing tworzy wirtualną granicę opartą na rzeczywistej geografii, a MDM może na jej podstawie blokować aplikacje poza wyznaczonym obszarem. Assisted GPS tylko przyspiesza ustalenie pozycji, GPS tagging dodaje współrzędne do zdjęć, a remote wipe czyści urządzenie, zamiast ograniczać aplikację do miejsca.",
+      "tags": [
+        "geofencing",
+        "MDM"
+      ]
+    },
+    {
+      "id": "p10-034",
+      "module": "m10",
+      "lesson": "10.2",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 2,
+      "question": "Telefon pracownika ma nieaktualny system i wyłączoną blokadę ekranu, dlatego nie może pobrać poczty firmowej, dopóki nie spełni wymagań. Który mechanizm MDM to realizuje?",
+      "options": [
+        "Geofencing rules",
+        "Mobile tethering",
+        "Payment tokenization",
+        "Conditional access"
+      ],
+      "correct": 3,
+      "justification": "MDM wymusza zgodność urządzeń z wymaganiami bazowymi przez conditional access: dostęp dostają tylko urządzenia zgodne z polityką. Geofencing ogranicza działanie do obszaru geograficznego. Tethering to udostępnianie połączenia. Tokenization chroni dane płatnicze.",
+      "tags": [
+        "conditional access",
+        "MDM"
+      ]
+    },
+    {
+      "id": "p10-035",
+      "module": "m10",
+      "lesson": "10.2",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 2,
+      "question": "Firma chce w jednym systemie śledzić, konfigurować i zabezpieczać wszystkie służbowe telefony, czyli wymuszać kod blokady, instalować aplikacje i zdalnie blokować zgubione urządzenia. Które rozwiązanie NAJLEPIEJ to zapewni?",
+      "options": [
+        "Mobile device management (MDM)",
+        "Data loss prevention (DLP)",
+        "Network access control (NAC)",
+        "Extended detection and response (XDR)"
+      ],
+      "correct": 0,
+      "justification": "MDM to procesy i technologie do śledzenia, kontrolowania i zabezpieczania urządzeń mobilnych organizacji, w tym wymuszania ustawień, wdrażania aplikacji i zdalnej blokady. DLP wykrywa i blokuje wycieki danych, NAC decyduje o dostępie urządzeń do sieci, a XDR łączy wykrywanie zagrożeń z wielu warstw, ale żadne z nich nie konfiguruje telefonów.",
+      "tags": [
+        "MDM"
+      ]
+    },
+    {
+      "id": "p10-036",
+      "module": "m10",
+      "lesson": "10.2",
+      "domain": 3,
+      "objective": "3.3",
+      "difficulty": 2,
+      "question": "Pracownik zgubił służbowy telefon, a dział IT dowiedział się o tym dopiero następnego dnia. Która konfiguracja NAJLEPIEJ chroniła dane na urządzeniu przez ten czas?",
+      "options": [
+        "Stale włączony Bluetooth i NFC",
+        "Kod blokady z szyfrowaniem danych",
+        "Włączona usługa lokalizacji GPS",
+        "Hotspot chroniony silnym hasłem"
+      ],
+      "correct": 1,
+      "justification": "Urządzenia mobilne łatwo zgubić, dlatego kod blokady razem z szyfrowaniem danych użytkownika chroni zapisane dane, zanim IT zdąży zdalnie wyczyścić telefon. Włączony Bluetooth i NFC tylko zwiększa powierzchnię ataku, lokalizacja GPS może pomóc odnaleźć telefon, ale nie chroni danych, a hasło do hotspotu zabezpiecza udostępniane łącze, a nie pamięć urządzenia.",
+      "tags": [
+        "data at rest",
+        "mobile devices",
+        "screen lock"
+      ]
+    },
+    {
+      "id": "p10-037",
+      "module": "m10",
+      "lesson": "10.2",
+      "domain": 3,
+      "objective": "3.3",
+      "difficulty": 3,
+      "question": "Dlaczego w smartfonach szyfruje się zwykle obszar danych użytkownika, a nie cały nośnik razem z systemem?",
+      "options": [
+        "Pamięć flash w telefonach nie pozwala na żadne szyfrowanie",
+        "Szyfrowanie danych użytkownika wymaga stałego połączenia GPS",
+        "Pełne szyfrowanie utrudnia normalne korzystanie z telefonu",
+        "Systemy mobilne szyfrują dane tylko na kartach pamięci SD"
+      ],
+      "correct": 2,
+      "justification": "Pełne szyfrowanie całego urządzenia utrudnia korzystanie z telefonu, na przykład odbieranie połączeń przed odblokowaniem. Dlatego szyfruje się obszar danych użytkownika. Pamięć flash da się szyfrować. Szyfrowanie nie wymaga GPS. Systemy mobilne szyfrują dane w pamięci wewnętrznej, a karty mogą być szyfrowane dodatkowo.",
+      "tags": [
+        "full device encryption",
+        "mobile devices"
+      ]
+    },
+    {
+      "id": "p10-038",
+      "module": "m10",
+      "lesson": "10.2",
+      "domain": 3,
+      "objective": "3.3",
+      "difficulty": 1,
+      "question": "Co jest głównym problemem bezpieczeństwa związanym z usługami lokalizacji w urządzeniach mobilnych?",
+      "options": [
+        "Prywatność użytkownika",
+        "Wydajność procesora",
+        "Szyfrowanie pamięci flash",
+        "Pojemność baterii"
+      ],
+      "correct": 0,
+      "justification": "Głównym problemem usług lokalizacji jest prywatność, dlatego użytkownik musi nadać aplikacji uprawnienie w trybie always, while in use albo never. Wydajność procesora i bateria to kwestie użytkowe, nie bezpieczeństwa. Szyfrowanie pamięci nie ma związku z udostępnianiem lokalizacji.",
+      "tags": [
+        "location services",
+        "privacy"
+      ]
+    },
+    {
+      "id": "p10-039",
+      "module": "m10",
+      "lesson": "10.2",
+      "domain": 3,
+      "objective": "3.3",
+      "difficulty": 2,
+      "question": "Pracownik wrzucił do mediów społecznościowych zdjęcie z tajnego laboratorium. Mimo braku opisu ktoś ustalił na tej podstawie dokładne położenie obiektu. Co ujawniło lokalizację?",
+      "options": [
+        "Geofencing wokół laboratorium",
+        "GPS tagging w metadanych EXIF",
+        "Indoor positioning system w budynku",
+        "Tethering z telefonu pracownika"
+      ],
+      "correct": 1,
+      "justification": "GPS tagging dodaje do zdjęć i filmów metadane geograficzne, na przykład w EXIF, więc samo zdjęcie zdradza miejsce wykonania. Geofencing tworzy wirtualną granicę, ale nie zapisuje się w zdjęciu. Indoor positioning system określa położenie w budynku. Tethering udostępnia połączenie internetowe.",
+      "tags": [
+        "GPS tagging",
+        "EXIF"
+      ]
+    },
+    {
+      "id": "p10-040",
+      "module": "m10",
+      "lesson": "10.2",
+      "domain": 2,
+      "objective": "2.3",
+      "difficulty": 2,
+      "question": "Lokalizatory GPS w ciężarówkach firmy na tym samym odcinku trasy nagle tracą pozycję, bo nie odbierają żadnego sygnału satelitarnego. Który atak NAJBARDZIEJ prawdopodobnie zachodzi?",
+      "options": [
+        "GPS spoofing",
+        "Evil twin",
+        "Bluejacking",
+        "GPS jamming"
+      ],
+      "correct": 3,
+      "justification": "GPS jamming zagłusza sygnał satelitarny, więc odbiornik w ogóle nie ustala pozycji. Przy GPS spoofing odbiornik dostaje fałszywy sygnał i pokazuje nieprawdziwe położenie, a nie traci go. Evil twin to fałszywa sieć Wi-Fi, a bluejacking to wysyłanie niechcianych wiadomości przez Bluetooth.",
+      "tags": [
+        "GPS jamming",
+        "RF"
+      ]
+    },
+    {
+      "id": "p10-041",
+      "module": "m10",
+      "lesson": "10.2",
+      "domain": 2,
+      "objective": "2.5",
+      "difficulty": 3,
+      "question": "Telefony kierowców firmy przewozowej pokazują, że auta stoją w bazie, choć w rzeczywistości jadą trasą. Sygnał GPS jest odbierany normalnie. Który atak NAJBARDZIEJ prawdopodobnie zachodzi?",
+      "options": [
+        "GPS jamming",
+        "Geofencing",
+        "GPS spoofing",
+        "Evil twin attack"
+      ],
+      "correct": 2,
+      "justification": "Przy GPS spoofing atakujący nadaje fałszywy sygnał, więc odbiornik działa, ale podaje nieprawdziwą pozycję. GPS jamming zagłusza sygnał, przez co urządzenie traci pozycję, a tu sygnał jest odbierany. Geofencing to wirtualna granica, nie atak. Evil twin to fałszywa sieć Wi-Fi, która nie zmienia odczytu GPS.",
+      "tags": [
+        "GPS spoofing",
+        "GPS jamming"
+      ]
+    },
+    {
+      "id": "p10-042",
+      "module": "m10",
+      "lesson": "10.2",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 2,
+      "question": "Handlowcy kopiują z telefonów pliki z danymi klientów do prywatnych usług chmurowych przez sieć komórkową. Które rozwiązanie NAJLEPIEJ ograniczy taki wyciek danych?",
+      "options": [
+        "Bluetooth Secure Connections",
+        "Indoor positioning system",
+        "Data loss prevention (DLP)",
+        "Assisted GPS"
+      ],
+      "correct": 2,
+      "justification": "Przy połączeniach komórkowych ekspozycję danych ogranicza się szkoleniami użytkowników i kontrolami DLP, które wykrywają i blokują wysyłanie wrażliwych danych. Bluetooth Secure Connections zabezpiecza łączność Bluetooth. Indoor positioning system i Assisted GPS służą do lokalizacji.",
+      "tags": [
+        "DLP",
+        "cellular data"
+      ]
+    },
+    {
+      "id": "p10-043",
+      "module": "m10",
+      "lesson": "10.2",
+      "domain": 2,
+      "objective": "2.5",
+      "difficulty": 1,
+      "question": "Telefon pracownika w kawiarni sam połączył się z siecią o tej samej nazwie co prawdziwe Wi-Fi lokalu, ale uruchomioną przez atakującego. Jak nazywa się taka sieć?",
+      "options": [
+        "Evil twin",
+        "Wi-Fi Direct",
+        "Ad hoc network",
+        "Personal area network"
+      ],
+      "correct": 0,
+      "justification": "Evil twin to fałszywy punkt dostępowy podszywający się pod prawdziwą sieć, a telefony domyślnie wybierają Wi-Fi, co ułatwia atak. Wi-Fi Direct to bezpośrednie połączenie dwóch urządzeń przez programowy punkt dostępowy. Sieć ad hoc to bezpośrednia łączność bez punktu dostępowego. PAN łączy peryferia z telefonem.",
+      "tags": [
+        "evil twin",
+        "rogue access point"
+      ]
+    },
+    {
+      "id": "p10-044",
+      "module": "m10",
+      "lesson": "10.2",
+      "domain": 3,
+      "objective": "3.3",
+      "difficulty": 3,
+      "question": "Bank chce, aby przy płatnościach zbliżeniowych telefonem terminal sklepu nie otrzymywał prawdziwego numeru karty klienta. Który mechanizm portfela mobilnego to zapewnia?",
+      "options": [
+        "Geofencing",
+        "Pairing",
+        "Masking",
+        "Tokenization"
+      ],
+      "correct": 3,
+      "justification": "Portfele mobilne stosują tokenization, czyli zamiast numeru karty terminal dostaje token, który poza tą transakcją nie ma wartości. Geofencing ogranicza działanie do obszaru, pairing łączy urządzenia Bluetooth, a masking ukrywa część danych przy wyświetlaniu, ale nie zastępuje numeru karty w samej transakcji.",
+      "tags": [
+        "tokenization",
+        "NFC",
+        "mobile payments"
+      ]
+    },
+    {
+      "id": "p10-045",
+      "module": "m10",
+      "lesson": "10.2",
+      "domain": 2,
+      "objective": "2.3",
+      "difficulty": 1,
+      "question": "Zestawy głośnomówiące w autach służbowych parują się z dowolnym telefonem po wpisaniu fabrycznego PIN-u 0000. Który problem bezpieczeństwa Bluetooth to opisuje?",
+      "options": [
+        "Device discovery",
+        "Weak PIN-based authentication",
+        "BlueBorne malware infection",
+        "NFC relay attack"
+      ],
+      "correct": 1,
+      "justification": "Wśród problemów bezpieczeństwa Bluetooth jest słabe uwierzytelnianie i autoryzacja oparte na PIN-ie. Stały PIN 0000 pozwala połączyć się każdemu. Device discovery to wykrywalność urządzenia dla innych w pobliżu, BlueBorne to infekcja malware przez Bluetooth, a relay attack to atak na NFC.",
+      "tags": [
+        "Bluetooth",
+        "weak PIN authentication"
+      ]
+    },
+    {
+      "id": "p10-046",
+      "module": "m10",
+      "lesson": "10.2",
+      "domain": 2,
+      "objective": "2.3",
+      "difficulty": 3,
+      "question": "Badacze ostrzegają przed podatnością, przez którą złośliwe oprogramowanie przechodzi między pobliskimi urządzeniami przez Bluetooth bez parowania i bez akcji użytkownika. Który termin opisuje to zagrożenie?",
+      "options": [
+        "BlueBorne",
+        "Bluejacking",
+        "Bluesnarfing",
+        "Device discovery"
+      ],
+      "correct": 0,
+      "justification": "BlueBorne to przykład infekcji malware przez Bluetooth. Bluejacking i bluesnarfing to inne zagrożenia Bluetooth, a nie infekcje malware. Device discovery to wykrywalność urządzenia przez pobliskie urządzenia, czyli ryzyko, a nie złośliwe oprogramowanie.",
+      "tags": [
+        "BlueBorne",
+        "Bluetooth"
+      ]
+    },
+    {
+      "id": "p10-047",
+      "module": "m10",
+      "lesson": "10.2",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 2,
+      "question": "Firma chce ograniczyć ryzyko ataków przez Bluetooth na telefonach służbowych. Które DWA działania NAJLEPIEJ temu służą? (Wybierz DWIE.)",
+      "options": [
+        "Wyłączenie wykrywalności urządzenia",
+        "Stały PIN 0000 do parowania",
+        "Łączenie tylko po zgodzie na parowanie",
+        "Bluetooth włączony przez całą dobę"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "justification": "Wykrywalność dla pobliskich urządzeń to znany problem Bluetooth, więc jej wyłączenie zmniejsza ekspozycję, a pairing z wymianą kluczy i wymaganą zgodą blokuje nieznane połączenia. Stały PIN 0000 to słabe uwierzytelnianie, które każdy zna, a stale włączony Bluetooth tylko wydłuża czas, w którym telefon jest narażony.",
+      "tags": [
+        "Bluetooth",
+        "pairing",
+        "device discovery"
+      ]
+    },
+    {
+      "id": "p10-048",
+      "module": "m10",
+      "lesson": "10.2",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 1,
+      "question": "Który mechanizm Bluetooth wymaga wymiany kluczy kryptograficznych i zgody użytkownika, zanim nowe urządzenie połączy się z telefonem?",
+      "options": [
+        "Discovery",
+        "Pairing",
+        "Tethering",
+        "Geofencing"
+      ],
+      "correct": 1,
+      "justification": "Pairing to kryptograficzna wymiana kluczy z wymaganą zgodą na połączenie. Discovery to widoczność urządzenia dla innych w pobliżu, sama w sobie ryzykowna. Tethering udostępnia połączenie internetowe. Geofencing to wirtualna granica geograficzna.",
+      "tags": [
+        "pairing",
+        "Bluetooth"
+      ]
+    },
+    {
+      "id": "p10-049",
+      "module": "m10",
+      "lesson": "10.2",
+      "domain": 2,
+      "objective": "2.3",
+      "difficulty": 3,
+      "question": "Jeden przestępca stoi przy ofierze w tramwaju, a wspólnik przy terminalu w sklepie. Ich urządzenia przekazują na żywo komunikację NFC między portfelem ofiary a terminalem. Który atak to opisuje?",
+      "options": [
+        "Skimming",
+        "Bluejacking",
+        "Relay attack",
+        "Signal interference"
+      ],
+      "correct": 2,
+      "justification": "Relay attack przekazuje w czasie rzeczywistym komunikację NFC na większą odległość, przez co terminal uznaje, że portfel jest blisko. Skimming to potajemne odczytanie danych karty, bez przekazywania transakcji do terminala. Bluejacking dotyczy Bluetooth. Signal interference zakłóca komunikację, zamiast ją przekazywać.",
+      "tags": [
+        "NFC",
+        "relay attack"
+      ]
+    },
+    {
+      "id": "p10-050",
+      "module": "m10",
+      "lesson": "10.2",
+      "domain": 2,
+      "objective": "2.3",
+      "difficulty": 2,
+      "question": "Dlaczego bez bezpiecznej aplikacji komunikacja NFC jest narażona na podsłuch i ataki on-path?",
+      "options": [
+        "NFC działa na odległość wielu kilometrów",
+        "NFC zawsze wymaga parowania PIN",
+        "NFC przesyła dane tylko przez GPS",
+        "Standard NFC nie wymaga szyfrowania"
+      ],
+      "correct": 3,
+      "justification": "NFC nie wymaga szyfrowania, dlatego podsłuch i ataki on-path są możliwe, jeśli aplikacja sama nie zabezpiecza danych. NFC ma zasięg kilku centymetrów, a nie kilometrów. Nie wymaga parowania PIN jak stary Bluetooth. Nie korzysta z GPS.",
+      "tags": [
+        "NFC",
+        "eavesdropping"
+      ]
+    },
+    {
+      "id": "p10-051",
+      "module": "m10",
+      "lesson": "10.2",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 2,
+      "question": "Pracownik zgłasza w nocy, że zgubił służbowy telefon z dostępem do poczty i CRM. Co dział IT powinien zrobić NAJPIERW?",
+      "options": [
+        "Zmienić model wdrożenia firmy z COPE na CYOD",
+        "Zdalnie zablokować i wyczyścić go w MDM",
+        "Włączyć geofencing dla aplikacji CRM w firmie",
+        "Poczekać tydzień, czy urządzenie się odnajdzie"
+      ],
+      "correct": 1,
+      "justification": "MDM daje funkcję zdalnej blokady i czyszczenia, która od razu chroni dane na zgubionym urządzeniu. Zmiana modelu wdrożenia to decyzja na przyszłość i nie chroni tego telefonu. Geofencing nie zabezpieczy danych już zapisanych na urządzeniu. Czekanie zostawia dane bez ochrony.",
+      "tags": [
+        "remote wipe",
+        "MDM"
+      ]
+    },
+    {
+      "id": "p10-052",
+      "module": "m10",
+      "lesson": "10.2",
+      "domain": 2,
+      "objective": "2.5",
+      "difficulty": 2,
+      "question": "W zatłoczonym metrze ktoś zbliża ukryty czytnik do kieszeni pasażerów i potajemnie odczytuje dane z ich kart zbliżeniowych. Który atak to opisuje?",
+      "options": [
+        "Relay attack",
+        "Bluesnarfing",
+        "Evil twin",
+        "Skimming"
+      ],
+      "correct": 3,
+      "justification": "Skimming to potajemne odczytanie danych z karty lub urządzenia NFC przez pobliski czytnik. Relay attack przekazuje transakcję na żywo do odległego terminala, a tu dane są tylko zbierane. Bluesnarfing kradnie dane przez Bluetooth. Evil twin to fałszywa sieć Wi-Fi.",
+      "tags": [
+        "NFC",
+        "skimming"
+      ]
+    },
+    {
+      "id": "p10-053",
+      "module": "m10",
+      "lesson": "10.1",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 3,
+      "question": "Firma ma już EDR na wszystkich laptopach. Analitycy chcą teraz w jednej konsoli łączyć zdarzenia z endpointów, poczty, sieci i chmury, by widzieć cały przebieg ataku. Które rozwiązanie NAJLEPIEJ to zapewni?",
+      "options": [
+        "Extended detection and response (XDR)",
+        "Host-based intrusion prevention (HIPS)",
+        "User and entity behavior analytics",
+        "Antywirus z aktualizacją sygnatur"
+      ],
+      "correct": 0,
+      "justification": "XDR rozszerza EDR o dane z wielu warstw, takich jak poczta, sieć i chmura, i koreluje je w jednym miejscu. HIPS chroni pojedynczy host i nie łączy danych z innych źródeł. UEBA analizuje zachowanie użytkowników pod kątem anomalii, a antywirus wykrywa znane zagrożenia po sygnaturach na jednym urządzeniu.",
+      "tags": [
+        "XDR",
+        "EDR"
+      ]
+    },
+    {
+      "id": "p10-054",
+      "module": "m10",
+      "lesson": "10.1",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 1,
+      "question": "Firma dzieli sieć na osobne podsieci dla księgowości, produkcji i gości, a każda z nich ma własne zasady dostępu i kontrole bezpieczeństwa. Jak nazywa się ta technika ochrony?",
+      "options": [
+        "Isolation",
+        "Decommissioning",
+        "Segmentation",
+        "Configuration drift"
+      ],
+      "correct": 2,
+      "justification": "Segmentation to podział systemów na segmenty lub podsieci z odrębnymi kontrolami i uprawnieniami. Isolation odcina pojedyncze urządzenie w sieci, decommissioning to bezpieczne wycofanie sprzętu, a configuration drift to niepożądane odchodzenie ustawień od konfiguracji bazowej.",
+      "tags": [
+        "segmentation"
+      ]
+    },
+    {
+      "id": "p10-055",
+      "module": "m10",
+      "lesson": "10.1",
+      "domain": 2,
+      "objective": "2.3",
+      "difficulty": 2,
+      "question": "Stacje robocze są załatane i zgodne z konfiguracją bazową. Mimo to większość infekcji w ostatnim roku zaczęła się od pracowników, którzy po telefonie od rzekomego helpdesku sami uruchomili przesłany plik. Który wektor powierzchni ataku tu dominuje?",
+      "options": [
+        "Software vulnerabilities",
+        "Social engineering",
+        "Configuration drift",
+        "Weak configuration"
+      ],
+      "correct": 1,
+      "justification": "Social engineering polega na nakłonieniu człowieka do działania na korzyść atakującego, tu do uruchomienia pliku po fałszywym telefonie. Software vulnerabilities i weak configuration odpadają, bo systemy są załatane i zgodne z bazą, a configuration drift oznaczałby odejście ustawień od tej bazy.",
+      "tags": [
+        "social engineering",
+        "attack surface"
+      ]
+    },
+    {
+      "id": "p10-056",
+      "module": "m10",
+      "lesson": "10.1",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 2,
+      "question": "Handlowcy łączą laptopy z hotelowymi sieciami Wi-Fi, w których są też urządzenia innych gości. Firma chce, by każdy laptop sam odrzucał niechciane połączenia przychodzące z tej sieci. Która technika hardeningu NAJLEPIEJ to zapewni?",
+      "options": [
+        "Full disk encryption",
+        "Email encryption",
+        "Application block list",
+        "Host-based firewall"
+      ],
+      "correct": 3,
+      "justification": "Host-based firewall działa na samym laptopie i filtruje ruch przychodzący bez względu na to, w jakiej sieci jest urządzenie. Full disk encryption chroni dane na dysku po kradzieży, email encryption chroni treść wiadomości, a application block list decyduje, które programy można uruchomić, a nie jaki ruch dociera do hosta.",
+      "tags": [
+        "host-based firewall",
+        "hardening"
+      ]
+    },
+    {
+      "id": "p10-057",
+      "module": "m10",
+      "lesson": "10.1",
+      "domain": 4,
+      "objective": "4.4",
+      "difficulty": 2,
+      "question": "Zespół bezpieczeństwa chce zbierać w jednym miejscu logi z agentów EDR, serwerów i zapór, korelować je i dostawać alerty o podejrzanych wzorcach. Które narzędzie NAJLEPIEJ to zapewni?",
+      "options": [
+        "Platforma SIEM",
+        "Moduł SELinux",
+        "Group Policy",
+        "Application allow list"
+      ],
+      "correct": 0,
+      "justification": "SIEM zbiera logi z wielu źródeł, koreluje je i generuje alerty, dlatego jest podstawą monitoringu endpointów obok EDR/XDR. SELinux wymusza mandatory access control w Linuksie, Group Policy centralnie konfiguruje Windows, a allow list decyduje, które aplikacje mogą działać.",
+      "tags": [
+        "SIEM",
+        "monitoring"
+      ]
+    },
+    {
+      "id": "p10-058",
+      "module": "m10",
+      "lesson": "10.2",
+      "domain": 2,
+      "objective": "2.3",
+      "difficulty": 1,
+      "question": "Uczestnicy konferencji dostają na telefony niechciane wiadomości wysyłane przez Bluetooth od nieznanego nadawcy. Żadne dane nie zostały z telefonów pobrane. Jak nazywa się ten atak?",
+      "options": [
+        "Bluesnarfing",
+        "Skimming",
+        "Bluejacking",
+        "BlueBorne"
+      ],
+      "correct": 2,
+      "justification": "Bluejacking to wysyłanie niechcianych wiadomości przez Bluetooth do pobliskich, wykrywalnych urządzeń bez kradzieży danych. Bluesnarfing polega na pobieraniu danych z telefonu, BlueBorne to podatność pozwalająca rozprzestrzeniać malware przez Bluetooth, a skimming to potajemny odczyt kart zbliżeniowych przez NFC.",
+      "tags": [
+        "bluejacking",
+        "Bluetooth"
+      ]
+    },
+    {
+      "id": "p10-059",
+      "module": "m10",
+      "lesson": "10.2",
+      "domain": 4,
+      "objective": "4.1",
+      "difficulty": 2,
+      "question": "Audyt wykazał, że pracownicy w biurze udostępniają laptopom Internet z telefonów służbowych, omijając firmowy proxy i filtr WWW. Co NAJLEPIEJ zamknie tę lukę?",
+      "options": [
+        "Włączyć geofencing dla aplikacji firmowych",
+        "Zablokować tethering i hotspot przez MDM",
+        "Wymusić szyfrowanie danych użytkownika",
+        "Wdrożyć tokenizację w portfelu mobilnym"
+      ],
+      "correct": 1,
+      "justification": "Tethering i hotspot tworzą z telefonu osobne łącze do Internetu poza kontrolą firmowej sieci, a MDM pozwala centralnie te funkcje zablokować. Geofencing ogranicza działanie aplikacji do wyznaczonego obszaru, szyfrowanie chroni dane zapisane na telefonie, a tokenizacja chroni dane karty przy płatnościach.",
+      "tags": [
+        "tethering",
+        "hotspot",
+        "MDM"
+      ]
+    },
+    {
+      "id": "p10-060",
+      "module": "m10",
+      "lesson": "10.2",
+      "domain": 3,
+      "objective": "3.3",
+      "difficulty": 2,
+      "question": "Prosta aplikacja latarki na telefonie służbowym żąda dostępu do lokalizacji w trybie „always”. Co NAJLEPIEJ zrobić zgodnie z zasadami ochrony prywatności?",
+      "options": [
+        "Odmówić aplikacji dostępu do lokalizacji",
+        "Włączyć w telefonie usługę Assisted GPS",
+        "Wyłączyć szyfrowanie danych użytkownika",
+        "Objąć latarkę strefą geofencingu firmy"
+      ],
+      "correct": 0,
+      "justification": "Głównym problemem usług lokalizacji jest prywatność, a użytkownik sam nadaje aplikacji uprawnienie always, while in use albo never. Latarka nie potrzebuje lokalizacji, więc należy wybrać never. Assisted GPS tylko przyspiesza ustalenie pozycji, wyłączenie szyfrowania osłabia ochronę danych, a geofencing nie odbiera aplikacji dostępu do położenia.",
+      "tags": [
+        "location services",
+        "privacy",
+        "least privilege"
+      ]
+    },
+    {
+      "id": "p10-061",
+      "module": "m10",
+      "lesson": "10.2",
+      "domain": 2,
+      "objective": "2.3",
+      "difficulty": 3,
+      "question": "Po konferencji okazało się, że z telefonu pracownika, pozostawionego w trybie wykrywalnym Bluetooth, ktoś pobrał kontakty i kalendarz bez jego wiedzy. Który atak to opisuje?",
+      "options": [
+        "Bluejacking",
+        "Relay attack",
+        "Evil twin",
+        "Bluesnarfing"
+      ],
+      "correct": 3,
+      "justification": "Bluesnarfing to kradzież danych, takich jak kontakty czy kalendarz, przez Bluetooth z wykrywalnego urządzenia. Bluejacking tylko wysyła niechciane wiadomości i niczego nie pobiera, relay attack przekazuje komunikację NFC do odległego terminala, a evil twin to fałszywa sieć Wi-Fi.",
+      "tags": [
+        "bluesnarfing",
+        "Bluetooth"
+      ]
+    },
+    {
+      "id": "p10-062",
+      "module": "m10",
+      "lesson": "10.2",
+      "domain": 3,
+      "objective": "3.2",
+      "difficulty": 3,
+      "question": "Telefony służbowe automatycznie łączą się z zapamiętanymi sieciami Wi-Fi, więc w podróży mogą trafić do evil twin. Firma chce, by ruch do jej systemów pozostał chroniony nawet wtedy. Co NAJLEPIEJ to zapewni?",
+      "options": [
+        "Geofencing dla aplikacji firmowych",
+        "Pełne szyfrowanie danych na telefonie",
+        "Wymuszony VPN dla całego ruchu",
+        "Bluetooth Secure Connections w MDM"
+      ],
+      "correct": 2,
+      "justification": "Wymuszony VPN szyfruje cały ruch z telefonu do firmy, więc operator fałszywej sieci nie odczyta go ani nie zmodyfikuje. Geofencing ogranicza aplikacje do miejsca, ale nie chroni transmisji, szyfrowanie danych na telefonie chroni dane w spoczynku, a Bluetooth Secure Connections dotyczy połączeń Bluetooth, nie Wi-Fi.",
+      "tags": [
+        "VPN",
+        "evil twin"
+      ]
+    }
+  ]
+}

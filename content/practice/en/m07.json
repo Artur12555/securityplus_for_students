@@ -1,0 +1,698 @@
+{
+ "module": "m07",
+ "questions": [
+  {
+   "id": "p07-001",
+   "question": "A new policy requires every server name to include the location, function, and number, for example WAW-WEB-01, and to comply with DNS hostname rules. Which of the following practices is the company implementing?",
+   "options": [
+    "Naming conventions",
+    "Asset classification",
+    "Baseline configuration",
+    "Network rack layout"
+   ],
+   "justification": "Standard naming conventions produce consistent names that contain the asset type and function, an identifier, and the location, in line with hostname and DNS rules. Asset classification is about the value and criticality of an asset. A baseline configuration is a list of required settings, and a network rack layout shows where equipment sits in a rack."
+  },
+  {
+   "id": "p07-002",
+   "question": "A new network administrator needs to quickly understand which IP subnets exist in the company and how each segment is addressed. Which of the following documents would BEST help the administrator?",
+   "options": [
+    "Physical network topology",
+    "Network rack layout",
+    "Logical network topology",
+    "Configuration baseline"
+   ],
+   "justification": "A logical (IP) network topology shows addressing and subnets, which is exactly what the administrator is looking for. A physical network topology shows the physical connections between devices, a network rack layout shows where equipment sits in a rack, and a configuration baseline is a list of required settings, not a network map."
+  },
+  {
+   "id": "p07-003",
+   "question": "An IT equipment warehouse wants to automatically locate laptops on its shelves without scanning each barcode up close. Which of the following solutions would BEST enable this?",
+   "options": [
+    "Network scans",
+    "RFID tags",
+    "MDM agents",
+    "Naming conventions"
+   ],
+   "justification": "RFID tags identify and track physical assets by radio, without line of sight. Network scans see only devices connected to the network, MDM agents manage mobile devices, and naming conventions organize names but do not locate anything."
+  },
+  {
+   "id": "p07-004",
+   "question": "An audit found that nobody is responsible for updating a dozen servers because they have no assigned owner. At which stage of the asset life cycle did the company make a mistake?",
+   "options": [
+    "Planning",
+    "Monitoring",
+    "Disposal",
+    "Assignment"
+   ],
+   "justification": "The assignment (accounting) stage establishes clear responsibility for an asset's security and maintenance, so a missing owner is a failure at this stage. Planning defines the need, budget, and risks, monitoring builds the long-term asset inventory, and disposal removes the asset from service and wipes its data."
+  },
+  {
+   "id": "p07-005",
+   "question": "A systems administrator suspects that employees connect personal devices that are not in the asset inventory to the corporate LAN. Which of the following would BEST detect these devices?",
+   "options": [
+    "RFID tags",
+    "Manual inventory",
+    "Network scanning",
+    "Naming conventions"
+   ],
+   "justification": "Network scanning finds every active device on the network, including devices missing from the inventory, so it exposes unauthorized hardware. RFID tags only work on equipment the company has tagged itself, a manual inventory covers only known assets, and naming conventions organize the names of the company's own hosts but detect nothing."
+  },
+  {
+   "id": "p07-006",
+   "question": "A company needs tools that will collect, store, update, and report information about all configuration items. Which of the following is the company MOST likely looking for?",
+   "options": [
+    "Configuration management system",
+    "Security information and event management",
+    "Mobile Device Management",
+    "Cloud asset discovery"
+   ],
+   "justification": "A configuration management system (CMS) is the set of tools that collect, store, update, and report information about CIs and allow them to be managed. A SIEM correlates security events, MDM manages mobile devices, and cloud asset discovery only finds assets in the cloud."
+  },
+  {
+   "id": "p07-007",
+   "question": "The IT team is determining why the company needs a new storage array, what the budget is, what risks it carries, and what return is expected. Which stage of the asset lifecycle is the team in?",
+   "options": [
+    "Acquisition",
+    "Assignment",
+    "Monitoring",
+    "Planning"
+   ],
+   "justification": "The planning (scoping) stage defines the need, the budget, the risks, and the expected return. Acquisition is the purchase and recording of ownership, assignment gives someone responsibility for the asset, and monitoring is long-term inventory tracking."
+  },
+  {
+   "id": "p07-008",
+   "question": "Before deploying an asset management system, the team decides which assets, data, systems, and dependencies the project will cover. Which of the following BEST describes this activity?",
+   "options": [
+    "Planning",
+    "Scoping",
+    "Procurement",
+    "Classification"
+   ],
+   "justification": "Scoping determines which assets, data, systems, and dependencies to include. Planning answers what outcome to achieve and how to get there. Procurement is buying the asset, and classification is assessing value, sensitivity, or criticality."
+  },
+  {
+   "id": "p07-009",
+   "question": "The purchasing department is comparing two firewalls. The one that is cheaper to buy has higher support, licensing, and power costs over five years. Which of the following concepts BEST captures this comparison?",
+   "options": [
+    "Total cost of ownership",
+    "Mean time between failures",
+    "Recovery point objective",
+    "Asset classification"
+   ],
+   "justification": "When buying an asset, what matters is the total cost of ownership (TCO), which includes all costs over the whole asset lifecycle and not just the price. MTBF is the average time until a failure, RPO is the acceptable amount of data loss, and asset classification assesses the value and sensitivity of an asset."
+  },
+  {
+   "id": "p07-010",
+   "question": "A company labels each server as critical, important, or standard, depending on the value and sensitivity of the data it processes, in order to set protection priorities. Which of the following is the company doing?",
+   "options": [
+    "Asset enumeration",
+    "Data sanitization",
+    "Asset classification",
+    "Capacity planning"
+   ],
+   "justification": "During assignment and accounting, assets are classified by value, sensitivity, or criticality. Asset enumeration is building a list of assets, data sanitization removes data at decommissioning, and capacity planning forecasts the resources that will be needed."
+  },
+  {
+   "id": "p07-011",
+   "question": "Sales representatives work on company smartphones outside the office and almost never connect to the corporate LAN. Which of the following tools would BEST keep an up-to-date inventory of these devices?",
+   "options": [
+    "Network scanning tools",
+    "Mobile Device Management",
+    "Manual inventory",
+    "RFID tags"
+   ],
+   "justification": "MDM manages mobile devices and reports their status wherever they are. Network scanning tools see only devices on the scanned network, a manual inventory cannot keep up with devices in the field, and RFID requires a reader nearby."
+  },
+  {
+   "id": "p07-012",
+   "question": "A company is selling decommissioned laptops. Before the sale, it must remove sensitive data from the drives so that no unauthorized person can read it, but the buyer must receive working hardware. Which of the following data disposal elements does this describe?",
+   "options": [
+    "Destruction",
+    "Certification",
+    "Classification",
+    "Sanitization"
+   ],
+   "justification": "Sanitization removes sensitive information to prevent unauthorized access (wiping, degaussing, encryption), and selling the asset is one decommissioning option. Destruction eliminates the information physically or electronically so it cannot be recovered and is used when the media will not be reused. Certification is the documentation and verification of the disposal, and classification assesses the value and sensitivity of an asset."
+  },
+  {
+   "id": "p07-013",
+   "question": "Drives from a medical records archive must be destroyed, for example by shredding, so that the information cannot be recovered in any way. Which of the following elements of the decommissioning process does this describe?",
+   "options": [
+    "Sanitization",
+    "Certification",
+    "Destruction",
+    "Deduplication"
+   ],
+   "justification": "Destruction eliminates information physically or electronically so that it can no longer be read or recovered. Sanitization removes data but the media can keep working, certification documents the completed process, and deduplication removes redundant copies of data."
+  },
+  {
+   "id": "p07-014",
+   "question": "A company wants to reuse decommissioned HDDs in another department and remove the data with the method recommended for this type of media. Which of the following methods is BEST?",
+   "options": [
+    "Data overwriting",
+    "ATA Secure Erase",
+    "Physical destruction",
+    "Data deduplication"
+   ],
+   "justification": "For HDDs, the recommended method is overwriting, which removes the data while the drive keeps working. ATA Secure Erase is the method recommended for SSDs. Physical destruction prevents the drive from being reused, and data deduplication removes redundant copies of data rather than clearing data before decommissioning."
+  },
+  {
+   "id": "p07-015",
+   "question": "A company runs a full backup on Sunday. On the other days, it wants the nightly backups to be as fast and as small as possible, and it accepts that a restore will need the full backup plus every later backup. Which of the following backup types should the company use on weekdays?",
+   "options": [
+    "Full",
+    "Snapshot",
+    "Differential",
+    "Incremental"
+   ],
+   "justification": "An incremental backup copies only the data changed since the last backup of any type, so each nightly backup is the smallest and fastest, but a restore needs the full backup and the whole chain of incremental backups. A differential backup copies everything since the last full backup, so it grows every day. A full backup copies all data every time, and a snapshot captures the state of a system at a point in time rather than being a type of nightly file backup."
+  },
+  {
+   "id": "p07-016",
+   "question": "Every week, a courier takes backup tapes to a safe in another city. The company is concerned that a lost tape would expose customer data. Which of the following would BEST reduce this risk?",
+   "options": [
+    "More frequent backups",
+    "Backup encryption",
+    "Shorter retention",
+    "Differential backups"
+   ],
+   "justification": "Encrypting the backups makes a lost or stolen tape useless without the key, and encryption is one of the key capabilities of backup solutions. More frequent backups and differential backups only change the schedule and scope of copying, and shorter retention shortens the storage period, but none of them protects the confidentiality of a tape in transit."
+  },
+  {
+   "id": "p07-017",
+   "question": "A file server has a full backup from Sunday. On each following day, the nightly backup includes all changes made since that full backup. On Thursday, the data must be restored. Which of the following backups are needed?",
+   "options": [
+    "Full plus the latest nightly",
+    "Only the latest nightly backup",
+    "Full plus every nightly backup",
+    "Only the Sunday full backup"
+   ],
+   "justification": "This is a differential backup, which copies everything changed since the last full backup, so the full backup and the latest differential backup are enough for a restore. Every nightly backup would be needed with incremental backups, which store only the changes since the previous backup. The latest nightly backup alone lacks the data unchanged since Sunday, and the full backup alone lacks the changes from the following days."
+  },
+  {
+   "id": "p07-018",
+   "question": "Ransomware encrypted the file servers and the backups on a permanently connected NAS. Which of the following would BEST protect the backups during the next attack?",
+   "options": [
+    "More frequent backups to the same NAS",
+    "Snapshots stored on the same volume",
+    "Immutable off-site backups",
+    "Replication to a server in the same domain"
+   ],
+   "justification": "Ransomware often targets backup systems, so backups need to be kept off-site and protected by an immutability policy that the attacker cannot bypass. More frequent backups to the same NAS, snapshots on the same volume, and replication within the same domain would all be encrypted along with production."
+  },
+  {
+   "id": "p07-019",
+   "question": "Once a month, an administrator restores a few randomly selected files from a backup to a test directory and checks their contents. Which of the following types of tests is the administrator performing?",
+   "options": [
+    "Full recovery test",
+    "Partial recovery test",
+    "Disaster recovery simulation",
+    "Failover test"
+   ],
+   "justification": "A partial recovery test verifies the restoration of a selected portion of the data. A full recovery test restores the entire system, a disaster recovery simulation plays out a disaster scenario, and a failover test checks the switchover to a standby system."
+  },
+  {
+   "id": "p07-020",
+   "question": "An administrator proposes dropping offline backups because the data is already replicated in real time to a second data center. Which of the following is the GREATEST risk of this decision?",
+   "options": [
+    "Replication will require a manual failover",
+    "Replication cannot handle virtual machines",
+    "Replication will disable data encryption",
+    "Corrupted data will also reach the replica"
+   ],
+   "justification": "Snapshots, replication, and journaling do not replace backups. A corrupted file system will be faithfully copied, leaving two broken copies. The other options are false: replication does not force a manual failover, VM replication exists, and encryption can be used together with replication."
+  },
+  {
+   "id": "p07-021",
+   "question": "Before installing a risky update, an administrator wants to capture the state of a virtual machine at that moment so it can be quickly reverted if a problem occurs. Which of the following will the administrator use?",
+   "options": [
+    "Journaling",
+    "Database mirroring",
+    "VM snapshot",
+    "Differential backup"
+   ],
+   "justification": "A VM snapshot captures the state of the machine at a given moment and allows a quick rollback to it. Journaling records changes in a separate log, database mirroring maintains a second database, and a differential backup copies changes since the full backup and takes longer."
+  },
+  {
+   "id": "p07-022",
+   "question": "Before a file system changes data, it records each change in a separate log, so it can restore a consistent state after a sudden power loss. Which of the following techniques is this?",
+   "options": [
+    "Journaling",
+    "Snapshot",
+    "Deduplication",
+    "Mirroring"
+   ],
+   "justification": "Journaling records data changes in a separate log. A snapshot is an image of the state at the moment it is taken, deduplication removes redundant data, and mirroring maintains a connected copy of a database or disk."
+  },
+  {
+   "id": "p07-023",
+   "question": "A bank maintains a main transaction database and a connected standby database that continuously receives the same changes and can take over. Which of the following solutions is described?",
+   "options": [
+    "SAN replication",
+    "Journaling",
+    "Synthetic full backup",
+    "Database mirroring"
+   ],
+   "justification": "Database mirroring maintains a primary database and a connected standby database. SAN replication copies data between SAN arrays, journaling records changes in a log, and a synthetic full is a way of building a full backup."
+  },
+  {
+   "id": "p07-024",
+   "question": "A government agency building stands next to a busy street. The security team wants to prevent a speeding car from being driven into the main entrance. Which of the following controls should BEST be implemented?",
+   "options": [
+    "Fencing",
+    "Bollards",
+    "Lighting",
+    "Access badges"
+   ],
+   "justification": "Bollards and barricades stop vehicles from being driven into a building. Fencing restricts pedestrian access but will not stop a speeding car. Lighting improves visibility, and access badges control the entry of people."
+  },
+  {
+   "id": "p07-025",
+   "question": "Employees badge into the server room, but they often hold the door for people walking behind them. The company wants only one person at a time to be able to pass through the entrance. Which of the following controls would BEST achieve this?",
+   "options": [
+    "Access control vestibule",
+    "Video surveillance (CCTV)",
+    "Electronic door lock",
+    "Security lighting"
+   ],
+   "justification": "An access control vestibule (mantrap) is a space between two doors that lets one person through at a time and stops tailgating. Video surveillance only records the person following someone in. An electronic door lock is already in place and the door is still held open, and security lighting improves visibility but stops no one."
+  },
+  {
+   "id": "p07-026",
+   "question": "In an open-plan office, laptops left on desks during the lunch break keep disappearing. Which of the following controls would BEST reduce these thefts?",
+   "options": [
+    "Access badges",
+    "Bollards",
+    "Cable locks",
+    "Motion sensors"
+   ],
+   "justification": "Cable locks secure a laptop to the desk and make it harder to take. Access badges will not stop a person who is already in the office, bollards protect against vehicles, and motion sensors detect movement, but movement is normal in an office."
+  },
+  {
+   "id": "p07-027",
+   "question": "Which of the following terms describes a system of access cards, readers, control panels, and a central network that determines who can enter specific rooms?",
+   "options": [
+    "Configuration management database",
+    "Physical access control system",
+    "Closed-circuit television",
+    "Mobile Device Management"
+   ],
+   "justification": "A physical access control system (PACS) is the hardware and software (cards, readers, panels, central network) that controls access to locations in a building. A CMDB stores information about IT assets, CCTV is video surveillance, and MDM manages mobile devices."
+  },
+  {
+   "id": "p07-028",
+   "question": "A disk has disappeared from the server room. The badge reader logs show that a manager's badge was used at 10:14 p.m., but the manager says they were at home at that time. Which of the following data sources would BEST confirm who actually entered?",
+   "options": [
+    "Firewall logs",
+    "Vulnerability scan results",
+    "DNS server logs",
+    "CCTV camera footage"
+   ],
+   "justification": "Camera recordings (surveillance footage) show the person at the door and reveal whether someone else used the manager's badge. Firewall and DNS server logs record network traffic, not entry to rooms, and vulnerability scan results describe system weaknesses, not people in the building."
+  },
+  {
+   "id": "p07-029",
+   "question": "A physical access control system records who opened the archive door and at what time so that it can be reviewed later. Which of the following AAA elements does this function provide?",
+   "options": [
+    "Authentication",
+    "Authorization",
+    "Accounting",
+    "Non-repudiation"
+   ],
+   "justification": "Physical controls are based on AAA, and recording who opened a door and when is accounting, which makes actions traceable. Authentication confirms the identity of the person at the reader, and authorization decides whether that person may enter. Non-repudiation means an action cannot be denied and is usually provided by a digital signature, not by an entry log alone."
+  },
+  {
+   "id": "p07-030",
+   "question": "Laboratory employees lend each other their access badges, so the entry log does not show who was actually inside. Which of the following lock types would BEST solve this problem?",
+   "options": [
+    "Biometric lock",
+    "Physical key lock",
+    "Cable lock",
+    "Electronic keypad lock"
+   ],
+   "justification": "A biometric lock ties entry to a physical trait of a specific person, which cannot be lent like a badge. A physical key lock and an electronic keypad lock can also be bypassed by handing the key or code to someone else, and a cable lock secures equipment to a desk and does not control entry at all."
+  },
+  {
+   "id": "p07-031",
+   "question": "An employee lost the key to the room that holds HR records. Replacing the lock cylinder and the keys for the whole department will take a week. Which of the following would BEST allow a lost access credential to be revoked immediately in the future?",
+   "options": [
+    "A stronger mechanical lock",
+    "Additional hallway lighting",
+    "A camera above the room door",
+    "An electronic badge lock"
+   ],
+   "justification": "An electronic lock lets the lost badge be blocked in the system immediately, without replacing the cylinder and everyone else's keys. A stronger mechanical lock is harder to force, but the lost key still opens it. A camera and lighting help detect and deter an intruder, but they do not revoke the key."
+  },
+  {
+   "id": "p07-032",
+   "question": "A company has a large site with warehouses, and random people walk onto it across unfenced fields. Which of the following controls would BEST mark the site boundary and delay intruders?",
+   "options": [
+    "Bollards",
+    "Fencing",
+    "Cable locks",
+    "Access control vestibule"
+   ],
+   "justification": "Fencing marks the site boundary, deters casual trespassers, and delays an intruder. Bollards stop vehicles, but a pedestrian can walk between them. Cable locks secure individual pieces of equipment, and an access control vestibule controls a single building entrance, not the whole site."
+  },
+  {
+   "id": "p07-033",
+   "question": "Which of the following physical controls protect a data center PRIMARILY against environmental failures rather than against intruders? Select TWO.",
+   "options": [
+    "Backup power",
+    "Smart cards",
+    "Fire suppression",
+    "Motion sensors"
+   ],
+   "justification": "Examples of physical controls include backup power, redundant cooling, and fire suppression, which protect equipment availability during a power failure or a fire. Smart cards are used for controlling access by people, and motion sensors are used for detecting intruders."
+  },
+  {
+   "id": "p07-034",
+   "question": "Couriers and visitors come to an office building's reception desk every day. The company needs a control that checks a visitor's ID, judges unusual situations, and escorts the visitor to the right office. Which of the following controls would BEST provide this?",
+   "options": [
+    "Security guard",
+    "Video surveillance",
+    "Motion sensor",
+    "Access badge reader"
+   ],
+   "justification": "A security guard is the only one of these controls that can check identity, judge an unusual situation, and make a decision, such as escorting a visitor. Video surveillance only records images, a motion sensor detects movement, and an access badge reader admits people with a badge, which visitors do not have."
+  },
+  {
+   "id": "p07-035",
+   "question": "A drive manufacturer states that its model runs for an average of 1.2 million hours before a failure occurs. Which of the following metrics is described?",
+   "options": [
+    "MTTR",
+    "RTO",
+    "MTBF",
+    "RPO"
+   ],
+   "justification": "MTBF (mean time between failures) is the average time until a failure occurs. MTTR is the average time to repair, RTO is the maximum acceptable time to restore, and RPO is the maximum acceptable data loss."
+  },
+  {
+   "id": "p07-036",
+   "question": "A company starts keeping spare power supplies and drives in the server room so that technicians can avoid waiting days for a delivery after a failure. Which of the following metrics is the company trying to improve?",
+   "options": [
+    "MTBF",
+    "MTTR",
+    "RPO",
+    "SLA"
+   ],
+   "justification": "MTTR (mean time to repair) is the average repair time, and keeping parts on site shortens it. MTBF depends on hardware reliability, not on a parts stockpile, RPO concerns data loss, and an SLA is a service level agreement, not a repair metric."
+  },
+  {
+   "id": "p07-037",
+   "question": "Management decides that after a failure the payment system must be running again within two hours at the latest. Which of the following parameters has just been defined?",
+   "options": [
+    "RPO",
+    "MTTR",
+    "MTBF",
+    "RTO"
+   ],
+   "justification": "RTO is the maximum acceptable time to restore systems. RPO concerns the amount of data that can be lost, MTTR is the actual average repair time rather than a business target, and MTBF is the average time between failures."
+  },
+  {
+   "id": "p07-038",
+   "question": "A backup policy requires that backups cannot be changed or deleted before the retention period expires, even from an administrator account. Which of the following policy elements does this describe?",
+   "options": [
+    "Retention",
+    "Scope",
+    "Immutability",
+    "Restoration testing"
+   ],
+   "justification": "Immutability means that backups cannot be modified or deleted. Retention defines how long backups are kept, scope defines what is backed up, and restoration testing checks whether data can actually be restored from them."
+  },
+  {
+   "id": "p07-039",
+   "question": "A company is starting to prepare a continuity of operations (COOP) plan. Which of the following should the company do FIRST?",
+   "options": [
+    "Identify the critical business functions",
+    "Buy a backup generator for the server room",
+    "Lease a hot site from a cloud provider",
+    "Run a failover test of the server cluster"
+   ],
+   "justification": "A COOP plan starts by identifying the critical business functions, and then priorities and the required resources are set. The generator, the hot site, and the failover test are decisions and tests that follow from this analysis, so they are later steps."
+  },
+  {
+   "id": "p07-040",
+   "question": "A plan covers not only restoring IT systems but also the supply chain, employee safety, legal compliance, and reputation management. Which of the following concepts describes this scope?",
+   "options": [
+    "Disaster recovery",
+    "High availability",
+    "Capacity planning",
+    "Business continuity"
+   ],
+   "justification": "Business continuity (BC) concerns the resilience and recovery of the entire organization, including the supply chain, people, compliance, and reputation. Disaster recovery focuses on restoring systems, high availability on system uptime, and capacity planning on forecasting resources."
+  },
+  {
+   "id": "p07-041",
+   "question": "A team is planning resources for the next year by comparing the performance and load of its environment with the results of similar companies in the industry. Which of the following methods is the team using?",
+   "options": [
+    "Trend analysis",
+    "Benchmarking",
+    "Simulation modeling",
+    "Load testing"
+   ],
+   "justification": "Benchmarking is a comparison against a point of reference, such as other companies. Trend analysis forecasts from historical data, simulation modeling builds a model of scenarios, and load testing puts a test load on a system."
+  },
+  {
+   "id": "p07-042",
+   "question": "Only one administrator knows how to operate the backup system. Which of the following actions would BEST reduce this people risk?",
+   "options": [
+    "Cross-training",
+    "Remote work plans",
+    "Vendor diversity",
+    "Load testing"
+   ],
+   "justification": "Cross-training reduces people risk because more staff then know the critical systems. Remote work plans cover working from home, vendor diversity covers using different technology suppliers, and load testing covers system performance."
+  },
+  {
+   "id": "p07-043",
+   "question": "A company spreads its applications, backups, and data across two cloud providers. The board asks what resilience benefit this strategy provides. Which of the following is the BEST answer?",
+   "options": [
+    "No need to perform failover tests",
+    "A single shared permission model in both clouds",
+    "A lower risk of a single point of failure",
+    "The option to drop offline backups"
+   ],
+   "justification": "A multi-cloud strategy lowers the risk of a single point of failure and increases resilience and availability because applications, backups, and data are spread across providers. It does not remove the need for failover tests or offline backups, because replication does not replace backups. It also does not provide a shared permission model, and instead lets the company use the different security features of each provider."
+  },
+  {
+   "id": "p07-044",
+   "question": "A service provider reports to the board how closely its systems come to providing data availability 100% of the time while maintaining high performance. Which of the following does this report measure?",
+   "options": [
+    "Fault tolerance",
+    "High availability",
+    "Mean time to repair",
+    "Business continuity"
+   ],
+   "justification": "High availability measures how closely systems come to providing data availability 100% of the time with high performance. Fault tolerance is one of the characteristics that supports HA, not the measure itself. MTTR is the average time to repair, and business continuity concerns the resilience and recovery of the entire organization."
+  },
+  {
+   "id": "p07-045",
+   "question": "During an HA test, a cluster node was shut down. The failover worked, but the on-call engineer received no notification. Which of the following testing areas detected the problem?",
+   "options": [
+    "Load testing",
+    "Parallel processing test",
+    "Tabletop exercise",
+    "Testing monitoring systems"
+   ],
+   "justification": "Testing monitoring systems verifies that alerts and notifications are actually delivered. Load testing checks performance under load, a parallel processing test compares the standby system with the primary one, and a tabletop exercise is a discussion that does not shut down any systems."
+  },
+  {
+   "id": "p07-046",
+   "question": "A cluster has five active nodes and one standby node that can take over the work of any of them. Which of the following configurations is this?",
+   "options": [
+    "N+M cluster",
+    "Active/Active",
+    "N+1 cluster",
+    "Application cluster"
+   ],
+   "justification": "N+1 means N active nodes and one standby node. N+M has several standby nodes, Active/Active means all nodes handle traffic with no reserve, and application clustering refers to clustering at the application level."
+  },
+  {
+   "id": "p07-047",
+   "question": "Both cluster nodes handle client traffic at the same time, and when one fails, the other takes over the entire load. Which of the following configurations is this?",
+   "options": [
+    "Active/Active",
+    "Active/Passive",
+    "N+M",
+    "N+1"
+   ],
+   "justification": "In Active/Active, all nodes work at the same time and share the load. In Active/Passive, one node sits idle until the other fails, and N+1 and N+M are configurations with standby nodes held in reserve."
+  },
+  {
+   "id": "p07-048",
+   "question": "An administrator wants to remotely check the power draw of individual outlets in a rack and restart selected devices by switching an outlet off. Which of the following does the administrator need?",
+   "options": [
+    "Surge protector",
+    "Dual power supply",
+    "Generator",
+    "Managed PDU"
+   ],
+   "justification": "A managed PDU allows power outlets to be monitored and controlled remotely. A surge protector protects against power surges, a dual power supply gives a server two power supplies, and a generator provides power during a long utility outage."
+  },
+  {
+   "id": "p07-049",
+   "question": "Which of the following solutions provide power to a server room when utility power is completely lost? Select TWO.",
+   "options": [
+    "Surge protector",
+    "UPS with batteries",
+    "Managed PDU in the rack",
+    "Diesel generator"
+   ],
+   "justification": "A UPS keeps power running from its batteries, and a generator produces electricity during a longer outage. A surge protector only suppresses surges, and a managed PDU distributes and monitors power but does not generate it."
+  },
+  {
+   "id": "p07-050",
+   "question": "A company uses a firewall from one manufacturer at the network edge and a firewall from a different manufacturer behind it, so that a single vulnerability cannot be used to bypass both layers. Which of the following strategies is the company using?",
+   "options": [
+    "Active/Active clustering",
+    "Vendor diversity",
+    "Synthetic full backup",
+    "Capacity planning"
+   ],
+   "justification": "Vendor diversity supports defense in depth because a vulnerability in one manufacturer's product does not affect the other. Active/Active clustering is a way of distributing load, a synthetic full is a backup type, and capacity planning concerns future resource needs."
+  },
+  {
+   "id": "p07-051",
+   "question": "A team builds an isolated network of several fake servers and workstations that imitate the production environment and record the attacker's actions. Which of the following BEST describes this?",
+   "options": [
+    "Honeynet",
+    "Honeypot",
+    "Honeyfile",
+    "DNS sinkhole"
+   ],
+   "justification": "A honeynet is a network of multiple decoys. A honeypot is a single fake system, a honeyfile is a fake file, and a DNS sinkhole redirects queries for malicious domains."
+  },
+  {
+   "id": "p07-052",
+   "question": "A document named admin_passwords.xlsx has been placed on a network share, and nobody should ever open it. Each time it is opened, an alert is raised in the SOC. Which of the following mechanisms is described?",
+   "options": [
+    "Honeypot",
+    "Honeynet",
+    "Honeyfile",
+    "Fake telemetry"
+   ],
+   "justification": "A honeyfile is a fake file used as bait, and opening it signals unauthorized access. A honeypot is an entire fake system posing as an attack target, a honeynet is a network of such decoys, and fake telemetry is false telemetry data that misleads the attacker."
+  },
+  {
+   "id": "p07-053",
+   "question": "On a web server, the team creates the directories /backup_old and /admin_test, which the application never uses. Any request for them raises an alert because an authorized user has no reason to look there. Which of the following disruption strategies is the team using?",
+   "options": [
+    "Fake DNS entries",
+    "Fake directories",
+    "DNS sinkhole",
+    "Fake telemetry"
+   ],
+   "justification": "Fake directories on a web server are one of the disruption strategies used in deception technologies. No authorized user accesses them, so any visit reveals reconnaissance by an attacker. Fake DNS entries are false DNS records, fake telemetry is false telemetry data, and a DNS sinkhole concerns DNS traffic rather than web server content."
+  },
+  {
+   "id": "p07-054",
+   "question": "A company runs a standby payroll system alongside the main one and processes the same data on both to compare results without interrupting production. Which of the following resilience tests does this describe?",
+   "options": [
+    "Failover test",
+    "Tabletop exercise",
+    "Performance load testing",
+    "Parallel processing test"
+   ],
+   "justification": "A parallel processing test runs the standby system in parallel with the primary system on the same data. A failover test switches operations to the standby system, a tabletop exercise discusses a scenario without running systems, and load testing checks performance under load."
+  },
+  {
+   "id": "p07-055",
+   "question": "A customer does not want to rely solely on the vendor's internal resilience tests and demands an assessment performed by an independent external party. Which of the following would BEST meet this demand?",
+   "options": [
+    "Tabletop exercise",
+    "Failover test",
+    "SOC 2 audit report",
+    "Parallel processing test"
+   ],
+   "justification": "Third-party evaluations, such as ISO 22301, PCI DSS, and SOC 2, are assessments performed by an external party that complement an organization's own resilience testing. A tabletop exercise, a failover test, and a parallel processing test are tests that the organization runs itself."
+  },
+  {
+   "id": "p07-056",
+   "question": "A technician at a remote data center must replace a faulty switch and needs to know at which height in the rack it is mounted and which devices are next to it. Which of the following documents would BEST help the technician?",
+   "options": [
+    "Network rack layout",
+    "Logical network topology",
+    "Baseline configuration",
+    "Naming conventions"
+   ],
+   "justification": "A network rack layout shows the physical placement of devices in a rack, which is exactly where the switch sits and what is next to it. A logical network topology describes IP addressing and subnets, not the location of hardware. A baseline configuration is a list of settings for a device, and naming conventions are rules for naming hosts."
+  },
+  {
+   "id": "p07-057",
+   "question": "A company archive holds old magnetic tapes with customer data. Before handing the media over for disposal, the company wants to permanently erase the data with a strong magnetic field. Which of the following sanitization methods did the company choose?",
+   "options": [
+    "ATA Secure Erase",
+    "Degaussing",
+    "Data overwriting",
+    "Encryption"
+   ],
+   "justification": "Degaussing erases data from magnetic media with a strong magnetic field and is one of the sanitization types. ATA Secure Erase is the method recommended for SSDs, and data overwriting replaces data with new patterns without using a magnetic field. Encryption protects data with cryptography and does not use a magnetic field either."
+  },
+  {
+   "id": "p07-058",
+   "question": "A company keeps all customer data indefinitely, just in case. An auditor points out that storage costs are growing, along with the risk of violating GDPR. Which of the following should the company do FIRST?",
+   "options": [
+    "Move the data to off-site backups",
+    "Enable data deduplication",
+    "Encrypt all of the old data",
+    "Define data retention periods"
+   ],
+   "justification": "Data retention periods should optimize storage while complying with internal policies and regulations such as GDPR. Only once they are set does the company know which data must be securely destroyed. Moving data to off-site backups, deduplication, and encryption do not change the fact that the data is kept longer than the law allows."
+  },
+  {
+   "id": "p07-059",
+   "question": "Cars are being broken into in a company's unlit parking lot, and the camera footage at night is too dark to identify anyone. Which of the following controls would BEST address both problems?",
+   "options": [
+    "Bollards",
+    "Fencing",
+    "Lighting",
+    "Access badges"
+   ],
+   "justification": "Lighting deters intruders, who prefer to operate in the dark, and improves the quality of camera images. Bollards protect a building from vehicles, and fencing limits entry to the site, but neither improves footage at night. Access badges control entry to the building, not the security of the parking lot."
+  },
+  {
+   "id": "p07-060",
+   "question": "An intruder found an employee's lost access badge in the parking lot and used it to enter the office building during working hours. Which of the following physical threat vectors did the intruder exploit?",
+   "options": [
+    "Lock and key",
+    "Access passes",
+    "Access vestibule",
+    "Watering hole"
+   ],
+   "justification": "Access passes, such as badges and passes, are a physical threat vector: a lost or stolen badge opens the door for anyone who holds it. Lock and key refers to traditional locks and keys, an access vestibule is a space between two doors, and a watering hole is an attack through a website the victims visit."
+  },
+  {
+   "id": "p07-061",
+   "question": "After a theft in a warehouse, security staff review the camera recordings to find out who removed the goods and when. Which of the following control types do the cameras provide in this case?",
+   "options": [
+    "Preventive",
+    "Corrective",
+    "Compensating",
+    "Detective"
+   ],
+   "justification": "Cameras whose recordings are reviewed after an event are a detective control: they help detect and identify an incident. A preventive control stops an event before it happens, like a lock. A corrective control fixes the consequences, like restoring from a backup, and a compensating control replaces a control that cannot be implemented."
+  },
+  {
+   "id": "p07-062",
+   "question": "A company wants a backup location in case of a disaster, at the lowest possible cost. It accepts that after a disaster, equipment will have to be delivered and configured before work resumes, which will take weeks. Which of the following should the company choose?",
+   "options": [
+    "Hot site",
+    "Warm site",
+    "Cold site",
+    "N+1 cluster"
+   ],
+   "justification": "A cold site is the cheapest backup location: a space with power and cooling but no ready equipment or data, so it takes the longest to bring online. A hot site is fully equipped and ready almost immediately, and a warm site has some equipment and allows work to resume within hours or days. An N+1 cluster provides node redundancy within one location and is not a backup site."
+  },
+  {
+   "id": "p07-063",
+   "question": "Several company workstations are infected with malware that tries to connect to the domain of a C2 server. The team wants the company DNS server to answer queries for this domain with the address of a controlled internal server that logs the connection attempts. Which of the following techniques would BEST achieve this?",
+   "options": [
+    "DNS sinkhole",
+    "Honeytoken",
+    "Fake telemetry",
+    "Honeynet"
+   ],
+   "justification": "A DNS sinkhole redirects queries for a malicious domain to an address controlled by the defenders, which cuts the malware off from C2 and helps identify infected hosts. A honeytoken is fake data whose use reveals an attacker, and fake telemetry is fabricated data that misleads an attacker about the state of the environment. A honeynet is a network of decoy systems and does not change the DNS answers given to company workstations."
+  }
+ ]
+}

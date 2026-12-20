@@ -1,0 +1,698 @@
+{
+ "module": "m04",
+ "questions": [
+  {
+   "id": "p04-001",
+   "question": "A firewall drops all traffic from the guest subnet to the accounting servers, regardless of who is using the computer. Which of the following access control models describes this mechanism?",
+   "options": [
+    "Discretionary Access Control",
+    "Rule-based access control",
+    "Role-Based Access Control",
+    "Mandatory Access Control"
+   ],
+   "justification": "In rule-based access control, the system sets the rules, and the control does not have to depend on the user's identity. A firewall ACL is a typical example. Discretionary Access Control (DAC) leaves the decision to the resource owner. Role-Based Access Control (RBAC) needs roles assigned to users, and Mandatory Access Control (MAC) compares labels with clearances, so both look at the subject."
+  },
+  {
+   "id": "p04-002",
+   "question": "A policy in Entra ID requires additional MFA when an employee signs in from a country where the employee has never signed in before. Which of the following BEST describes this mechanism?",
+   "options": [
+    "Time-of-day restriction",
+    "Discretionary access control",
+    "Conditional access",
+    "Authorization creep"
+   ],
+   "justification": "Conditional access evaluates conditions at every sign-in and, depending on them, can require MFA, as Entra ID does here. A time-of-day restriction concerns sign-in hours, not the country. DAC is a model based on the resource owner, and authorization creep is the buildup of permissions as roles change."
+  },
+  {
+   "id": "p04-003",
+   "question": "A bank wants the system to verify the user throughout the entire online banking session, not only at sign-in. Which of the following concepts describes this?",
+   "options": [
+    "Just-in-Time access",
+    "Time-of-day restriction",
+    "Discretionary access control",
+    "Continual authentication"
+   ],
+   "justification": "Continual authentication means verification continues for the whole session, and together with conditional access it belongs to rule-based access control. Just-in-Time access is about granting privileged permissions temporarily. A time-of-day restriction limits sign-in hours, and DAC describes who decides on permissions."
+  },
+  {
+   "id": "p04-004",
+   "question": "On an NTFS file server, the creator of a document is its owner and decides who gets access to it. Which of the following risks is MOST characteristic of this model?",
+   "options": [
+    "A user cannot share their own file with a coworker",
+    "A compromised privileged account can change any permission",
+    "Every access requires a label to match a clearance level",
+    "Access is decided only by the time of day and the location"
+   ],
+   "justification": "The model described is DAC. Its weakness is exposure to the compromise of privileged accounts, which can change any permission. Being unable to share a file and comparing labels with clearances are features of MAC. Decisions based on time of day and location are time restrictions and ABAC, not DAC."
+  },
+  {
+   "id": "p04-005",
+   "question": "An architect is designing RBAC for a company that already uses security groups in AD. Which of the following statements about groups and roles is correct?",
+   "options": [
+    "Groups can be mapped to roles, although they are not identical",
+    "In RBAC, a group and a role are always exactly the same concept",
+    "By definition, RBAC cannot make use of security groups at all",
+    "In RBAC, the owner of each file assigns roles one file at a time"
+   ],
+   "justification": "In RBAC, security groups can be mapped to roles, but roles and groups are not identical, because purely role-based permission systems also exist. RBAC can use groups without treating them as roles. Assigning access by the file owner is a feature of DAC, and RBAC is nondiscretionary."
+  },
+  {
+   "id": "p04-006",
+   "question": "An architect is comparing RBAC and ABAC for a new application. Which of the following BEST distinguishes ABAC from RBAC?",
+   "options": [
+    "It grants permissions based only on the role",
+    "It lets the file owner grant access rights",
+    "It compares an object label with a clearance",
+    "It combines subject, object, and context attributes"
+   ],
+   "justification": "In ABAC, the decision is based on a combination of subject, object, and context attributes or system-wide attributes. Permissions derived from the role alone are RBAC. Granting rights by the file owner is DAC, and labels with clearances are MAC."
+  },
+  {
+   "id": "p04-007",
+   "question": "An administrator manages one hundred files and one hundred users, and every account has its own ACL entries. Which of the following would BEST organize this in line with RBAC?",
+   "options": [
+    "Grant rights to groups and add accounts to them",
+    "Grant rights to each account separately in the ACL",
+    "Hand access decisions over to the data owners",
+    "Create a single shared account for the department"
+   ],
+   "justification": "In RBAC, permissions are granted to security groups and accounts are assigned to the right groups, because granting rights to individual accounts does not scale. Separate entries for each account are exactly the problem in this scenario. Handing decisions to owners is DAC, and a shared account destroys accountability."
+  },
+  {
+   "id": "p04-008",
+   "question": "A contractor can sign in to a system only Monday through Friday between 8 a.m. and 4 p.m. Which of the following types of restriction has been applied?",
+   "options": [
+    "Session duration restriction",
+    "Impossible travel time",
+    "Time-of-day restriction",
+    "Location-based policy"
+   ],
+   "justification": "A time-of-day restriction allows sign-in only during specific hours. Duration is about a session or permission expiring after a set time. Impossible travel time detects sign-ins from distant places within a short interval, and a location-based policy restricts the place, not the hours."
+  },
+  {
+   "id": "p04-009",
+   "question": "A company is introducing Just-in-Time (JIT) access for administrators. Which of the following benefits does this change provide? Select TWO.",
+   "options": [
+    "Reduced attack surface",
+    "No need to authenticate",
+    "Improved accountability",
+    "Standing admin privileges"
+   ],
+   "justification": "JIT provides two benefits: a smaller attack surface and better accountability, because every elevation is approved by someone and logged by the system. JIT does not remove authentication and actually requires it at elevation. Standing administrator privileges are the exact opposite of JIT."
+  },
+  {
+   "id": "p04-010",
+   "question": "A Windows user installs a driver, and the system displays a window asking for administrator credentials. Which of the following mechanisms does this?",
+   "options": [
+    "Group Policy Object (GPO)",
+    "Pluggable Authentication Modules",
+    "User Account Control (UAC)",
+    "Key Distribution Center (KDC)"
+   ],
+   "justification": "UAC is an example of JIT: for certain actions, Windows prompts for administrator credentials. A GPO delivers configuration settings from AD. Pluggable Authentication Modules are authentication modules in Linux, and a KDC issues Kerberos tickets."
+  },
+  {
+   "id": "p04-011",
+   "question": "An administrator session in a management console expires automatically 30 minutes after sign-in, regardless of the time of day or the sign-in location. Which of the following types of restriction has been applied?",
+   "options": [
+    "Time-of-day restriction",
+    "Impossible travel time",
+    "Continual authentication",
+    "Duration restriction"
+   ],
+   "justification": "Duration is one of the time-based restrictions and limits how long a session or permission lasts. A time-of-day restriction defines the hours when sign-in is allowed, and impossible travel time detects sign-ins from distant places within a short interval. Continual authentication verifies the user throughout the session rather than ending it after a set time."
+  },
+  {
+   "id": "p04-012",
+   "question": "Which of the following protocols are directory services, including the hierarchical account database of Active Directory, typically based on?",
+   "options": [
+    "Kerberos",
+    "SAML",
+    "OAuth",
+    "LDAP"
+   ],
+   "justification": "Directory services, including Active Directory, most often rely on the Lightweight Directory Access Protocol (LDAP). Kerberos is used for network sign-in and SSO in the domain, and SAML and OAuth are federation standards."
+  },
+  {
+   "id": "p04-013",
+   "question": "An administrator wants to link a separate GPO to the HR department computers and delegate management of that department's accounts to a local administrator. Which of the following AD objects should the administrator create?",
+   "options": [
+    "Global security group",
+    "Organizational Unit",
+    "Forest",
+    "Member server"
+   ],
+   "justification": "Among AD components, an OU is the unit that divides and organizes resources within a domain. GPOs are applied in order at the local, site, domain, and OU levels, and AD allows parts of the database to be delegated for management. A security group is used to grant permissions to resources, a forest is a collection of domain trees, and a member server is a server without a copy of the AD database."
+  },
+  {
+   "id": "p04-014",
+   "question": "An attacker has compromised an account that can edit a GPO linked to the entire domain. Which of the following is the GREATEST risk in this situation?",
+   "options": [
+    "Pushing a malicious task to every computer",
+    "Reading one user's browsing history",
+    "Changing the password of this workstation's local account only",
+    "Breaking one workstation's connection to the DNS server"
+   ],
+   "justification": "Group Policy enforces configuration centrally on every computer, so anyone who can edit a domain GPO can push malicious settings or a task, such as ransomware, to all of them. That is why the right to edit a GPO is treated as privileged access. One person's browsing history, the password of one local account and one workstation's DNS connection are far narrower impacts than control over the configuration of the whole domain."
+  },
+  {
+   "id": "p04-015",
+   "question": "An attacker has stolen a backup of a domain controller. Which of the following explains why the security team treats this as a critical incident?",
+   "options": [
+    "The backup contains only local GPO settings",
+    "The backup holds the local admin password",
+    "The backup holds account and security data",
+    "The backup contains web browsing history"
+   ],
+   "justification": "A domain controller stores a copy of the Active Directory database, the hierarchical database of user accounts and security information. Stealing a DC backup therefore gives access to the data of every account in the domain. Local GPO settings, the password of one local administrator, or browsing history do not reflect the scale of the problem."
+  },
+  {
+   "id": "p04-016",
+   "question": "The HR manager only needs to reset passwords for employees in the HR department. The domain administrator wants to allow this in line with the principle of least privilege. Which of the following should the administrator do?",
+   "options": [
+    "Delegate password resets only in the HR department OU",
+    "Add the manager's account to the Domain Admins group",
+    "Give the manager the domain administrator password",
+    "Grant full control over the entire HR department OU"
+   ],
+   "justification": "AD allows portions of the database to be delegated for management, and least privilege means granting only what is needed, which is password resets in the HR department OU. The Domain Admins group and the domain administrator password both give control over the whole domain. Full control over the OU also exceeds the need, because it allows, for example, deleting accounts and changing permissions."
+  },
+  {
+   "id": "p04-017",
+   "question": "A company has 2,000 Windows workstations in an AD domain. It wants all of them to have the same hardened set of settings that matches a benchmark, and any local changes made by users to be overwritten by that baseline over time. Which of the following BEST achieves this?",
+   "options": [
+    "Group Policy linked to the workstations OU",
+    "A configuration guide sent to every user",
+    "Security-enhanced Linux (SELinux) on the workstations",
+    "Replication of changes between domain controllers"
+   ],
+   "justification": "Group Policy is the centralized configuration management feature of AD: each computer receives its settings from a GPO and reapplies them, so local deviations return to the baseline. A guide for users enforces nothing. SELinux is an access control mechanism for Linux, not Windows, and replication copies AD database changes between domain controllers without configuring workstations."
+  },
+  {
+   "id": "p04-018",
+   "question": "An administrator wants a network drive mapping to follow an employee on every computer the employee signs in to. Which of the following GPO setting categories should the administrator use?",
+   "options": [
+    "Computer configuration",
+    "Local security policy",
+    "User configuration",
+    "Site-level policy"
+   ],
+   "justification": "GPOs have two categories of settings: Computer and User. A setting that must follow the person regardless of the machine goes in the User section. Computer configuration applies to the computer itself regardless of the user. Local policy applies only on one machine, and the site level is a linking point, not a settings category."
+  },
+  {
+   "id": "p04-019",
+   "question": "An administrator wants to enforce Windows Firewall settings and software installation restrictions on all workstations in the domain at the same time. Which of the following would BEST accomplish this?",
+   "options": [
+    "Workstation local policy",
+    "Workstation security group",
+    "Group Policy Object",
+    "Domain controller replication"
+   ],
+   "justification": "Group Policy provides central management of system, application, and user settings in AD, and typical uses include Windows Firewall settings and software installation restrictions. Local policy would have to be set on each workstation separately. A security group is used to grant permissions, and replication only copies changes between domain controllers."
+  },
+  {
+   "id": "p04-020",
+   "question": "A new sign-in mechanism rejects employees so often that the help desk receives hundreds of tickets a day. Which of the following authentication design requirements is NOT being met?",
+   "options": [
+    "Availability",
+    "Confidentiality",
+    "Integrity",
+    "Non-repudiation"
+   ],
+   "justification": "Authentication design is tied to the CIA triad, and availability means the mechanism does not cause excessive delays or usability problems. Confidentiality concerns protecting credentials, and integrity means an attacker cannot bypass the mechanism. Non-repudiation is not one of these three requirements."
+  },
+  {
+   "id": "p04-021",
+   "question": "A company wants password hashes stolen from its systems to be as hard as possible to crack by brute force. Which of the following password policy changes BEST achieves this?",
+   "options": [
+    "Forced password change every 30 days",
+    "Mandatory password hints",
+    "Remembering the last five passwords",
+    "Minimum password length of 15 characters"
+   ],
+   "justification": "Length is the most important best practice, because each additional character multiplies the number of combinations a brute force attack must try. A forced change every 30 days does not make an already stolen hash harder to crack. Hints make the password easier to guess, and password history only blocks reuse of old passwords."
+  },
+  {
+   "id": "p04-022",
+   "question": "When forced to change their passwords, users enter passwords they used a few months earlier. Which of the following password policy elements would BEST prevent this?",
+   "options": [
+    "Password expiration",
+    "Password history",
+    "Password complexity",
+    "Password length"
+   ],
+   "justification": "Reuse and history is one of the password best practices: password history blocks the reuse of earlier passwords. Password expiration only forces a change but does not check whether the new password was used before. Complexity and length affect password strength, not reuse."
+  },
+  {
+   "id": "p04-023",
+   "question": "An employee uses the same password on many websites because the employee cannot remember many long passwords. Which of the following would BEST solve this problem?",
+   "options": [
+    "A password manager that generates a password for each site",
+    "Password hints that each user sets up for their own account",
+    "A forced password change every 30 days on every website",
+    "One very long password used for all websites and services"
+   ],
+   "justification": "A password manager offers per-site password generation and allows longer and more random passwords than a person can remember. NIST guidelines advise against password hints. A forced change does not stop password reuse, and one long password is still used many times."
+  },
+  {
+   "id": "p04-024",
+   "question": "A website that signs users in with passkeys has suffered a leak of its entire authentication database. Which of the following explains why an attacker cannot sign in to user accounts?",
+   "options": [
+    "Password hashes are salted and computed many times",
+    "The server stores only the users' public keys",
+    "The private keys are encrypted on the server",
+    "One-time codes expire after 30 seconds"
+   ],
+   "justification": "With passkeys, the private key stays on the user's device and the server knows only the public key, so the database leak gives the attacker nothing. Passkeys do not use passwords, so salting hashes does not apply here. Private keys never reach the server at all, and one-time codes relate to OTP tokens."
+  },
+  {
+   "id": "p04-025",
+   "question": "Which of the following BEST describes how a user is authenticated with a passkey?",
+   "options": [
+    "The device signs a challenge with a private key",
+    "The server sends the user a one-time SMS code",
+    "The browser sends a password hash to the server",
+    "The user types in a code from an OTP key fob"
+   ],
+   "justification": "With passkeys, authentication consists of signing a challenge with the private key and verifying the signature with the public key. An SMS code is a soft token, and sending a password hash is password-based sign-in. A code from a key fob is an OTP fob, which is a hard token."
+  },
+  {
+   "id": "p04-026",
+   "question": "A bank allows online banking sign-in only from IP addresses assigned to Poland. Which of the following authentication factor categories does this check belong to?",
+   "options": [
+    "Somewhere you are",
+    "Something you know",
+    "Something you have",
+    "Something you are"
+   ],
+   "justification": "Somewhere you are is one of the MFA factors and covers geolocation through location services or IP or network location. Something you know is a password or PIN, and something you have is a token or card. Something you are is biometrics, such as a fingerprint."
+  },
+  {
+   "id": "p04-027",
+   "question": "A company requires a password and wants to add a second factor so that it becomes true MFA. Which of the following methods would meet this requirement? Select TWO.",
+   "options": [
+    "A fingerprint on the laptop reader",
+    "A PIN for the company app account",
+    "A code from an OTP fob in a pocket",
+    "A question about the mother's maiden name"
+   ],
+   "justification": "MFA requires factors of different types, and two instances of something you know are not MFA. A fingerprint is something you are and an OTP fob is something you have, so combined with a password they provide MFA. A PIN and a security question are more knowledge factors, the same type as the password."
+  },
+  {
+   "id": "p04-028",
+   "question": "A company is comparing two facial recognition readers with similar FAR and FRR values. However, the second one can process only a few people per minute, which causes lines at the entrance. Which of the following biometric characteristics does this problem describe?",
+   "options": [
+    "False Rejection Rate",
+    "Throughput",
+    "False Acceptance Rate",
+    "Enrollment"
+   ],
+   "justification": "Throughput, the speed at which successive people are processed, is one of the biometric efficacy criteria, along with cost and accessibility. FRR and FAR are similar here, so they do not explain the lines. Enrollment is the registration of a user's template, not passing through the reader every day."
+  },
+  {
+   "id": "p04-029",
+   "question": "Employees complain that a new facial scanner often fails to recognize them even though they enrolled correctly. Which of the following metrics describes this problem?",
+   "options": [
+    "False Rejection Rate (Type I)",
+    "False Acceptance Rate (Type II)",
+    "Enrollment (template registration)",
+    "Throughput (processing speed)"
+   ],
+   "justification": "Rejecting authorized users is the False Rejection Rate, a Type I error. FAR is the acceptance of an unauthorized person. Enrollment is template registration, and throughput is about processing speed, not rejections."
+  },
+  {
+   "id": "p04-030",
+   "question": "A company wants to deploy smart card sign-in with a user certificate stored on the card. Which of the following does this solution require?",
+   "options": [
+    "A gateway for sending SMS codes",
+    "A federation based on SAML",
+    "A public key infrastructure",
+    "A cloud-based password manager"
+   ],
+   "justification": "Certificate-based hard tokens require PKI, and a smart card holds exactly such a certificate. An SMS gateway supports soft tokens. SAML is used for federation between an IdP and an SP, and a password manager stores passwords, not certificates."
+  },
+  {
+   "id": "p04-031",
+   "question": "A security key signs the authentication request only after the user touches a button on the key. Which of the following is the purpose of this step?",
+   "options": [
+    "It confirms the user is present at the key",
+    "It enrolls a biometric template on the server",
+    "It verifies the key vendor (attestation)",
+    "It sends a one-time code by SMS message"
+   ],
+   "justification": "Hard tokens use an activation method to show presence, and in passwordless authentication this is called a local gesture that confirms presence. Registering a template is enrollment. Attestation verifies the authenticator itself against a root of trust, and an SMS code is a soft token."
+  },
+  {
+   "id": "p04-032",
+   "question": "Which of the following methods are soft authentication tokens that deliver a code over an out-of-band channel? Select TWO.",
+   "options": [
+    "Code sent by SMS",
+    "Smart card with a certificate",
+    "Push notification",
+    "OTP key fob"
+   ],
+   "justification": "Soft tokens use out-of-band channels: SMS, email, phone call, push notification, and an authenticator app. A smart card and an OTP fob are forms of hard tokens."
+  },
+  {
+   "id": "p04-033",
+   "question": "Which of the following BEST describes how passwordless authentication differs from traditional MFA?",
+   "options": [
+    "It relies only on an authenticator, with no password",
+    "It combines a password with a token as a second factor",
+    "It requires certificates issued by the company PKI",
+    "It uses only codes that are sent by SMS message"
+   ],
+   "justification": "MFA keeps the password and adds a token or biometrics, while passwordless relies solely on an authenticator. A password combined with a token describes MFA. Passwordless does not need to use PKI, and SMS codes are soft tokens."
+  },
+  {
+   "id": "p04-034",
+   "question": "A company wants to allow sign-in only with hardware keys from a specific vendor that can prove they come from a trusted source (root of trust). Which of the following mechanisms makes this possible?",
+   "options": [
+    "Enrollment",
+    "Attestation",
+    "Authorization",
+    "Federation"
+   ],
+   "justification": "In passwordless authentication, attestation checks the authenticator against a root of trust, so the company can accept only keys from a specific vendor. Enrollment is the registration of a user's template or authenticator. Authorization decides on permissions, and federation is about sharing identities between organizations."
+  },
+  {
+   "id": "p04-035",
+   "question": "After permissions are tightened, employees cannot perform their duties and start sending files to each other through personal email. Which of the following problems does this situation describe?",
+   "options": [
+    "Authorization creep",
+    "Zero standing privileges",
+    "Impossible travel time",
+    "Insufficient permissions"
+   ],
+   "justification": "The other side of least privilege is insufficient permissions: too few permissions block work, and people then look for workarounds. Authorization creep is an excess of permissions collected as roles change. Zero standing privileges concerns administrator accounts, and impossible travel is a sign-in restriction based on time."
+  },
+  {
+   "id": "p04-036",
+   "question": "The CISO wants to systematically identify accounts that have accumulated permissions from previous positions. Which of the following would BEST accomplish this?",
+   "options": [
+    "Forcing a password change every 90 days",
+    "Periodic review and audit of permissions",
+    "Deploying FIDO keys for all employees",
+    "Enabling replication between the DCs"
+   ],
+   "justification": "The remedy for authorization creep is a periodic access review, and auditing is one element of the least privilege principle. Password changes and FIDO keys strengthen authentication but do not reduce excess permissions. DC replication copies changes in AD and is not used for reviews."
+  },
+  {
+   "id": "p04-037",
+   "question": "Before issuing an account to a new employee, the HR department checks the employee's ID card and employment documents. Which of the following provisioning steps is this?",
+   "options": [
+    "Issuing credentials",
+    "Asset allocation",
+    "Deprovisioning",
+    "Identity proofing"
+   ],
+   "justification": "In provisioning, identity proofing is the confirmation of identity before an account is issued. Issuing credentials is the act of handing out the credentials, and asset allocation is the assignment of equipment. Deprovisioning relates to departure or a change of role, not hiring."
+  },
+  {
+   "id": "p04-038",
+   "question": "A salesperson is moving from the sales department to marketing and has already received the marketing permissions. Which of the following steps is still needed to prevent authorization creep?",
+   "options": [
+    "Forcing an immediate password change",
+    "Deleting the account and creating a new one",
+    "Removing the sales department permissions",
+    "Adding the account to the administrators group"
+   ],
+   "justification": "Deprovisioning also covers role changes: old permission assignments must be removed or disabled, otherwise the account collects rights from each position, which is authorization creep. A password change does not change permissions. Deleting the account and creating a new one is unnecessary and breaks the links to the user's data, and adding it to the administrators group violates least privilege."
+  },
+  {
+   "id": "p04-039",
+   "question": "A mobile app allows company payments to be approved only when the phone's location services show the company headquarters site. Which of the following types of location-based policy has been applied?",
+   "options": [
+    "Network/logical location policy",
+    "Geolocation by Location Services",
+    "Time-of-day restriction",
+    "Impossible travel detection"
+   ],
+   "justification": "Among account restrictions, location-based policies are divided into network (logical) location and geolocation, determined by IP address or by Location Services. Here the location from the phone's services decides. Network/logical location concerns the network, a time-of-day restriction concerns sign-in hours, and impossible travel detects sign-ins from distant places within a short time."
+  },
+  {
+   "id": "p04-040",
+   "question": "A team is deciding which accounts to include in a PAM program. Which of the following accounts is privileged even though it belongs to a non-administrator?",
+   "options": [
+    "A guest account disabled across the entire domain",
+    "An employee account with access to the intranet",
+    "A service account with access to personal data",
+    "A test account that has no permissions at all"
+   ],
+   "justification": "Any account that can affect the security model or has access to private data is privileged. Services and applications can also have privileged access. A disabled guest account, a regular account with intranet access, and a test account without permissions do not meet this definition."
+  },
+  {
+   "id": "p04-041",
+   "question": "A domain administrator reads email, browses the internet, and manages domain controllers from the same laptop. Which of the following PAM controls should be implemented to BEST reduce the risk of the administrator's session being hijacked through phishing?",
+   "options": [
+    "Password vaulting",
+    "Temporary privilege elevation (JIT)",
+    "Location-based policy",
+    "Secure administrative workstation"
+   ],
+   "justification": "Secure administrative workstations, which are dedicated machines for administration, are one element of PAM. Separating domain controller management from email and web browsing limits the impact of phishing. Password vaulting protects privileged account passwords, and temporary elevation shortens how long permissions are held, but the administrator would still work from the same laptop. A location policy only restricts where sign-in happens."
+  },
+  {
+   "id": "p04-042",
+   "question": "An administrator checks out a service account password from a vault, which changes the password automatically after the work is done, so the administrator never knows it permanently. Which of the following PAM techniques is this?",
+   "options": [
+    "Secure administrative workstation",
+    "Location-based policy",
+    "Password vaulting/brokering",
+    "Discretionary access control"
+   ],
+   "justification": "PAM includes password vaulting and brokering, a vault that issues a password and changes it after use. A SAW is a separate workstation for administration. A location policy restricts where sign-in happens, and DAC is an access control model based on the resource owner."
+  },
+  {
+   "id": "p04-043",
+   "question": "Which of the following terms describes privileged credentials that are issued for a single session and expire when it ends?",
+   "options": [
+    "Standing privileged permissions",
+    "Security identifiers",
+    "Extended attributes",
+    "Ephemeral credentials"
+   ],
+   "justification": "PAM uses ephemeral credentials, which are single-use credentials that expire after the session. Standing permissions are permanent permissions that PAM tries to avoid. SIDs and extended attributes are account attributes, not a type of credential."
+  },
+  {
+   "id": "p04-044",
+   "question": "An administrator is moving procedures from Windows to Linux servers. Which of the following elements are part of authentication in Linux?",
+   "options": [
+    "Kerberos and NTLM for network sign-in",
+    "GPOs applied in LSDOU order",
+    "A KDC that issues TGT tickets",
+    "The /etc/shadow file and PAM modules"
+   ],
+   "justification": "Local, network, and remote authentication in Linux uses the /etc/passwd and /etc/shadow files and Pluggable Authentication Modules (PAM). Kerberos and NTLM are Windows network sign-in. GPOs and the LSDOU order relate to Active Directory, and a KDC issues Kerberos tickets."
+  },
+  {
+   "id": "p04-045",
+   "question": "An application checks user sign-ins against a directory over LDAP on port 389. An analyst sees account names and passwords in captured traffic. Which of the following BEST resolves this issue?",
+   "options": [
+    "Enforcing complex passwords in the directory",
+    "Switching to LDAPS on port 636",
+    "Changing the token format to JWT",
+    "Shortening the session duration"
+   ],
+   "justification": "Plain LDAP on port 389 can send credentials in cleartext, while LDAPS on port 636 encrypts the connection with TLS. Complex passwords still travel in cleartext and can be read. JWT is the OAuth token format, and a shorter session does not hide passwords sent at sign-in."
+  },
+  {
+   "id": "p04-046",
+   "question": "An MFA outage locks out all administrators, and the servers must be restored immediately. For this situation, the company keeps a separate account stored in a safe and used only in emergencies. Which of the following account types is this?",
+   "options": [
+    "Emergency access",
+    "Service account",
+    "Third-party account",
+    "Local user account"
+   ],
+   "justification": "An emergency access account (often called break-glass) exists only to regain access in an emergency. It is closely guarded, and every use is logged and reviewed. A service account runs services and applications, not administrator recovery. A third-party account belongs to an outside vendor, and an ordinary local user account has no special status for outages."
+  },
+  {
+   "id": "p04-047",
+   "question": "Which of the following makes up the distinguished name of an object in an LDAP directory?",
+   "options": [
+    "TGT and service tickets",
+    "Attribute=value pairs",
+    "A key and a CA signature",
+    "A SID and a password hash"
+   ],
+   "justification": "In directory services, a distinguished name consists of attribute=value pairs, such as CN, OU, O, C, and DC. TGTs and service tickets belong to Kerberos. A public key with a CA signature is a certificate, and a SID and a password hash are account data, not a directory name."
+  },
+  {
+   "id": "p04-048",
+   "question": "A photo printing service wants to download a customer's photos from the customer's cloud account, but it must not learn the customer's password for that account. Which of the following BEST meets this need?",
+   "options": [
+    "SAML",
+    "OAuth",
+    "LDAP",
+    "NTLM"
+   ],
+   "justification": "OAuth communicates authorizations: the OAuth client, here the printing service, receives a token with a limited scope from the provider instead of the user's password. It is a user-centric solution for consumer services and APIs. SAML provides SSO for enterprise applications with XML assertions, LDAP provides directory access, and NTLM is used for Windows network sign-in."
+  },
+  {
+   "id": "p04-049",
+   "question": "An employee lost a phone with an authenticator app and must sign in to email today to register a new device. When setting up MFA, the employee printed a list of one-time codes and keeps it in a drawer. Which of the following is the employee using?",
+   "options": [
+    "Hard token",
+    "Soft token",
+    "Backup code",
+    "Biometrics"
+   ],
+   "justification": "A backup code is a one-time code generated in advance in case the main factor is lost, exactly so the user can regain access and register a new device. A hard token is a separate hardware device, and a soft token is an app on the phone that was lost. Biometrics needs a reader and has nothing to do with a printed list."
+  },
+  {
+   "id": "p04-050",
+   "question": "Two partner companies want employees of one company to sign in to the other company's portal with their own corporate accounts, without new accounts being created for them. Which of the following concepts does this describe?",
+   "options": [
+    "Password vaulting",
+    "Federation",
+    "Just-in-Time access",
+    "Rule-based access control"
+   ],
+   "justification": "Federation means that networks under separate administrative control share user identities: the partner's portal trusts the other company's identity provider. Password vaulting is a vault for privileged account passwords. Just-in-Time access grants permissions for the duration of a task, and rule-based access control bases decisions on system rules, not on trust between organizations."
+  },
+  {
+   "id": "p04-051",
+   "question": "An employee signs in to a SaaS application with a corporate Entra ID account, and the application never learns the employee's password. Which of the following federation parties authenticates the user?",
+   "options": [
+    "Service provider",
+    "Resource server",
+    "Identity provider",
+    "Member server"
+   ],
+   "justification": "In SAML, the service provider does not authenticate the user but receives confirmation from the identity provider that it has done so. In a federation, the IdP is the source of claims. A resource server in OAuth holds the user's data but does not authenticate the user, and a member server is a domain server without the AD database."
+  },
+  {
+   "id": "p04-052",
+   "question": "A developer is describing the OAuth flow in a new project. Which of the following statements about OAuth is correct?",
+   "options": [
+    "OAuth is an XML-based authentication protocol",
+    "The OAuth client receives the user's password",
+    "The OAuth client is an app, not the user",
+    "OAuth requires TGT tickets from the DC"
+   ],
+   "justification": "The OAuth client is a website or mobile app that talks to the OAuth IdP or resource server, not the user. OAuth is a framework for passing authorizations with JWT tokens, and XML is a feature of SAML. OAuth passes authorizations, not the user's password, and TGT tickets belong to Kerberos."
+  },
+  {
+   "id": "p04-053",
+   "question": "In which of the following formats does OAuth typically pass tokens to client applications?",
+   "options": [
+    "Signed XML assertions",
+    "TGT tickets from a KDC",
+    "Attribute=value pairs",
+    "JSON web token"
+   ],
+   "justification": "OAuth uses the JSON web token (JWT) as the format for tokens passed through RESTful APIs. XML assertions signed with XML Signature are a feature of SAML, TGT tickets are Kerberos, and attribute=value pairs make up DNs in an LDAP directory."
+  },
+  {
+   "id": "p04-054",
+   "question": "A penetration tester changed the username in a SAML assertion to an administrator account, and the application let the tester in with the new privileges. Which of the following verification steps failed?",
+   "options": [
+    "Checking the JWT token signature",
+    "Checking the TGT ticket from the KDC",
+    "Verifying the hash in /etc/shadow",
+    "Checking the XML Signature"
+   ],
+   "justification": "In SAML, assertions use the XML format and are signed according to the XML Signature specification. Since the modified assertion was accepted, the application did not verify that signature. JWT is the OAuth token format, TGT tickets belong to Kerberos, and /etc/shadow is part of Linux authentication."
+  },
+  {
+   "id": "p04-055",
+   "question": "An external auditor receives read access to a folder of financial documents for the two weeks of the audit. After that date the access must disappear on its own, without anyone changing permissions manually. Which of the following time-based restrictions does this describe?",
+   "options": [
+    "Temporary permissions",
+    "Time-of-day restriction",
+    "Impossible travel detection",
+    "Continual authentication"
+   ],
+   "justification": "Temporary permissions grant access for a set period and then remove it automatically, exactly as in the auditor's case. A time-of-day restriction limits sign-in hours during the day, not how long a permission stays valid. Impossible travel detects sign-ins from places too far apart for the time between them, and continual authentication verifies the user throughout the session."
+  },
+  {
+   "id": "p04-056",
+   "question": "An administrator gives the operators group the ability to shut down the server and change the system time. This does not apply to any specific file or folder. Which of the following BEST describes this type of access control?",
+   "options": [
+    "File permission",
+    "Access right",
+    "Security label",
+    "Resource ownership"
+   ],
+   "justification": "Permissions apply to specific resources such as files, while rights apply to actions in the system, for example shutting down a server or changing the time. A file permission defines access to a single object. A security label is part of MAC and resource ownership is the basis of DAC, so neither describes approval to perform a system action."
+  },
+  {
+   "id": "p04-057",
+   "question": "Employees sign in to workstations, file servers and email with AD domain accounts. One of them has been dismissed for misconduct. Which of the following will cut off this person's access to all of these systems the FASTEST?",
+   "options": [
+    "Changing local account passwords on workstations",
+    "Deleting the person's files from the file server",
+    "Disabling the person's account in the AD domain",
+    "Changing the office Wi-Fi network key"
+   ],
+   "justification": "AD is a centralized database of accounts, so disabling one domain account as part of deprovisioning blocks sign-in to every system that relies on it. Local account passwords do not affect the person's domain account. Deleting files does not remove access, and changing the Wi-Fi key does not block email reachable from the internet while it disrupts every employee."
+  },
+  {
+   "id": "p04-058",
+   "question": "An administrator created an OU named Accounting, moved the accountants' accounts into it and expects them to gain access to the invoices folder. The accountants still cannot open the folder. Which of the following should the administrator do?",
+   "options": [
+    "Link a new GPO to the OU that maps the invoices folder",
+    "Add the OU itself to the ACL of the invoices folder",
+    "Delegate control of the OU to the department manager",
+    "Add the accountants to a group in the folder's ACL"
+   ],
+   "justification": "An OU organizes objects in the domain and is used to link GPOs and delegate administration, but it does not grant permissions to resources. Permissions are given to a security group listed in the folder's ACL, and accounts inherit them through group membership. A GPO that maps the folder shows it but grants no rights, an OU is not a principal that can be added to an ACL, and delegating control concerns account management, not file access."
+  },
+  {
+   "id": "p04-059",
+   "question": "A password policy remembers the last 10 passwords. An audit found that users change their password 11 times in a row within a few minutes and go back to their favorite password. Which of the following policy settings would BEST prevent this?",
+   "options": [
+    "A minimum password age",
+    "A longer password history",
+    "Shorter password expiration",
+    "Stricter complexity rules"
+   ],
+   "justification": "A minimum password age blocks another change for a set time, so users cannot cycle through the history with a quick series of changes. A longer history only makes the series longer, because the password can still be changed many times at once. Shorter expiration forces more frequent changes, and complexity concerns how a password is built, not whether it is reused."
+  },
+  {
+   "id": "p04-060",
+   "question": "An attacker knows a director's password and sends dozens of MFA push notifications during the night until the director finally approves one. Which of the following changes would BEST mitigate this type of attack?",
+   "options": [
+    "Replacing push notifications with SMS codes",
+    "Extending the validity time of each notification",
+    "Number matching in every push notification",
+    "Also sending the notifications by email"
+   ],
+   "justification": "Flooding a user with prompts is MFA fatigue, and the defense is number matching: the user must enter the number shown on the sign-in screen, so a reflex approval is not enough. SMS is weaker because it is exposed to SIM swapping and interception. A longer validity time gives the attacker more time, and an email copy is one more channel where the sign-in can be approved by accident."
+  },
+  {
+   "id": "p04-061",
+   "question": "An administrator accidentally deleted the jkowalski account and immediately created a new one with the same name and password. The user lost access to all of their folders, and the ACLs show an unknown identifier instead of the account name. Which of the following is the cause?",
+   "options": [
+    "The new account is missing its extended profile attributes",
+    "The ACL entries still point to the old account's SID",
+    "The password of the new account has not replicated yet",
+    "The folders need permission inheritance enabled again"
+   ],
+   "justification": "Windows identifies an account by its SID, not by its name. A new account with the same name receives a new SID, so the ACL entries point to the orphaned SID of the old account. Extended profile attributes such as department or phone number do not determine permissions. Password replication affects sign-in, not ACL entries, and inheritance will not restore an entry for the old SID."
+  },
+  {
+   "id": "p04-062",
+   "question": "A service technician from an outside company has an account that can sign in only from one designated workstation in the service subnet. Which of the following account restrictions has been applied?",
+   "options": [
+    "Geolocation based on IP address",
+    "Time-of-day restriction",
+    "Geolocation through Location Services",
+    "Network (logical) location"
+   ],
+   "justification": "Restricting sign-in to a subnet or a specific machine is a policy based on network location, also called logical location. Geolocation by IP address or through Location Services determines a geographic position, such as a country, not a specific workstation. A time-of-day restriction limits sign-in hours, not the place a user signs in from."
+  },
+  {
+   "id": "p04-063",
+   "question": "A company has deployed SSO through a single identity provider for 40 business applications. Which of the following risks does this change increase the MOST?",
+   "options": [
+    "Users write down more passwords on paper",
+    "Each application stores a copy of the user's password",
+    "A breach of one application's database exposes all passwords",
+    "Compromising one account gives access to every application"
+   ],
+   "justification": "With SSO, one authentication opens every connected application, so a compromised account at the identity provider gives the attacker access to all 40 of them, which is why SSO accounts are protected with MFA. Users have fewer passwords to remember, not more. The applications do not store passwords, they trust the identity provider, so a breach of one application's database does not expose passwords."
+  }
+ ]
+}

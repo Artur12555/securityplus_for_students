@@ -1,0 +1,687 @@
+{
+ "module": "m12",
+ "questions": [
+  {
+   "id": "p12-001",
+   "question": "An incident response team is investigating an employee suspected of copying confidential data to a personal drive. Which of the following non-technical roles would be BEST to include in the response because of possible disciplinary consequences?",
+   "options": [
+    "Public Relations",
+    "First responders",
+    "Incident analysts",
+    "Human Resources"
+   ],
+   "justification": "The preparation phase accounts for roles outside the technical response, such as Legal, HR, and Public Relations. An employee matter with possible disciplinary consequences requires HR involvement. Public Relations handles communication with outside parties, while incident analysts and first responders are technical roles."
+  },
+  {
+   "id": "p12-002",
+   "question": "Which of the following actions in an incident communication plan BEST prevents inadvertent disclosure?",
+   "options": [
+    "Sharing data on a need-to-know basis",
+    "Publishing incident details on the intranet",
+    "Sending updates to a company-wide list",
+    "Informing the media before the IR team"
+   ],
+   "justification": "A communication plan is meant to prevent inadvertent disclosure, so incident information is shared only on a need-to-know basis. Publishing on the intranet and mailing the whole company widen the audience. Informing the media before the IR team reverses the proper order and risks a leak."
+  },
+  {
+   "id": "p12-003",
+   "question": "Which of the following elements of incident response preparation identifies the trusted people and parties to contact during an incident?",
+   "options": [
+    "Playbook",
+    "Chain of custody",
+    "Runbook",
+    "Call list"
+   ],
+   "justification": "A call list is part of the communication plan and identifies the trusted parties the team contacts. Playbooks and runbooks describe response procedures rather than contacts. Chain of custody documents how evidence is handled."
+  },
+  {
+   "id": "p12-004",
+   "question": "A company wants separate standard procedures for malware, DDoS, and data breaches that guide an analyst from detection through containment to lessons learned. Which of the following should the company prepare?",
+   "options": [
+    "Call list",
+    "Communication plan",
+    "Playbooks",
+    "Post-incident report"
+   ],
+   "justification": "Playbooks are standard procedures for specific incident types that guide the analyst through detection, analysis, containment, recovery, and lessons learned. A communication plan covers how information is shared, a call list is a list of contacts, and a post-incident report is written after the incident is closed."
+  },
+  {
+   "id": "p12-005",
+   "question": "During an exercise, team members take turns demonstrating on their consoles the exact steps they would perform in a described scenario, but no one attacks production systems. Which of the following types of tests is this?",
+   "options": [
+    "Simulation",
+    "Tabletop exercise",
+    "Threat hunting",
+    "Walkthrough"
+   ],
+   "justification": "In a walkthrough, team members demonstrate step by step what they would do. A tabletop exercise is a facilitator-led discussion of a scenario without performing any actions. A simulation involves a mock intrusion by a red team, and threat hunting is a way to search for threats rather than a test of the IR plan."
+  },
+  {
+   "id": "p12-006",
+   "question": "A red team performs a controlled intrusion into the environment, and the defenders must detect it and respond in real time. Which of the following incident response tests does this describe?",
+   "options": [
+    "Root cause analysis",
+    "Simulation",
+    "Walkthrough",
+    "Tabletop exercise"
+   ],
+   "justification": "A simulation is a test in which a red team performs a mock intrusion and the team responds. Tabletop exercises and walkthroughs do not involve attacking systems. Root cause analysis is a post-incident activity, not a form of testing."
+  },
+  {
+   "id": "p12-007",
+   "question": "Which of the following coordinates the initial response immediately after an incident is detected through an alert or a report?",
+   "options": [
+    "First responders",
+    "Public Relations",
+    "External regulators",
+    "Legal department"
+   ],
+   "justification": "In the identification and detection phase, first responders coordinate the initial response. Public Relations and the legal department support the response in their own areas, and regulators are recipients of external notifications."
+  },
+  {
+   "id": "p12-008",
+   "question": "An investigation confirms that an attacker exfiltrated customers' personal data. Which of the following actions follows directly from legal and regulatory requirements?",
+   "options": [
+    "Internal advisory for the IR team only",
+    "External notification of customers and regulators",
+    "Deleting logs from the period of the incident",
+    "Negotiating with the attacker to recover the data"
+   ],
+   "justification": "When sensitive data is involved, the law requires external notification of customers, partners, and regulators, including the impact and the remediation steps. An advisory limited to the IR team does not meet that requirement. Deleting logs destroys evidence, and negotiating with the attacker does not replace the duty to report."
+  },
+  {
+   "id": "p12-009",
+   "question": "A ransomware group demands a ransom and threatens to publish stolen data. After consulting lawyers, management authorizes specialists to contact the attackers to buy time for restoring systems. Which of the following BEST describes this activity?",
+   "options": [
+    "Root cause analysis",
+    "Tabletop exercise",
+    "Threat hunting",
+    "Negotiation"
+   ],
+   "justification": "Negotiation with threat actors is one of the activities during incident containment, carried out under the oversight of management and legal counsel. Root cause analysis happens after an incident, a tabletop exercise tests the plan against a scenario, and threat hunting is a proactive search for indicators of attack."
+  },
+  {
+   "id": "p12-010",
+   "question": "Which of the following BEST describes how threat hunting differs from traditional incident response?",
+   "options": [
+    "It proactively searches for indicators that did not trigger an alert",
+    "It is used only for reporting after an incident has been closed",
+    "It relies on restoring the affected systems from backup copies",
+    "It reacts only to a report that a user has already confirmed"
+   ],
+   "justification": "Threat hunting is proactive, while traditional incident response waits for a signal. The hunter searches the data in depth for indicators that never triggered an alert. Responding to a report is reactive, restoring from backups is recovery, and reporting is a post-incident activity."
+  },
+  {
+   "id": "p12-011",
+   "question": "A tier 1 analyst receives an alert about a locked privileged account and needs an exact, step-by-step list of actions for this one situation. Which of the following documents should the analyst open?",
+   "options": [
+    "Incident response plan",
+    "Runbook",
+    "Communication plan",
+    "Post-incident report"
+   ],
+   "justification": "A runbook is a step-by-step response procedure that lets every analyst perform the same actions in the same way. An incident response plan describes the whole process and roles at a high level, a communication plan covers how information is shared, and a post-incident report is written only after the incident."
+  },
+  {
+   "id": "p12-012",
+   "question": "An analyst describes an incident as a sequence of stages: reconnaissance, weaponization, delivery, exploitation, installation, command and control, and actions on objectives. Which of the following models is the analyst using?",
+   "options": [
+    "Cyber Kill Chain",
+    "Diamond Model",
+    "Order of volatility",
+    "Root cause analysis"
+   ],
+   "justification": "The Cyber Kill Chain describes an attack as a sequence of stages from reconnaissance to actions on objectives and helps match an incident to a playbook. The Diamond Model analyzes the relationships between adversary, capability, infrastructure and victim, not a sequence of stages. Order of volatility sets the order of evidence collection, and root cause analysis looks for the underlying cause after an incident."
+  },
+  {
+   "id": "p12-013",
+   "question": "A team wants to stop malware from spreading from an infected server but must preserve evidence in RAM for analysis. Which of the following is the BEST action?",
+   "options": [
+    "Immediately restore the server from the latest backup",
+    "Shut down the server and immediately format its drive",
+    "Disconnect the host from the network but keep it powered on",
+    "Remove the malware and leave the host connected to the network"
+   ],
+   "justification": "Isolation-based containment cuts the host off from the network, and keeping it powered on preserves volatile evidence in RAM. The containment strategy depends on the need to preserve evidence. Shutting down and formatting or restoring from backup destroys evidence, and cleaning a host that stays on the network does not stop the spread."
+  },
+  {
+   "id": "p12-014",
+   "question": "After rebuilding servers from clean images, a team wants to verify that the vulnerability the attacker exploited is actually closed. Which of the following steps of the eradication and recovery phase does this describe?",
+   "options": [
+    "Root cause analysis",
+    "Isolation-based containment",
+    "Reaudit security controls",
+    "Tabletop exercise"
+   ],
+   "justification": "The eradication and recovery phase includes rebuilding systems, reauditing security controls, and notifying affected parties. Reauditing security controls confirms that the controls work again. Root cause analysis is a post-incident activity, isolation-based containment is the earlier containment phase, and a tabletop exercise tests the plan."
+  },
+  {
+   "id": "p12-015",
+   "question": "Which of the following post-incident documents contains lessons learned and a description of the operational, financial, legal, and reputational impacts?",
+   "options": [
+    "Communication plan",
+    "Incident response plan",
+    "Chain of custody",
+    "Post-incident report"
+   ],
+   "justification": "Post-incident reporting documents lessons learned and the operational, financial, legal, regulatory, and reputational impacts in order to improve future responses. The communication plan and the incident response plan are created during preparation, and chain of custody covers evidence handling."
+  },
+  {
+   "id": "p12-016",
+   "question": "An investigator assumes from the start that an employee is guilty and leaves out of the report the evidence that contradicts this theory. Which principle of professional ethics is the investigator violating?",
+   "options": [
+    "Analysis free from bias",
+    "Repeatable analysis methods",
+    "The legal hold procedure",
+    "Chain of custody documentation"
+   ],
+   "justification": "Professional ethics require analysis without bias, and leaving out inconvenient evidence is exactly that kind of bias. Repeatability is about whether another expert would reach the same result. A legal hold preserves data as evidence, and chain of custody documents how evidence moves, not the conclusions drawn from it."
+  },
+  {
+   "id": "p12-017",
+   "question": "A company is conducting a purely internal investigation of an employee and does not plan to take the case to court. Which of the following is the BEST way to collect evidence?",
+   "options": [
+    "Only after the recovery of systems is complete",
+    "Only through screenshots taken by a manager",
+    "Informally, since the evidence will never reach court",
+    "To the same standards as in a court case"
+   ],
+   "justification": "The same evidence collection standards apply to internal investigations because the case may later go to court and documentation determines admissibility. Informal collection and a manager's screenshots do not ensure reliability. Waiting until recovery is complete risks losing evidence."
+  },
+  {
+   "id": "p12-018",
+   "question": "According to the order of volatility, which of the following evidence sources is the LEAST volatile?",
+   "options": [
+    "Remote logs and monitoring data",
+    "Data on the host's disk",
+    "Archival media and printouts",
+    "Contents of RAM"
+   ],
+   "justification": "The order of volatility starts with registers, cache, and RAM. Next come data on disks, remote logs, physical configuration and topology, and finally archival media and printouts. RAM, disk, and remote logs are therefore more volatile than archival media."
+  },
+  {
+   "id": "p12-019",
+   "question": "A company wants a workstation memory dump to run automatically as soon as suspicious activity is detected, before anyone shuts the machine down or restarts it. Which of the following tools BEST provides this?",
+   "options": [
+    "EDR on workstations",
+    "A NetFlow record collector",
+    "An agentless vulnerability scanner",
+    "A hardware write blocker"
+   ],
+   "justification": "One function of EDR is to capture live memory when suspicious activity is detected, so volatile evidence in RAM is preserved. NetFlow collects traffic metadata, a vulnerability scanner looks for weaknesses, and a write blocker protects persistent storage from writes and does not capture memory."
+  },
+  {
+   "id": "p12-020",
+   "question": "An analyst suspects fileless malware that keeps encryption keys in RAM and maintains active network connections. Which of the following types of evidence acquisition should the analyst perform?",
+   "options": [
+    "Disk image using the dd command",
+    "Pulling the plug on the host",
+    "Collecting NetFlow records",
+    "Memory dump"
+   ],
+   "justification": "A system memory dump recovers evidence from non-persistent memory that does not exist on disk, such as cryptographic keys, network connections, registry data, and temporary file systems. Static acquisition by pulling the plug and a disk image lose the contents of RAM, and NetFlow shows only traffic metadata."
+  },
+  {
+   "id": "p12-021",
+   "question": "Which of the following BEST explains why disk imaging tools create a bit-by-bit copy instead of copying files through the operating system?",
+   "options": [
+    "To compress the image to a smaller size",
+    "To capture artifacts hidden from the file system",
+    "To encrypt the data while copying the media",
+    "To reduce the time needed to copy the media"
+   ],
+   "justification": "Imaging tools copy the media bit by bit, bypassing the file system, so they also capture artifacts the file system does not show, such as deleted data. A bit-by-bit copy is not faster, does not compress the image, and is not used for encryption."
+  },
+  {
+   "id": "p12-022",
+   "question": "A forensic investigator must image the disk of a server that cannot be shut down because it supports production. Which of the following device states should the investigator choose for the acquisition?",
+   "options": [
+    "Live acquisition without shutdown",
+    "Static acquisition after shutdown",
+    "Static acquisition by pulling the plug",
+    "Copying files in File Explorer"
+   ],
+   "justification": "Disk imaging recognizes three device states: live acquisition, static acquisition by shutting down the host, and static acquisition by pulling the plug. Only live acquisition does not require shutting down the server. Both static options stop the system, and copying files through the operating system misses artifacts hidden from the file system."
+  },
+  {
+   "id": "p12-023",
+   "question": "An analyst has received an image of an evidence drive together with its recorded hash. What should the analysis be performed on so that the value of the evidence stays intact?",
+   "options": [
+    "The original evidence drive",
+    "A copy of the image with a matching hash",
+    "The drive after a system restart",
+    "Files copied with File Explorer"
+   ],
+   "justification": "Evidence must not be changed, so analysis is done on a copy of the image, and a matching hash confirms it is identical to the original. Working on the original risks altering it, a system restart modifies data on the drive, and copying files with File Explorer misses artifacts hidden from the file system and changes metadata."
+  },
+  {
+   "id": "p12-024",
+   "question": "A suspicious virtual machine is running in a cluster. Which of the following will MOST quickly capture memory, running processes, network connections, and disk state at a single point in time?",
+   "options": [
+    "The dd command",
+    "Legal hold",
+    "NetFlow collection",
+    "Snapshot"
+   ],
+   "justification": "A snapshot is a point-in-time capture of the system state, including RAM, disk state, deleted artifacts, processes, network connections, system time, and logged-in users. The dd command copies only the storage device, NetFlow provides traffic metadata, and legal hold is the legal basis for retention, not an acquisition method."
+  },
+  {
+   "id": "p12-025",
+   "question": "A drive containing evidence has already been imaged and hashed. Which of the following actions BEST protect the physical media itself until the trial? Select TWO.",
+   "options": [
+    "Returning the drive to its owner for continued use",
+    "Connecting the drive to the network for backup",
+    "Packing the media in a tamper-evident bag",
+    "Storing it in a secure, protected storage facility"
+   ],
+   "justification": "Evidence protection includes sealing it in tamper-evident bags and storing it in a secure location protected from environmental hazards. Returning the drive to its owner breaks the chain of custody, and connecting it to the network risks changing its contents."
+  },
+  {
+   "id": "p12-026",
+   "question": "An expert for the opposing party repeats the analysis on a copy of the image with the same tools and reaches identical conclusions. Which of the following principles of professional ethics does this confirm?",
+   "options": [
+    "The analysis methods are repeatable",
+    "The evidence was placed under legal hold",
+    "The analysis is free from bias",
+    "The report describes the data contents"
+   ],
+   "justification": "Reporting ethics require repeatable analysis methods, meaning another expert should reach the same result. Freedom from bias concerns the analyst's attitude, not reproducibility. Legal hold is the retention of evidence, and a description of the data contents is an element of the report, not an ethical principle."
+  },
+  {
+   "id": "p12-027",
+   "question": "A law firm must deliver thousands of email messages to the opposing party while removing duplicates, tagging relevant documents, and protecting them from modification. Which of the following processes does this describe?",
+   "options": [
+    "SIEM correlation",
+    "SOAR orchestration",
+    "E-discovery",
+    "Packet analysis"
+   ],
+   "justification": "E-discovery processes electronically stored information (ESI). It identifies and deduplicates files, enables searching and tagging, protects access, and facilitates disclosure. SIEM correlation detects threats, SOAR automates response, and packet analysis examines network traffic."
+  },
+  {
+   "id": "p12-028",
+   "question": "The security director wants to see overall indicators of the organization's security posture rather than individual alerts to investigate. Which of the following views is appropriate?",
+   "options": [
+    "Manager dashboard",
+    "Runbook",
+    "Analyst dashboard",
+    "Packet capture"
+   ],
+   "justification": "A manager dashboard shows overall status indicators. An analyst dashboard shows the alerts and visualizations an analyst must assess and investigate. A packet capture is raw network traffic, and a runbook is a step-by-step procedure."
+  },
+  {
+   "id": "p12-029",
+   "question": "An auditor wants to confirm that a log file exported for an investigation has remained unchanged since it was collected. Which of the following should the auditor do?",
+   "options": [
+    "Check the file's last modified date",
+    "Count the number of lines in the log file",
+    "Compare the SHA-256 hash with the recorded value",
+    "Open the file in Windows Event Viewer"
+   ],
+   "justification": "A cryptographic hash such as SHA-256 confirms that the file has not changed. The modification date is easy to forge, viewing the file in Event Viewer proves nothing, and a line count will miss a change to the content of an entry."
+  },
+  {
+   "id": "p12-030",
+   "question": "An attacker with administrator privileges on a server can clear the local logs. Which of the following BEST protects the integrity of these logs?",
+   "options": [
+    "Increasing the size of the local log file",
+    "Compressing the logs on the same server",
+    "Disabling logging of successful events on the host",
+    "Centralized logging with write protection"
+   ],
+   "justification": "Log integrity is protected through centralized logging, access controls, write-protected media, and timestamps. Logs sent off the server are out of reach of the local administrator. A larger file, fewer events, or compression on the same host do not prevent deletion."
+  },
+  {
+   "id": "p12-031",
+   "question": "Which of the following is the part of a log event that identifies the source of the event and the time it occurred?",
+   "options": [
+    "Event metadata",
+    "Event message",
+    "Correlation rule",
+    "Packet payload"
+   ],
+   "justification": "Event data is divided into the event message, which is the specific notification, and the event metadata, which is the source and time of the event. A correlation rule is a SIEM rule, and a packet payload is the content of a network packet."
+  },
+  {
+   "id": "p12-032",
+   "question": "Raw entries from many devices need to be broken down into readable fields such as time, username, IP address, and event type. Which of the following describes this process?",
+   "options": [
+    "Log parsing",
+    "Packet capture",
+    "Legal hold",
+    "Port mirroring"
+   ],
+   "justification": "Log parsing converts raw logs into a readable format with fields such as time, user, IP address, and event type, which makes it easier to build a timeline. Port mirroring copies traffic, packet capture records packets, and legal hold concerns the retention of evidence."
+  },
+  {
+   "id": "p12-033",
+   "question": "A company wants to collect events from routers, switches, Linux servers and applications in one place so that its monitoring system can generate alerts from them. Which of the following protocols is the standard choice for this?",
+   "options": [
+    "Syslog",
+    "SNMP",
+    "NetFlow",
+    "SCAP"
+   ],
+   "justification": "Syslog centralizes event logs from network devices, servers and applications, and monitoring systems and SIEMs generate alerts from that data. SNMP reports device status and failures, NetFlow collects traffic metadata, and SCAP standardizes configuration checks."
+  },
+  {
+   "id": "p12-034",
+   "question": "An important project file has disappeared from a network share on a Windows server. The investigator wants to find out which account deleted it. Which of the following logs will BEST answer this?",
+   "options": [
+    "DHCP server logs in the domain",
+    "NetFlow records from the switch",
+    "Web application logs on the server",
+    "File system audit logs"
+   ],
+   "justification": "Security and audit logs record authentication, authorization and file system events, so with auditing enabled they show the account that deleted the file. DHCP logs only show which host received which IP address, NetFlow holds traffic metadata without file operations, and web application logs do not cover the file share."
+  },
+  {
+   "id": "p12-035",
+   "question": "A Windows administrator is looking for failed logon attempts to domain accounts on a server. Which of the following logs should the administrator review?",
+   "options": [
+    "System log",
+    "Security log",
+    "Application log",
+    "Setup log"
+   ],
+   "justification": "Security and audit logs record authentication and authorization events. In Windows, these events go to the Security log. The Application log collects application events, the System log records system component events, and the Setup log covers installations."
+  },
+  {
+   "id": "p12-036",
+   "question": "A company uses the default Windows logging settings, and during an investigation it cannot see which processes and PowerShell scripts the attacker ran. Which of the following would BEST improve the audit trail?",
+   "options": [
+    "Shorter retention of the application log",
+    "Detailed logging of processes and scripts",
+    "More frequent vulnerability scans of hosts",
+    "Writing logs locally to a plain text file"
+   ],
+   "justification": "Default logging is rarely sufficient. Modern threats require detailed recording of process creation and script execution, often with Sysmon. Vulnerability scans do not record attacker activity, shorter retention removes data, and the file format does not add the missing events."
+  },
+  {
+   "id": "p12-037",
+   "question": "A SOC manager wants to check whether the number of malware detections on workstations is growing week over week. Which of the following data sources is BEST?",
+   "options": [
+    "DHCP server logs",
+    "Compliance scan results",
+    "Endpoint security logs",
+    "Office document file metadata"
+   ],
+   "justification": "Logs from host security software summarize the number of detections and show the threat level. DHCP logs cover address assignment, file metadata describes documents, and a compliance scan compares the configuration with a benchmark."
+  },
+  {
+   "id": "p12-038",
+   "question": "An EDR solution reports a suspicious process on a workstation. Which of the following sources will BEST show which internet addresses the workstation connected to across the network perimeter?",
+   "options": [
+    "macOS unified logging",
+    "Manager dashboard",
+    "Firewall logs",
+    "Application logs"
+   ],
+   "justification": "Firewall logs contain traffic and access data, so it is easy to link malicious activity on a host to network connections. Application logs describe how programs run, unified logging applies to macOS, and a manager dashboard shows only overall indicators."
+  },
+  {
+   "id": "p12-039",
+   "question": "An IDS raised an alert about a suspicious file download. The analyst wants to recover the binary file itself that was transferred in that session. Which of the following data sources makes this possible?",
+   "options": [
+    "Packet capture",
+    "Firewall logs",
+    "SNMP messages",
+    "NetFlow records"
+   ],
+   "justification": "A packet capture records the packets that triggered the rule and lets the analyst pivot from the alert to packet analysis, including extracting binary data and identifying the tools used. NetFlow and firewall logs contain only connection metadata, and SNMP monitors device status."
+  },
+  {
+   "id": "p12-040",
+   "question": "A forensic investigator has already confirmed that the attacker logged on to a server with a service account. The investigator now wants to determine what the attacker did during that session. Which of the following logs will BEST answer this question?",
+   "options": [
+    "Access logs",
+    "Accounting logs",
+    "NetFlow records",
+    "Heartbeat messages"
+   ],
+   "justification": "Access logs answer who got in, and accounting logs answer what they did. Combining logs and tracking data makes it possible to build an attack timeline. NetFlow is network traffic metadata, and heartbeats only signal device availability."
+  },
+  {
+   "id": "p12-041",
+   "question": "Which of the following data sources will show that a server had an unpatched vulnerability before it was attacked?",
+   "options": [
+    "Manager dashboard",
+    "Web application logs",
+    "Traffic copy from port mirroring",
+    "Vulnerability scanner report"
+   ],
+   "justification": "Vulnerability scanner logs and alerts are one of the data sources in an investigation because they show the flaws detected in systems. Application logs describe how the application runs, port mirroring copies traffic, and a manager dashboard presents the overall status without vulnerability details."
+  },
+  {
+   "id": "p12-042",
+   "question": "The company's switches and routers do not allow agents to be installed. Which of the following is the BEST way for the SIEM to collect logs from them?",
+   "options": [
+    "Manual log export once a month",
+    "Sensor/sniffer capturing packets",
+    "Agent installed on the device",
+    "Listener/collector receiving syslog"
+   ],
+   "justification": "A listener/collector receives logs sent remotely, for example over syslog, and requires no software installation. An agent requires installation, which is ruled out here. A sensor/sniffer collects packets and flows rather than device logs, and manual export does not provide continuous monitoring."
+  },
+  {
+   "id": "p12-043",
+   "question": "A firewall records the source address in a field named src, and a web server records it in a field named client_ip. Which of the following does the SIEM do so that a single correlation rule works on both sources?",
+   "options": [
+    "Copies the traffic through port mirroring",
+    "Archives the logs on storage media",
+    "Moves the alert into quarantine",
+    "Normalizes the fields during aggregation"
+   ],
+   "justification": "During aggregation, the SIEM maps different log formats to common fields so they can be searched and correlated. Port mirroring copies network traffic, archiving stores data, and quarantine isolates a threat."
+  },
+  {
+   "id": "p12-044",
+   "question": "A SIEM correlation rule generated an alert about a suspicious administrator logon during the night. Which of the following should the analyst do FIRST?",
+   "options": [
+    "Notify the regulator of the breach",
+    "Restore the server from a backup",
+    "Validate whether the alert is genuine",
+    "Archive the alert without analysis"
+   ],
+   "justification": "An alert from a correlation rule must first be validated to confirm that it is a real threat. Restoring the server and notifying the regulator make sense only after the incident is confirmed, and archiving the alert without analysis can easily miss an attack."
+  },
+  {
+   "id": "p12-045",
+   "question": "A regulator requires the company to be able to produce security logs from two years ago. Which of the following monitoring activities meets this requirement?",
+   "options": [
+    "Port mirroring",
+    "Quarantine",
+    "Archiving",
+    "Alert tuning"
+   ],
+   "justification": "Archives retain data for investigations and compliance requirements. Alert tuning reduces inaccurate alerts, quarantine isolates threats, and port mirroring copies current traffic."
+  },
+  {
+   "id": "p12-046",
+   "question": "An attacker carried out a successful attack, but the SIEM generated no alert. Which of the following describes this detection result?",
+   "options": [
+    "False negative",
+    "False positive",
+    "True negative",
+    "True positive"
+   ],
+   "justification": "A false negative is the absence of an alert despite malicious activity. A false positive is an alert without malicious activity, a true positive is an alert on a real attack, and a true negative is no alert when there is no attack."
+  },
+  {
+   "id": "p12-047",
+   "question": "The SOC queue is flooded with alerts about full disks and service restarts that are unrelated to security. Which of the following tuning techniques would BEST solve this problem?",
+   "options": [
+    "Deploying machine learning (ML) analysis",
+    "Redirecting infrastructure-related alerts",
+    "Isolating hosts that generated alerts",
+    "Converting log-only rules into alarms"
+   ],
+   "justification": "Redirecting infrastructure-related alerts sends infrastructure health alerts to operations teams instead of the SOC. ML analysis supports anomaly detection but does not clean up the queue, converting log-only rules into alarms adds noise, and isolating hosts is incident response, not alert tuning."
+  },
+  {
+   "id": "p12-048",
+   "question": "An analyst suppresses a SIEM rule that was generating a very large number of alerts. Which of the following risks increases the MOST after this tuning?",
+   "options": [
+    "More true positive results",
+    "More false negative results",
+    "More false positive results",
+    "Slower normalization of logs"
+   ],
+   "justification": "Suppressing rules reduces false alarms but raises the risk that a real attack triggers no alert, which is a false negative. This is why alert volumes and analyst feedback must be tracked continuously after tuning. False positives decrease, true positives do not increase, and normalization does not depend on alert rules."
+  },
+  {
+   "id": "p12-049",
+   "question": "Which of the following mechanisms allows an NMS to receive notification that a switch is overheating or that one of its ports has failed?",
+   "options": [
+    "NetFlow",
+    "SCAP",
+    "SNMP",
+    "Port mirroring"
+   ],
+   "justification": "Network monitors use SNMP to report port failures, power issues, overheating, and high CPU load. NetFlow collects traffic metadata, port mirroring copies traffic for analysis, and SCAP standardizes configuration checks."
+  },
+  {
+   "id": "p12-050",
+   "question": "A company wants an IDS sensor to receive a copy of all traffic passing through the switch ports in the server room. Which of the following should the company configure?",
+   "options": [
+    "Heartbeat messages",
+    "NetFlow collection",
+    "Syslog forwarding",
+    "Port mirroring"
+   ],
+   "justification": "Port mirroring copies network traffic for analysis and supports monitoring and intrusion detection. NetFlow provides only traffic metadata, and heartbeat messages signal device availability. Syslog forwards logs, not packets."
+  },
+  {
+   "id": "p12-051",
+   "question": "A SaaS application the company uses is running very slowly. The team wants to quickly determine whether the problem is on the provider's side. Which of the following monitoring sources is BEST?",
+   "options": [
+    "Compliance scan of servers",
+    "E-discovery process",
+    "DLP logs from endpoints",
+    "Cloud service health"
+   ],
+   "justification": "Cloud service health monitoring shows the status of cloud services, including outages on the provider's side. A compliance scan checks configuration, DLP detects data leaks, and e-discovery concerns the disclosure of documents."
+  },
+  {
+   "id": "p12-052",
+   "question": "Which of the following tools will generate an alert when an employee sends a file containing payment card numbers to a personal email address?",
+   "options": [
+    "Data loss prevention",
+    "Antivirus",
+    "Vulnerability scanner",
+    "SNMP monitor"
+   ],
+   "justification": "DLP is one of the system monitoring sources and detects sensitive data being sent outside the organization. Antivirus detects malware, a vulnerability scanner looks for flaws, and an SNMP monitor checks the status of network devices."
+  },
+  {
+   "id": "p12-053",
+   "question": "A company wants different tools to check system configurations against a single standard that defines what to check on the systems. Which of the following should the company use?",
+   "options": [
+    "SCAP",
+    "SOAR",
+    "SNMP",
+    "Syslog"
+   ],
+   "justification": "Security Content Automation Protocol standardizes security and compliance checks and defines what should be checked on systems. SNMP monitors devices, SOAR automates response, and syslog transmits logs."
+  },
+  {
+   "id": "p12-054",
+   "question": "An auditor asks whether all servers meet the requirements of the adopted security benchmark. Which of the following activities will provide the answer?",
+   "options": [
+    "Packet capture",
+    "Compliance scan",
+    "Threat hunting",
+    "Tabletop exercise"
+   ],
+   "justification": "A compliance scan compares systems against security benchmarks and verifies regulatory compliance. Packet capture records traffic, threat hunting searches for indicators of attack, and a tabletop exercise tests the response plan."
+  },
+  {
+   "id": "p12-055",
+   "question": "Each SOC analyst handles phishing reports differently, and response times vary widely between shifts. Which of the following would BEST standardize and speed up this handling?",
+   "options": [
+    "Port mirroring on the switches",
+    "Legal hold for the mailboxes",
+    "Orchestration in a SOAR platform",
+    "Full packet capture of traffic"
+   ],
+   "justification": "Orchestration ties tools and workflows together, so every alert is handled quickly and consistently. SOAR shortens response time and reduces human error. Port mirroring and packet capture provide data but do not standardize the process, and legal hold concerns the retention of evidence."
+  },
+  {
+   "id": "p12-056",
+   "question": "After confirming a phishing campaign targeting the company, the incident response team wants to warn employees and other response teams how to recognize the fake messages. Which of the following BEST describes this communication?",
+   "options": [
+    "External notification",
+    "Internal advisory",
+    "Post-incident report",
+    "Legal hold notice"
+   ],
+   "justification": "An internal advisory informs employees and response teams about an incident inside the organization. An external notification goes to customers, partners, and regulators, especially when sensitive data is involved. A post-incident report is written after the incident is closed, and a legal hold concerns seizing systems as evidence."
+  },
+  {
+   "id": "p12-057",
+   "question": "While classifying alerts, an analyst notices that one rule reports port scans from the internet every day, and the firewall already blocks them. However, the events might be useful in a future investigation. Which of the following should the analyst do with this rule?",
+   "options": [
+    "Delete the rule together with its events",
+    "Raise its level from alert to alarm",
+    "Downgrade the rule from alert to log only",
+    "Escalate every event to the manager"
+   ],
+   "justification": "During analysis, low-priority alerts are downgraded to log only, so the events are still recorded and available for an investigation but do not take up analyst time. Deleting the rule with its events would remove evidence, while raising it to an alarm or escalating every event only adds noise for traffic that is already blocked."
+  },
+  {
+   "id": "p12-058",
+   "question": "A technician connects a seized drive to a forensic workstation to image it. The technician is concerned that the workstation's operating system will automatically write to the drive when mounting it. Which of the following should the technician use?",
+   "options": [
+    "A tamper-evident evidence bag",
+    "A hardware write blocker",
+    "A chain of custody form",
+    "A virtual machine snapshot"
+   ],
+   "justification": "A write blocker allows only read operations, so the forensic workstation cannot change a single bit on the evidence drive during imaging. A tamper-evident bag protects the physical media during transport and storage, a chain of custody form documents who handled the evidence, and a snapshot applies to virtual machines, not a physical drive."
+  },
+  {
+   "id": "p12-059",
+   "question": "A running workstation must be powered off and transported to a lab. Memory has already been captured, and the malware is known to delete its files from disk during a normal system shutdown. Which of the following is the BEST way to power off the workstation to preserve the disk state?",
+   "options": [
+    "Shut down the system with the shutdown command",
+    "Put the system into hibernation",
+    "Cut the power by pulling the plug",
+    "Log off the user and leave it running"
+   ],
+   "justification": "Static acquisition by pulling the plug stops the system immediately, so the shutdown routines and the malware have no chance to change the disk. A normal shutdown would trigger the routine that deletes the malware files. Hibernation writes memory contents to disk and overwrites data, and leaving the system running does not allow it to be transported."
+  },
+  {
+   "id": "p12-060",
+   "question": "An analyst wants to find out who created a Word document sent as a phishing attachment, and when, without running the macros in the file. Which of the following data sources will BEST show this?",
+   "options": [
+    "NetFlow records",
+    "File metadata",
+    "SNMP messages",
+    "Manager dashboard"
+   ],
+   "justification": "File metadata records, among other things, the author and the creation and modification dates, so it is a common source in investigations and forensics. NetFlow holds traffic metadata, not document metadata, SNMP reports device status, and a manager dashboard shows overall security indicators."
+  },
+  {
+   "id": "p12-061",
+   "question": "A team wants the SIEM to see traffic flows in a segment with IoT devices that produce no logs and do not support agents. Which of the following collection methods would BEST provide this?",
+   "options": [
+    "An agent installed on every device",
+    "A listener receiving syslog messages",
+    "A sensor capturing packets in the segment",
+    "A manual export of logs once a week"
+   ],
+   "justification": "A sensor (sniffer) captures packets and traffic flow data, so it feeds the SIEM with information even from devices that log nothing themselves. An agent requires installed software, which these devices do not support, and a syslog listener or a manual export both need logs that these devices do not create."
+  },
+  {
+   "id": "p12-062",
+   "question": "An NMS must detect that a remote branch server has stopped working, even if the server has not sent any error message. Which of the following would BEST enable this?",
+   "options": [
+    "SNMP trap message",
+    "Heartbeat message",
+    "Port mirroring",
+    "Compliance scan"
+   ],
+   "justification": "A heartbeat message is a periodic signal that confirms a device is available, so its absence shows the NMS a failure even without an error message. An SNMP trap must be sent by the agent itself, and a server that is down will not send it. Port mirroring copies traffic for analysis, and a compliance scan compares configuration with a benchmark."
+  }
+ ]
+}

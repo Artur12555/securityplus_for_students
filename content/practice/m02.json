@@ -1,0 +1,1350 @@
+{
+  "module": "m02",
+  "title": "Moduł 2: Porównanie typów zagrożeń",
+  "questions": [
+    {
+      "id": "p02-001",
+      "module": "m02",
+      "lesson": "2.1",
+      "domain": 2,
+      "objective": "2.1",
+      "difficulty": 1,
+      "question": "Który termin opisuje słabość systemu, którą napastnik może wykorzystać (exploit)?",
+      "options": [
+        "Vulnerability",
+        "Threat",
+        "Attack surface",
+        "Threat actor"
+      ],
+      "correct": 0,
+      "justification": "Vulnerability to słabość, którą można wykorzystać. Threat to potencjał wykorzystania tej słabości, attack surface to zbiór punktów, w których napastnik może szukać i wykorzystywać podatności, a threat actor to źródło zagrożenia, czyli ktoś, kto może podatność wykorzystać.",
+      "tags": [
+        "vulnerability"
+      ]
+    },
+    {
+      "id": "p02-002",
+      "module": "m02",
+      "lesson": "2.1",
+      "domain": 2,
+      "objective": "2.1",
+      "difficulty": 2,
+      "question": "Dwa identyczne, niezałatane serwery mają tę samą lukę. Pierwszy stoi w sieci izolowanej bez dostępu z internetu, drugi jest wystawiony do internetu. Co NAJLEPIEJ opisuje różnicę między nimi?",
+      "options": [
+        "Podatność jest inna, ale ryzyko obu jest takie samo",
+        "Ryzyko obu jest równe, bo decyduje tylko podatność",
+        "Pierwszy nie ma podatności, ma tylko niskie zagrożenie",
+        "Podatność jest ta sama, ale ryzyko drugiego jest wyższe"
+      ],
+      "correct": 3,
+      "justification": "To klasyczny przykład: ta sama podatność, ale w sieci izolowanej zagrożenie jest małe, więc ryzyko niskie, a po wystawieniu do internetu rośnie prawdopodobieństwo ataku. Ryzyko nie wynika z samej podatności, tylko z likelihood x impact. Izolacja nie usuwa luki, więc odpowiedzi o braku podatności albo o innej podatności są błędne.",
+      "tags": [
+        "risk",
+        "vulnerability",
+        "likelihood"
+      ]
+    },
+    {
+      "id": "p02-003",
+      "module": "m02",
+      "lesson": "2.1",
+      "domain": 2,
+      "objective": "2.1",
+      "difficulty": 2,
+      "question": "Na spotkaniu analityk mówi: „Grupa ransomware LockBit to nasze zagrożenie”. Kolega go poprawia: grupa to threat actor. Czym zatem jest threat?",
+      "options": [
+        "Słabością w systemie, którą da się wykorzystać do ataku",
+        "Iloczynem prawdopodobieństwa i skutku danego incydentu",
+        "Potencjałem wykorzystania podatności przez aktora lub zdarzenie",
+        "Ścieżką, którą napastnik przechodzi, aby przeprowadzić atak"
+      ],
+      "correct": 2,
+      "justification": "Threat to potencjał wykorzystania podatności przez threat actor albo zdarzenie, a aktor to tylko źródło zagrożenia. Słabość w systemie to vulnerability. Iloczyn prawdopodobieństwa i skutku to risk. Ścieżka ataku to threat vector.",
+      "tags": [
+        "threat",
+        "threat actor"
+      ]
+    },
+    {
+      "id": "p02-004",
+      "module": "m02",
+      "lesson": "2.1",
+      "domain": 2,
+      "objective": "2.1",
+      "difficulty": 2,
+      "question": "Zespół threat intelligence szczegółowo analizuje możliwości, cele i typowe zachowania jednej grupy przestępczej, aby przewidzieć, jak zaatakuje firmę. Jak nazywa się ten proces?",
+      "options": [
+        "Gap analysis",
+        "Threat modeling",
+        "Attack surface reduction",
+        "Penetration testing"
+      ],
+      "correct": 1,
+      "justification": "Szczegółowa analiza zagrożenia ze strony konkretnego aktora lub grupy to threat modeling. Gap analysis porównuje kontrole z wymaganiami frameworka. Attack surface reduction to zamykanie punktów wejścia. Penetration testing to autoryzowana próba włamania, a nie analiza konkretnego przeciwnika.",
+      "tags": [
+        "threat modeling"
+      ]
+    },
+    {
+      "id": "p02-005",
+      "module": "m02",
+      "lesson": "2.1",
+      "domain": 2,
+      "objective": "2.1",
+      "difficulty": 3,
+      "question": "Firma blokuje malware na podstawie sygnatur, ale napastnicy co tydzień zmieniają narzędzia. Kierownik SOC chce wykrywać ich niezależnie od użytego pliku. Na czym analitycy powinni się NAJBARDZIEJ skupić?",
+      "options": [
+        "Known threats (sygnatury)",
+        "Resources/funding aktora",
+        "Internal/external aktora",
+        "Adversary behaviors (TTP)"
+      ],
+      "correct": 3,
+      "justification": "Liczy się tu różnica między known threats a adversary behaviors. Sygnatury wykrywają tylko znane pliki, a zachowania przeciwnika (taktyki, techniki i procedury) zostają, nawet gdy narzędzie się zmienia. Resources/funding i internal/external to atrybuty aktora, które nie pomagają wykryć ataku w ruchu czy na hoście.",
+      "tags": [
+        "adversary behaviors",
+        "TTP",
+        "known threats"
+      ]
+    },
+    {
+      "id": "p02-006",
+      "module": "m02",
+      "lesson": "2.1",
+      "domain": 2,
+      "objective": "2.2",
+      "difficulty": 2,
+      "question": "Raport wywiadowczy podaje, że grupa ma stały budżet, opłaca infrastrukturę w wielu krajach i zatrudnia własnych programistów. Który atrybut aktora opisuje ten raport?",
+      "options": [
+        "Resources/funding",
+        "Internal/external",
+        "Intent/motivation",
+        "Accidental/unintentional"
+      ],
+      "correct": 0,
+      "justification": "Budżet, opłacana infrastruktura i zatrudnieni ludzie to resources/funding, jeden z atrybutów aktora. Internal/external mówi o tym, czy aktor ma autoryzowany dostęp. Intent/motivation opisuje, czego aktor chce. Accidental/unintentional dotyczy zdarzeń bez złego zamiaru.",
+      "tags": [
+        "resources/funding",
+        "threat actor attributes"
+      ]
+    },
+    {
+      "id": "p02-007",
+      "module": "m02",
+      "lesson": "2.1",
+      "domain": 2,
+      "objective": "2.2",
+      "difficulty": 2,
+      "question": "Grupa przejmuje stronę gminy i podmienia ją na obraźliwe grafiki tylko dla zabawy i rozgłosu, bez żądań okupu i bez żadnego przekazu politycznego. Jaka motywacja NAJLEPIEJ do tego pasuje?",
+      "options": [
+        "Financial",
+        "Chaotic",
+        "Political",
+        "Espionage"
+      ],
+      "correct": 1,
+      "justification": "Chaotic motivations to działania dla zabawy, wandalizmu i rozgłosu. Nie ma tu zysku, więc financial odpada. Brak przekazu ideowego wyklucza political. Espionage to ciche wykradanie informacji, a tutaj atak jest głośny i nic nie wynosi.",
+      "tags": [
+        "chaotic motivation",
+        "motivation"
+      ]
+    },
+    {
+      "id": "p02-008",
+      "module": "m02",
+      "lesson": "2.1",
+      "domain": 2,
+      "objective": "2.2",
+      "difficulty": 1,
+      "question": "Napastnik niczego nie szyfruje i nie wyłącza systemów. Przez kilka tygodni po cichu przesyła bazę klientów na swój serwer. Którą strategię realizuje?",
+      "options": [
+        "Service disruption",
+        "Disinformation",
+        "Data exfiltration",
+        "Blackmail"
+      ],
+      "correct": 2,
+      "justification": "Ciche wynoszenie danych na zewnątrz to strategia data exfiltration. Service disruption polegałaby na zatrzymaniu usług. Disinformation to rozpowszechnianie fałszywych treści. Blackmail to motywacja finansowa z groźbą, a w scenariuszu nie pada żadne żądanie.",
+      "tags": [
+        "data exfiltration",
+        "strategy"
+      ]
+    },
+    {
+      "id": "p02-009",
+      "module": "m02",
+      "lesson": "2.1",
+      "domain": 2,
+      "objective": "2.2",
+      "difficulty": 2,
+      "question": "Pracownik przekazuje dziennikarzom wewnętrzne dokumenty pokazujące, że firma łamie przepisy środowiskowe. Nie chce za to pieniędzy. Która motywacja NAJLEPIEJ opisuje takiego whistleblowera?",
+      "options": [
+        "Political",
+        "Financial",
+        "Chaotic",
+        "Accidental"
+      ],
+      "correct": 0,
+      "justification": "Whistleblowers należą, obok campaign groups i nation-state actors, do aktorów o motywacji political, bo chodzi o ujawnienie nadużyć i wpływ na opinię. Brak zapłaty wyklucza financial. Działanie jest celowe i przemyślane, więc ani chaotic, ani accidental.",
+      "tags": [
+        "whistleblower",
+        "political motivation"
+      ]
+    },
+    {
+      "id": "p02-010",
+      "module": "m02",
+      "lesson": "2.1",
+      "domain": 2,
+      "objective": "2.1",
+      "difficulty": 2,
+      "question": "Ta sama luka w bibliotece występuje na serwerze testowym bez żadnych danych i na serwerze z bazą kart płatniczych klientów. Jak NAJLEPIEJ ocenić tę podatność na obu serwerach?",
+      "options": [
+        "Wyżej na testowym, bo rzadziej go łatano",
+        "Wyżej na produkcyjnym przez wartość zasobu",
+        "Tak samo na obu, bo luka jest identyczna",
+        "Na żadnym, dopóki nie ma znanego aktora"
+      ],
+      "correct": 1,
+      "justification": "Podatność ocenia się po wartości zasobu (asset value) i łatwości wykorzystania, a serwer z danymi kart jest dużo cenniejszy, więc tam ocena i priorytet są wyższe. Identyczna luka nie oznacza identycznej oceny, bo skutek ataku jest inny. Rzadsze łatanie nie zmienia wartości serwera testowego, a brak znanego aktora nie usuwa podatności.",
+      "tags": [
+        "vulnerability",
+        "asset value",
+        "prioritization"
+      ]
+    },
+    {
+      "id": "p02-011",
+      "module": "m02",
+      "lesson": "2.1",
+      "domain": 2,
+      "objective": "2.2",
+      "difficulty": 3,
+      "question": "Polityka nakazuje kopiować dane klientów tylko na szyfrowane pendrive'y i wszyscy pracownicy przeszli z tego szkolenie. Mimo to handlowcy dla wygody używają zwykłych nośników. Która przyczyna zagrożenia wewnętrznego NAJLEPIEJ to opisuje?",
+      "options": [
+        "Weak policies and procedures",
+        "Lack of security awareness",
+        "Malicious internal threat",
+        "Weak adherence to policies"
+      ],
+      "correct": 3,
+      "justification": "Polityka istnieje i jest jasna, a pracownicy ją znają, ale jej nie przestrzegają, więc to weak adherence to policies and procedures. Weak policies oznaczałoby złą lub niepełną politykę, a lack of security awareness brak szkoleń, który tu nie występuje. Handlowcy nie chcą zaszkodzić firmie, więc to nie malicious internal threat.",
+      "tags": [
+        "unintentional insider threat",
+        "policy adherence"
+      ]
+    },
+    {
+      "id": "p02-012",
+      "module": "m02",
+      "lesson": "2.1",
+      "domain": 2,
+      "objective": "2.3",
+      "difficulty": 2,
+      "question": "Śledztwo pokazuje, że napastnik przez 18 miesięcy po cichu utrzymywał dostęp do sieci operatora energii i regularnie wracał po nowe dokumenty. Który termin NAJLEPIEJ opisuje to zagrożenie?",
+      "options": [
+        "Opportunistic attack",
+        "Unskilled attacker with commodity tools",
+        "Advanced Persistent Threat",
+        "Drive-by download"
+      ],
+      "correct": 2,
+      "justification": "Aktorów państwowych łączy się z APT, a najważniejsze słowo to persistence, czyli długie, ciche utrzymywanie dostępu. Opportunistic attack nie jest wymierzony w konkretny cel i nie trwa latami. Unskilled attacker nie ma takich możliwości. Drive-by download to pojedynczy wektor infekcji, a nie typ zagrożenia.",
+      "tags": [
+        "APT",
+        "nation-state actor",
+        "persistence"
+      ]
+    },
+    {
+      "id": "p02-013",
+      "module": "m02",
+      "lesson": "2.1",
+      "domain": 2,
+      "objective": "2.2",
+      "difficulty": 2,
+      "question": "Przestępcy przekonują operatora komórkowego, żeby przeniósł numer ofiary na ich kartę SIM, a potem przechwytują kody SMS do bankowości. Siatka działa w kilku krajach. Który typ aktora NAJBARDZIEJ pasuje?",
+      "options": [
+        "Nation-state actor",
+        "Hacktivist",
+        "Organized crime",
+        "Competitor"
+      ],
+      "correct": 2,
+      "justification": "SIM swap to typowe działanie organized crime: motyw zysku, podział ról i praca ponad granicami jurysdykcji. Nation-state actor celuje w szpiegostwo i przewagę strategiczną. Hacktivist działa dla sprawy. Competitor szuka przewagi rynkowej, a nie pieniędzy z kont osób prywatnych.",
+      "tags": [
+        "organized crime",
+        "SIM swap"
+      ]
+    },
+    {
+      "id": "p02-014",
+      "module": "m02",
+      "lesson": "2.1",
+      "domain": 2,
+      "objective": "2.2",
+      "difficulty": 2,
+      "question": "Fala fałszywych recenzji i plotek o rzekomych wadach nowego produktu firmy wychodzi z kont powiązanych z jej rywalem rynkowym. Który typ aktora za tym stoi?",
+      "options": [
+        "Hacktivist",
+        "Competitor",
+        "Organized crime",
+        "Unskilled attacker"
+      ],
+      "correct": 1,
+      "justification": "Konkurencja stosuje dwie strategie: cyber espionage i disinformation. Tu konkurent celowo psuje reputację produktu rywala, czyli prowadzi dezinformację. Hacktivist działa z pobudek ideowych. Organized crime chce bezpośredniego zysku. Unskilled attacker nie pasuje do takiego motywu.",
+      "tags": [
+        "competitor",
+        "disinformation"
+      ]
+    },
+    {
+      "id": "p02-015",
+      "module": "m02",
+      "lesson": "2.1",
+      "domain": 2,
+      "objective": "2.2",
+      "difficulty": 3,
+      "question": "Polityka firmy jasno zakazuje wysyłania danych klientów niezaszyfrowanym mailem, ale pracownicy nigdy nie przeszli szkolenia i nie wiedzą o zakazie. Która przyczyna zagrożenia wewnętrznego jest tu NAJBARDZIEJ widoczna?",
+      "options": [
+        "Lack of training/security awareness",
+        "Weak policies and procedures",
+        "Shadow IT and unsanctioned cloud apps",
+        "Malicious internal threat"
+      ],
+      "correct": 0,
+      "justification": "Brak szkoleń i świadomości to osobna przyczyna unintentional insider threat. Polityka istnieje i jest jasna, więc to nie weak policies. Nikt nie używa nieautoryzowanych usług, więc to nie shadow IT. Pracownicy nie chcą zaszkodzić, więc to nie malicious internal threat.",
+      "tags": [
+        "unintentional insider threat",
+        "security awareness"
+      ]
+    },
+    {
+      "id": "p02-016",
+      "module": "m02",
+      "lesson": "2.2",
+      "domain": 2,
+      "objective": "2.4",
+      "difficulty": 1,
+      "question": "Który z poniższych elementów należy do ludzkiej (human) powierzchni ataku organizacji?",
+      "options": [
+        "Otwarty port 443 na serwerze WWW",
+        "Formularz logowania w aplikacji klienta",
+        "Drzwi wejściowe do serwerowni w piwnicy",
+        "Pracownicy kadr odbierający maile z zewnątrz"
+      ],
+      "correct": 3,
+      "justification": "Attack surface dzieli się na physical, network, application i human. Ludzie, do których napastnik może napisać lub zadzwonić, to powierzchnia ludzka. Otwarty port to powierzchnia sieciowa, formularz logowania aplikacyjna, a drzwi serwerowni fizyczna.",
+      "tags": [
+        "attack surface",
+        "human"
+      ]
+    },
+    {
+      "id": "p02-017",
+      "module": "m02",
+      "lesson": "2.2",
+      "domain": 2,
+      "objective": "2.3",
+      "difficulty": 2,
+      "question": "Po godzinach z otwartej przestrzeni biurowej znikają laptopy zostawione na biurkach. Która kontrola NAJLEPIEJ odpowiada na ten wektor?",
+      "options": [
+        "Blokada makr w plikach z internetu",
+        "Rekordy SPF, DKIM i DMARC domeny",
+        "Lista dozwolonych rozszerzeń przeglądarki",
+        "Linki zabezpieczające i zamykane szafki"
+      ],
+      "correct": 3,
+      "justification": "To physical attack vector, a zabezpieczeniem są equipment locks i zasady bezpiecznego przechowywania urządzeń. Blokada makr chroni przed złośliwymi dokumentami. SPF, DKIM i DMARC utrudniają podszywanie się w mailach. Lista rozszerzeń dotyczy wektorów przeglądarkowych.",
+      "tags": [
+        "physical vector",
+        "equipment locks"
+      ]
+    },
+    {
+      "id": "p02-018",
+      "module": "m02",
+      "lesson": "2.2",
+      "domain": 2,
+      "objective": "2.3",
+      "difficulty": 2,
+      "question": "Napastnik wykorzystuje lukę w fabrycznie wbudowanym kontrolerze zarządzania na płycie głównej serwera. Do której grupy wektorów to należy?",
+      "options": [
+        "Endpoint-based vector",
+        "Message-based vector",
+        "Lure-based vector",
+        "Image-based attack vector"
+      ],
+      "correct": 0,
+      "justification": "Endpoint-based vectors to słabości urządzeń fizycznych i ich wbudowanych komponentów, w tym serwerów i wbudowanych narzędzi. Message-based to kanały komunikacji z człowiekiem. Lure-based wymaga przynęty, którą ofiara otworzy. Image-based to kody QR, obrazy w mailach, steganografia i CAPTCHA.",
+      "tags": [
+        "endpoint vector",
+        "embedded components"
+      ]
+    },
+    {
+      "id": "p02-019",
+      "module": "m02",
+      "lesson": "2.2",
+      "domain": 2,
+      "objective": "2.3",
+      "difficulty": 1,
+      "question": "Firma chce, żeby do sieci produkcyjnej podłączały się tylko urządzenia, które dział IT zatwierdził i stale monitoruje. Który termin opisuje takie urządzenia?",
+      "options": [
+        "Shadow IT",
+        "Unmanaged systems",
+        "Trusted devices",
+        "Drop attack"
+      ],
+      "correct": 2,
+      "justification": "Trusted devices to urządzenia monitorowane i kontrolowane, które organizacja uznała za bezpieczne, i tylko takich należy używać. Shadow IT to odwrotność: sprzęt używany bez wiedzy IT. Unmanaged systems są poza inwentarzem. Drop attack to podrzucone nośniki USB.",
+      "tags": [
+        "trusted devices"
+      ]
+    },
+    {
+      "id": "p02-020",
+      "module": "m02",
+      "lesson": "2.2",
+      "domain": 2,
+      "objective": "2.4",
+      "difficulty": 2,
+      "question": "Inteligentne termostaty w biurowcu przesyłają odczyty i polecenia sterujące otwartym tekstem w sieci Wi-Fi. Którą słabość IoT to ilustruje?",
+      "options": [
+        "Unpatched firmware",
+        "Insecure communication",
+        "Weak authentication",
+        "Poor device management"
+      ],
+      "correct": 1,
+      "justification": "Brak szyfrowania transmisji to insecure communication. Unpatched firmware dotyczyłby braku aktualizacji oprogramowania urządzenia. Weak authentication to słabe lub domyślne hasła. Poor device management to brak inwentarza i odpowiedzialności za urządzenia, o czym scenariusz nie mówi.",
+      "tags": [
+        "IoT",
+        "insecure communication"
+      ]
+    },
+    {
+      "id": "p02-021",
+      "module": "m02",
+      "lesson": "2.2",
+      "domain": 2,
+      "objective": "2.4",
+      "difficulty": 2,
+      "question": "Aplikacja magazynowa działa na systemie, dla którego producent zakończył wsparcie (EOL) i nie wydaje już żadnych poprawek. Jak NAJLEPIEJ opisać ten wektor?",
+      "options": [
+        "Unpatched system",
+        "Unmanaged system",
+        "Default credentials",
+        "Unsupported system"
+      ],
+      "correct": 3,
+      "justification": "System unsupported nie dostanie już poprawek, bo producent zakończył wsparcie. Unpatched oznacza, że poprawka istnieje, ale jej nie zainstalowano. Unmanaged to system spoza inwentarza IT. Default credentials to fabryczne hasła, a scenariusz o nich nie wspomina.",
+      "tags": [
+        "unsupported systems",
+        "EOL"
+      ]
+    },
+    {
+      "id": "p02-022",
+      "module": "m02",
+      "lesson": "2.2",
+      "domain": 2,
+      "objective": "2.4",
+      "difficulty": 3,
+      "question": "Skan sieci wykrywa serwer z bazą danych, którego nie ma w inwentarzu IT. Nikt go nie monitoruje i nikt nie wie, kto go postawił. System ma aktualne wsparcie producenta. Jak NAJLEPIEJ opisać ten wektor?",
+      "options": [
+        "Unmanaged system",
+        "Unsupported system",
+        "Obsolete system",
+        "Trusted device"
+      ],
+      "correct": 0,
+      "justification": "Unmanaged to system poza kontrolą i inwentarzem IT. Wsparcie producenta trwa, więc unsupported i obsolete nie pasują. Trusted device to przeciwieństwo, czyli urządzenie zatwierdzone i monitorowane przez IT.",
+      "tags": [
+        "unmanaged systems"
+      ]
+    },
+    {
+      "id": "p02-023",
+      "module": "m02",
+      "lesson": "2.2",
+      "domain": 2,
+      "objective": "2.3",
+      "difficulty": 2,
+      "question": "Napastnik kopiuje z przeglądarki pracownika identyfikator jego zalogowanej sesji w panelu SaaS, wkleja go we własnej przeglądarce i od razu pracuje w panelu jako ten pracownik, bez logowania. Który element listy browser-based vectors wykorzystał?",
+      "options": [
+        "Browser extensions",
+        "Session tokens",
+        "Drive-by downloads",
+        "Password managers"
+      ],
+      "correct": 1,
+      "justification": "Session tokens są na liście browser-based vectors. Token reprezentuje sesję, która już jest uwierzytelniona, więc kto go przejmie, działa jako zalogowana ofiara. Browser extensions to dodatki instalowane w przeglądarce. Drive-by downloads to pobranie malware przy samym wejściu na stronę. Password managers przechowują hasła, a tu napastnik w ogóle nie potrzebował hasła.",
+      "tags": [
+        "session tokens",
+        "browser vectors"
+      ]
+    },
+    {
+      "id": "p02-024",
+      "module": "m02",
+      "lesson": "2.2",
+      "domain": 2,
+      "objective": "2.5",
+      "difficulty": 2,
+      "question": "Napastnik umieszcza złośliwy skrypt w komentarzu na zaufanym portalu firmy. Skrypt wykonuje się w przeglądarce każdego, kto otworzy stronę z komentarzem. Jaki to wektor?",
+      "options": [
+        "Pharming przez DNS",
+        "Typosquatting domeny",
+        "Cross-site scripting",
+        "Drop attack z nośnikiem USB"
+      ],
+      "correct": 2,
+      "justification": "Cross-site scripting (XSS) to wstrzyknięcie skryptu na zaufaną stronę, który wykonuje się w przeglądarce ofiary. Pharming przekierowuje ruch przez DNS. Typosquatting to rejestracja podobnej domeny. Drop attack polega na podrzuceniu nośnika, a tu wszystko dzieje się w przeglądarce.",
+      "tags": [
+        "XSS",
+        "browser vectors"
+      ]
+    },
+    {
+      "id": "p02-025",
+      "module": "m02",
+      "lesson": "2.2",
+      "domain": 2,
+      "objective": "2.3",
+      "difficulty": 1,
+      "question": "Analityk przygotowuje szkolenie o atakach prowadzonych przez przeglądarkę internetową. Które DWA elementy należą do browser-based vectors? (Wybierz DWIE.)",
+      "options": [
+        "Password managers",
+        "RTF files",
+        "Session tokens",
+        "Near-field Communications"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "justification": "Lista browser-based vectors obejmuje między innymi browser extensions, JavaScript, password managers, cookies, drive-by downloads i session tokens. Pliki RTF należą do attachment-based vectors. NFC to signal-based vector.",
+      "tags": [
+        "browser vectors",
+        "password managers",
+        "session tokens"
+      ]
+    },
+    {
+      "id": "p02-026",
+      "module": "m02",
+      "lesson": "2.2",
+      "domain": 2,
+      "objective": "2.4",
+      "difficulty": 1,
+      "question": "Exploit działa tylko wtedy, gdy napastnik ma już konto i otwartą sesję na serwerze. Jak go sklasyfikować?",
+      "options": [
+        "Remote exploit",
+        "Zero-click exploit",
+        "Local exploit",
+        "Drive-by exploit"
+      ],
+      "correct": 2,
+      "justification": "Remote exploit działa przez sieć bez dostępu do systemu, a local exploit wymaga konta lub sesji na hoście. Zero-click nie wymaga interakcji ofiary, ale nie mówi nic o dostępie do hosta. Drive-by działa przy samym wejściu na stronę.",
+      "tags": [
+        "local exploit",
+        "remote exploit"
+      ]
+    },
+    {
+      "id": "p02-027",
+      "module": "m02",
+      "lesson": "2.2",
+      "domain": 2,
+      "objective": "2.4",
+      "difficulty": 2,
+      "question": "Hotelowa sieć gościnna przesyła ruch bez szyfrowania, więc każdy podłączony gość może go podsłuchać i zmienić. Co sprawia, że to unsecure network?",
+      "options": [
+        "Zbyt mała liczba otwartych portów usług w sieci",
+        "Brak poufności i integralności przesyłanych danych",
+        "Obecność urządzeń IoT w tym samym segmencie",
+        "Brak domyślnych haseł na punktach dostępowych"
+      ],
+      "correct": 1,
+      "justification": "Unsecure network to sieć, w której brakuje confidentiality, integrity lub availability, czyli naruszona jest triada CIA. Podsłuch narusza poufność, modyfikacja integralność. Mała liczba otwartych portów zmniejsza powierzchnię ataku. Sama obecność urządzeń IoT nie sprawia, że sieć jest niebezpieczna, a brak domyślnych haseł to zaleta.",
+      "tags": [
+        "unsecure networks",
+        "CIA triad"
+      ]
+    },
+    {
+      "id": "p02-028",
+      "module": "m02",
+      "lesson": "2.2",
+      "domain": 2,
+      "objective": "2.3",
+      "difficulty": 1,
+      "question": "Zespół spisuje wektory ataku, które wykorzystują sygnał radiowy, a nie usługę zdalnego dostępu ani kanał wiadomości. Które DWIE pozycje należą do signal-based vectors? (Wybierz DWIE.)",
+      "options": [
+        "Bluetooth",
+        "VNC",
+        "Radio Frequency",
+        "Instant messaging"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "justification": "Wśród wektorów sieciowych do signal-based vectors należą Bluetooth, Radio Frequency (RF) i Near-field Communications (NFC). VNC należy do remote connectivity, obok Microsoft Remote Desktop. Instant messaging to message-based vector, czyli kanał wiadomości.",
+      "tags": [
+        "signal-based vectors",
+        "Bluetooth",
+        "RF"
+      ]
+    },
+    {
+      "id": "p02-029",
+      "module": "m02",
+      "lesson": "2.2",
+      "domain": 2,
+      "objective": "2.3",
+      "difficulty": 2,
+      "question": "Gość firmy podłącza w sali konferencyjnej swój laptop kablem do wolnego gniazda sieciowego w ścianie i dostaje adres w sieci wewnętrznej. Który z wymienionych wektorów sieciowych NAJLEPIEJ opisuje to wejście?",
+      "options": [
+        "Default credentials",
+        "Open service port",
+        "Direct access and wired",
+        "Signal-based vector"
+      ],
+      "correct": 2,
+      "justification": "Wśród wektorów sieciowych jest direct access and wired (physical ports), czyli wejście przez fizyczny port sieci przewodowej. Default credentials to fabryczne hasła, których tu nikt nie użył. Open service port to otwarta usługa TCP lub UDP na hoście. Signal-based vectors to Bluetooth, RF i NFC, a tu połączenie jest kablowe.",
+      "tags": [
+        "network vectors",
+        "physical ports"
+      ]
+    },
+    {
+      "id": "p02-030",
+      "module": "m02",
+      "lesson": "2.2",
+      "domain": 2,
+      "objective": "2.3",
+      "difficulty": 1,
+      "question": "Żeby skopiować dane karty dostępowej, napastnik musi zbliżyć czytnik na kilka centymetrów do kieszeni pracownika. Który wektor wykorzystuje?",
+      "options": [
+        "Virtual Network Computing (VNC)",
+        "Near-field Communications (NFC)",
+        "Microsoft Remote Desktop",
+        "Rich Communications Services"
+      ],
+      "correct": 1,
+      "justification": "NFC to signal-based vector o zasięgu kilku centymetrów, więc wymaga fizycznej bliskości. VNC i Microsoft Remote Desktop to wektory remote connectivity działające przez sieć. RCS to kanał wiadomości na telefonach.",
+      "tags": [
+        "NFC",
+        "signal-based vectors"
+      ]
+    },
+    {
+      "id": "p02-031",
+      "module": "m02",
+      "lesson": "2.2",
+      "domain": 2,
+      "objective": "2.5",
+      "difficulty": 1,
+      "question": "Pracownik pobiera darmowy konwerter PDF, który naprawdę działa, ale w tle instaluje złośliwe oprogramowanie. Jak nazywa się ta przynęta?",
+      "options": [
+        "Drop attack",
+        "Watering hole",
+        "Pharming",
+        "Trojan Horse"
+      ],
+      "correct": 3,
+      "justification": "W lure-based vectors executable file to Trojan Horse malware, czyli program, który udaje legalny i użyteczny. Drop attack to podrzucony nośnik USB. Watering hole to przejęta strona odwiedzana przez grupę celu. Pharming to przekierowanie przez DNS.",
+      "tags": [
+        "Trojan",
+        "lure-based vectors"
+      ]
+    },
+    {
+      "id": "p02-032",
+      "module": "m02",
+      "lesson": "2.2",
+      "domain": 2,
+      "objective": "2.3",
+      "difficulty": 3,
+      "question": "Plik JPG wysłany pocztą uruchamia kod napastnika w chwili otwarcia, bo wykorzystuje błąd w samym programie do przeglądania obrazów. Co NAJLEPIEJ opisuje ten wektor?",
+      "options": [
+        "Steganografia ukrywająca dane w pikselach",
+        "Dokument z makrem lub osadzonym skryptem",
+        "Image file z luką w przeglądarce obrazów",
+        "Kod QR prowadzący do fałszywej strony"
+      ],
+      "correct": 2,
+      "justification": "Wśród lure-based vectors są image files i viewer/browser vulnerabilities, czyli obraz, który wykorzystuje lukę w programie do wyświetlania. Steganografia tylko ukrywa dane, sama niczego nie uruchamia. Makra i skrypty dotyczą dokumentów. Kod QR prowadzi do strony, a tu kod wykonuje się już przy otwarciu pliku.",
+      "tags": [
+        "image files",
+        "viewer vulnerabilities"
+      ]
+    },
+    {
+      "id": "p02-033",
+      "module": "m02",
+      "lesson": "2.2",
+      "domain": 2,
+      "objective": "2.3",
+      "difficulty": 3,
+      "question": "Strona pokazuje fałszywą weryfikację „Nie jestem robotem”, która każe wkleić polecenie w okno Uruchom systemu Windows. Do której grupy wektorów należy taka przynęta?",
+      "options": [
+        "Image-based vectors",
+        "Signal-based vectors",
+        "Supply chain vectors",
+        "Physical vectors"
+      ],
+      "correct": 0,
+      "justification": "CAPTCHA należy do image-based vectors, a fałszywa weryfikacja często służy jako przynęta, która nakłania ofiarę do złośliwych działań. Signal-based to Bluetooth, RF i NFC. Supply chain dotyczy dostawców. Physical wymaga fizycznego dostępu do urządzeń.",
+      "tags": [
+        "CAPTCHA",
+        "image-based vectors"
+      ]
+    },
+    {
+      "id": "p02-034",
+      "module": "m02",
+      "lesson": "2.2",
+      "domain": 2,
+      "objective": "2.3",
+      "difficulty": 2,
+      "question": "Analityk SOC ustala, że otwarcie załącznika .rtf z poczty uruchomiło powłokę systemu, choć plik nie zawierał żadnych makr. Do której grupy wektorów to należy?",
+      "options": [
+        "Attachment-based vectors",
+        "Signal-based vectors",
+        "Browser-based vectors",
+        "Removable device (USB) vectors"
+      ],
+      "correct": 0,
+      "justification": "RTF files with malicious code execution należą do grupy attachment-based vectors, obok PDF ze skryptami i makr w Wordzie i Excelu. Signal-based to sygnały radiowe. Browser-based dotyczy przeglądarki. Removable device (USB) to przynęta w postaci nośnika, a tu plik przyszedł pocztą.",
+      "tags": [
+        "attachment-based vectors",
+        "RTF"
+      ]
+    },
+    {
+      "id": "p02-035",
+      "module": "m02",
+      "lesson": "2.2",
+      "domain": 2,
+      "objective": "2.3",
+      "difficulty": 2,
+      "question": "Fałszywe wiadomości wysyłane przez SMS, RCS i komunikatory często nie zawierają żadnego exploitu, a mimo to skutecznie nakłaniają pracowników do kliknięcia. Co NAJLEPIEJ wyjaśnia ich skuteczność?",
+      "options": [
+        "Wymagają fizycznej bliskości napastnika",
+        "Wykorzystują skuteczne techniki psychologiczne",
+        "Działają tylko przy fabrycznych hasłach",
+        "Korzystają z przejętego serwera DNS firmy"
+      ],
+      "correct": 1,
+      "justification": "Przy message-based vectors napastnik może użyć mocnych exploitów, ale wiele technicznie prostych ataków się udaje, bo korzysta z psychologicznie skutecznych technik. Fizyczna bliskość dotyczy wektorów sygnałowych, takich jak NFC czy Bluetooth. Fabryczne hasła to wektor sieciowy default credentials. Przejęty DNS to pharming.",
+      "tags": [
+        "message-based vectors",
+        "RCS",
+        "social engineering"
+      ]
+    },
+    {
+      "id": "p02-036",
+      "module": "m02",
+      "lesson": "2.2",
+      "domain": 2,
+      "objective": "2.3",
+      "difficulty": 2,
+      "question": "Telefon menedżera zostaje zainfekowany przez wiadomość w komunikatorze, której on nawet nie otworzył. Jak NAJLEPIEJ opisać ten exploit?",
+      "options": [
+        "Drive-by download",
+        "Drop attack",
+        "Watering hole",
+        "Zero-click"
+      ],
+      "correct": 3,
+      "justification": "Wśród message-based vectors są też exploity zero-click, które działają bez żadnej interakcji ofiary. Drive-by download wymaga wejścia na stronę. Drop attack wymaga podłączenia nośnika. Watering hole wymaga odwiedzenia przejętej strony.",
+      "tags": [
+        "zero-click",
+        "message-based vectors"
+      ]
+    },
+    {
+      "id": "p02-037",
+      "module": "m02",
+      "lesson": "2.2",
+      "domain": 2,
+      "objective": "2.3",
+      "difficulty": 3,
+      "question": "Mała firma chce ograniczyć ryzyko łańcucha dostaw sprzętu sieciowego, ale nie ma ludzi ani pieniędzy na audyty producentów. Co NAJLEPIEJ powinna zrobić?",
+      "options": [
+        "Samodzielnie audytować firmware i fabryki każdego dostawcy",
+        "Kupować tańszy sprzęt używany od wielu różnych sprzedawców",
+        "Kupować od renomowanych dostawców, bez sprzętu z drugiej ręki",
+        "Zrezygnować z poprawek producenta, żeby nie ufać dostawcy"
+      ],
+      "correct": 2,
+      "justification": "Większość firm kupuje od renomowanych dostawców i bardzo ostrożnie podchodzi do sprzętu z drugiej ręki, a własne audyty dostawców prowadzą wojsko i służby. Audyt jest poza zasięgiem tej firmy. Używany sprzęt z wielu źródeł zwiększa ryzyko. Rezygnacja z poprawek otwiera nowe podatności.",
+      "tags": [
+        "supply chain",
+        "procurement management"
+      ]
+    },
+    {
+      "id": "p02-038",
+      "module": "m02",
+      "lesson": "2.2",
+      "domain": 2,
+      "objective": "2.5",
+      "difficulty": 2,
+      "question": "SOC wykrywa ping sweep całej podsieci, a zaraz potem skan portów kilku odpowiadających hostów. Na jakim etapie ataku jest NAJPRAWDOPODOBNIEJ napastnik?",
+      "options": [
+        "Escalate privileges",
+        "Create a backdoor",
+        "Stage computers",
+        "Reconnaissance"
+      ],
+      "correct": 3,
+      "justification": "Port scans i ping sweeps to techniczne metody rozpoznania (reconnaissance). Eskalacja uprawnień wymaga już dostępu do systemu. Backdoor zakłada się po włamaniu. Stage computers to przygotowanie przyczółków na przejętych hostach.",
+      "tags": [
+        "reconnaissance",
+        "ping sweep"
+      ]
+    },
+    {
+      "id": "p02-039",
+      "module": "m02",
+      "lesson": "2.2",
+      "domain": 2,
+      "objective": "2.5",
+      "difficulty": 2,
+      "question": "Napastnik zalogował się kontem zwykłego użytkownika i teraz wykorzystuje lukę w sterowniku, aby uzyskać uprawnienia SYSTEM. Który etap ataku to opisuje?",
+      "options": [
+        "Breach the system",
+        "Escalate privileges",
+        "Perform reconnaissance",
+        "Create a backdoor"
+      ],
+      "correct": 1,
+      "justification": "Przejście z konta zwykłego użytkownika na najwyższe uprawnienia to escalate privileges. Breach the system już nastąpił, bo napastnik jest zalogowany. Reconnaissance poprzedza włamanie. Backdoor służy do powrotu, a tu napastnik zwiększa uprawnienia.",
+      "tags": [
+        "privilege escalation"
+      ]
+    },
+    {
+      "id": "p02-040",
+      "module": "m02",
+      "lesson": "2.2",
+      "domain": 1,
+      "objective": "1.1",
+      "difficulty": 2,
+      "question": "Phishing przeszedł przez filtr poczty i pracownik uruchomił załącznik, ale agent EDR na stacji zatrzymał złośliwy proces, zanim zaszyfrował pliki. Która zasada obrony zadziałała w tym incydencie?",
+      "options": [
+        "Least privilege",
+        "Diversity",
+        "Defense in depth",
+        "Zero Trust"
+      ],
+      "correct": 2,
+      "justification": "Zawiodła jedna warstwa, czyli filtr poczty, ale następna, czyli EDR, zatrzymała atak, a to istota defense in depth (layering). Least privilege ogranicza uprawnienia kont i skutki ich przejęcia. Diversity to rozwiązania różnych producentów, a Zero Trust to weryfikowanie każdego dostępu zamiast domyślnego zaufania.",
+      "tags": [
+        "defense in depth",
+        "layering"
+      ]
+    },
+    {
+      "id": "p02-041",
+      "module": "m02",
+      "lesson": "2.2",
+      "domain": 3,
+      "objective": "3.2",
+      "difficulty": 2,
+      "question": "Firma stawia firewall brzegowy jednego producenta i firewall wewnętrzny innego, żeby jedna luka w oprogramowaniu nie otwierała obu. Którą zasadę obrony stosuje?",
+      "options": [
+        "Diversity",
+        "Simplicity",
+        "Randomness",
+        "Least privilege"
+      ],
+      "correct": 0,
+      "justification": "Dwa firewalle różnych producentów to klasyczny przykład diversity (nazywanej też variety). Simplicity to prosta, zrozumiała konfiguracja. Randomness to nieprzewidywalność haseł i zachowań. Least privilege ogranicza uprawnienia kont, a nie dobór producentów.",
+      "tags": [
+        "diversity",
+        "defense methodologies"
+      ]
+    },
+    {
+      "id": "p02-042",
+      "module": "m02",
+      "lesson": "2.2",
+      "domain": 3,
+      "objective": "3.2",
+      "difficulty": 2,
+      "question": "Napastnik przejął aplikację webową, a ponieważ jej konto usługi miało uprawnienia administratora domeny, w kilka minut przejął całą domenę. Której zasady obrony NAJBARDZIEJ zabrakło?",
+      "options": [
+        "Diversity",
+        "Defense in depth",
+        "Randomness",
+        "Least privilege"
+      ],
+      "correct": 3,
+      "justification": "Least privilege oznacza minimalne uprawnienia potrzebne do pracy. Konto usługi aplikacji nie potrzebowało praw administratora domeny, a ich nadmiar zamienił włamanie do aplikacji w przejęcie domeny. Defense in depth dokłada kolejne warstwy kontroli, diversity to rozwiązania różnych producentów, a randomness to nieprzewidywalność haseł i zachowań, więc żadna z nich nie dotyczy zakresu uprawnień konta.",
+      "tags": [
+        "least privilege",
+        "service accounts"
+      ]
+    },
+    {
+      "id": "p02-043",
+      "module": "m02",
+      "lesson": "2.3",
+      "domain": 2,
+      "objective": "2.5",
+      "difficulty": 3,
+      "question": "Osoba w kamizelce serwisanta wchodzi do biura i podłącza do gniazda sieciowego małe urządzenie, które przesyła ruch na zewnątrz. Któremu celowi socjotechniki NAJBARDZIEJ służy ten scenariusz?",
+      "options": [
+        "Disinformation and brand impersonation",
+        "Intrusion and gaining unauthorized access",
+        "Typosquatting and From field confusion",
+        "Pharming and DNS redirection"
+      ],
+      "correct": 1,
+      "justification": "Socjotechnika ma dwa cele: reconnaissance i intrusion. Przykładem intrusion jest wejście na teren i zainstalowanie urządzenia monitorującego. Dezinformacja, typosquatting i pharming to inne techniki socjotechniczne, które nie wymagają fizycznego wejścia do budynku.",
+      "tags": [
+        "social engineering",
+        "intrusion"
+      ]
+    },
+    {
+      "id": "p02-044",
+      "module": "m02",
+      "lesson": "2.3",
+      "domain": 2,
+      "objective": "2.5",
+      "difficulty": 2,
+      "question": "Napastnicy, którzy podszywają się pod członków zarządu, chętnie dzwonią do help desku z prośbą o reset hasła. Co NAJBARDZIEJ sprzyja pretextingowi w takiej rozmowie?",
+      "options": [
+        "Trudno tam potwierdzić tożsamość rozmówcy",
+        "Rozmowa nie wymaga żadnego scenariusza",
+        "Kanał głosowy wymaga fizycznej bliskości",
+        "Help desk nie ma dostępu do kont"
+      ],
+      "correct": 0,
+      "justification": "Pretexting wykorzystuje sytuacje, w których trudno sprawdzić tożsamość (identity proofing), a telefon do help desku jest właśnie taką sytuacją. Pretexting zawsze opiera się na przekonującym scenariuszu ze szczegółami, więc teza o braku scenariusza jest błędna. Fizyczna bliskość dotyczy wektorów takich jak NFC. Gdyby help desk nie miał dostępu do kont, nie mógłby zresetować hasła.",
+      "tags": [
+        "pretexting",
+        "identity proofing",
+        "help desk"
+      ]
+    },
+    {
+      "id": "p02-045",
+      "module": "m02",
+      "lesson": "2.3",
+      "domain": 2,
+      "objective": "2.5",
+      "difficulty": 2,
+      "question": "Napastnik dzwoni do recepcji, jest bardzo miły, żartuje i mówi, że wszyscy w dziale już mu pomogli, więc prosi o kod do drzwi. Jakie podejście stosuje?",
+      "options": [
+        "Persuasiveness/consensus/liking",
+        "Coercion/threat/urgency",
+        "Angler phishing",
+        "Typosquatting with lookalike domain"
+      ],
+      "correct": 0,
+      "justification": "Impersonation opiera się na dwóch podejściach. Sympatia i powołanie się na to, że inni już pomogli, to persuasiveness/consensus/liking. Coercion/threat/urgency opiera się na groźbie i pośpiechu, których tu nie ma. Angler phishing działa przez fałszywe konto obsługi w social mediach. Typosquatting to rejestracja podobnej domeny, a tu nie ma żadnego linku.",
+      "tags": [
+        "impersonation",
+        "consensus",
+        "liking"
+      ]
+    },
+    {
+      "id": "p02-046",
+      "module": "m02",
+      "lesson": "2.3",
+      "domain": 2,
+      "objective": "2.5",
+      "difficulty": 1,
+      "question": "Pracownik odbiera telefon od rzekomego działu bezpieczeństwa banku, który prosi o odczytanie kodu z SMS-a, który właśnie przyszedł. Jak nazywa się ten atak?",
+      "options": [
+        "SMiShing",
+        "Pharming",
+        "Vishing",
+        "Whaling"
+      ],
+      "correct": 2,
+      "justification": "Na egzaminie liczy się kanał, a kanał głosowy to vishing. SMS jest tu tylko źródłem kodu, a atak odbywa się przez telefon, więc to nie SMiShing. Pharming to przekierowanie DNS. Whaling celuje w kadrę zarządzającą.",
+      "tags": [
+        "vishing",
+        "phishing"
+      ]
+    },
+    {
+      "id": "p02-047",
+      "module": "m02",
+      "lesson": "2.3",
+      "domain": 2,
+      "objective": "2.5",
+      "difficulty": 3,
+      "question": "Napastnik nie wysyła żadnych wiadomości. Zatruwa wpisy DNS i czeka, aż ofiary same trafią na fałszywą stronę. Dlaczego takie pasywne techniki są groźne?",
+      "options": [
+        "Wymagają jego fizycznej obecności w biurze",
+        "Niosą mniejsze ryzyko wykrycia napastnika",
+        "Działają tylko na kadrę zarządzającą firmy",
+        "Zawsze wykorzystują kanał głosowy i SMS"
+      ],
+      "correct": 1,
+      "justification": "Techniki pasywne niosą mniejsze ryzyko wykrycia (less risk of detection), bo napastnik nie wysyła wiadomości, które filtr albo użytkownik mógłby zgłosić. Pharming nie wymaga obecności w biurze. Nie celuje w konkretną grupę osób, tylko w każdego, kto odwiedzi stronę. Nie korzysta z głosu ani SMS.",
+      "tags": [
+        "pharming",
+        "passive techniques"
+      ]
+    },
+    {
+      "id": "p02-048",
+      "module": "m02",
+      "lesson": "2.3",
+      "domain": 2,
+      "objective": "2.5",
+      "difficulty": 2,
+      "question": "Mail wyświetla jako nadawcę „Jan Nowak, Prezes Zarządu”, ale prawdziwy adres to losowe konto w darmowej poczcie. Jak nazywa się ta technika?",
+      "options": [
+        "Typosquatting domeny nadawcy",
+        "Pharming",
+        "Watering hole",
+        "From field confusion"
+      ],
+      "correct": 3,
+      "justification": "From field confusion to jedna z technik email spoofing: wyświetlana nazwa różni się od adresu, a sama nazwa nadawcy niczego nie dowodzi. Typosquatting wymaga rejestracji podobnej domeny. Pharming to przekierowanie DNS. Watering hole to przejęta strona.",
+      "tags": [
+        "email spoofing",
+        "From field confusion"
+      ]
+    },
+    {
+      "id": "p02-049",
+      "module": "m02",
+      "lesson": "2.3",
+      "domain": 2,
+      "objective": "2.5",
+      "difficulty": 3,
+      "question": "Link w phishingu prowadzi na adres w domenie dużego dostawcy chmury, bo napastnik przejął porzuconą subdomenę firmy założoną u tego dostawcy. Jak NAJLEPIEJ nazwać tę technikę?",
+      "options": [
+        "Hijacked subdomain",
+        "Typosquatting",
+        "Pharming",
+        "From field confusion"
+      ],
+      "correct": 0,
+      "justification": "Przejęcie subdomeny w domenie zaufanego dostawcy chmury to sposób, żeby phishing wyglądał wiarygodnie. Typosquatting to rejestracja nowej, łudząco podobnej domeny, a tu adres jest prawdziwy. Pharming zmienia odpowiedzi DNS. From field confusion dotyczy pola nadawcy w mailu.",
+      "tags": [
+        "hijacked subdomain",
+        "typosquatting"
+      ]
+    },
+    {
+      "id": "p02-050",
+      "module": "m02",
+      "lesson": "2.3",
+      "domain": 2,
+      "objective": "2.5",
+      "difficulty": 2,
+      "question": "Przestępcy rozsyłają maile i stawiają strony, które kopiują logo, kolory i styl komunikacji znanego banku, żeby klienci uznali je za oficjalne. Jak NAJLEPIEJ nazwać tę technikę?",
+      "options": [
+        "Brand impersonation",
+        "Watering hole attack",
+        "Pharming przez DNS",
+        "Angler phishing"
+      ],
+      "correct": 0,
+      "justification": "Jedną z odmian Business Email Compromise jest brand impersonation, czyli fałszywe wiadomości, korespondencję i strony udające znaną markę. Watering hole to przejęcie prawdziwej strony odwiedzanej przez grupę celu. Pharming przekierowuje ofiary przez DNS spoofing. Angler phishing odbywa się przez fałszywe konto obsługi klienta w social mediach, a tu chodzi o maile i strony.",
+      "tags": [
+        "brand impersonation",
+        "phishing"
+      ]
+    },
+    {
+      "id": "p02-051",
+      "module": "m02",
+      "lesson": "2.3",
+      "domain": 5,
+      "objective": "5.6",
+      "difficulty": 2,
+      "question": "Księgowa dostaje mail z prawdziwej skrzynki stałego dostawcy z prośbą o zmianę numeru konta do przyszłych przelewów. Mail nie ma linku ani załącznika, a napastnik po prostu podszywa się pod partnera biznesowego. Jak NAJLEPIEJ nazwać ten atak?",
+      "options": [
+        "Typosquatting domeny dostawcy",
+        "Watering hole attack",
+        "Pharming przez serwer DNS",
+        "Business Email Compromise"
+      ],
+      "correct": 3,
+      "justification": "Business Email Compromise to celowany atak na konkretną osobę, w którym napastnik podaje się za współpracownika, partnera biznesowego lub dostawcę. Typosquatting wymaga rejestracji łudząco podobnej domeny, a tu skrzynka jest prawdziwa. Watering hole przejmuje stronę odwiedzaną przez grupę celu. Pharming przekierowuje ruch przez DNS.",
+      "tags": [
+        "BEC",
+        "vendor impersonation"
+      ]
+    },
+    {
+      "id": "p02-052",
+      "module": "m02",
+      "lesson": "2.3",
+      "domain": 2,
+      "objective": "2.5",
+      "difficulty": 2,
+      "question": "Klient narzeka na Twitterze na swój bank. Po chwili odpisuje mu konto „Pomoc Banku 24”, które nie należy do banku, i prosi o dane logowania w wiadomości prywatnej. Jaki to atak?",
+      "options": [
+        "Whaling",
+        "Angler phishing",
+        "Vishing",
+        "Pharming via DNS"
+      ],
+      "correct": 1,
+      "justification": "Angler phishing to fałszywe konto obsługi klienta w social mediach. Whaling celuje w kadrę kierowniczą. Vishing używa kanału głosowego. Pharming przekierowuje przez DNS, a tu ofiara sama rozmawia z fałszywym kontem.",
+      "tags": [
+        "angler phishing",
+        "social media"
+      ]
+    },
+    {
+      "id": "p02-053",
+      "module": "m02",
+      "lesson": "2.3",
+      "domain": 2,
+      "objective": "2.5",
+      "difficulty": 3,
+      "question": "Napastnik wysyła dopracowany mail do jednej konkretnej specjalistki działu kadr i odwołuje się w nim do jej projektów i przełożonego. Nie należy ona do kierownictwa firmy. Jak NAJLEPIEJ nazwać ten atak?",
+      "options": [
+        "Whaling",
+        "Angler phishing",
+        "Spear phishing",
+        "Watering hole"
+      ],
+      "correct": 2,
+      "justification": "Spear phishing celuje w konkretną osobę, a whaling w kadrę zarządzającą. Ofiara nie jest członkiem kierownictwa, więc to nie whaling. Angler phishing odbywa się w social mediach. Watering hole przejmuje stronę odwiedzaną przez grupę celu.",
+      "tags": [
+        "spear phishing",
+        "whaling"
+      ]
+    },
+    {
+      "id": "p02-054",
+      "module": "m02",
+      "lesson": "2.3",
+      "domain": 2,
+      "objective": "2.5",
+      "difficulty": 1,
+      "question": "Pracownik finansów bierze udział w wideorozmowie, w której dyrektor, a właściwie jego obraz i głos wygenerowane przez AI, zleca pilny przelew. Jak nazywa się ta technika podszycia?",
+      "options": [
+        "Typosquatting",
+        "Deepfake",
+        "Steganography",
+        "Pharming"
+      ],
+      "correct": 1,
+      "justification": "Wśród technik BEC są deepfake images, czyli fałszywy obraz lub głos generowany przez AI. Typosquatting to podobna domena. Steganografia ukrywa dane w pliku. Pharming przekierowuje ruch przez DNS.",
+      "tags": [
+        "deepfake",
+        "BEC"
+      ]
+    },
+    {
+      "id": "p02-055",
+      "module": "m02",
+      "lesson": "2.3",
+      "domain": 2,
+      "objective": "2.5",
+      "difficulty": 1,
+      "question": "Zespół bezpieczeństwa opisuje zagrożenia Business Email Compromise (BEC) wymierzone w konkretne osoby. Które DWA ataki są odmianami takiego celowanego phishingu? (Wybierz DWIE.)",
+      "options": [
+        "CEO fraud",
+        "Drop attack",
+        "Whaling",
+        "Pharming"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "justification": "Do ataków BEC wymierzonych w konkretne osoby należą spear phishing, whaling, CEO fraud i angler phishing. Drop attack to podrzucony nośnik USB. Pharming przez DNS przekierowuje każdego, kto odwiedzi stronę, a nie wybraną osobę.",
+      "tags": [
+        "BEC",
+        "CEO fraud",
+        "whaling"
+      ]
+    },
+    {
+      "id": "p02-056",
+      "module": "m02",
+      "lesson": "2.1",
+      "domain": 2,
+      "objective": "2.2",
+      "difficulty": 2,
+      "question": "W dniu ważnego głosowania haktywiści zalewają ruchem stronę ministerstwa, żeby przez kilka godzin nikt nie mógł z niej korzystać. Niczego nie kradną ani nie publikują. Jaką strategię stosują?",
+      "options": [
+        "Data exfiltration",
+        "Disinformation",
+        "Service disruption",
+        "Blackmail"
+      ],
+      "correct": 2,
+      "justification": "Celem jest unieruchomienie usługi, więc to strategia service disruption, typowa dla haktywistów, którzy sięgają m.in. po DDoS. Data exfiltration polega na wyprowadzeniu danych, a disinformation na rozpowszechnianiu fałszywych informacji. Blackmail to szantaż z motywacji finansowej, a tu nikt niczego nie żąda.",
+      "tags": [
+        "service disruption",
+        "hacktivist",
+        "strategy"
+      ]
+    },
+    {
+      "id": "p02-057",
+      "module": "m02",
+      "lesson": "2.1",
+      "domain": 2,
+      "objective": "2.1",
+      "difficulty": 2,
+      "question": "Serwerownia firmy mieści się w piwnicy budynku nad rzeką, która co kilka lat wylewa. Czym w tej sytuacji jest sama powódź?",
+      "options": [
+        "Vulnerability",
+        "Threat",
+        "Risk",
+        "Threat actor"
+      ],
+      "correct": 1,
+      "justification": "Threat to potencjał wykorzystania podatności przez aktora albo zdarzenie, a powódź jest właśnie takim zdarzeniem. Vulnerability to słabość, czyli tu położenie serwerowni w piwnicy. Risk to prawdopodobieństwo powodzi razy jej skutek. Threat actor to człowiek lub grupa, a żywioł nim nie jest.",
+      "tags": [
+        "threat",
+        "vulnerability",
+        "risk"
+      ]
+    },
+    {
+      "id": "p02-058",
+      "module": "m02",
+      "lesson": "2.2",
+      "domain": 2,
+      "objective": "2.3",
+      "difficulty": 2,
+      "question": "Analityk widzi w logach zapory przychodzące z internetu połączenia na port TCP 5900 jednej ze stacji roboczych. Która usługa zdalnego dostępu jest NAJPRAWDOPODOBNIEJ wystawiona?",
+      "options": [
+        "Microsoft Remote Desktop (RDP)",
+        "Secure Shell (SSH)",
+        "File Transfer Protocol (FTP)",
+        "Virtual Network Computing"
+      ],
+      "correct": 3,
+      "justification": "VNC domyślnie nasłuchuje na porcie TCP 5900, więc to ta usługa jest wystawiona do internetu. Microsoft Remote Desktop używa domyślnie portu TCP 3389. SSH działa standardowo na porcie 22, a FTP na porcie 21, więc nie pasują do tego ruchu.",
+      "tags": [
+        "VNC",
+        "remote connectivity",
+        "network vectors"
+      ]
+    },
+    {
+      "id": "p02-059",
+      "module": "m02",
+      "lesson": "2.2",
+      "domain": 2,
+      "objective": "2.3",
+      "difficulty": 2,
+      "question": "Pracownik dostaje fakturę w pliku Word. Dokument wyświetla komunikat, że treść jest ukryta, dopóki użytkownik nie kliknie „Włącz zawartość”. Który wektor wykorzystuje napastnik?",
+      "options": [
+        "Embedded macros",
+        "Drop attack",
+        "Trojan Horse",
+        "Steganography"
+      ],
+      "correct": 0,
+      "justification": "Prośba o włączenie zawartości to typowy znak dokumentu Word lub Excel z osadzonym makrem, które uruchomi kod po kliknięciu. Trojan Horse to plik wykonywalny udający użyteczny program, a nie dokument Office. Drop attack polega na podrzuceniu nośnika USB, a steganography ukrywa dane w obrazie.",
+      "tags": [
+        "macros",
+        "attachment-based vectors",
+        "lure-based vectors"
+      ]
+    },
+    {
+      "id": "p02-060",
+      "module": "m02",
+      "lesson": "2.2",
+      "domain": 2,
+      "objective": "2.4",
+      "difficulty": 2,
+      "question": "Skan z internetu pokazuje, że serwer plików firmy odpowiada na porcie SMB każdemu, kto się połączy, choć usługa jest potrzebna tylko w sieci wewnętrznej. Jak NAJLEPIEJ opisać ten wektor?",
+      "options": [
+        "Default credentials",
+        "Unsupported system",
+        "Signal-based vector",
+        "Open service port"
+      ],
+      "correct": 3,
+      "justification": "Usługa TCP dostępna z internetu, choć nie musi być, to open service port, czyli wektor z grupy ports and services. Default credentials to fabryczne hasła, o których scenariusz nie mówi. Unsupported system to system bez poprawek producenta, a signal-based vector to Bluetooth, RF lub NFC.",
+      "tags": [
+        "open service port",
+        "ports and services",
+        "network vectors"
+      ]
+    },
+    {
+      "id": "p02-061",
+      "module": "m02",
+      "lesson": "2.2",
+      "domain": 2,
+      "objective": "2.4",
+      "difficulty": 3,
+      "question": "Analiza incydentu pokazuje, że grupa APT weszła do sieci przez funkcję zdalnej diagnostyki urządzenia, której nikt w firmie nie uważał za możliwą drogę ataku. Grupa sama opracowała tę technikę. Co NAJLEPIEJ ilustruje ten przypadek?",
+      "options": [
+        "Silni aktorzy poszerzają powierzchnię ataku nowymi wektorami",
+        "Powierzchnię ataku ocenia się wyłącznie dla całej firmy",
+        "Słabi aktorzy opierają się na gotowych, ogólnodostępnych narzędziach",
+        "Wektor ataku i powierzchnia ataku to dokładnie to samo"
+      ],
+      "correct": 0,
+      "justification": "Aktorzy o wysokich możliwościach potrafią opracować nowe wektory i w ten sposób poszerzają powierzchnię ataku o miejsca, których obrońcy nie brali pod uwagę. Powierzchnię ataku można oceniać dla całej firmy albo dla jednego systemu, więc zdanie o samej firmie jest fałszywe. Gotowe narzędzia (commodity tools) opisują słabych aktorów, a tu grupa stworzyła własną technikę. Powierzchnia to miejsca podatne na atak, a wektor to ścieżka ataku, więc to różne pojęcia.",
+      "tags": [
+        "attack surface",
+        "threat vector",
+        "capability"
+      ]
+    },
+    {
+      "id": "p02-062",
+      "module": "m02",
+      "lesson": "2.3",
+      "domain": 2,
+      "objective": "2.5",
+      "difficulty": 1,
+      "question": "Które zdanie o socjotechnice jest PRAWDZIWE?",
+      "options": [
+        "Dotyczy tylko rozmów twarzą w twarz i telefonów",
+        "Zawsze wymaga złośliwego kodu w załączniku",
+        "Obejmuje też komunikację pisemną, np. maile",
+        "Służy wyłącznie do fizycznego wejścia do budynku"
+      ],
+      "correct": 2,
+      "justification": "Socjotechnika obejmuje komunikację pisemną, taką jak maile czy wiadomości na komunikatorach, a nie tylko kontakt bezpośredni, więc zdanie o samych rozmowach błędnie zawęża jej zakres. Wiele ataków nie używa żadnego złośliwego kodu, bo wystarcza psychologia. Celem bywa zarówno zdobycie informacji, jak i dostępu, a nie tylko wejście do budynku.",
+      "tags": [
+        "social engineering",
+        "written communication"
+      ]
+    },
+    {
+      "id": "p02-063",
+      "module": "m02",
+      "lesson": "2.3",
+      "domain": 2,
+      "objective": "2.5",
+      "difficulty": 3,
+      "question": "Przestępcy wysyłają ten sam mail o rzekomej blokadzie konta do kilkudziesięciu tysięcy przypadkowych adresów. Link prowadzi do fałszywej strony logowania. Który termin NAJLEPIEJ opisuje ten atak?",
+      "options": [
+        "Spear phishing",
+        "Whaling",
+        "Phishing",
+        "Angler phishing"
+      ],
+      "correct": 2,
+      "justification": "Phishing to ogólny termin na skłonienie ofiary do użycia fałszywego zasobu, a masowa wysyłka do przypadkowych adresów nie celuje w nikogo konkretnego. Spear phishing jest wymierzony w wybraną osobę, a whaling w kadrę kierowniczą. Angler phishing wykorzystuje fałszywe konta obsługi klienta w mediach społecznościowych.",
+      "tags": [
+        "phishing",
+        "spear phishing",
+        "whaling"
+      ]
+    }
+  ]
+}
