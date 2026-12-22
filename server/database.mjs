@@ -45,6 +45,8 @@ const decode = (row) => row ? JSON.parse(row.value) : null
 
 export const loadState = () => decode(get.get('questions')) ?? { q: {}, active: null }
 export const saveState = (state) => put.run('questions', JSON.stringify(state))
+export const loadFlashcards = () => decode(get.get('flashcards'))
+export const saveFlashcards = (data) => put.run('flashcards', JSON.stringify(data))
 export const loadPbq = () => decode(get.get('pbq')) ?? { items: {} }
 export const savePbq = (data) => put.run('pbq', JSON.stringify(data))
 export const loadSession = (id) => id ? decode(one.get(id)) : null

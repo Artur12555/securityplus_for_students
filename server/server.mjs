@@ -4,6 +4,7 @@ import path from 'node:path'
 import { closeDatabase, readArticles, setRead, transaction } from './database.mjs'
 import { practice } from './practice.mjs'
 import { pbq } from './pbq.mjs'
+import { flashcards, PROGRESS_LIMIT } from './glossary.mjs'
 
 const root = path.join(import.meta.dirname, '..')
 const dist = path.join(root, 'dist')
@@ -13,7 +14,7 @@ const overview = (a, read) => ({ ...a, pdf: Boolean(a.pdf), read: read.has(a.id)
 const missing = { code: 404, body: { status: 'not_found' } }
 const invalid = { code: 400, body: { status: 'invalid' } }
 const mime = { '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.html': 'text/html; charset=utf-8' }
-const page = /^\/(?:artykuly(?:\/[a-z0-9-]+)?|cwiczenia(?:\/(?:statystyki|sesja|raport\/[a-f0-9]{12}|pbq(?:\/[a-z0-9-]+)?))?)$/
+const page = /^\/(?:artykuly(?:\/[a-z0-9-]+)?|cwiczenia(?:\/(?:statystyki|sesja|raport\/[a-f0-9]{12}|pbq(?:\/[a-z0-9-]+)?))?|skroty|fiszki)$/
 
 function get(url) {
   const { pathname, searchParams } = url
@@ -33,6 +34,8 @@ function get(url) {
     const html = readFileSync(path.join(articles, a.id, 'article.html'), 'utf8')
     return { code: 200, body: { article: overview(a, readArticles()), html } }
   }
+  if (pathname === '/api/glossary') return flashcards('glossary')
+  if (pathname === '/api/flashcards/progress') return flashcards('load')
   const quiz = /^\/api\/practice\/(status|session|stats)$/.exec(pathname)
   if (quiz) return practice(quiz[1], searchParams)
   const task = /^\/api\/practice\/pbq(?:\/([a-z0-9-]+))?$/.exec(pathname)
@@ -58,16 +61,17 @@ function post({ pathname, searchParams }, body) {
   if (quiz) return practice(quiz[1], searchParams, body)
   const task = /^\/api\/practice\/pbq\/(save|check|solution)$/.exec(pathname)
   if (task) return pbq(task[1], searchParams, body)
+  if (pathname === '/api/flashcards/progress') return flashcards('save', body)
   return missing
 }
 
-async function parseBody(req) {
+async function parseBody(req, limit = 256 * 1024) {
   if (req.headers['content-type']?.split(';')[0] !== 'application/json') return null
   let size = 0
   const chunks = []
   for await (const chunk of req) {
     size += chunk.length
-    if (size > 256 * 1024) return null
+    if (size > limit) return null
     chunks.push(chunk)
   }
   try {
@@ -93,7 +97,8 @@ async function handle(req) {
     return get(url)
   }
   if (req.method !== 'POST') return { code: 405, body: { status: 'method' } }
-  const data = await parseBody(req)
+  // The flashcard progress of all 787 cards can outgrow the default limit.
+  const data = await parseBody(req, url.pathname === '/api/flashcards/progress' ? PROGRESS_LIMIT : undefined)
   return data ? transaction(() => post(url, data)) : invalid
 }
 

@@ -4,6 +4,8 @@ Czytaj artykuły po polsku, rozwiązuj zadania i wracaj do pytań, które wymaga
 
 - **Artykuły** — 10 tekstów ze schematami i plikami PDF. Oznaczaj przeczytane materiały, żeby śledzić postępy.
 - **Ćwiczenia** — 1000 pytań z uzasadnieniami w językach polskim i angielskim, 16 modułów i 35 interaktywnych zadań praktycznych (PBQ). Możesz wybrać lekcję, powtórzyć błędy lub uruchomić symulację egzaminu.
+- **Skróty** — 787 skrótów i pojęć z kursu z wyszukiwarką, tematami i wyjaśnieniami po polsku.
+- **Fiszki** — nauka skrótów i pojęć w pięciu trybach: powtórki jak w Anki, szybkie fiszki, quiz ABCD, pisanie i dopasowywanie na czas. Domyślny zestaw **Podstawy** ma 143 karty, kolejne znajdziesz pod **Więcej zestawów**. Karty oznaczone gwiazdką trafiają do zestawu **Trudne**.
 
 ## Jak zacząć
 
@@ -52,7 +54,7 @@ W trybie egzaminu wyjaśnienia pojawią się po zakończeniu sesji. Pełna symul
 
 ## Postępy i kopia zapasowa
 
-Jedna instalacja ma jeden profil. Wszystkie przeglądarki łączące się z tą instalacją widzą te same wyniki. SQLite przechowuje przeczytane artykuły, sesje, odpowiedzi, terminy powtórek, flagi, historię wyników i stan zadań PBQ. Dane pozostają na komputerze.
+Jedna instalacja ma jeden profil. Wszystkie przeglądarki łączące się z tą instalacją widzą te same wyniki. SQLite przechowuje przeczytane artykuły, sesje, odpowiedzi, terminy powtórek, flagi, historię wyników, stan zadań PBQ i postępy w fiszkach. Dane pozostają na komputerze.
 
 | Sposób uruchomienia | Gdzie są dane | Jak zrobić kopię |
 | --- | --- | --- |

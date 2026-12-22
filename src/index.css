@@ -129,3 +129,40 @@
     }
 }
 @plugin "@tailwindcss/typography";
+
+/* ---------- Fiszki i Skróty (Artur 22.12.2026): animacje ---------- */
+.fc-scene { perspective: 1400px; }
+.fc-card { display: grid; transform-style: preserve-3d; transition: transform 0.6s cubic-bezier(0.2, 0.85, 0.25, 1.15); }
+.fc-card.fc-flipped { transform: rotateY(180deg); }
+.fc-card:hover:not(.fc-flipped) { transform: rotateY(-4deg) translateY(-2px); }
+.fc-face { grid-area: 1 / 1; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.fc-back { transform: rotateY(180deg); }
+@keyframes fc-in { from { opacity: 0; transform: translateY(18px) scale(0.96); } to { opacity: 1; transform: none; } }
+.fc-in { animation: fc-in 0.38s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+@keyframes fc-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.fc-rise { animation: fc-rise 0.35s ease-out backwards; }
+@keyframes fc-leave-ok { to { opacity: 0; transform: translateX(60px) rotate(6deg) scale(0.95); filter: drop-shadow(0 0 18px rgb(16 185 129 / 0.6)); } }
+@keyframes fc-leave-bad { to { opacity: 0; transform: translateX(-60px) rotate(-6deg) scale(0.95); filter: drop-shadow(0 0 18px rgb(244 63 94 / 0.6)); } }
+.fc-leave-ok { animation: fc-leave-ok 0.23s ease-in forwards; }
+.fc-leave-bad { animation: fc-leave-bad 0.23s ease-in forwards; }
+@keyframes fc-shake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-7px); } 40% { transform: translateX(7px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(4px); } }
+.fc-shake { animation: fc-shake 0.4s ease-in-out; }
+@keyframes fc-pop { 0% { transform: scale(1); } 40% { transform: scale(1.12); } 100% { transform: scale(1); } }
+.fc-pop { animation: fc-pop 0.35s cubic-bezier(0.3, 1.6, 0.5, 1); }
+@keyframes fc-vanish { to { opacity: 0; transform: scale(0.6) rotate(4deg); } }
+.fc-vanish { animation: fc-vanish 0.3s ease-in forwards; }
+@keyframes fc-bar { from { width: 0; } }
+.fc-bar { animation: fc-bar 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; transition: width 0.5s ease; }
+@keyframes fc-grow { from { transform: scaleY(0); } }
+.fc-grow { transform-origin: bottom; animation: fc-grow 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+@keyframes fc-flame { 0%, 100% { transform: scale(1) rotate(-3deg); filter: drop-shadow(0 0 0 rgb(249 115 22 / 0)); } 50% { transform: scale(1.18) rotate(3deg); filter: drop-shadow(0 0 6px rgb(249 115 22 / 0.7)); } }
+.fc-flame { animation: fc-flame 1.6s ease-in-out infinite; }
+@keyframes fc-toast { from { opacity: 0; transform: translate(-50%, 12px); } to { opacity: 1; transform: translate(-50%, 0); } }
+.fc-toast { animation: fc-toast 0.3s ease-out both; }
+@keyframes fc-confetti { 0% { transform: translateY(-10vh) rotate(0); opacity: 1; } 100% { transform: translateY(105vh) rotate(720deg); opacity: 0.9; } }
+.fc-confetti { position: absolute; top: 0; border-radius: 2px; animation: fc-confetti 2.4s cubic-bezier(0.25, 0.6, 0.4, 1) forwards; }
+@media (prefers-reduced-motion: reduce) {
+  .fc-card { transition: none; }
+  .fc-in, .fc-rise, .fc-leave-ok, .fc-leave-bad, .fc-shake, .fc-pop, .fc-vanish, .fc-bar, .fc-grow, .fc-flame, .fc-toast { animation: none; }
+  .fc-confetti { display: none; }
+}
