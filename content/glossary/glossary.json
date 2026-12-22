@@ -13679,6 +13679,21 @@
     "WPA3"
    ],
    "kind": "abbr"
+  },
+  {
+   "id": "poe",
+   "abbr": "PoE",
+   "full": "Power over Ethernet",
+   "pl": "zasilanie przez kabel sieciowy",
+   "desc": "Prąd płynie do urządzenia tym samym kablem sieciowym co dane. Tak zasila się access pointy, kamery IP i telefony VoIP.",
+   "example": "Access point na suficie ma tylko jeden kabel, który idzie do przełącznika PoE w szafie.",
+   "exam": "Na egzaminie: PoE upraszcza montaż AP i kamer. Awaria przełącznika PoE wyłącza wszystkie zasilane z niego urządzenia.",
+   "cat": "net",
+   "official": false,
+   "related": [
+    "VoIP"
+   ],
+   "kind": "abbr"
   }
  ]
 }
