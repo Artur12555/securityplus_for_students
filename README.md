@@ -4,7 +4,7 @@ Czytaj artykuły po polsku, rozwiązuj zadania i wracaj do pytań, które wymaga
 
 - **Artykuły** — 10 tekstów ze schematami i plikami PDF. Oznaczaj przeczytane materiały, żeby śledzić postępy.
 - **Ćwiczenia** — 1000 pytań z uzasadnieniami w językach polskim i angielskim, 16 modułów i 35 interaktywnych zadań praktycznych (PBQ). Możesz wybrać lekcję, powtórzyć błędy lub uruchomić symulację egzaminu.
-- **Skróty** — 788 skrótów i pojęć z kursu z wyszukiwarką, tematami i wyjaśnieniami po polsku.
+- **Skróty** — 790 skrótów i pojęć z kursu z wyszukiwarką, tematami i wyjaśnieniami po polsku.
 - **Fiszki** — nauka skrótów i pojęć w pięciu trybach: powtórki jak w Anki, szybkie fiszki, quiz ABCD, pisanie i dopasowywanie na czas. Domyślny zestaw **Podstawy** ma 143 karty, kolejne znajdziesz pod **Więcej zestawów**. Karty oznaczone gwiazdką trafiają do zestawu **Trudne**.
 
 ## Spis treści

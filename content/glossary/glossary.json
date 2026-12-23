@@ -13694,6 +13694,37 @@
     "VoIP"
    ],
    "kind": "abbr"
+  },
+  {
+   "id": "roe",
+   "abbr": "RoE",
+   "full": "Rules of Engagement",
+   "pl": "zasady prowadzenia testu",
+   "desc": "Dokument ustalony przed testem penetracyjnym lub ćwiczeniem. Określa, co testerom wolno, czego nie wolno, w jakich godzinach mogą działać i kiedy muszą przerwać test.",
+   "example": "Testerzy atakują tylko sieć 10.0.5.0/24, w nocy, i przerywają test, gdy baza produkcyjna zwolni.",
+   "exam": "Na egzaminie: zakres, harmonogram i warunki przerwania testu to rules of engagement, a nie SOW.",
+   "cat": "gov",
+   "official": false,
+   "related": [
+    "SOW",
+    "NDA"
+   ],
+   "kind": "abbr"
+  },
+  {
+   "id": "pmo",
+   "abbr": "PMO",
+   "full": "Project Management Office",
+   "pl": "biuro zarządzania projektami",
+   "desc": "Dział, który prowadzi i nadzoruje projekty w firmie: harmonogramy, budżety i raporty. Nie ocenia ryzyka pojedynczych zmian w systemach, to zadanie CAB.",
+   "example": "PMO pilnuje, żeby wdrożenie nowego systemu kadrowego zmieściło się w budżecie i terminie.",
+   "exam": "Na egzaminie: zmiany w systemach zatwierdza CAB, nie PMO.",
+   "cat": "gov",
+   "official": false,
+   "related": [
+    "CAB"
+   ],
+   "kind": "abbr"
   }
  ]
 }
