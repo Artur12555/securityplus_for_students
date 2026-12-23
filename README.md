@@ -7,6 +7,18 @@ Czytaj artykuły po polsku, rozwiązuj zadania i wracaj do pytań, które wymaga
 - **Skróty** — 788 skrótów i pojęć z kursu z wyszukiwarką, tematami i wyjaśnieniami po polsku.
 - **Fiszki** — nauka skrótów i pojęć w pięciu trybach: powtórki jak w Anki, szybkie fiszki, quiz ABCD, pisanie i dopasowywanie na czas. Domyślny zestaw **Podstawy** ma 143 karty, kolejne znajdziesz pod **Więcej zestawów**. Karty oznaczone gwiazdką trafiają do zestawu **Trudne**.
 
+## Spis treści
+
+- [Jak zacząć](#jak-zacząć)
+  - [Docker Compose](#docker-compose)
+  - [Node.js i npm](#nodejs-i-npm)
+  - [macOS krok po kroku](#macos-krok-po-kroku)
+  - [Windows krok po kroku](#windows-krok-po-kroku)
+- [Pierwsza sesja](#pierwsza-sesja)
+- [Postępy i kopia zapasowa](#postępy-i-kopia-zapasowa)
+- [Rozwiązywanie problemów](#rozwiązywanie-problemów)
+- [Kod i testy](#kod-i-testy)
+
 ## Jak zacząć
 
 [Pobierz ZIP z kodem aplikacji](https://github.com/Artur12555/securityplus_for_students/archive/refs/heads/main.zip), rozpakuj go i otwórz terminal w katalogu zawierającym `compose.yaml` oraz `package.json`. W Windows możesz otworzyć ten katalog w Eksploratorze plików, kliknąć prawym przyciskiem myszy i wybrać **Otwórz w terminalu**.
