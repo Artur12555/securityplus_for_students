@@ -86,6 +86,48 @@ npm start
 
 Postępy zapisują się w `~/securityplus_for_students-main/data/progress.sqlite`. Aby zaktualizować aplikację, zatrzymaj ją i ponownie wykonaj polecenia z kroku 3. Opcja `-o` nadpisuje stare pliki, a katalog `data` z postępami zostaje.
 
+### Windows krok po kroku
+
+Najprostsza droga w Windows 10 i 11. Nie potrzebujesz Dockera, wystarczy Wiersz polecenia.
+
+1. Otwórz **Wiersz polecenia**: naciśnij klawisz Windows, wpisz `cmd` i naciśnij Enter. Używaj Wiersza polecenia, a nie PowerShell, bo PowerShell może blokować polecenie `npm`.
+2. Zainstaluj Node.js (z npm) przez wbudowany instalator programów winget. Jeśli Windows zapyta o zgodę na zmiany, kliknij **Tak**.
+
+   ```bat
+   winget install -e --id OpenJS.NodeJS.LTS --accept-source-agreements --accept-package-agreements
+   ```
+
+   **Zamknij Wiersz polecenia i otwórz go ponownie**, żeby system zobaczył nowo zainstalowany Node. Potem sprawdź wersję. Powinna być równa `v22.13.0` lub wyższa.
+
+   ```bat
+   node -v
+   ```
+
+   Jeśli polecenie `winget` nie działa, pobierz **Windows Installer (.msi)** ze strony [nodejs.org](https://nodejs.org/en/download), zainstaluj go, klikając **Next**, i otwórz Wiersz polecenia ponownie.
+
+3. Pobierz aplikację, zainstaluj zależności, zbuduj ją i uruchom.
+
+   ```bat
+   cd %USERPROFILE%
+   curl -L -o securityplus.zip https://github.com/Artur12555/securityplus_for_students/archive/refs/heads/main.zip
+   tar -xf securityplus.zip
+   cd securityplus_for_students-main
+   npm ci
+   npm run build
+   npm start
+   ```
+
+4. Otwórz **[http://127.0.0.1:8787](http://127.0.0.1:8787)** w przeglądarce. Zostaw okno Wiersza polecenia otwarte podczas nauki. `Ctrl+C` zatrzymuje aplikację.
+
+Następnym razem otwórz Wiersz polecenia i wpisz tylko
+
+```bat
+cd %USERPROFILE%\securityplus_for_students-main
+npm start
+```
+
+Postępy zapisują się w `%USERPROFILE%\securityplus_for_students-main\data\progress.sqlite`. Aby zaktualizować aplikację, zatrzymaj ją i ponownie wykonaj polecenia z kroku 3. Rozpakowanie nadpisuje stare pliki, a katalog `data` z postępami zostaje.
+
 ## Pierwsza sesja
 
 Wybierz **Ćwiczenia → Szybka dziesiątka → Start**. W trybie nauki po każdej odpowiedzi zobaczysz wyjaśnienie. Użyj flagi przy pytaniu, do którego chcesz wrócić. W sekcji **Moje błędy** znajdziesz pytania z ostatnią błędną odpowiedzią. **Powtórki** obejmują pytania oznaczone flagą oraz te, których termin powtórki już nadszedł.
@@ -113,7 +155,7 @@ Zachowaj ten sam katalog projektu przy aktualizacji. Docker Compose używa jego 
 
 ## Rozwiązywanie problemów
 
-- **Port 8787 jest zajęty.** Ustaw inny port przed uruchomieniem, np. `$env:PORT=8788` w PowerShell lub `export PORT=8788` w macOS i Linuksie. Następnie wykonaj `docker compose up -d` albo `npm start` i otwórz [http://127.0.0.1:8788](http://127.0.0.1:8788).
+- **Port 8787 jest zajęty.** Ustaw inny port przed uruchomieniem, np. `set PORT=8788` w Wierszu polecenia, `$env:PORT=8788` w PowerShell lub `export PORT=8788` w macOS i Linuksie. Następnie wykonaj `docker compose up -d` albo `npm start` i otwórz [http://127.0.0.1:8788](http://127.0.0.1:8788).
 - **Docker uruchomił się, ale strona się nie otwiera.** Sprawdź `docker compose ps` oraz `docker compose logs app`.
 - **Node wypisał ostrzeżenie ExperimentalWarning dotyczące SQLite.** Jeśli pojawił się również adres aplikacji, serwer działa i możesz otworzyć stronę.
 
