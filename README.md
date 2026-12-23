@@ -46,6 +46,46 @@ npm start
 
 Otwórz **[http://127.0.0.1:8787](http://127.0.0.1:8787)**. Podczas nauki pozostaw terminal otwarty. Skrót `Ctrl+C` zatrzymuje serwer. Następnym razem wystarczy `npm start`. Po aktualizacji kodu powtórz wszystkie trzy polecenia.
 
+### macOS krok po kroku
+
+Najprostsza droga na Macu. Nie potrzebujesz Dockera ani Homebrew, wystarczy Terminal.
+
+1. Otwórz **Terminal**: naciśnij `Cmd+Spacja`, wpisz `Terminal` i naciśnij Enter.
+2. Zainstaluj Node.js (z npm) z oficjalnego instalatora. Skopiuj całość, wklej do Terminala i naciśnij Enter. Gdy pojawi się prośba o hasło, wpisz hasło do Maca (litery się nie wyświetlają) i naciśnij Enter.
+
+   ```sh
+   cd ~
+   V=$(curl -s https://nodejs.org/dist/latest-v22.x/SHASUMS256.txt | grep -o 'node-v[0-9.]*\.pkg' | head -1)
+   curl -L -o node.pkg "https://nodejs.org/dist/latest-v22.x/$V"
+   sudo installer -pkg node.pkg -target /
+   node -v
+   ```
+
+   Ostatnie polecenie powinno wypisać wersję zaczynającą się od `v22`. Zamiast tego możesz też pobrać **macOS Installer (.pkg)** ze strony [nodejs.org](https://nodejs.org/en/download) i zainstalować go dwuklikiem.
+
+3. Pobierz aplikację, zainstaluj zależności, zbuduj ją i uruchom.
+
+   ```sh
+   cd ~
+   curl -L -o securityplus.zip https://github.com/Artur12555/securityplus_for_students/archive/refs/heads/main.zip
+   unzip -o -q securityplus.zip
+   cd securityplus_for_students-main
+   npm ci
+   npm run build
+   npm start
+   ```
+
+4. Otwórz **[http://127.0.0.1:8787](http://127.0.0.1:8787)** w przeglądarce. Zostaw okno Terminala otwarte podczas nauki. `Ctrl+C` zatrzymuje aplikację.
+
+Następnym razem otwórz Terminal i wpisz tylko
+
+```sh
+cd ~/securityplus_for_students-main
+npm start
+```
+
+Postępy zapisują się w `~/securityplus_for_students-main/data/progress.sqlite`. Aby zaktualizować aplikację, zatrzymaj ją i ponownie wykonaj polecenia z kroku 3. Opcja `-o` nadpisuje stare pliki, a katalog `data` z postępami zostaje.
+
 ## Pierwsza sesja
 
 Wybierz **Ćwiczenia → Szybka dziesiątka → Start**. W trybie nauki po każdej odpowiedzi zobaczysz wyjaśnienie. Użyj flagi przy pytaniu, do którego chcesz wrócić. W sekcji **Moje błędy** znajdziesz pytania z ostatnią błędną odpowiedzią. **Powtórki** obejmują pytania oznaczone flagą oraz te, których termin powtórki już nadszedł.
